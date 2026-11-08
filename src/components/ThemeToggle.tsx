@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
-import { loadPrefs, savePrefs, applyPrefsToRoot, effectiveTheme } from '../lib/prefs';
+import { KriptonikPrefs, loadPrefs, savePrefs, applyPrefsToRoot, effectiveTheme } from '../lib/prefs';
 
 /**
  * Hızlı tema düğmesi: etkin temanın tersine geçer (system/oled dahil).
@@ -27,9 +27,9 @@ export default function ThemeToggle() {
   }, []);
 
   const toggleTheme = () => {
-    const next = effTheme === 'dark' ? 'light' : 'dark';
+    const next: 'light' | 'dark' = effTheme === 'dark' ? 'light' : 'dark';
     const prefs = loadPrefs();
-    const updated = { ...prefs, theme: next };
+    const updated: KriptonikPrefs = { ...prefs, theme: next };
     savePrefs(updated);
     applyPrefsToRoot(updated);
     setEffTheme(next);
