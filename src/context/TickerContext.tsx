@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
-import { TRACKED_BINANCE_REQUEST, TRACKED_BINANCE_SYMBOLS } from '../lib/symbols';
+import { TRACKED_BINANCE_SYMBOLS } from '../lib/symbols';
 
 export interface LiveTicker {
   price: number;
