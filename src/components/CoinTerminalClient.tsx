@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { useKlines, computeRsi, getRsiZone } from '../lib/useKlines';
+import { useLiveDerivatives, normalizePair, LiveDerivativeItem } from '../lib/useLiveDerivatives';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import { formatUsd, formatTry } from '../lib/format';
 import TradingViewChart from './TradingViewChart';
@@ -77,6 +78,10 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
   const rsi = computeRsi(klineCloses, 14);
   const rsiZone = rsi !== undefined ? getRsiZone(rsi) : undefined;
   const sparklineCloses = klineCloses ? klineCloses.slice(-24) : undefined;
+
+  // Gerçek türev verileri (worker /api/derivatives). Yoksa model tahminine düşer.
+  const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt } = useLiveDerivatives();
+  const liveDeriv: LiveDerivativeItem | undefined = liveDerivs[normalizePair(coin.binanceSymbol)];
 
   // Key Statistics
   const ath = coin.athUsd || (coin.symbol === 'BTC' ? 108900 : coin.symbol === 'ETH' ? 4891 : price * 1.5);
@@ -520,7 +525,11 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
               <div>
                 <h3 className="text-base font-bold text-[var(--foreground)] flex items-center flex-wrap gap-2">
                   {coin.symbol}/USDT Borsalar Arası Fonlama Oranı (Funding Rate) Arbitrajı
-                  <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[9px] font-black text-amber-500 border border-amber-400/30 tracking-wider">MODEL</span>
+                  {liveDeriv?.funding.binance != null || liveDeriv?.funding.bybit != null ? (
+                    <span className="rounded bg-[#00E699]/15 px-1.5 py-0.5 text-[9px] font-black text-[#00E699] border border-[#00E699]/30 tracking-wider">CANLI</span>
+                  ) : (
+                    <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[9px] font-black text-amber-500 border border-amber-400/30 tracking-wider">MODEL</span>
+                  )}
                 </h3>
                 <p className="text-xs text-[var(--card-muted)] mt-0.5">
                   Farklı borsalardaki fonlama farklarından risksiz arbitraj getirisi fırsatları
@@ -538,10 +547,10 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
                   <span className="text-[10px] text-[#00E699]">Aktif</span>
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{(coin.fundingRates.binance * 100).toFixed(4)}
+                  %{((liveDeriv?.funding.binance ?? coin.fundingRates.binance) * 100).toFixed(4)}
                 </div>
                 <div className="text-[11px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{(coin.fundingRates.binance * 3 * 365 * 100).toFixed(2)}
+                  Yıllık APR: %{((liveDeriv?.funding.binance ?? coin.fundingRates.binance) * 3 * 365 * 100).toFixed(2)}
                 </div>
               </div>
 
@@ -551,10 +560,10 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
                   <span className="text-[10px] text-[#00E699]">Aktif</span>
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{(coin.fundingRates.bybit * 100).toFixed(4)}
+                  %{((liveDeriv?.funding.bybit ?? coin.fundingRates.bybit) * 100).toFixed(4)}
                 </div>
                 <div className="text-[11px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{(coin.fundingRates.bybit * 3 * 365 * 100).toFixed(2)}
+                  Yıllık APR: %{((liveDeriv?.funding.bybit ?? coin.fundingRates.bybit) * 3 * 365 * 100).toFixed(2)}
                 </div>
               </div>
 
@@ -564,16 +573,22 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
                   <span className="text-[10px] text-[#00E699]">Aktif</span>
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{(coin.fundingRates.okx * 100).toFixed(4)}
+                  %{((liveDeriv?.funding.okx ?? coin.fundingRates.okx) * 100).toFixed(4)}
                 </div>
                 <div className="text-[11px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{(coin.fundingRates.okx * 3 * 365 * 100).toFixed(2)}
+                  Yıllık APR: %{((liveDeriv?.funding.okx ?? coin.fundingRates.okx) * 3 * 365 * 100).toFixed(2)}
                 </div>
               </div>
             </div>
-            <p className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-3">
-              ⓘ Bu değerler hacim ve volatilite katsayılarıyla modellenmiş tahminlerdir; borsaların canlı fonlama API'sinden alınmamıştır. Karar vermeden önce güncel oranları borsadan teyit edin.
-            </p>
+            {liveDeriv?.funding.binance != null || liveDeriv?.funding.bybit != null ? (
+              <p className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-3">
+                ✓ Binance ve Bybit değerleri borsa API'sinden <strong>gerçek zamanlı</strong> olarak alınmaktadır{derivsUpdatedAt ? ` (son güncelleme: ${new Date(derivsUpdatedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })})` : ''}. OKX değeri canlı akışa dahil değilse model tahminidir.
+              </p>
+            ) : (
+              <p className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-3">
+                ⓘ Bu değerler hacim ve volatilite katsayılarıyla modellenmiş tahminlerdir; borsaların canlı fonlama API'sinden alınmamıştır. Karar vermeden önce güncel oranları borsadan teyit edin.
+              </p>
+            )}
           </div>
         )}
 

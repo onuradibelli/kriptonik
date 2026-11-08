@@ -5,8 +5,10 @@
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
+	"main": "worker.js",
 	"assets": {
 		"directory": "./dist",
+		"binding": "ASSETS",
 		"not_found_handling": "404-page"
 	}
 }

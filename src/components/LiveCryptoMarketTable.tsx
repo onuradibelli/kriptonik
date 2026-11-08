@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { CoinData } from '../lib/types';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import { formatUsd, formatTry } from '../lib/format';
+import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import KlinesSparkline from './KlinesSparkline';
 import CoinIcon from './CoinIcon';
 import {
@@ -41,6 +42,7 @@ export default function LiveCryptoMarketTable({
   onToggleWatchlist,
 }: LiveCryptoMarketTableProps) {
   const router = useRouter();
+  const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt } = useLiveDerivatives();
   const [activeCategory, setActiveCategory] = useState<CategoryType>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortField, setSortField] = useState<SortField>('rank');
@@ -228,17 +230,25 @@ export default function LiveCryptoMarketTable({
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} title="Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir">
+              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} title={derivsLive ? 'Binance borsa API\u2019sinin gerçek 8s fonlama oranı' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Fonlama (APR)</span>
-                  <span className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30" title="Model tahmini">M</span>
+                  {derivsLive ? (
+                    <span className="rounded bg-[#00E699]/15 px-1 text-[8px] font-black text-[#00E699] border border-[#00E699]/30" title="Gerçek borsa verisi">CANLI</span>
+                  ) : (
+                    <span className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30" title="Model tahmini">M</span>
+                  )}
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} title="Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir">
+              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} title={derivsLive ? 'Bybit borsa API\u2019sinin gerçek açık pozisyon verisi' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Açık Pozisyon (OI)</span>
-                  <span className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30" title="Model tahmini">M</span>
+                  {derivsLive ? (
+                    <span className="rounded bg-[#00E699]/15 px-1 text-[8px] font-black text-[#00E699] border border-[#00E699]/30" title="Gerçek borsa verisi">CANLI</span>
+                  ) : (
+                    <span className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30" title="Model tahmini">M</span>
+                  )}
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
@@ -259,8 +269,12 @@ export default function LiveCryptoMarketTable({
               const liqTotal = (coin.totalLiquidation24hUsd / 1_000_000).toFixed(1);
               const shortPercent = coin.shortPercentage;
 
-              const fundingApr = (coin.fundingRates.binance * 3 * 365 * 100).toFixed(2);
-              const isFundingPos = coin.fundingRates.binance >= 0;
+              // Canlı türev verisi (worker) — yoksa model tahmini
+              const liveDeriv = liveDerivs[normalizePair(coin.binanceSymbol)];
+              const fundingRate = liveDeriv?.funding.binance ?? coin.fundingRates.binance;
+              const fundingApr = (fundingRate * 3 * 365 * 100).toFixed(2);
+              const isFundingPos = fundingRate >= 0;
+              const oiUsd = liveDeriv?.openInterestUsd ?? coin.openInterestUsd;
 
               return (
                 <tr
@@ -371,13 +385,17 @@ export default function LiveCryptoMarketTable({
                   {/* Open Interest */}
                   <td className="py-3 px-3 hidden xl:table-cell">
                     <div className="font-mono font-bold text-[var(--foreground)]">
-                      ${(coin.openInterestUsd / 1_000_000_000).toFixed(2)}B
+                      ${(oiUsd / 1_000_000_000).toFixed(2)}B
                     </div>
-                    <div className={`text-[10px] font-mono ${
-                      coin.openInterestChange24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'
-                    }`}>
-                      {coin.openInterestChange24h >= 0 ? '+' : ''}{coin.openInterestChange24h.toFixed(1)}% (24s)
-                    </div>
+                    {liveDeriv?.openInterestUsd != null ? (
+                      <div className="text-[10px] font-mono text-[#00E699]">canlı</div>
+                    ) : (
+                      <div className={`text-[10px] font-mono ${
+                        coin.openInterestChange24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'
+                      }`}>
+                        {coin.openInterestChange24h >= 0 ? '+' : ''}{coin.openInterestChange24h.toFixed(1)}% (24s)
+                      </div>
+                    )}
                   </td>
 
                   {/* Sparkline */}
