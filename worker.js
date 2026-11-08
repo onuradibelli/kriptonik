@@ -17,6 +17,72 @@ const BYBIT_LINEAR = 'https://api.bybit.com/v5/market/tickers?category=linear';
 const OKX_FUNDING = 'https://www.okx.com/api/v5/public/funding-rate';
 const CACHE_TTL = 120;
 
+
+// ---------- CMS OAuth Gateway (Sveltia/Decap CMS → GitHub) ----------
+// Client ID public bilgidir; client SECRET Cloudflare dashboard'dan
+// "CMS_GITHUB_SECRET" ismiyle secret variable olarak eklenmelidir (koda gömülmez).
+const CMS_CLIENT_ID = 'Ov23li2qccOvFiMF6hzW';
+
+async function handleCmsAuth(env) {
+  if (!env.CMS_GITHUB_SECRET) {
+    return new Response(JSON.stringify({ error: 'CMS_GITHUB_SECRET tanımlı değil. Cloudflare dashboard → Workers → kriptonik → Settings → Variables & Secrets bölümünden ekleyin.' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+  }
+  const state = crypto.randomUUID();
+  const params = new URLSearchParams({
+    client_id: CMS_CLIENT_ID,
+    redirect_uri: 'https://kriptonik.com/api/cms/callback',
+    scope: 'repo',
+    state,
+  });
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: `https://github.com/login/oauth/authorize?${params}`,
+      'Set-Cookie': `cms_state=${state}; HttpOnly; Secure; Path=/api/cms/callback; Max-Age=600; SameSite=Lax`,
+    },
+  });
+}
+
+async function handleCmsCallback(request, env) {
+  const url = new URL(request.url);
+  const code = url.searchParams.get('code');
+  const state = url.searchParams.get('state');
+  const cookieState = (request.headers.get('Cookie') || '').match(/cms_state=([^;]+)/)?.[1];
+
+  if (!code || !state || state !== cookieState) {
+    return new Response('CSRF doğrulaması başarısız — giriş sayfasından tekrar deneyin.', { status: 400 });
+  }
+  if (!env.CMS_GITHUB_SECRET) {
+    return new Response('CMS_GITHUB_SECRET tanımlı değil.', { status: 500 });
+  }
+
+  const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      client_id: CMS_CLIENT_ID,
+      client_secret: env.CMS_GITHUB_SECRET,
+      code,
+      redirect_uri: 'https://kriptonik.com/api/cms/callback',
+    }),
+  });
+  const tokenJson = await tokenRes.json();
+  const accessToken = tokenJson.access_token;
+
+  if (!accessToken) {
+    return new Response('Token alınamadı: ' + (tokenJson.error_description || tokenJson.error || 'bilinmeyen hata'), { status: 401 });
+  }
+
+  // Decap/Sveltia beklenen format: URL fragment'inde access_token
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: `https://kriptonik.com/admin/#access_token=${accessToken}&token_type=Bearer&provider=github`,
+      'Set-Cookie': 'cms_state=; HttpOnly; Secure; Path=/api/cms/callback; Max-Age=0; SameSite=Lax',
+    },
+  });
+}
+
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': '*',
@@ -45,6 +111,9 @@ export default {
     if (url.pathname === '/api/derivatives') {
       return handleDerivatives(request, url, ctx);
     }
+
+    if (url.pathname === '/api/cms/auth') return handleCmsAuth(env);
+    if (url.pathname === '/api/cms/callback') return handleCmsCallback(request, env);
 
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });

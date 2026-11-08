@@ -1,0 +1,78 @@
+backend:
+  name: github
+  repo: onuradibelli/kriptonik
+  branch: main
+  base_url: https://kriptonik.com
+  auth_endpoint: /api/cms/auth
+
+site_url: https://kriptonik.com
+display_url: https://kriptonik.com
+locale: tr
+logo_url: /icon.svg
+
+media_folder: public/images/uploads
+public_path: /images/uploads
+
+collections:
+  - name: glossary
+    label: Kripto Sözlüğü
+    label_singular: Sözlük Terimi
+    file: content/glossary.json
+    format: json
+    editor:
+      preview: false
+    fields:
+      - label: Terimler
+        name: terms
+        widget: list
+        collapsed: true
+        add_to_top: true
+        fields:
+          - { label: 'Terim (TR)', name: 'term', widget: 'string' }
+          - { label: 'Slug (URL)', name: 'slug', widget: 'string', hint: 'küçük harf + tire: orn likidasyon' }
+          - { label: 'İngilizce karşılığı', name: 'en', widget: 'string' }
+          - { label: 'Kategori', name: 'category', widget: 'select', options: ['Temeller', 'Cüzdan & Güvenlik', 'Teknoloji', 'Piyasa & İşlem', 'Topluluk & Kültür'] }
+          - { label: 'Kısa tanım (meta description)', name: 'shortDef', widget: 'text', hint: '1-2 cümle — arama sonucunda görünür' }
+          - { label: 'Detaylı açıklama paragrafları', name: 'body', widget: 'list', field: { label: Paragraf, name: paragraph, widget: text } }
+          - { label: 'Örnek (opsiyonel)', name: 'example', widget: 'text', required: false }
+          - { label: 'İlgili terim slugları', name: 'related', widget: 'list', required: false, field: { label: Slug, name: slug, widget: string } }
+
+  - name: guides
+    label: Rehber Makaleleri
+    label_singular: Rehber Makalesi
+    file: content/guides.json
+    format: json
+    editor:
+      preview: false
+    fields:
+      - label: Makaleler
+        name: articles
+        widget: list
+        collapsed: true
+        add_to_top: true
+        fields:
+          - { label: 'Slug (URL)', name: 'slug', widget: 'string' }
+          - { label: 'Başlık', name: 'title', widget: 'string' }
+          - { label: 'Açıklama (meta)', name: 'description', widget: 'text' }
+          - { label: 'Kategori', name: 'category', widget: 'string' }
+          - { label: 'Okuma süresi (dk)', name: 'readMinutes', widget: 'number' }
+          - { label: 'Giriş paragrafı', name: 'intro', widget: 'text' }
+          - label: Bölümler
+            name: sections
+            widget: list
+            fields:
+              - { label: 'Bölüm başlığı', name: 'heading', widget: 'string' }
+              - { label: 'Paragraflar', name: 'paragraphs', widget: 'list', field: { label: Paragraf, name: p, widget: text } }
+              - { label: 'Madde listesi (opsiyonel)', name: 'bullets', widget: 'list', required: false, field: { label: Madde, name: b, widget: text } }
+          - label: 'İlgili araç bağlantısı'
+            name: relatedTool
+            widget: object
+            fields:
+              - { label: 'URL', name: 'href', widget: 'string' }
+              - { label: 'Etiket', name: 'label', widget: 'string' }
+          - label: SSS
+            name: faqs
+            widget: list
+            fields:
+              - { label: Soru, name: question, widget: string }
+              - { label: Cevap, name: answer, widget: text }
