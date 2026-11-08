@@ -1,0 +1,17 @@
+{
+  "slug": "bull-ve-bear-piyasasi",
+  "term": "Boğa ve Ayı Piyasası",
+  "en": "Bull / Bear Market",
+  "category": "Topluluk & Kültür",
+  "shortDef": "Boğa (bull) piyasası yükseliş rejimi, ayı (bear) piyasası düşüş rejimi; kriptoda döngüler sert geçer.",
+  "body": [
+    "Boğa piyasası, geniş yükseliş trendinin ve iyimserliğin hüküm sürdüğü rejimdir; ayı piyasası, uzun düşüş ve karamsarlıktır. Kriptoda bu döngüler geleneksel piyasalara göre daha sert ve daha kısa ömürlü olabilir (halving döngüsü anlatısı yaygındır).",
+    "Rejim farkı stratejiyi değiştirir: boğa piyasasında \"dip alım\" mantığı çoğu kez çalışır; ayı piyasasında her yükseliş genelde \"dead cat bounce\" (geçici tepki) olma riski taşır. Risk sermayesinin döngü konumuna göre yönetilmesi gerekir.",
+    "Kriptoya özgü ölçütler: BTC dominansı (altcoin sezon göstergesi), stablecoin arzı (side para akışı), funding/OI rejimi ve uzun vadeli holder davranışı (zincir üstü)."
+  ],
+  "related": [
+    "halving",
+    "altcoin",
+    "volatilite"
+  ]
+}

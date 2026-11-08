@@ -1,0 +1,17 @@
+{
+  "slug": "sicak-cuzdan",
+  "term": "Sıcak Cüzdan",
+  "en": "Hot Wallet",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "İnternete bağlı cüzdan; pratik ama saldırıya açık yüzeyi büyüktür.",
+  "body": [
+    "Sıcak cüzdan, özel anahtarları internete bağlı bir cihazda/environment tutan cüzdan türüdür: tarayıcı eklentileri (MetaMask), mobil uygulamalar ve borsaların \"hot wallet\" altyapısı bu gruptadır.",
+    "Avantajı hızdır: DeFi işlemi, NFT alımı ve günlük transferler için idealdir. Dezavantajı saldırı yüzeyi: phishing siteleri, kötücül tarayıcı eklentileri, akıllı sözleşme onay (approve) hilesi ve cihaz ele geçirilmesi riskleri sürekli vardır.",
+    "Pratik güvenlik dengesi: sıcak cüzdana yalnızca harcayabileceğiniz kadar fon tutun; ana birikim soğuk cüzdanda dursun. Kullanmadığınız akıllı sözleşme izinlerini (approve) düzenli iptal edin."
+  ],
+  "related": [
+    "soguk-cuzdan",
+    "private-key-ozel-anahtar",
+    "akilli-sozlesme"
+  ]
+}

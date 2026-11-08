@@ -1,0 +1,18 @@
+{
+  "slug": "kripto-cuzdani",
+  "term": "Kripto Cüzdanı",
+  "en": "Crypto Wallet",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Kripto varlıklarınızın anahtarlarını saklayan araç; cüzdan aslında parayı değil, paranıza erişimi sağlayan anahtarları tutar.",
+  "body": [
+    "Yaygın inanışın tersine kripto cüzdanları para \"saklamaz\"; blok zincirindeki bakiyenize erişimi sağlayan kriptografik anahtarları (özel anahtar) yönetir. Cüzdanı kaybetmezseniz varlığınız zincirde durur; özel anahtarı kaybederseniz erişimi kaybedersiniz.",
+    "Cüzdanlar ikiye ayrılır: Custodial (borsanın cüzdanı — anahtar borsada, sizde değil) ve non-custodial (kendinizin tuttuğu — MetaMask, Ledger gibi). \"Not your keys, not your coins\" ilkesi bu ayrımdan gelir: anahtar sizde değilse varlık üzerindeki kontrol de borsadadır.",
+    "Cüzdan seçimi kullanım amacına bağlıdır: günlük işlem için sıcak cüzdan (internet bağlı, pratik), uzun vadeli saklama için soğuk cüzdan (offline, güvenli) tercih edilir."
+  ],
+  "example": "Borsada tuttuğunuz BTC borsanın anahtarlarıyla zincirde durur; borsa iflas ederse kredi alacağınız haline gelir (FTX örneği). Kendi cüzdanınıza çektiğiniz BTC ise tamamen sizin kontrolünüzdedir.",
+  "related": [
+    "sicak-cuzdan",
+    "soguk-cuzdan",
+    "seed-phrase-kurtarma-ifadesi"
+  ]
+}

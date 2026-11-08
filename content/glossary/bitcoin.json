@@ -1,0 +1,18 @@
+{
+  "slug": "bitcoin",
+  "term": "Bitcoin",
+  "en": "Bitcoin (BTC)",
+  "category": "Temeller",
+  "shortDef": "2009'da Satoshi Nakamoto takma adlı kişi/ekip tarafından geliştirilen, merkezi otoritesi olmayan ilk kripto para ve blok zinciri ağı.",
+  "body": [
+    "Bitcoin, 2008'de yayınlanan \"Bitcoin: Peer-to-Peer Elektronik Nakit Sistemi\" whitepaper'ına dayanarak 2009'da çalışmaya başlayan, aracı kurum olmadan değer transferine imkân veren ilk blok zinciri ağıdır. Toplam arzı 21 milyon adetle sınırlıdır ve yeni birimler yalnızca madencilik yoluyla, önceden belirlenmiş bir programa göre üretilir.",
+    "Ağ, binlerce bağımsız düğümün (node) aynı işlem defterinin kopyasını tutmasıyla çalışır; bu sayede tek bir tarafın kayıtları değiştirmesi matematiksel olarak neredeyse imkânsızdır. İşlemler Proof of Work (iş kanıtı) mekanizmasıyla doğrulanır ve yaklaşık 10 dakikada bir blok haline gelir.",
+    "Bitcoin günümüzde hem değer saklama aracı (\"dijital altın\" anlatısı) hem de transfer aracı olarak kullanılır; volatilitesi geleneksel varlıklara göre yüksektir ve bu nedenle risk profili değerlendirilmelidir."
+  ],
+  "example": "1 BTC, 100 milyon Satoshi'ye bölünür. Yani 0,00000001 BTC = 1 Satoshi — Bitcoin'in en küçük birimidir.",
+  "related": [
+    "blockchain-blok-zinciri",
+    "mining-madencilik",
+    "halving"
+  ]
+}

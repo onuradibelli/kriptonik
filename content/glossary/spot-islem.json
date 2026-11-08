@@ -1,0 +1,17 @@
+{
+  "slug": "spot-islem",
+  "term": "Spot İşlem",
+  "en": "Spot Trading",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Varlığın anlık fiyat üzerinden anında alınıp satıldığı, sahipliğin doğrudan geçtiği işlem türü.",
+  "body": [
+    "Spot işlemde aldığınız varlık gerçekten sizin olur: 1 BTC alırsanız cüzdanınızda/borsa bakiyenizde 1 BTC vardır. Kaldıraç yoktur, borç yoktur, likidasyon riski yoktur — zararınız yatırdığınız miktarla sınırlıdır.",
+    "Vadeli işlemden temel farkı budur: spotta sahiplenme vardır, vadeliye \"kontrat\" sözleşmesidir. Yeni başlayanlar için spot, kaldıraçsız, basit ve risk profili anlaşılır olduğundan önerilen başlangıçtır.",
+    "Maliyet tarafında spot işlem ücretleri (maker/taker) ve spread hesaplanır; \"satın alma fiyatı = tablodaki fiyat\" değildir, likiditeye göre küçük fark oluşur."
+  ],
+  "related": [
+    "vadeli-islem-futures",
+    "ceks",
+    "spread"
+  ]
+}

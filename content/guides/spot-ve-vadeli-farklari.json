@@ -1,0 +1,49 @@
+{
+  "slug": "spot-ve-vadeli-farklari",
+  "title": "Spot ve Vadeli İşlem Arasındaki 7 Temel Fark",
+  "description": "Spot ve vadeli (futures/perpetual) işlem arasındaki farklar: sahiplik, kaldıraç, likidasyon riski, fonlama maliyeti, short yapabilme ve risk profili karşılaştırması.",
+  "category": "Türev Piyasası",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Kaldıraç & Likidasyon Hesaplayıcı"
+  },
+  "intro": "Spot ve vadeli işlem aynı borsada, aynı coin için yapılabilir — ama tamamen iki farklı oyun. Birini anlamadan diğerine geçmek, kriptoTrader hatalarının en yaygın kaynağıdır. Bu rehber yedi temel farkı sade örneklerle açıklar.",
+  "sections": [
+    {
+      "heading": "Fark 1-3: Sahiplik, kaldıraç ve likidasyon",
+      "paragraphs": [
+        "İlk üç fark risk profilini kökten değiştirir:"
+      ],
+      "bullets": [
+        "Sahiplik: Spotta varlık sizindir; vadeliye teminat karşılığı kontrattasınız, varlık elinizde değildir",
+        "Kaldıraç: Spotta kaldıraç yoktur (marginal ürünler hariç); vadeliye 5x-125x kaldıraç mevcuttur",
+        "Likidasyon: Spotta fiyat ne kadar düşerse düşsün varlığınız sizde kalır; vadeliye aleyhte hareket teminatı bitirince pozisyon zorla kapatılır"
+      ]
+    },
+    {
+      "heading": "Fark 4-5: Fonlama ve short",
+      "paragraphs": [
+        "Perpetual vadeli pozisyonlarda 8 saatte bir fonlama ödemesi/alımı olur; pozitif fonlamada long pozisyon kira öder gibi çalışır. Spotta böyle bir maliyet yoktur — varlığı ne kadar tutarsanız o kadar tutarsınız.",
+        "Short yapmak vadelide doğaldır (teminatla satış); spotta short ancak varlık ödünç alarak yapılır ve erime (borrow) maliyeti taşır. Düşüş dönemlerinde pozisyon almak isteyenler için vadeli, teknik açıdan daha erişilebilirdir."
+      ]
+    },
+    {
+      "heading": "Fark 6-7: Maliyet yapısı ve risk profili",
+      "paragraphs": [
+        "Maliyetler farklı toplanır: spotta spread + işlem ücreti; vadelide bunlara fonlama maliyeti ve daha yüksek taker ücretleri eklenir. Sık işlem yapanlar için toplam maliyet farkı ciddiye alınmalıdır.",
+        "Risk profili özeti: spot \"sahip olma\" oyunu, vadeli \"tahmin + kaldıraç\" oyunudur. Vadeli işlem deneyim kazanmadan önce spot ile piyasa ritmini öğrenmek, likidasyon matematiğini hesaplayıcılarla test etmek yaygın ve sağlıklı sıralamadır."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Yeni başlayan için hangisi uygundur?",
+      "answer": "Spot işlem, kaldıraç ve likidasyon riski taşımadığı için başlangıç için daha uygundur. Vadeli işlem, kaldıraç matematiği ve fonlama mekanizması öğrenilmeden kullanılmamalıdır."
+    },
+    {
+      "question": "Vadeli işlemde kaybım teminatın üstüne çıkabilir mi?",
+      "answer": "Genelde hayır — borsalar bakım marjininin altına inince pozisyonu likide eder. Ancak aşırı volatil anlarda ve likidite daralmasında sosyalized loss (zararın kullanıcı havuzuna dağıtılması) gibi uç durumlar tarihte yaşanmıştır."
+    }
+  ]
+}

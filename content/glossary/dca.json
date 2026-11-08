@@ -1,0 +1,18 @@
+{
+  "slug": "dca",
+  "term": "DCA",
+  "en": "Dollar Cost Averaging",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Zamanlamaya çalışmadan, düzenli aralıklarla sabit tutarla alım yapma stratejisi.",
+  "body": [
+    "DCA (dolar maliyeti ortalaması), belirli aralıklarla (haftalık/aylık) sabit tutarla alım yapmaktır. Volatil piyasada ortalama giriş maliyetini yumuşatır; \"tepeyi yakalama\" stresini ortadan kaldırır.",
+    "Matematiği basittir: aynı tutar düşük fiyatta daha fazla, yüksek fiyatta daha az birim alır; uzun vadede ortalama maliyet zaman ağırlıklı ortalamadan düşük olur (volatil varlıklarda).",
+    "Sınırları: sürekli düşen varlıkta DCA da zarar ettirir (\"düşen bıçak\"). DCA bir seçim stratejisi değil, disiplin mekanizmasıdır; hangi varlıkta DCA yapılacağı ayrı bir analiz konusudur."
+  ],
+  "example": "Ayda 100$: 1. ay 50$/birim → 2 birim; 2. ay 25$/birim → 4 birim. Toplam 200$ ile 6 birim → ortalama 33,3$ (iki fiyatın basit ortalaması 37,5$ değil).",
+  "related": [
+    "volatilite",
+    "ath-atl",
+    "bull-ve-bear-piyasasi"
+  ]
+}

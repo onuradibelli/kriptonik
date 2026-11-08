@@ -1,0 +1,17 @@
+{
+  "slug": "iki-adimli-dogrulama-2fa",
+  "term": "2FA (İki Adımlı Doğrulama)",
+  "en": "Two-Factor Authentication",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Şifre dışında ikinci bir doğrulama katmanı; borsa hesapları için en temel savunma hattı.",
+  "body": [
+    "2FA, şifreniz çalınsa bile hesabınıza girişi engelleyen ikinci doğrulama katmanıdır. Kripto bağlamında üç tip yaygındır: SMS kodu (en zayıf — SIM swap saldırısına açık), authenticator uygulaması (Google Authenticator, Authy — önerilen) ve donanım anahtarı (YubiKey — en güçlü).",
+    "Kripto borsalarında 2FA yetersiz kalabilir: saldırganlar zararlı yazılımla oturum çalabilir. Bu yüzden gelişmiş borsalar çekim (withdrawal) adresi beyaz listesi, çekim kilidi ve anti-phishing kodu gibi ek katmanlar sunar — hepsini aktif edin.",
+    "SIM swap riskine karşı telefon operatörünüzde SIM PIN/tanımlı yetki ayarlayın; SMS tabanlı 2FA'yı (mümkünse) authenticator uygulamasıyla değiştirin."
+  ],
+  "related": [
+    "cex",
+    "phishing-dolandiricilik",
+    "private-key-ozel-anahtar"
+  ]
+}

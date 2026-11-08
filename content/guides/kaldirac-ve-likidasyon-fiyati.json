@@ -1,0 +1,49 @@
+{
+  "slug": "kaldirac-ve-likidasyon-fiyati",
+  "title": "Kaldıraç ve Likidasyon Fiyatı Nasıl Hesaplanır?",
+  "description": "Kaldıraçlı işlemlerde likidasyon fiyatı nasıl hesaplanır, izole ve çapraz teminat farkı ne, bakım teminat oranı (MMR) neden önemlidir? Örnek hesaplamalarla rehber.",
+  "category": "Risk Yönetimi",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Kaldıraç & Likidasyon Hesaplayıcı"
+  },
+  "intro": "Kaldıraç, küçük teminatla büyük pozisyon açmanı sağlar; bedeli ise likidasyonun çok daha yakın olmasıdır. Likidasyon fiyatını önceden bilmek, pozisyon boyutlandırmanın ilk şartıdır.",
+  "sections": [
+    {
+      "heading": "Temel formül (yaklaşık)",
+      "paragraphs": [
+        "Basitleştirilmiş uzun (long) pozisyon için: Likidasyon fiyatı ≈ Giriş fiyatı × (1 − 1/kaldıraç + bakım oranı). 10x kaldıraçla 75.000 $’dan açılan long pozisyonda, bakım oranı ihmal edilirse likidasyon yaklaşık 67.500 $ civarındadır.",
+        "Kısa (short) pozisyonda hesap ters yönde çalışır: Likidasyon fiyatı ≈ Giriş fiyatı × (1 + 1/kaldıraç − bakım oranı).",
+        "Gerçek hesapta borsanın Bakım Teminat Oranı (MMR) ve fonlama maliyetleri devreye girer; formül yaklaşıktır, kesin değeri borsa paneliniz gösterir."
+      ]
+    },
+    {
+      "heading": "İzole vs çapraz teminat",
+      "paragraphs": [
+        "Teminat modu, riskin nerede sınırlı olduğunu belirler:"
+      ],
+      "bullets": [
+        "İzole (Isolated): Sadece o pozisyonun teminatı riskte. Hata payı düşük deneyler için uygundur",
+        "Çapraz (Cross): Hesaptaki bakiye tamamı garantidir — pozisyon daha zor likide olur ama tüm bakiye risk altındadır"
+      ]
+    },
+    {
+      "heading": "Pozisyon boyutu için pratik kural",
+      "paragraphs": [
+        "Deneyimli traderların çoğu, tek bir pozisyonun toplam sermayenin %1-2’sinden fazla zarar vermemesini hedefler. Kaldıracı büyütmek yerine pozisyon boyutunu kontrol etmek, likidasyona mesafeyi asıl koruyan değişkendir.",
+        "Likidasyon fiyatı ile giriş fiyatı arasındaki mesafe, volatiliteye göre kıyaslanmalıdır: BTC %5 günlük oynaklıkla hareket ediyorsa, %1 mesafedeki likidasyon neredeyse anında tetiklenir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "100x kaldıraçta likidasyon mesafesi ne kadardır?",
+      "answer": "Yaklaşık %1 (bakım oranıyla birlikte biraz daha az). Yani BTC’de günlük oynaklığın altında bir hareket, pozisyonu anında likide edebilir."
+    },
+    {
+      "question": "Likidasyon fiyatı neden hesaplayıcıyla uyuşmuyor?",
+      "answer": "Borsalar fonlama ücretleri, bakım teminat katmanları ve teminat bakiyesi değişimlerini de hesaba katar. Hesaplayıcı yaklaşık değer verir; kesin değer borsa panelinizdedir."
+    }
+  ]
+}

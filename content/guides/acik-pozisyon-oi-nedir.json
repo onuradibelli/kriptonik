@@ -1,0 +1,60 @@
+{
+  "slug": "acik-pozisyon-oi-nedir",
+  "title": "Açık Pozisyon (Open Interest) Nedir? Fiyatla Nasıl Okunur?",
+  "description": "Open Interest (OI) nedir, hacimden farkı ne, fiyat+OI kombinasyonları ne anlama gelir ve OI radarı nasıl kullanılır? Sade anlatım ve örnekler.",
+  "category": "Türev Piyasası",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/acik-pozisyon/",
+    "label": "Açık Pozisyon (OI) Radarı"
+  },
+  "intro": "Open Interest (OI), henüz kapatılmamış türev kontratların toplam büyüklüğüdür. Piyasada \"ne kadar para çalışıyor\" sorusunun en doğrudan ölçüsüdür — hacimden temel farkı, tekrar eden işlemleri saymamasıdır.",
+  "sections": [
+    {
+      "heading": "Hacim ile farkı ne?",
+      "paragraphs": [
+        "24 saatlik hacim, o süreçte gerçekleşen tüm işlemlerin toplamıdır; aynı pozisyon on kez alınıp satıldığında hacim on kez artar ama OI değişmez.",
+        "OI yalnızca yeni pozisyon açıldığında artar, pozisyon kapatıldığında veya likide olduğunda azalır. Bu yüzden OI, piyasanın \"yeni para girişi / çıkışı\" hakkında hacimden daha net sinyal verir."
+      ]
+    },
+    {
+      "heading": "Fiyat + OI kombinasyonları",
+      "paragraphs": [
+        "Dört temel kombinasyon klasik yorum çerçevesi verir:"
+      ],
+      "bullets": [
+        "Fiyat ↑ + OI ↑: Yeni long girişi baskın — trendin yakıt var; güçlü yükseliş",
+        "Fiyat ↑ + OI ↓: Short kapatma kaynaklı yükseliş — itici yeni para yok; trend zayıf olabilir",
+        "Fiyat ↓ + OI ↑: Yeni short girişi baskın — düşüş trendinin yakıtı var",
+        "Fiyat ↓ + OI ↓: Long kapatma (teslimiyet) kaynaklı düşüş — panik bitmeye yaklaşıyor olabilir"
+      ]
+    },
+    {
+      "heading": "OI radarında nelere bakmalı?",
+      "paragraphs": [
+        "Kriptonik OI radarı, fiyat ve OI değişimini birlikte sınıflandırır:"
+      ],
+      "bullets": [
+        "OI artışı + fiyat hareketi aynı yönde güçlüyse: \"trend yakıtı\" sinyali",
+        "OI artarken fiyatın dursun/ters yönlesin: \"squeeze\" baskısı — ters yönlü volatilite riski",
+        "OI’nın ani düşüşü: Büyük tasfiye ya da kâr realizasyonu — volatilite genelde sakinleşir"
+      ]
+    },
+    {
+      "heading": "Dürüstlük notu",
+      "paragraphs": [
+        "Kriptonik’te OI değerleri canlı borsa verisiyle (Bybit) veya borsalar veri vermediğinde hacim/volatilite katsayılarıyla modellenmiş tahminle gösterilir; hangisinin hangisi olduğunu rozetler açıkça işaretler."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "OI yüksek olması alım sinyali midir?",
+      "answer": "Hayır. Yüksek OI, piyasada çok kontrat olduğunu gösterir; yön sinyali vermez. Fiyat hareketiyle birlikte okunduğunda anlamlıdır."
+    },
+    {
+      "question": "OI hangi aralıklla güncellenir?",
+      "answer": "Borsalar OI verisini gerçek zamanlı veya dakikalık aralıklarla yayınlar. Kriptonik canlı bağlantıda anlık, model modda periyodik günceller."
+    }
+  ]
+}

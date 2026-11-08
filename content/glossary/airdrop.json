@@ -1,0 +1,17 @@
+{
+  "slug": "airdrop",
+  "term": "Airdrop",
+  "en": "Airdrop",
+  "category": "Temeller",
+  "shortDef": "Projelerin tokenlarını ücretsiz dağıtması; genelde erken kullanıcıları ödüllendirmek veya pazarlama için yapılır.",
+  "body": [
+    "Airdrop, bir projenin tokenlarını belirli kriterlere uyan adreslere ücretsiz göndermesidir. Retrospektif airdrop'lar (Uniswap, Arbitrum, Jito örnekleri) protokolü erken kullanan adresleri ödüllendirir; pazarlama airdrop'ları ise dikkat çekmek için basılır.",
+    "Airdrop avcılığı (airdrop farming) mümkündür ancak risklidir: gas masrafı, veri gizliliği ve \"sybil\" (çoklu hesap) tespitine takılma riski vardır. Ayrıca sahte airdrop dolapları yaygındır — cüzdanınızın seed ifadesini isteyen veya erişim izni (approve) isteyen airdrop siteleri dolandırıcılıktır.",
+    "Airdrop aldığınız tokenın kilitleme (vesting) planına ve likiditesine bakın; ilk gün anında satış imkânı olmayan tokenlar kağıt üzerinde değerlidir."
+  ],
+  "related": [
+    "token-ve-coin-farki",
+    "rug-pull",
+    "dex"
+  ]
+}

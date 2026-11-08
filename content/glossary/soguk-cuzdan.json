@@ -1,0 +1,18 @@
+{
+  "slug": "soguk-cuzdan",
+  "term": "Soğuk Cüzdan",
+  "en": "Cold Wallet / Hardware Wallet",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Özel anahtarları internete hiç bağlı olmayan (offline) cihazda tutan cüzdan; uzun vadeli saklamanın altın standardı.",
+  "body": [
+    "Soğuk cüzdan, özel anahtarları fiziksel bir donanım cihazında (Ledger, Trezor gibi) offline tutar. İşlem imzalamak için cihazı bilgisayara/telefona bağlarsınız; anahtar asla cihazdan çıkmaz, yalnızca imza çıkarır.",
+    "Bu mimari, phishing ve malware saldırılarına karşı en güçlü savunmadır: kötücül bir site sizden işlem onayı istese bile fiziksel cihazın ekranında işlem detaylarını görüp fiziksel tuşla onaylamanız gerekir.",
+    "Yine de tek başına yeterli değildir: seed ifadesinin güvenli yedeklenmesi (yangın/su dayanıklı yedek, dijital fotoğraf YASAK), cihazın resmi satıcıdan alınması (kurcalanmış cihaz dolandırıcılığı) ve pin koruması şarttır."
+  ],
+  "example": "Borsada 10.000$ tutmak yerine: günlük kullanım 500$ sıcak cüzdanda, kalan 9.500$ soğuk cüzdanda — borsa iflası, phishing ve cihaz virüsüne karşı ayrı savunma hattı olur.",
+  "related": [
+    "kripto-cuzdani",
+    "seed-phrase-kurtarma-ifadesi",
+    "private-key-ozel-anahtar"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "phishing-dolandiricilik",
+  "term": "Phishing ve Dolandırıcılık Türleri",
+  "en": "Phishing & Scams",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Sahte siteler, sahte destek, approve tuzağı ve rug pull gibi yaygın kripto dolandırıcılık biçimleri.",
+  "body": [
+    "Phishing, gerçek bir siteyi birebir taklit ederek şifre/seed çalma yöntemidir. Kripto sürümü ekstra tehlikelidir: adresler karmaşık olduğundan \"benzer görünüm\" (homoglyph) alan adları ve arama sonuçlarına yerleşen sahte reklamlar yaygındır. Borsanıza daima yer imiyle (bookmark) girin.",
+    "Sık görülen tuzaklar: sahte müşteri destek (Telegram/WhatsApp üzerinden), cüzdan seed isteyen \"doğrulama\", zararlı akıllı sözleşme onayı (approve — imzayla bakiyenizi boşaltma yetkisi verirsiniz), aşırı yüksek getiri vaadi (Ponzi), romantik + yatırım karması (pig butchering) ve adres poisons (kopyala-yapıştır geçmişine sahte adres bırakma).",
+    "Savunma seti: seed'i asla paylaşma, işlemleri imzalarken NE'YE yetki verdiğini oku, büyük fon için soğuk cüzdan, yüksek getirili \"garanti\" vaatlerine şüphe, kaynakları çapraz doğrula (DYOR)."
+  ],
+  "related": [
+    "rug-pull",
+    "seed-phrase-kurtarma-ifadesi",
+    "dyor"
+  ]
+}

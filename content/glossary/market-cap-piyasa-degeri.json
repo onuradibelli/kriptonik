@@ -1,0 +1,18 @@
+{
+  "slug": "market-cap-piyasa-degeri",
+  "term": "Piyasa Değeri (Market Cap)",
+  "en": "Market Capitalization",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Dolaşımdaki arz × güncel fiyat; projenin toplam piyasa büyüklüğünün standart ölçüsü.",
+  "body": [
+    "Market cap = dolaşımdaki arz (circulating supply) × birim fiyat. Kriptoda iki ek ölçü de önemlidir: Fully Diluted Value (FDV — tüm arz piyasa olsaydı değer) ve sirküle eden arzın toplam arza oranı.",
+    "Yeni coinlerde market cap düşük ama FDV yüksek olabilir — çoğu token kilitliyken (vesting) görünüşte \"ucuz\" durur. FDV/market cap oranı yüksekse gelecekte ciddi arz artışı (satış baskısı) gelecek demektir.",
+    "Sıralama bağlamı: market cap, bir coin'in \"ne kadar büyük\" olduğunu anlatır; fiyatın kendisi (0,00001$ mı 50.000$ mı) tek başına ucuzluk/pahalılık anlatmaz — arz farkları nedeniyle fiyat kıyası yanıltıcıdır."
+  ],
+  "example": "Coin A: fiyat 0,50$, arz 10 milyar → market cap 5 milyar$. Coin B: fiyat 500$, arz 1 milyon → market cap 500 milyon$. A, B'den \"pahalı\" değildir; daha büyük ve daha olgun bir projedir.",
+  "related": [
+    "fdv",
+    "token-unlock-vesting-nedir",
+    "altcoin"
+  ]
+}

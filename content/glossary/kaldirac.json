@@ -1,0 +1,17 @@
+{
+  "slug": "kaldirac",
+  "term": "Kaldıraç",
+  "en": "Leverage",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Teminatın katlarıyla pozisyon açma; kazancı da zararı da orantılı büyütür.",
+  "body": [
+    "Kaldıraç, borsanın size borç verdiği teminatla daha büyük pozisyon açmaktır: 10x kaldıraçla 1.000$ teminat 10.000$ pozisyon açar. Fiyat %1 hareketi, teminatınızda %10 etki eder.",
+    "Matematiği acımasızdır: 10x kaldıraçta ~%10 aleyhte hareket, 50x'te ~%2 aleyhte hareket teminatı yok eder (likidasyon). Kripto volatilitesi bu mesafeleri dakikalar içinde geçebilir.",
+    "Yaygın hatalar: pozisyon boyutunu kaldıraçla büyütmek (kaldıraç büyüklük aracı değildir), stop koymadan yüksek kaldıraç ve fonlama maliyetini unutmak. Deneyimli traderlar bile genelde düşük kaldıraç (2-5x) ve sıkı pozisyon boyutu kullanır."
+  ],
+  "related": [
+    "likidasyon",
+    "marjin",
+    "vadeli-islem-futures"
+  ]
+}

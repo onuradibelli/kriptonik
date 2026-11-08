@@ -1,0 +1,17 @@
+{
+  "slug": "ath-atl",
+  "term": "ATH ve ATL",
+  "en": "All-Time High / All-Time Low",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Tüm zamanların en yüksek (ATH) ve en düşük (ATL) fiyat seviyeleri.",
+  "body": [
+    "ATH (All-Time High), bir varlığın tarihteki en yüksek fiyatıdır; ATL (All-Time Low) en düşüğüdür. Hem psikolojik referans hem teknik seviye olarak kullanılır.",
+    "ATH'nin hemen üstü \"fiyat keşfi\" bölgesidir: hiç direnç yoktur, hem hızlı yükseliş hem hızlı geri dönüş yaşanabilir. ATH'den uzaklaşmış varlıklarda \"-%X ATH'den\" verisi bağlam verir ama \"ucuz\" demek değildir — düşüş sebebi kalıcı olabilir.",
+    "Coin sayfalarında ATH/ATL tarihleriyle birlikte gösterilir; ATH tarihinin döngü konumunu (döngü zirvesi mi, yerel tepemi) okumak bağlam için önemlidir."
+  ],
+  "related": [
+    "bull-ve-bear-piyasasi",
+    "market-cap-piyasa-degeri",
+    "volatilite"
+  ]
+}

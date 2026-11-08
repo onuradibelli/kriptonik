@@ -1,0 +1,17 @@
+{
+  "slug": "fud",
+  "term": "FUD",
+  "en": "Fear, Uncertainty, Doubt",
+  "category": "Topluluk & Kültür",
+  "shortDef": "Korku-şüphe-panik yayma: doğrulanmamış olumsuz haberlerle fiyat baskılama; bazen gerçek, bazen manipülasyon.",
+  "body": [
+    "FUD, \"korku, belirsizlik, şüphe\" kelimelerinin kısaltmasıdır. Toplulukta hem \"gerçek riskli gelişme\" hem \"kasten paniği satmak için yayılan asılsız haber\" anlamında kullanılır.",
+    "Ayrım pratiği: kaynağı doğrulayın (resmi duyuru mu, anonim tweet mi), iddianın etkisi fiyatlanmış mı, kim faydalanıyor? Gerçek regülasyon/hack haberleri ciddiye alınır; kaynaksız \"çökecek\" içerikleri işlem kararına sokmamak gerekir.",
+    "FUD ve FOMO aynı madalyonun iki yüzüdür: ikisi de duygu temelli harekettir. Sabit bir işlem planı + risk yönetimi, her ikisine karşı aynı panzehirdir."
+  ],
+  "related": [
+    "fomo",
+    "rug-pull",
+    "dyor"
+  ]
+}

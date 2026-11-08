@@ -1,0 +1,17 @@
+{
+  "slug": "nft",
+  "term": "NFT",
+  "en": "Non-Fungible Token",
+  "category": "Teknoloji",
+  "shortDef": "Her biri benzersiz, değiştirilemez token; dijital sanat, koleksiyon ve varlık temsili için kullanılır.",
+  "body": [
+    "NFT (Fungible Olmayan Token), her birinin diğerinden farklı olduğu benzersiz dijital varlık belgesidir. 1 BTC ile başka 1 BTC birebir değiştirilebilir (fungible); bir NFT ise benzersizdir — serial numarası, meta verisi ve sahiplik geçmişi zincirde kayıtlıdır.",
+    "Kullanım alanları: dijital sanat, profil resmi koleksiyonları (PFP), oyun içi varlık, biletleme ve gerçek dünya varlık (RWA) temsili. Ancak NFT sahipliği \"telif hakkı\" veya mülkiyet hakkı anlamına gelmez — hangi hakları verdiğini proje lisansı belirler.",
+    "Piyasa riskleri: yüksek volatilite (koleksiyonlar %90+ değer kaybedebilir), likidite darlığı (alıcı bulmak zordur), meta veri sunucu riski (görsel merkezi sunucudaysa kaybolabilir) ve sahte kopya (copy-mint)."
+  ],
+  "related": [
+    "akilli-sozlesme",
+    "coin-ve-token-farki",
+    "gas-ucreti"
+  ]
+}

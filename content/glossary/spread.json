@@ -1,0 +1,17 @@
+{
+  "slug": "spread",
+  "term": "Spread (Fark)",
+  "en": "Bid-Ask Spread",
+  "category": "Piyasa & İşlem",
+  "shortDef": "En iyi alış ve en iyi satış fiyatı arasındaki fark; işlem maliyetinin görünmez bileşeni.",
+  "body": [
+    "Spread = en iyi satış fiyatı (ask) − en iyi alış fiyatı (bid). Anında alıp satarsanız bu farkı \"yakarsınız\" — sık işlem yapanların toplam maliyetinde komisyon kadar spread de sayılır.",
+    "Spread likiditeyle ters orantılıdır: BTC/USDT'de onlarca dolar (yüzde binde birler), düşük likiditeli altcoinlerde yüzde birkaç olabilir. Borsalar arası spread farkı arbitrajın da temelidir.",
+    "Kriptoda spread iki yerde görünür: emir defterinde (piyasa içi) ve borsalar arası kur farkında. Türkiye'de USDT/TRY primi de aslında bir spread olgusudur."
+  ],
+  "related": [
+    "likidite",
+    "emir-defteri",
+    "arbitraj"
+  ]
+}

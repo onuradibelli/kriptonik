@@ -1,0 +1,17 @@
+{
+  "slug": "dyor",
+  "term": "DYOR",
+  "en": "Do Your Own Research",
+  "category": "Topluluk & Kültür",
+  "shortDef": "Kendi araştırmanı kendin yap: hiçbir tavsiyeyi doğrulamadan işlem temeli yapmama ilkesi.",
+  "body": [
+    "DYOR, kripto kültürünün en önemli savunma ilkesidir: her projeyi, her \"fırsatı\" kendi kaynaklarınızla doğrulamak. Çünkü kriptoda geri alınabilirlik yoktur ve influencer önerilerinin çoğu çıkar ilişkisi taşır (ücretli tanıtım \"paid promotion\" etiketi olmadan da olabilir).",
+    "Pratik kontrol listesi: whitepaper + tokenomics, ekip geçmişi ve denetim raporu, zincir üstü veriler (gerçek kullanıcı var mı), likidite ve borsa listing durumu, topluluk kalitesi (şikâyet paterni), regülasyon riski.",
+    "DYOR bir garanti değildir; hata payını azaltır. Bu yüzden pozisyon boyutu yönetimi her analizden önce gelir: araştırmanız ne kadar iyi olursa olsun, tek pozisyona sermayenin büyük kısmını koymak matematiksel hata kalır."
+  ],
+  "related": [
+    "whitepaper",
+    "phishing-dolandiricilik",
+    "market-cap-piyasa-degeri"
+  ]
+}

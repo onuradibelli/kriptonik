@@ -1,0 +1,17 @@
+{
+  "slug": "staking",
+  "term": "Staking",
+  "en": "Staking",
+  "category": "Teknoloji",
+  "shortDef": "PoS ağlarında varlığınızı kilitleyip ağ güvenliğine katkı karşılığında getiri kazanma.",
+  "body": [
+    "Staking, PoS ağlarında varlığınızı protokole kilitleyip blok doğrulamaya katılmak ve karşılığında ödül kazanmaktır. Getiri yıllık %2-10 arasında ağa göre değişir; ödül yeni emisyon + işlem ücretlerinden gelir.",
+    "Üç yol: (1) kendi validator'ınız (teknik bilgi + tam teminat), (2) borsalarda staking (kolay; borsa riski + komisyon), (3) likit stake türevleri (stETH — stake edersiniz ama likit token alırsınız; depeg riski).",
+    "Riskler: kilit süresi (unstake bekleme), slashing (validator hatasında teminat kesintisi), akıllı sözleşme riski ve getiri oranının değişkenliği. \"Yıllık %20 garantili staking\" iddiaları genelde Ponzi işaretidir."
+  ],
+  "related": [
+    "proof-of-stake",
+    "defi",
+    "ceks"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "fomo",
+  "term": "FOMO",
+  "en": "Fear of Missing Out",
+  "category": "Topluluk & Kültür",
+  "shortDef": "Kaçırma korkusu: hızlı yükselen varlığa plansız atlama dürtüsü; en pahalı duygusal hatadır.",
+  "body": [
+    "FOMO, fiyat hızla yükselirken \"tren kaçıyor\" hissiyle plansız alım yapmaktır. Kripto volatilitesinde FOMO ile giren pozisyonlar genelde yerel tepelerin hemen üstünde oluşur — çünkü hızlı yükselişler genelde tam o an kalabalığı toplar.",
+    "Pratik panzehir: giriş planı önceden yazılır (fiyat, boyut, stop). FOMO hissi geldiğinde plan yoksa işlem yok kuralı. Kaçan tren sorunsalı: piyasada her zaman yeni fırsat vardır; sermaye korunursa.",
+    "FOMO'nun tersi de tehlikelidir: FUD panik satışı. Duygusal tetikleyicilerin ikisini de tanımak, kural tabanlı işlem yapmanın en büyük gerekçesidir."
+  ],
+  "related": [
+    "fud",
+    "stop-loss",
+    "bull-ve-bear-piyasasi"
+  ]
+}

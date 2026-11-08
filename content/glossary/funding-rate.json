@@ -1,0 +1,17 @@
+{
+  "slug": "funding-rate",
+  "term": "Fonlama Oranı",
+  "en": "Funding Rate",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Perpetual vadeli fiyatını spota sabitlemek için long/short arasında 8 saatte bir ödenen periyodik ödeme.",
+  "body": [
+    "Fonlama oranı, perpetual sözleşmelerde spot-vadeli sapmasını dengeleyen periyodik ödemedir. Oran pozitifse longlar shortlara öder (kalabalık yükselişte); negatifse shortlar longlara öder.",
+    "Yüzde küçük görünse de bileşik etkisi büyüktür: %0,01/8s ≈ yıllık ~%11. Kaldıraçlı pozisyonda fonlama, pozisyon tutma maliyetini belirleyebilir — pozitif fonlamada uzun süre long tutmak \"kira\" öder gibidir.",
+    "Okuma: aşırı pozitif fonlama + yükseliş = trend yorgunluğu olasılığı; sert düşüşte derin negatif fonlama = short sıkışması olasılığı. Borsalar arası fonlama farkı delta-nötr arbitrajın kaynağıdır."
+  ],
+  "related": [
+    "fonlama-orani-nedir",
+    "vadeli-islem-futures",
+    "arbitraj"
+  ]
+}

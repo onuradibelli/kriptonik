@@ -1,0 +1,17 @@
+{
+  "slug": "dex",
+  "term": "DEX",
+  "en": "Decentralized Exchange",
+  "category": "Teknoloji",
+  "shortDef": "Merkeziyetsiz borsa: varlıkları cüzdanınızda tutarak akıllı sözleşmeyle takas ettiğiniz platform (Uniswap vb.).",
+  "body": [
+    "DEX'lerde varlıklarınız hiçbir zaman platforma girmez; takas cüzdanınızdan cüzdanınıza akıllı sözleşmeyle olur. Bu, borsa iflası ve custodial riskini ortadan kaldırır.",
+    "İki model: AMM (likidite havuzuna karşı takas — fiyat formülle belirlenir) ve emir defterli DEX (daha az yaygın). Slippage (kayma) ayarı kritiktir: düşük likiditeli çiftlerde büyük işlem, beklenenin çok altında dolar.",
+    "Riskler: sözleşme riski, sahte token (aynı isimli sahte kopyalar), MEV (sandviç saldırıları — işlemi ön/arka koyma), köprü entegrasyonları ve yanlış ağ seçimi. Token kontrat adresini resmi kaynaktan doğrulayın."
+  ],
+  "related": [
+    "defi",
+    "likidite",
+    "akilli-sozlesme"
+  ]
+}

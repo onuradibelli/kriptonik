@@ -1,0 +1,50 @@
+{
+  "slug": "usdt-try-primi-nedir",
+  "title": "USDT/TRY Primi Nedir? Serbest Piyasa Farkı Nasıl Okunur?",
+  "description": "USDT/TRY primi nedir, dolar kurundan neden farklılaşır, yüksek prim ne anlama gelir ve TL karşısında kripto alım satımında primi yönetmek ne işe yarar? Sade rehber.",
+  "category": "Kur & Arbitraj",
+  "readMinutes": 4,
+  "relatedTool": {
+    "href": "/kac-tl/",
+    "label": "Kaç TL? Canlı Çevirici & Prim Takibi"
+  },
+  "intro": "Türkiye’de kripto fiyatlarını aslında iki kur belirler: global USD fiyatı ve USDT/TRY serbest piyasa kuru. Bu ikisinin farkı — \"prim\" — yerel piyasada alım satımın gerçek maliyetini gösterir.",
+  "sections": [
+    {
+      "heading": "Prim nasıl hesaplanır?",
+      "paragraphs": [
+        "Prim = (USDT/TRY ÷ USD/TRY − 1) × 100. Örneğin dolar 42,00 TL ve USDT 42,80 TL ise prim ≈ %1,9’dur; yani yerel piyasada USDT dolara göre %1,9 pahalıdır.",
+        "Primi yüksekken TL ile USDT almak, global fiyat üzerinden bakıldığında daha pahalıya gelir. Prim düşerken ya da negatifken (iskonto) tablo tersine döner."
+      ]
+    },
+    {
+      "heading": "Prim neden oluşur?",
+      "paragraphs": [
+        "Başlıca nedenler:"
+      ],
+      "bullets": [
+        "Yerel talep/arz dengesi ve yoğun TL çıkışı dönemleri",
+        "Banka transferi ve borsa YTL kanallarındaki sıra/limit kısıtları",
+        "Sermaye kontrolü beklentileri ve güvenlik talebi",
+        "Piyasa stres dönemlerinde artan risk primi"
+      ]
+    },
+    {
+      "heading": "Pratik kullanım",
+      "paragraphs": [
+        "Kripto alım-satımında işlem zamanlaması tek başına fiyat değil, prim de belirler: primli dönemde USDT alıp prim gerileyince bozmak, başlı başına bir getiri kalemidir — buna karşılık kur hareketi riski de taşır.",
+        "Kriptonik’in \"Kaç TL\" aracı, dolar serbest piyasa ve TCMB göstergesini yan yana vererek primi canlı takip eder."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Prim her zaman pozitif mi olur?",
+      "answer": "Hayır. Arz-talebe göre negatife (iskontoya) da düşebilir; tarihte sert satış dönemlerinde USDT/TRY dolara göre ucuza işlem gördüğü dönemler olmuştur."
+    },
+    {
+      "question": "Hangi kur \"gerçek\" kurdur?",
+      "answer": "Kripto borsalarında işlem gören fiyat USDT/TRY üzerinden oluşur; TCMB göstergesi resmi referanstır. İkisi arasındaki fark prim olarak adlandırılır."
+    }
+  ]
+}

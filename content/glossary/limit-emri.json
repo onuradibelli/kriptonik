@@ -1,0 +1,17 @@
+{
+  "slug": "limit-emri",
+  "term": "Limit Emri",
+  "en": "Limit Order",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Belirlediğiniz fiyattan veya daha iyiden gerçekleşme garantili emir; gerçekleşme zamanı garanti değil.",
+  "body": [
+    "Limit emirle fiyatınızı siz belirlersiniz: 60.000$'a BTC alım limiti ancak fiyat 60.000$'a inerse dolar. Garanti olan fiyattır; işlemse piyasa o seviyeye gelmezse hiç gerçekleşmeyebilir.",
+    "Maker/taker ayrımı burada önemlidir: emir defterine bekleyen (ekleyen) emirler \"maker\" sayılır ve çoğu borsada daha düşük komisyon alır; market emri \"taker\"dır ve komisyonu daha yüksektir.",
+    "Pratik kullanım: kalabalık işlem günlerinde sabırlı giriş çıkış için limit; hızlı çıkış gerektiğinde market. Her ikisinin maliyet farkı sık işlem yapanlar için toplamda anlamlıdır."
+  ],
+  "related": [
+    "market-emri",
+    "emir-defteri",
+    "spread"
+  ]
+}

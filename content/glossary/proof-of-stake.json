@@ -1,0 +1,17 @@
+{
+  "slug": "proof-of-stake",
+  "term": "Proof of Stake",
+  "en": "PoS",
+  "category": "Teknoloji",
+  "shortDef": "Ağ güvenliğini hesaplama gücü yerine, kilitli (stake edilmiş) varlık değeriyle sağlayan konsensus.",
+  "body": [
+    "Proof of Stake'te blok doğrulama hakkı, ağa kilitlenen (stake edilen) varlık miktarına ve ek faktörlere göre seçilir. Yanlış davranan doğrulayıcıların teminatı kesilir (slashing). Ethereum 2022'de PoW'dan PoS'a geçti (\"The Merge\").",
+    "Avantajları: enerji tüketimi ~%99,9 azalır, donanım yarışı yerine ekonomik teminat güvenliği, staking getiri. Riskleri: büyük stake havuzlarında merkezileşme, likidite stake türevlerinde (LST) depeg riski ve slashing riski.",
+    "Bireysel kullanıcı için pratik yol: doğrudan validator çalıştırmak (32 ETH + teknik gereksinim) yerine havuzlar veya LST (stETH gibi) kullanmak yaygındır — her ikisinin de karşı taraf riski vardır."
+  ],
+  "related": [
+    "staking",
+    "proof-of-work",
+    "node-dugum"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "halving",
+  "term": "Halving",
+  "en": "Bitcoin Halving",
+  "category": "Temeller",
+  "shortDef": "Bitcoin'de blok ödülünün yaklaşık her 4 yılda bir (210.000 blokta bir) yarıya inmesi; arz enflasyonunu azaltır.",
+  "body": [
+    "Halving, Bitcoin protokolüne gömülü arz mekanizmasıdır. Her 210.000 blokta bir (~4 yıl) madenci blok ödülü yarıya iner: 50 → 25 → 12,5 → 6,25 → 3,125 BTC şeklinde devam eder.",
+    "Yeni arz akışının aniden azalması, tarihsel olarak halving sonrası dönemlerde yükseliş anlatılarıyla ilişkilendirilmiştir; ancak bu ilişkinin neden-sonuç olduğu kanıtlanmamıştır ve fiyatı makro ortam da etkiler.",
+    "Halving madenciler için gelir şokudur: verimsiz donanım kapanır, hashrate geçici düşebilir, zorluk sonra yeniden dengelenir."
+  ],
+  "example": "Nisan 2024 halving'i ile blok ödülü 6,25 BTC'den 3,125 BTC'ye indi — yeni BTC üretimi günde ~900'den ~450 adede düştü.",
+  "related": [
+    "bitcoin",
+    "mining-madencilik",
+    "proof-of-work"
+  ]
+}

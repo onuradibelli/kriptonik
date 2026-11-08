@@ -1,0 +1,17 @@
+{
+  "slug": "proof-of-work",
+  "term": "Proof of Work",
+  "en": "PoW",
+  "category": "Teknoloji",
+  "shortDef": "Ağ güvenliğini hesaplama gücüyle (hash) sağlayan konsensus mekanizması; Bitcoin'in modeli.",
+  "body": [
+    "Proof of Work, yeni blok ekleyebilme hakkını \"önce çöz\" yarışına çevirir: madenciler, hedef değerin altında bir hash bulmak için milyarlarca deneme yapar. Çözüm bulunması kolay doğrulanması kolaydır; bu asimetri ağın güvenliğini sağlar.",
+    "Güvenlik ekonomisi: ağa saldırmak (51% saldırısı — çoğunluk hashrate'i ele geçirip zinciri yeniden yazmak) devasa elektrik ve donanım maliyeti gerektirir; saldırı ekonomik olarak anlamsız hale gelir.",
+    "Eleştirisi enerji tüketimidir; buna karşılık PoS (Proof of Stake) çok daha az enerjiyle çalışır ama farklı riskler (staking merkezileşmesi) taşır. Bitcoin bilinçli olarak PoW'da kalır."
+  ],
+  "related": [
+    "proof-of-stake",
+    "mining-madencilik",
+    "node-dugum"
+  ]
+}

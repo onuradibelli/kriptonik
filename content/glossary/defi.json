@@ -1,0 +1,17 @@
+{
+  "slug": "defi",
+  "term": "DeFi",
+  "en": "Decentralized Finance",
+  "category": "Teknoloji",
+  "shortDef": "Bankasız finans: akıllı sözleşmelerle çalışan borç verme, takas ve türev protokollerinin toplamı.",
+  "body": [
+    "DeFi (Merkeziyetsiz Finans), geleneksel finansal hizmetleri (takas, borç verme, türevler) akıllı sözleşmelerle aracısız sunan ekosistemdir. Uniswap (takas), Aave (borç verme), MakerDAO (stablecoin üretimi) temel örneklerdir.",
+    "Temel taşları: otomatik piyasa yapıcısı (AMM — emir defteri yerine likidite havuzu x*y=k formülü), aşırı teminatlı borç verme, likidite sağlama (LP) ve getiri. Tüm işlemler cüzdanınızla, borsa üyeliği olmadan yapılır.",
+    "Riskler: akıllı sözleşme bug'ları, oracle manipülasyonu, stabilcoin çöküşleri, \" impermanent loss\" (likidite sağlamada fiyat sapması kaybı) ve regülasyon belirsizliği. Getiri yüzde yüksek göründüğünde genelde risk de yüksektir — \"risksiz %50 APY\" yoktur."
+  ],
+  "related": [
+    "dex",
+    "akilli-sozlesme",
+    "ceks-oracle-kehanet-protokolu"
+  ]
+}

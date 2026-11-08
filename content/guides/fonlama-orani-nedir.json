@@ -1,0 +1,67 @@
+{
+  "slug": "fonlama-orani-nedir",
+  "title": "Fonlama Oranı (Funding Rate) Nedir? Nasıl Okunur?",
+  "description": "Kripto vadeli işlemlerdeki fonlama oranı nedir, pozitif ve negatif fonlama ne anlama gelir, 8 saatlik döngü nasıl çalışır ve fonlama arbitrajı nasıl değerlendirilir? Örneklerle sade anlatım.",
+  "category": "Türev Piyasası",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/fonlama-oranlari/",
+    "label": "Canlı Fonlama Oranları Tablosu"
+  },
+  "intro": "Fonlama oranı, kripto vadeli (perpetual) piyasasının nabzıdır. Kalabalığın hangi tarafa sıkıştığını, kaldıraçlı alımın aşırı ısınıp ısınmadığını tek bir sayıyla gösterir. Bu rehberde fonlamanın mantığını, okuma hatalarını ve arbitraj bakışını sade örneklerle ele alıyoruz.",
+  "sections": [
+    {
+      "heading": "Fonlama oranı nasıl çalışır?",
+      "paragraphs": [
+        "Perpetual vadeli sözleşmelerin vade tarihi yoktur; spot fiyatla arasındaki farkı kapatmak için borsalar periyodik \"fonlama\" ödemesi uygular. Çoğu borsada bu döngü 8 saatte birdir.",
+        "Oran pozitifse (örn. %0,01) kalabalık long tarafındadır ve longlar shortlara ödeme yapar. Oran negatifse shortlar longlara ödeme yapar; bu genelde aşırı karamsarlığa işaret eder.",
+        "Ödeme oranı küçük görünse de etkisi büyüktür: %0,01 oran, yıllıklandırıldığında yaklaşık %11 faize karşılık gelir (0,0001 × 3 × 365). Yüksek kaldıraçla tutulan pozisyonlarda bu maliyet kâr/zararı belirleyebilir."
+      ]
+    },
+    {
+      "heading": "Fonlama oranı hangi sorulara cevap verir?",
+      "paragraphs": [
+        "Tek başına \"al\" ya da \"sat\" sinyali değildir; bağlamla birlikte okunmalıdır:"
+      ],
+      "bullets": [
+        "Yükselişte aşırı pozitif fonlama: Trend yorgunluğu ve uzun tasfiye (long squeeze) riski",
+        "Düşüşte aşırı negatif fonlama: Panik short baskısı — kısa sıkışma (short squeeze) riski",
+        "Dengeli fonlama: Sağlıklı, kaldıraç yükü düşük piyasa",
+        "Borsalar arası büyük fark: Arbitraj ilgisini çeken, verimliliği bozulmuş fiyat"
+      ]
+    },
+    {
+      "heading": "Fonlama arbitrajı (delta-nötr) mantığı",
+      "paragraphs": [
+        "Aynı varlık için Binance ve Bybit arasında belirgin fonlama farkı oluştuğunda, yüksek fonlama ödeyen tarafta short, diğer borsada eşit büyüklükte long açılarak fiyat riski nötrlenir; kazanç fonlama farkından gelir.",
+        "Bu strateji \"risksiz\" değildir: likidite, borsa kesintisi, transfer süreleri, komisyonlar ve fonlamanın yön değiştirmesi gibi riskler içerir. Hesap makinesi çıktıları brüt tahmindir; net getiriyi komisyon ve fonlama değişkenliği belirler."
+      ]
+    },
+    {
+      "heading": "Sık yapılan okuma hataları",
+      "paragraphs": [
+        "Fonlamayı yorumlarken şu tuzaklara dikkat edin:"
+      ],
+      "bullets": [
+        "Fonlamayı tek başına trend sinyali sanmak — fiyat + açık pozisyon + fonlama birlikte okunmalı",
+        "Tarihsel zirve oranların her zaman tersine dönüş sinyali olduğunu varsaymak",
+        "APR hesabını komisyon ve slipaj olmadan \"garanti kazanç\" gibi yorumlamak",
+        "Düşük likiditeli coinlerde tek seferlik ani fonlama spike’larını kalıcı eğilim sanmak"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Fonlama oranı ne sıklıkla güncellenir?",
+      "answer": "Ödeme 8 saatte bir gerçekleşir (bazı borsalarda 1 veya 4 saat). Oran ise ödeme anına kadar sürekli değişir; Kriptonik tabloları borsa API’lerinden canlı takip eder."
+    },
+    {
+      "question": "Negatif fonlama al sinyali midir?",
+      "answer": "Hayır. Negatif fonlama kalabalığın short tarafında sıkıştığını gösterir; bu, güçlü bir kısa sıkışma potansiyeli yaratır ama trendin yönünü tek başına belirlemez."
+    },
+    {
+      "question": "Fonlama ödemeleri kimden kime yapılır?",
+      "answer": "Borsaya değil, traderlar arasında yapılır. Pozitif oranda long pozisyon sahipleri short pozisyon sahiplerine, negatif oranda tersi yönde ödeme yapılır."
+    }
+  ]
+}

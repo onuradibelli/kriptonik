@@ -1,0 +1,17 @@
+{
+  "slug": "bridge-kopru",
+  "term": "Bridge (Köprü)",
+  "en": "Bridge",
+  "category": "Teknoloji",
+  "shortDef": "Varlıkları bir blok zincirinden diğerine taşıyan protokoller; tarihte en büyük hack hedeflerinden.",
+  "body": [
+    "Bridge, farklı blok zincirleri arasında varlık taşımayı sağlayan protokollerdir. Yaklaşım genellikle: kaynak zincirde varlık kilitlenir → hedef zincirde temsilî (wrapped) token basılır. Geri dönüşte tersi işler.",
+    "Tarihsel risk profili kötüdür: Ronin (620M$), Wormhole (320M$), Nomad (190M$) gibi büyük köprü hack'leri köprü altyapısını en riskli alanlardan biri yapmıştır — çünkü köprüler tek noktada devasa kilitli sermaye tutar.",
+    "Pratik tavsiyeler: büyük ve denetimli köprüleri kullan, küçük test transferiyle başla, köprünün desteklediği hedef ağın token standartını doğrula, mümkünse ana zincir köprülerini (resmi) tercih et."
+  ],
+  "related": [
+    "layer-2",
+    "akilli-sozlesme",
+    "coin-ve-token-farki"
+  ]
+}

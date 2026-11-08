@@ -1,0 +1,17 @@
+{
+  "slug": "emir-defteri",
+  "term": "Emir Defteri",
+  "en": "Order Book",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Aktif alım (bid) ve satım (ask) emirlerinin fiyat-miktar listesi; piyasanın derinlik fotoğrafı.",
+  "body": [
+    "Emir defteri, her fiyat seviyesinde bekleyen alım ve satım emirlerini gösterir. En iyi alış (highest bid) ve en iyi satış (lowest ask) arasındaki fark \"spread\"dir. Defterin yoğunluğu \"derinlik\" (depth) olarak adlandırılır.",
+    "Derinlik likiditenin göstergesidir: kalın defterde büyük emir fiyatı çok oynatmaz; ince defterde orta boy emir bile fiyatı ciddi hareket ettirir. Kriptoda bu yüzden düşük likiditeli altcoinlerde \"kayma\" (slippage) yüksek olur.",
+    "Derinlik verisi okuma pratiği: yoğun bid/ask kümeleri \"duvar\" olarak adlandırılır; ancak sahte duvarlar (spoofing — emri koyup çekme) manipülasyon aracı olabilir, her duvar gerçek talep değildir."
+  ],
+  "related": [
+    "likidite",
+    "spread",
+    "market-emri"
+  ]
+}

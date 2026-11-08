@@ -1,0 +1,17 @@
+{
+  "slug": "node-dugum",
+  "term": "Node (Düğüm)",
+  "en": "Node",
+  "category": "Teknoloji",
+  "shortDef": "Blok zincirinin tam kopyasını çalıştıran bilgisayar; ağın omurgası.",
+  "body": [
+    "Node, blok zincirinin tüm defterini indirip doğrulayan ve ağa bağlı bilgisayardır. İşlemleri ve blokları kurallara göre doğrular; hileli işlemi ağa kabul etmez. Bitcoin'de ~20.000+, Ethereum'da binlerce tam node vardır.",
+    "Node çalıştırmak üç şey sağlar: (1) kendi doğrulamanız — \"kendi bankanız olma\", (2) ağa merkezileşme karşı katkı, (3) gizlilik — işlemlerinizi üçüncü taraf API'lere (örn. cüzdan sağlayıcıları) sızdırmazsınız.",
+    "Gereksinimler makul: Bitcoin full node disk + internet (düşük bant genişliği değil, tutarlı bağlantı) yeterli; madencilik gücü gerekmez. Pratikte çoğu kullanıcı hafif node'lar (pruned) veya cüzdanın doğrulama modunu kullanır."
+  ],
+  "related": [
+    "blockchain-blok-zinciri",
+    "proof-of-work",
+    "proof-of-stake"
+  ]
+}

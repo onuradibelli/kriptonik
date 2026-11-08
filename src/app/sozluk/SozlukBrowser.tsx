@@ -3,19 +3,20 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
-import { GLOSSARY } from '../../lib/glossary';
+import type { GlossaryTerm } from '../../lib/glossary-types';
 
 interface SozlukBrowserProps {
   categories: string[];
+  terms: GlossaryTerm[];
 }
 
-export default function SozlukBrowser({ categories }: SozlukBrowserProps) {
+export default function SozlukBrowser({ categories, terms }: SozlukBrowserProps) {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('TÜMÜ');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return GLOSSARY.filter((t) => {
+    return terms.filter((t) => {
       if (activeCategory !== 'TÜMÜ' && t.category !== activeCategory) return false;
       if (!q) return true;
       return (

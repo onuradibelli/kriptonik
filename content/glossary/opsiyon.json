@@ -1,0 +1,17 @@
+{
+  "slug": "opsiyon",
+  "term": "Opsiyon",
+  "en": "Options",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Belirli fiyattan alma (call) veya satma (put) HAKKI veren ama zorunluluğu olmayan türev sözleşme.",
+  "body": [
+    "Opsiyon iki temel tiptedir: Call (alım hakkı — fiyat yükselirse kazanç) ve Put (satım hakkı — fiyat düşerse kazanç). Opsiyon sahibi hakkı kullanmayabilir; kaybı ödenen prim (premium) ile sınırlıdır — bu onu kaldıraçtan ayıran temel özelliktir.",
+    "Opsiyon yazan (satıcı) taraf ise prim kazanır ama potansiyel zararı büyüktür. Getiri profili asimetriktir; bu yüzden opsiyonlar hem spekülasyon hem hedging (korunma) aracıdır.",
+    "Kripto opsiyonları Deribit, OKX gibi borsalarda BTC/ETH için likittir; bireysel kullanıcı için \"prim kaybı\" riski anlaşılmalı ve karma stratejilere (spread, straddle) ancak temel bilgiden sonra girilmelidir."
+  ],
+  "related": [
+    "vadeli-islem-futures",
+    "volatilite",
+    "kaldirac"
+  ]
+}

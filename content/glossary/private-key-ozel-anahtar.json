@@ -1,0 +1,17 @@
+{
+  "slug": "private-key-ozel-anahtar",
+  "term": "Özel Anahtar",
+  "en": "Private Key",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Varlıklarınıza erişimi sağlayan gizli kriptografik anahtar; asla kimseyle paylaşılmaz.",
+  "body": [
+    "Özel anahtar, bir kripto adresindeki varlıklara işlem imzalama yetkisi veren 256-bit sayıdır (Bitcoin/Ethereum için). Bunu ev anahtarına benzetebilirsiniz: adresiniz (public key) herkesin görebildiği posta kutusudur, özel anahtar ise onu açan tek anahtardır.",
+    "Özel anahtarınız ele geçerse varlıklarınız yetkisiz şekilde transfer edilebilir ve blok zincirinde işlem geri alınamaz — \"kayboldu\" değil \"çalındı\" olur ve iadesi teknik olarak mümkün değildir.",
+    "Altın kurallar: özel anahtarı ASLA kimseyle paylaşmayın (borsalar, destek ekipleri asla istemez), asla dijital ortamda (foto, bulut, mesaj) saklamayın, seed ifadesi biçimindeki yedeğini fiziksel ortamda tutun."
+  ],
+  "related": [
+    "seed-phrase-kurtarma-ifadesi",
+    "public-key-acik-anahtar",
+    "kripto-cuzdani"
+  ]
+}

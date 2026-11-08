@@ -1,0 +1,17 @@
+{
+  "slug": "arbitraj",
+  "term": "Arbitraj",
+  "en": "Arbitrage",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Aynı varlığın farklı piyasalardaki fiyat farkından risksiz benzeri getiri sağlama; kriptoda borsa arası ve fonlama arbitrajı yaygın.",
+  "body": [
+    "Arbitraj, fiyat verimsizliğinden yararlanma stratejisidir. İki yaygın kripto tipi: (1) Borsa arası — varlık A borsasında 100$ iken B borsasında 100,30$ ise al-sat farkı kazanılır; (2) Fonlama arbitrajı — vadeli fonlama oranı farkından delta-nötr gelir.",
+    "\"Risksiz\" görünür ama gerçek maliyetleri vardır: transfer süreleri (fiyat penceresi kapanabilir), komisyonlar, çekim limitleri ve tek borsada kapanma/likidite riskleri. Küçük spreadler hızlı botlar tarafından hemen alınır; bireysel fırsatlar genelde büyük stres dönemlerinde açılır.",
+    "USDT/TRY primi de bir arbitraj alanıdır; ancak transfer ve çıkış sürtünmesi nedeniyle prim kalıcı olabilir — bu Türkiye piyasasının yapısal özelliğidir."
+  ],
+  "related": [
+    "spread",
+    "funding-rate",
+    "usdt-try-primi-nedir"
+  ]
+}

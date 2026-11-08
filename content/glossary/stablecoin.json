@@ -1,0 +1,18 @@
+{
+  "slug": "stablecoin",
+  "term": "Stablecoin",
+  "en": "Stablecoin",
+  "category": "Temeller",
+  "shortDef": "Değerini bir referans varlığa (genelde ABD doları) sabitlemeye çalışan kripto para; USDT, USDC gibi.",
+  "body": [
+    "Stablecoinler, kripto dünyasının volatilitesinden kaçış kapısıdır. Değerlerini dolar, euro gibi fiat paralarla (fiat destekli), kripto teminatla (over-collateralized) veya algoritma yoluyla sabitlemeye çalışırlar.",
+    "Üç model öne çıkar: (1) Fiat destekli — USDT ve USDC gibi; ihraççı, dolaşımdaki token karşılığında rezervde varlık tutar. (2) Kripto destekli — DAI gibi; aşırı teminatla üretilir. (3) Algoritmik — arzı algoritmik olarak ayarlanır; tarihte bu modelde başarısızlıklar (örn. UST çöküşü) yaşanmıştır.",
+    "Stablecoinler ticarette \"güven limanı\", transferlerde fiyat istikrarı ve tasfiye hesaplamalarında referans birimi olarak kullanılır. Ancak rezerv şeffaflığı ve ihraççı riski her stablecoin için ayrıca değerlendirilmelidir."
+  ],
+  "example": "USDT/TRY primi yüksekken (örn. %2) global fiyattan daha pahalıya USDT alırsınız — bu yüzden Türkiye'de USDT/TRY kuru kadar prim de takip edilir.",
+  "related": [
+    "usdt-try-primi-nedir",
+    "likidite",
+    "cex"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "market-emri",
+  "term": "Market Emri",
+  "en": "Market Order",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Anlık en iyi fiyatla anında gerçekleşen emir; hız garantili, fiyat garanti değil.",
+  "body": [
+    "Market emri \"şimdi, piyasadaki en iyi fiyatla\" der. Garanti edilen şey gerçekleşmektir, fiyat değildir: emir defterinde sizi karşılayacak yeterli likidite yoksa ortalama gerçekleşme fiyatı beklediğinizden kötü olur (slippage/kayma).",
+    "Düşük likiditeli coinlerde veya volatil anlarda büyük market emri açmak maliyetlidir. Büyük işlem için emri parçalamak veya limit emir kullanmak yaygın pratiktir.",
+    "Stop-loss tetiklendiğinde sistem genelde market emri çalıştırır — sert düşüşlerde bu, beklenenden çok daha aşağıda gerçekleşebilir (gap/slippage riski)."
+  ],
+  "related": [
+    "limit-emri",
+    "likidite",
+    "stop-loss"
+  ]
+}

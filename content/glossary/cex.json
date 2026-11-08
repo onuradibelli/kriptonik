@@ -1,0 +1,17 @@
+{
+  "slug": "cex",
+  "term": "CEX",
+  "en": "Centralized Exchange",
+  "category": "Teknoloji",
+  "shortDef": "Binance, Bybit, BtcTurk gibi aracı borsalar; varlık custody'si borsadadır.",
+  "body": [
+    "Merkeziyetsiz borsa (CEX), alım-satım eşleştirmesini ve varlık saklama (custody) hizmetini kendi altyapısında sunar. Kullanıcı dostudur: fiat giriş/çıkış, yüksek likidite, türev ürünler ve müşteri desteği sağlar.",
+    "Temel riski custody: varlıklarınız borsa cüzdanlarındadır. FTX (2022) iflası bu riskin somut örneğidir — kullanıcı bakiyeleri kredi alacağına dönüştü. \"Proof of Reserves\" uygulamaları kısmi şeffaflık sağlar ancak tam güvence değildir.",
+    "Pratik denge: işlem yapmak için CEX gerekli ve uygundur; uzun vadeli tutulan varlıkların kendi cüzdanına çekilmesi (self-custody) yaygın öneridir. Borsa seçiminde düzenleme durumu, rezerv şeffaflığı ve çekim ücretleri değerlendirilmelidir."
+  ],
+  "related": [
+    "kripto-cuzdani",
+    "spot-islem",
+    "iki-adimli-dogrulama-2fa"
+  ]
+}

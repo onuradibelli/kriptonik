@@ -1,0 +1,17 @@
+{
+  "slug": "open-interest",
+  "term": "Açık Pozisyon (OI)",
+  "en": "Open Interest",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Henüz kapatılmamış türev kontratların toplam büyüklüğü; piyasadaki \"çalışan para\"nın ölçüsü.",
+  "body": [
+    "Open Interest, kapatılmamış türev pozisyonların toplamıdır. Hacimden farkı: hacim aynı pozisyonun tekrar işlemlerini sayar, OI yalnızca yeni açılan/kapanan pozisyonlara duyarlıdır.",
+    "Fiyat ile birlikte okunur: fiyat↑ + OI↑ = yeni long girişi (trend yakıtı); fiyat↑ + OI↓ = short kapatma (zayıf yükseliş); fiyat↓ + OI↑ = yeni short girişi; fiyat↓ + OI↓ = long tasfiyesi.",
+    "OI'nın ani düşüşü büyük tasfiye/kâr realizasyonu, ani yükselişi yeni para girişini gösterir. OI verisi borsalardan canlı yayımlanır; Kriptonik OI radarı fiyat-OI kombinasyonlarını otomatik sınıflandırır."
+  ],
+  "related": [
+    "acik-pozisyon-oi-nedir",
+    "vadeli-islem-futures",
+    "likidasyon"
+  ]
+}

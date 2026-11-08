@@ -1,0 +1,17 @@
+{
+  "slug": "volatilite",
+  "term": "Volatilite",
+  "en": "Volatility",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Fiyatın belirli süre içinde ne kadar geniş salındığının ölçüsü; kriptonun hem cazibesi hem riskidir.",
+  "body": [
+    "Volatilite, getiri dağılımının sapma ölçüsüdür (genelde günlük/yıllık standart sapma). Kripto, hisse ve emtialara göre çok yüksek volatiliteye sahiptir: BTC'de %5-10 günlük hareketler rutindir, altcoinlerde %30-50 de olabilir.",
+    "İki yüzü vardır: trader için fırsat (geniş hareket = geniş kazanç potansiyeli), yatırımcı için risk (yönü doğru olsa bile ara salınımlar pozisyonu likide edebilir). Kaldıraçlı işlemlerde volatilite, pozisyon boyutu kadar belirleyicidir.",
+    "Ölçüm araçları: ATR (ortalama gerçek aralık), standart sapma, bollinger bantları. Pratik kural: pozisyon boyutunu volatiliteye göre küçültmek, kaldıracı büyütmekten daha güvenli bir risk yönetimidir."
+  ],
+  "related": [
+    "kaldirac",
+    "likidasyon",
+    "dca"
+  ]
+}

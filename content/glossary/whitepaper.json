@@ -1,0 +1,17 @@
+{
+  "slug": "whitepaper",
+  "term": "Whitepaper",
+  "en": "Whitepaper",
+  "category": "Temeller",
+  "shortDef": "Projeyi tanıtan teknik doküman; amaç, mimari, tokenomics ve yol haritası burada açıklanır.",
+  "body": [
+    "Whitepaper, bir kripto projesinin \"kuruluş manifestosudur\": çözülmek istenen problem, teknik mimari, token dağıtımı (tokenomics), yol haritası ve ekip bilgisi burada yer alır. Bitcoin'in 2008 whitepaper'ı alanın temel referansıdır.",
+    "Whitepaper okuma pratiği: token arz planı ve dağıtım tablosu (ekip/investisyoner payı ve kilit süreleri), sorunun gerçekten çözülüp çözülmediği ve ekipnin geçmişi en kritik üç başlıktır. Bu alanlar belirsizse risk yüksektir.",
+    "Whitepaper vaatleri ile ürünün gerçeği her zaman örtüşmez; kod aktif mi, GitHub commit'leri düzenli mi, protokol gerçekten kullanılıyor mu (gerçek hacim vs. yıkamalı hacim) mutlaka çapraz kontrol edilmelidir."
+  ],
+  "related": [
+    "token-ve-coin-farki",
+    "dyor",
+    "token-unlock-vesting-nedir"
+  ]
+}

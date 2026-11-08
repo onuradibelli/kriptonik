@@ -1,0 +1,17 @@
+{
+  "slug": "gas-ucreti",
+  "term": "Gas Ücreti",
+  "en": "Gas Fee",
+  "category": "Teknoloji",
+  "shortDef": "Blok zincirinde işlem yapmanın maliyeti; ağ yoğunluğuna göre artıp azalır.",
+  "body": [
+    "Gas, blok zincirinde her işlem ve akıllı sözleşme çağrısının hesaplama maliyetinin birimidir. Ethereum'da gas ücreti = gas limiti × base fee (EIP-1559 sonrası) + tip (priority fee). Base fee ağ doluluk otomatik ayarlanır.",
+    "Ücretler ağ yoğunluğuyla patlayabilir: popüler NFT mint'leri veya piyasa paniklerinde basit bir swap onlarca dolara çıkabilir. Ethereum'da ücret ETH ile, Solana'da SOL ile ödenir ve milyonda bir kesir seviyesindedir.",
+    "Maliyet optimizasyonu: yoğun olmayan saatlerde işlem, Layer 2 ağları (Arbitrum, Base, Optimism) kullanma ve token transferlerinde doğru ağ seçimi. Gereksiz approve işlemleri de gas masrafı üretir."
+  ],
+  "related": [
+    "layer-2",
+    "akilli-sozlesme",
+    "coin-ve-token-farki"
+  ]
+}

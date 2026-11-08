@@ -1,0 +1,17 @@
+{
+  "slug": "multisig",
+  "term": "Multisig (Çoklu İmza)",
+  "en": "Multi-Signature",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Bir işlemin gerçekleşmesi için birden fazla özel anahtarın imzasını gerektiren cüzdan yapısı.",
+  "body": [
+    "Multisig (M-of-N) cüzdanlarında bir işlem, belirtilen sayıda anahtarın imzasıyla geçerli olur. Örnek: 2-of-3 kurulumda 3 anahtardan herhangi 2'si yeterlidir; 3-of-5 kuruluşlarda tek anahtar çalınsa bile varlıklar güvendedir.",
+    "Kullanım alanları: kurumsal hazineler (treasury), DAO kasaları, aile ortak hesapları ve kişisel \"yedek anahtar kaybı\" sigortası. Borsaların soğuk cüzdan altyapısı da çoğunlukla multisig'dir.",
+    "Dezavantajları: kurulum karmaşıklığı, işlem maliyeti (birden çok imza verisi) ve anahtarların coğrafi dağılımının yönetimi. Yeni başlayanların tek cihazlı standart cüzdanla başlaması, kurumsal ihtiyaçlarda multisig'e geçmesi önerilir."
+  ],
+  "related": [
+    "soguk-cuzdan",
+    "dao",
+    "private-key-ozel-anahtar"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "take-profit",
+  "term": "Take-Profit",
+  "en": "Take Profit",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Kârın önceden belirlenen seviyede otomatik alınmasını sağlayan emir.",
+  "body": [
+    "Take-profit (TP), fiyat belirli seviyeye gelince pozisyonu otomatik kapatarak kârı kilitleyen emirdir. Duygusal karar anını (zirvede \"biraz daha\" tuzağı) teknik kurala çevirir.",
+    "Kademeli TP yaygındır: pozisyonun %50'si ilk hedefte, %30'u ikinci hedefte, kalanı trend takip/trailing stop ile yönetilir. Bu, hem erken çıkış pişmanlığını hem tüm pozisyonu geri verme riskini dengeler.",
+    "TP ile stop-loss birlikte planlanır: beklenen getiri/riske oranı (R/R) genelde 2:1 ve üzerinde aranır. TP seviyesi \"herhangi bir sayı\" değil, teknik yapıya (direnç, fibo, likidite bölgesi) dayanmalıdır."
+  ],
+  "related": [
+    "stop-loss",
+    "volatilite",
+    "emir-defteri"
+  ]
+}

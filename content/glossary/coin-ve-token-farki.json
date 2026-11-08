@@ -1,0 +1,18 @@
+{
+  "slug": "coin-ve-token-farki",
+  "term": "Coin ve Token Farkı",
+  "en": "Coin vs Token",
+  "category": "Temeller",
+  "shortDef": "Coin kendi blok zincirine sahipken (BTC, ETH), token mevcut bir zincirin üzerine inşa edilir (USDT-ERC20, UNI).",
+  "body": [
+    "Coin, kendi ana blok zincirinde çalışan bağımsız dijital paradır: Bitcoin Bitcoin ağında, Ether Ethereum ağında çalışır ve ağın yakıtını oluşturur.",
+    "Token ise var olan bir blok zincirinin (çoğunlukla Ethereum, BNB Chain, Solana) üzerine akıllı sözleşmeyle basılır. Örneğin USDT hem Ethereum (ERC-20) hem Tron (TRC-20) ağına token olarak basılır; kendi zinciri yoktur.",
+    "Pratikte bu fark transfer ücretini ve ağ seçimini etkiler: ERC-20 token gönderirken Ethereum ağının gas ücretini ETH olarak ödersiniz; yanlış ağ seçimi fonların kaybına yol açabilir."
+  ],
+  "example": "USDT gönderirken alıcının adresi TRC-20 ise ve siz ERC-20 ağını seçerseniz, fonlar alıcının beklediği ağa ulaşmaz — geri alınamaz.",
+  "related": [
+    "akilli-sozlesme",
+    "gas-ucreti",
+    "cex"
+  ]
+}

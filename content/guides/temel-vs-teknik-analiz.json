@@ -1,0 +1,50 @@
+{
+  "slug": "temel-vs-teknik-analiz",
+  "title": "Kriptoda Temel Analiz ve Teknik Analiz: Ne Zaman Hangisi?",
+  "description": "Kripto analizinde temel analiz ve teknik analiz farkları: tokenomics, on-chain veri, zincir metrikleri ve grafik okuma — hangi araç hangi soruya cevap verir?",
+  "category": "Analiz",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/kripto/bitcoin/",
+    "label": "Örnek: BTC Canlı Terminali"
+  },
+  "intro": "\"Ne alsam?\" sorusu iki farklı soruyu içerir: \"ne değerli?\" (temel analiz) ve \"ne zaman?\" (teknik analiz). İkisi birbirinin alternatifi değil, tamamlayıcısıdır. Bu rehber her birinin kriptoya özgü araçlarını ve sınırlarını açıklar.",
+  "sections": [
+    {
+      "heading": "Temel analiz: değer sorusuna cevap",
+      "paragraphs": [
+        "Kriptoda temel analiz geleneksel finanstan farklı araçlar kullanır:"
+      ],
+      "bullets": [
+        "Tokenomics: toplam arz, emisyon planı, FDV/market cap oranı, ekip-investisyoner kilit süreleri",
+        "Zincir üstü veri: aktif adres sayısı, gerçek işlem hacmi, uzun vadeli tutucu davranışı, borsa akışları",
+        "Ürün gerçekliği: protokol kullanıcısı var mı (TVL, benzersiz cüzdan), GitHub aktivitesi, ekibin teslim geçmişi",
+        "Yapısal konum: kategori rekabeti, regülasyon riski, likidite ve borsa listing kalitesi"
+      ]
+    },
+    {
+      "heading": "Teknik analiz: zamanlama sorusuna cevap",
+      "paragraphs": [
+        "Teknik analiz, fiyat ve hacim geçmişinden kalıp okuma disiplinidir. Destek/direnç, trend kanalları, hacim teyidi ve volatilite ölçüleri (ATR, bollinger) temel araçlardır. Amaç geleceği bilmek değil, olasılıklı senaryolara göre riski konumlandırmaktır.",
+        "Teknik analizin zayıf yanı: kriptoda haber şokları ve likidasyon zincirleri grafik dilini bir saniyede geçersiz kılabilir. Bu yüzden teknik analiz stop-loss ve pozisyon boyutu olmadan tek başına kullanılmaz."
+      ]
+    },
+    {
+      "heading": "Pratik birleşim",
+      "paragraphs": [
+        "Sağlıklı akış: temel analizle bir aday havuzu belirleyin (değerli görünen projeler) → teknik analizle giriş/çıkış zamanlaması yapın → zincir üstü veriyle tezin bozulup bozulmadığını periyodik kontrol edin → risk yönetimi tüm süreci sarar.",
+        "Dürüst not: hiçbir analiz yöntemi garantili getirinin yoktur; kripto volatilitesinde pozisyon boyutu kontrolü, analiz kalitesinden bile daha belirleyici bir değişkendir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Teknik analiz gerçekten çalışıyor mu?",
+      "answer": "Kalıp ve seviyeler istatistiksel eğilim verir, garanti vermez. Etkili kullanımı, risk yönetimiyle (stop, pozisyon boyutu) birleştirmekten geçer."
+    },
+    {
+      "question": "On-chain veri nereden bakılır?",
+      "answer": "Blok gezginleri (mempool.space gibi) ve zincir analitiği platformları; Kriptonik balina takibi ve OI radarı da zincir üstü/türev verileriyle bağlam sağlar."
+    }
+  ]
+}

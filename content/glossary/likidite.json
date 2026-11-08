@@ -1,0 +1,17 @@
+{
+  "slug": "likidite",
+  "term": "Likidite",
+  "en": "Liquidity",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Varlığı fiyatını oynatmadan hızla alıp satabilme kolaylığı; kriptoda en kritik kalite ölçütlerinden.",
+  "body": [
+    "Likidite yüksekse büyük emirler bile fiyatı az oynatır; düşükse küçük emir bile fiyatı patlatır. Ölçütleri: emir defteri derinliği, spread genişliği, günlük hacim ve takas hızı.",
+    "Düşük likiditenin tehlikeleri: çıkışta kuyrukta kalma (panik satışında kimse almaz), manipülasyon kolaylığı (az parayla fiyat oynatma) ve volatilite patlamaları. \"Hacim yüksek\" görünen coinlerde hacmin sahte (wash trading) olma ihtimaline dikkat edin.",
+    "Pratik sonuç: pozisyon büyüklüğünü varlığın günlük hacmine göre ölçeklendirin. Kural olarak tek pozisyonunuz, o coin'in günlük hacminin %1-2'sinden büyükse çıkış zorluğu yaşayabilirsiniz."
+  ],
+  "related": [
+    "spread",
+    "emir-defteri",
+    "volatilite"
+  ]
+}

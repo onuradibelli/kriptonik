@@ -1,0 +1,17 @@
+{
+  "slug": "dao",
+  "term": "DAO",
+  "en": "Decentralized Autonomous Organization",
+  "category": "Teknoloji",
+  "shortDef": "Kuralları akıllı sözleşmeyle yazılı, kararların token sahiplerinin oyuyla alındığı merkeziyetsiz örgüt.",
+  "body": [
+    "DAO, şirket yapısının blok zincir versiyonudur: hazinesi akıllı sözleşmededir, kararları token sahiplerinin oylamasıyla alınır, yöneticilere güven gerekmez. Kurumsal fon yönetiminden protokol parametre değişikliklerine kadar kullanılır.",
+    "Oy gücü genelde yönetim tokenı (governance token) ile orantılıdır — bu \"balina oylarının baskın gelmesi\" eleştirisini doğurur. Aktif katılım genelde düşüktür; kuorum (katılım eşiği) birçok DAO için zordur.",
+    "Kullanıcı açısından pratik sonuç: tuttuğunuz bir protokolün geleceği (ücret modeli, emisyon, hazine harcamaları) DAO oylarıyla belirlenebilir — projenin forum/oylama aktivitesini takip etmek bilgi avantajı sağlar."
+  ],
+  "related": [
+    "akilli-sozlesme",
+    "defi",
+    "token-ve-coin-farki"
+  ]
+}

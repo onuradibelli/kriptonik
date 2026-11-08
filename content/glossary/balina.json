@@ -1,0 +1,17 @@
+{
+  "slug": "balina",
+  "term": "Balina",
+  "en": "Whale",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Piyasayı tek başına oynatabilecek büyüklükte varlık tutan büyük cüzdanlar/kurumlar.",
+  "body": [
+    "Balina, yüz binlerce dolarla milyarlarca dolar arası kripto tutan büyük sahiplerdir. Zincir üstü (on-chain) veriyle hareketleri izlenebilir: borsa girişleri (satış niyeti sinyali olabilir), çıkışları (uzun vadeli tutma), soğuk cüzdan hareketleri.",
+    "Balina hareketi yorumlama dikkat ister: borsaya transfer otomatik satış demek değildir (OTC işlem, güvenlik dağıtımı, borç teminatı olabilir). Tek tek transferden anlam çıkarmak yerine kümülatif eğilimler anlamlıdır.",
+    "Kriptonik balina takibi, mempool radarı ve borsa akış sınıflandırmalarıyla bu hareketleri gösterir; etiketler hangi bilginin doğrulanabilir hangisinin model olduğunu açıkça işaretler."
+  ],
+  "related": [
+    "balina-takibi",
+    "likidasyon",
+    "market-cap-piyasa-degeri"
+  ]
+}

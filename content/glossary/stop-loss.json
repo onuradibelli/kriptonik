@@ -1,0 +1,17 @@
+{
+  "slug": "stop-loss",
+  "term": "Stop-Loss",
+  "en": "Stop Loss",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Zararın önceden belirlenen seviyede otomatik kesilmesini sağlayan emir; risk yönetiminin temel taşı.",
+  "body": [
+    "Stop-loss, fiyat belirli seviyeye inince (long pozisyonda) otomatik satış tetikler. Amacı tek bir işlemin tüm sermayeyi yok etmesini engellemektir. Kaldıraçlı işlemlerde stop, likidasyonu önleyen ilk savunmadır.",
+    "Tetikleme ve gerçekleşme farklıdır: stop tetiklendiğinde genelde market emri çalışır — sert düşüşlerde gerçek gerçekleşme fiyatı stop seviyesinin altında olabilir (slippage). Borsaların \"stop-limit\" seçeneği fiyat sınırlar ama gerçekleşmeme (gap atlatma) riski taşır.",
+    "Seviye seçimi pozisyon mantığıyla uyumlu olmalı: gürültüye (günlük salınıma) çok yakın stop sürekli tetiklenir; çok uzak stop büyük zarar bırakır. ATR gibi volatilite ölçülerine göre mesafe belirlemek yaygın pratiktir."
+  ],
+  "related": [
+    "likidasyon",
+    "volatilite",
+    "market-emri"
+  ]
+}

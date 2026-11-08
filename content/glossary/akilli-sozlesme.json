@@ -1,0 +1,18 @@
+{
+  "slug": "akilli-sozlesme",
+  "term": "Akıllı Sözleşme",
+  "en": "Smart Contract",
+  "category": "Teknoloji",
+  "shortDef": "Koşullar sağlandığında kendiliğinden çalışan, blok zincirine yazılmış program.",
+  "body": [
+    "Akıllı sözleşme, \"eğer X olursa Y yap\" mantığını blok zincirine yazan, değiştirilemez programlardır. Ethereum bunun en yaygın platformudur (Solidity dili); Solana (Rust), BNB Chain ve diğer zincirler de destekler.",
+    "Kilit özellikleri: (1) Dağıtım sonrası kod değiştirilemez (upgradeable proxy desenleri hariç), (2) herkese açık — kod herkes tarafından denetlenebilir, (3) aracısız — taraflar arasında güven gerektirmez, \"kod hukuktur\" (code is law).",
+    "Riski de aynı yerden gelir: koddaki hata (bug) fonların kaybına yol açar ve geri alınamaz. Bu yüzden protokollere denetim (audit) yaptırmaları standarttır; denetim raporu tek başına garanti değildir — çoklu denetim, bug bounty programı ve yeterli süredir sorunsuz çalışma birlikte değerlendirilir."
+  ],
+  "example": "Uniswap sözleşmesi: siz USDC gönderir, sözleşme otomatik olarak ETH gönderir — arada şirket, çalışma saati veya güven gerekmez.",
+  "related": [
+    "defi",
+    "gas-ucreti",
+    "nft"
+  ]
+}

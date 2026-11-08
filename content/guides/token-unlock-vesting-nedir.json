@@ -1,0 +1,54 @@
+{
+  "slug": "token-unlock-vesting-nedir",
+  "title": "Token Unlock (Kilit Açılımı) ve Vesting Nedir?",
+  "description": "Token unlock nedir, cliff ve vesting terimleri ne anlama gelir, kilit açılımı fiyatı nasıl etkiler ve unlock takvimi nasıl okunur? Örneklerle sade rehber.",
+  "category": "Tokenomics",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/token-kilit-acilimlari/",
+    "label": "Token Kilit Açılım Takvimi"
+  },
+  "intro": "Token unlock, ekip/investisyoner/ekosistem paylarının kilit çözülüp piyasaya arz edilebilir hale gelmesidir. Arz tarafındaki bu planlı artış, kısa vadede satış baskısı potansiyeli taşır.",
+  "sections": [
+    {
+      "heading": "Temel terimler",
+      "paragraphs": [
+        "Vesting takvimlerini okumak için üç kavram yeterli:"
+      ],
+      "bullets": [
+        "Cliff: Belirli süre hiç açılım olmayan bekleme dönemi; cliff sonunda büyük tek seferlik açılım olabilir",
+        "Vesting: Kilit sonrası aylık/çeyreklik dilimlerle gerçekleşen kademeli dağıtım",
+        "Circulating supply etkisi: Açılım, dolaşımdaki arzı artırır — FDV ile piyasa değeri farkı buradan doğar"
+      ]
+    },
+    {
+      "heading": "Fiyat etkisi nasıl düşünülmeli?",
+      "paragraphs": [
+        "Açılım kendisi otomatik satış demek değildir; ekibin veya fonun tutumuna, açılım büyüklüğünün dolaşan arza oranına ve piyasa ortamına bağlıdır.",
+        "Değerlendirme için iki oran kritiktir: açılım miktarı ÷ günlük işlem hacmi ve açılım miktarı ÷ dolaşan arz artışı. Küçük hacimli coinlerde nispeten küçük açılım bile ciddi baskı yaratabilir.",
+        "Yüksek risk skoru genelde şunu gösterir: açılım, dolaşan arza göre büyük ve alıcı tarafın emebilmesi zorsa satış baskısı potansiyeli yüksek demektir."
+      ]
+    },
+    {
+      "heading": "Takvimi nasıl kullanmalı?",
+      "paragraphs": [
+        "Kriptonik takviminde her kayıt için risk skoru ve dağıtım detayı gösterilir:"
+      ],
+      "bullets": [
+        "Pozisyonunuz varsa açılım tarihini önceden bilin; planlı risk yönetimi ani sürprizden iyidir",
+        "Yeni yatırım düşünenler için büyük cliff açılımına yakın dönemler, daha iyi fiyat keşfi sunabilir",
+        "Kaynak verisi için projenin resmi dokümanlarını doğrulayın; vesting planları DAO oylarıyla değişebilir"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Unlock kesin fiyat düşüşü mü getirir?",
+      "answer": "Hayır. Açılım arz tarafını artırır; fiyat etkisi açılımın büyüklüğüne, alıcı talebine ve piyasa rejimine bağlıdır. Bazı açılımlar \"önce fiyatlanır\" etkisiyle etkisiz kalır."
+    },
+    {
+      "question": "Kriptonik takvim verileri nereden geliyor?",
+      "answer": "Veriler protokol dağıtım dokümanlarından derlenmiş referans verilerdir; DAO oyları veya vesting değişiklikleriyle güncellenebilir. Sayfada veri türü açıkça etiketlenir."
+    }
+  ]
+}

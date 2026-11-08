@@ -1,0 +1,18 @@
+{
+  "slug": "seed-phrase-kurtarma-ifadesi",
+  "term": "Kurtarma İfadesi (Seed Phrase)",
+  "en": "Seed Phrase / Recovery Phrase",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Cüzdanınızdaki tüm özel anahtarları üreten 12 veya 24 kelimelik ana yedek; asıl varlık budur.",
+  "body": [
+    "Modern cüzdanlar (HD cüzdanlar) tek bir rastgele ana kaynaktan (seed) tüm adresler türetir. Bu seed, BIP-39 standartına göre 12 veya 24 İngilizce kelime olarak gösterilir. Seed'i kim bilirse cüzdanındaki TÜM varlıklara ve geçmişe erişir.",
+    "Doğru yedekleme: kelimeleri kağıda veya metal yedek plakaya yazın, birden fazla fiziksel lokasyonda saklayın. Dijital saklama (fotoğraf, bulut notu, e-posta, mesaj) yasaktır — telefonunuzu ele geçiren tek bir saldırgan tüm varlığınızı boşaltabilir.",
+    "Kimse seed'inizi asla istemez: borsa \"doğrulama\", cüzdan \"destek\", airdrop \"doğrulama\" gibi senaryolar %100 dolandırıcılıktır. Gerçek cüzdanlar seed'inizi sizden yalnızca kurulum/geri yükleme sırasında sizin girdiğiniz biçimde ister."
+  ],
+  "example": "12 kelime = 2048^12 olasılık (~132 bit entropi). Yani kaba kuvvetle tahmin etmek, evrenin yaşından kat kat uzun sürer — bu yüzden seed güvenli, tahmini imkânsızdır.",
+  "related": [
+    "private-key-ozel-anahtar",
+    "soguk-cuzdan",
+    "kripto-cuzdani"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "marjin",
+  "term": "Marjin (Teminat)",
+  "en": "Margin",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Kaldıraçlı pozisyon için borsaya yatırdığınız teminat; izole ve çapraz modda davranışı farklıdır.",
+  "body": [
+    "Marjin, kaldıraçlı pozisyonun arkasındaki teminattır. İzole (isolated) modda yalnızca o pozisyona ayrılan teminat risktedir; çapraz (cross) modda hesaptaki tüm bakiye garantiye girer — pozisyon daha dayanıklı ama tüm sermaye risk altındadır.",
+    "Bakım marjin oranı (MMR), pozisyonun kapatılabildiği son eşiği belirler: marjin oranı bu eşiğin altına inince likidasyon tetiklenir. Marjin oranını düzenli izlemek, sürpriz likidasyonu önler.",
+    "Pratik öneri: birden fazla pozisyon taşıyorsanız izole mod, çapraz modun \"kaskad\" (bir pozisyonun zinciri diğerlerini süpürmesi) riskini bilinçli kullanın."
+  ],
+  "related": [
+    "kaldirac",
+    "likidasyon",
+    "vadeli-islem-futures"
+  ]
+}

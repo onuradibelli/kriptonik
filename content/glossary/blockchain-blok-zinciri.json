@@ -1,0 +1,18 @@
+{
+  "slug": "blockchain-blok-zinciri",
+  "term": "Blok Zinciri",
+  "en": "Blockchain",
+  "category": "Temeller",
+  "shortDef": "İşlemlerin kriptografik olarak birbirine bağlanmış, dağıtık ve değiştirilemez \"bloklar\" halinde tutulduğu dijital kayıt teknolojisi.",
+  "body": [
+    "Blok zinciri, verilerin kronolojik sırayla \"bloklara\" gruplandığı ve her bloğun öncekine kriptografik bir özet (hash) ile bağlandığı bir kayıt sistemidir. Bir bloğun içeriği değiştirilirse hash'i değişir ve zincirin geri kalanıyla bağlantısı kopar — bu, geçmişi değiştirmeyi pratikte imkânsız kılar.",
+    "Defterin kopyası ağdaki binlerce bilgisayarda (node) tutulur. Merkezi bir veritabanının aksine tek bir \"doğru kayıt sahibi\" yoktur; çoğunluğun mutabakatı (konsensus) doğruluğu belirler. Bu mimari \"dağıtık defter teknolojisi\" (DLT) olarak da adlandırılır.",
+    "Blok zinciri yalnızca kripto para için değildir; tedarik zinciri takibi, dijital kimlik ve tapu kayıtları gibi alanlarda da denemeler vardır. Ancak tüm blok zincirleri aynı değildir: herkese açık (public) olanlar Bitcoin/Ethereum gibi; izinli (private) olanlar kurumsal kullanıma yöneliktir."
+  ],
+  "example": "Bir banka hesap dökümünü değiştirebilirse kayıt geçersizleşir; blok zincirinde ise değiştirilecek blok sonrasındaki TÜM blokların yeniden hesaplanması ve ağ çoğunluğunun kabulü gerekir — pratikte imkânsız maliyet.",
+  "related": [
+    "node-dugum",
+    "proof-of-work",
+    "akilli-sozlesme"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "vadeli-islem-futures",
+  "term": "Vadeli İşlem (Futures)",
+  "en": "Futures / Perpetual",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Varlığın bugünkü fiyat üzerinden gelecekte alım-satımını garanti eden türev sözleşme; kriptoda \"perpetual\" süresiz versiyon yaygın.",
+  "body": [
+    "Klasik vadeli işlemler (futures) belirli bir vade tarihinde hesaplaşan sözleşmelerdir; kripto piyasasında daha yaygın olan perpetual (süresiz) sözleşmeler vadesizdir ve fiyat spot ile fonlama mekanizmasıyla senkron tutulur.",
+    "Vadeli işlemler iki yöne açılır: Long (yükselişe) ve Short (düşüşe). Kaldıraç kullanılabilir — bu kazancı büyütür ama likidasyon riskini getirir. Fonlama oranı pozisyon tutma maliyetini/gelirini belirler.",
+    "Önemli ayrım: vadeli işlemde varlığın kendisine sahip olmazsınız (teminatla kontrattasınız). Bu yüzden \"short\" mümkündür; spotta genel olarak short yapmak bu kadar doğal değildir."
+  ],
+  "example": "BTC'ye 10x kaldıraçla 1.000$ long: etkin pozisyon 10.000$. Fiyat %10 yükselirse %100 kâr; %10 düşerse teminat likide olur. Kaldıraç iki tarafı da büyütür.",
+  "related": [
+    "kaldirac",
+    "likidasyon",
+    "funding-rate"
+  ]
+}

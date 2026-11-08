@@ -17,18 +17,14 @@ collections:
   - name: glossary
     label: Kripto Sözlüğü
     label_singular: Sözlük Terimi
-    file: content/glossary.json
+    folder: content/glossary
     format: json
+    create: true
+    slug: '{{slug}}'
     editor:
       preview: false
     fields:
-      - label: Terimler
-        name: terms
-        widget: list
-        collapsed: true
-        add_to_top: true
-        fields:
-          - { label: 'Terim (TR)', name: 'term', widget: 'string' }
+      - { label: 'Terim (TR)', name: 'term', widget: 'string' }
           - { label: 'Slug (URL)', name: 'slug', widget: 'string', hint: 'küçük harf + tire: orn likidasyon' }
           - { label: 'İngilizce karşılığı', name: 'en', widget: 'string' }
           - { label: 'Kategori', name: 'category', widget: 'select', options: ['Temeller', 'Cüzdan & Güvenlik', 'Teknoloji', 'Piyasa & İşlem', 'Topluluk & Kültür'] }
@@ -40,23 +36,19 @@ collections:
   - name: guides
     label: Rehber Makaleleri
     label_singular: Rehber Makalesi
-    file: content/guides.json
+    folder: content/guides
     format: json
+    create: true
+    slug: '{{slug}}'
     editor:
       preview: false
     fields:
-      - label: Makaleler
-        name: articles
-        widget: list
-        collapsed: true
-        add_to_top: true
-        fields:
-          - { label: 'Slug (URL)', name: 'slug', widget: 'string' }
-          - { label: 'Başlık', name: 'title', widget: 'string' }
-          - { label: 'Açıklama (meta)', name: 'description', widget: 'text' }
-          - { label: 'Kategori', name: 'category', widget: 'string' }
-          - { label: 'Okuma süresi (dk)', name: 'readMinutes', widget: 'number' }
-          - { label: 'Giriş paragrafı', name: 'intro', widget: 'text' }
+      - { label: 'Slug (URL)', name: 'slug', widget: 'string' }
+      - { label: 'Başlık', name: 'title', widget: 'string' }
+      - { label: 'Açıklama (meta)', name: 'description', widget: 'text' }
+      - { label: 'Kategori', name: 'category', widget: 'string' }
+      - { label: 'Okuma süresi (dk)', name: 'readMinutes', widget: 'number' }
+      - { label: 'Giriş paragrafı', name: 'intro', widget: 'text' }
           - label: Bölümler
             name: sections
             widget: list

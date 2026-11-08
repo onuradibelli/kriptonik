@@ -1,0 +1,61 @@
+{
+  "slug": "likidasyon-haritasi-nasil-okunur",
+  "title": "Likidasyon Isı Haritası Nasıl Okunur?",
+  "description": "Likidasyon ısı haritası neyi gösterir, kutu boyutu ve renkleri nasıl yorumlanır, kaldıraçlı havuzlar fiyatı neden çeker ve harita hangi yanlış anlamalara açıktır? Örnekli rehber.",
+  "category": "Türev Piyasası",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/likidasyon/",
+    "label": "Canlı Likidasyon Isı Haritası"
+  },
+  "intro": "Likidasyon ısı haritası, kaldıraçlı pozisyonların yoğunlaştığı fiyat bölgelerini görselleştirir. TradingView ve CoinGlass ekosisteminde yaygınlaşan bu görünüm, doğru okunduğunda likidite hareketleri hakkında güçlü bağlam verir — yanlış okunduğunda ise yanıltıcıdır.",
+  "sections": [
+    {
+      "heading": "Kutular ne anlama gelir?",
+      "paragraphs": [
+        "Her kutu, bir varlığın (ya da borsanın) o zaman diliminde modellenen tasfiye büyüklüğünü temsil eder. Kutu ne kadar büyükse o varlıkta tasfiye hacmi o kadar yoğun modellenmiştir.",
+        "Yeşil ağırlık uzun (long) tarafın, kırmızı ağırlık kısa (short) tarafın baskın olduğunu gösterir. Kutunun içindeki yüzde, dengenin hangi tarafta olduğunu sayısallaştırır."
+      ]
+    },
+    {
+      "heading": "Veri nasıl üretilir — dürüstlük notu",
+      "paragraphs": [
+        "Borsalar tasfiye akışını gerçek zamanlı olarak tam olarak yayınlamaz. Bu yüzden Kriptonik haritası, 24 saatlik gerçek işlem hacmi ve fiyat oynaklığı katsayılarıyla modellenmiş bir tahmin sunar; sayfada da \"Model\" rozetiyle bunu açıkça belirtir.",
+        "Yani harita \"şu an tam bu fiyattan şu kadar pozisyon silinecek\" demez; \"oynaklık ve hacme göre tasfiye baskısı nerede yoğun\" sorusuna olasılık ağırlıklı bir bakış sunar."
+      ]
+    },
+    {
+      "heading": "Pratik okuma çerçevesi",
+      "paragraphs": [
+        "Haritayı şöyle okuyabilirsiniz:"
+      ],
+      "bullets": [
+        "Tek kutunun aşırı büyüklüğü: O varlıkta tek yönlü kaldıraç birikimi — ters hareket volatiliteyi büyütür",
+        "Renk dengesinin ani değişimi: Kalabalığın taraf değiştirdiği anlar; momentum kırılmalarında sık görülür",
+        "Borsa görünümü: Kalabalığın hangi borsada yoğunlaştığını gösterir; likidite derinliği farklı borsalarda farklı tepki üretir",
+        "Zaman dilimi kıyası: 1 saatlik görünüm anlık baskıyı, 24 saatlik görünüm gün içi birikimi anlatır"
+      ]
+    },
+    {
+      "heading": "Yaygın yanlış anlamalar",
+      "paragraphs": [
+        "Şu hatalar sık görülür:"
+      ],
+      "bullets": [
+        "Haritadaki sayıyı gerçek tasfiye verisi sanmak (model tahmini olduğu unutulmamalı)",
+        "Büyük kutu = kesin fiyat hedefi sanmak; likidasyon bölgeleri mıknatıs gibi davranabilir ama garantisi yoktur",
+        "Stablecoin kutularını tasfiye riski sanmak (Kriptonik modeli stablecoin’leri zaten hariç tutar)"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Likidasyon haritasındaki rakamlar gerçek mi?",
+      "answer": "Borsalar tam tasfiye akışını yayınlamadığı için Kriptonik haritası 24 saatlik hacim ve volatiliteden türetilmiş şeffaf bir model tahminidir. Sayfada hangi verinin model olduğunu rozetlerle belirtiyoruz."
+    },
+    {
+      "question": "Likidasyon fiyatımı haritadan çıkarabilir miyim?",
+      "answer": "Hayır. Kendi likidasyon fiyatınız giriş fiyatı, kaldıraç ve bakım teminat oranına bağlıdır. Bunu hesaplayıcı aracımızla net şekilde görebilirsiniz."
+    }
+  ]
+}

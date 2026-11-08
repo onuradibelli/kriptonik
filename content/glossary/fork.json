@@ -1,0 +1,17 @@
+{
+  "slug": "fork",
+  "term": "Fork (Çatallanma)",
+  "en": "Fork (Soft/Hard Fork)",
+  "category": "Temeller",
+  "shortDef": "Blok zinciri protokolünde yapılan değişiklik; kurallara uyumlu (soft) veya zinciri ikiye bölen (hard) olabilir.",
+  "body": [
+    "Fork, blok zinciri kurallarında yapılan güncellemelerdir. Soft fork geriye uyumludur: eski düğümler yeni kuralları da kabul eder. Hard fork ise uyumsuzdur — güncellemeyen düğümler eski zincirde kalır ve zincir fiziksel olarak ikiye ayrılabilir.",
+    "Bölünmelerin tarihsel örnekleri vardır: Bitcoin Cash (BCH), Bitcoin'in 2017 hard fork'udur; Ethereum Classic (ETC), The DAO hack'i sonrası Ethereum'dan ayrılan zincirdir.",
+    "Fork haberleri genelde volatilite yaratır; kullanıcıların fonları her iki zincirde de görünebilir, ancak Replay Attack (aynı işlemi iki zincirde de tekrarlama) riskine karşı cüzdan önlemleri gerekir."
+  ],
+  "related": [
+    "node-dugum",
+    "bitcoin",
+    "akilli-sozlesme"
+  ]
+}

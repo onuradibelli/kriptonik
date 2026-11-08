@@ -1,0 +1,17 @@
+{
+  "slug": "altcoin",
+  "term": "Altcoin",
+  "en": "Altcoin (Alternative Coin)",
+  "category": "Temeller",
+  "shortDef": "Bitcoin dışındaki tüm kripto paraların genel adı; \"alternatif coin\" ifadesinden gelir.",
+  "body": [
+    "Altcoin, Bitcoin'e alternatif olarak doğan tüm kripto varlıkları kapsayan şemsiye bir terimdir. Ethereum, Solana, Cardano gibi teknoloji odaklı projelerden meme kökenli tokenlara kadar geniş bir yelpazeyi içerir.",
+    "Altcoinler tipik olarak Bitcoin'e göre daha yüksek volatilite ve daha düşük likiditeye sahiptir; piyasa geneli düşerken çoğu altcoin daha sert düşer. Bu nedenle altcoin yatırım kararlarında projenin kullanım alanı, tokenomics'i (arz planı) ve likidite derinliği ayrıca değerlendirilmelidir.",
+    "Piyasa pratiğinde \"altcoin sezonu\" ifadesi, Bitcoin yerine altcoinlerin BTC'ye karşı (çiftde) hızlı değer kazandığı dönemleri tanımlar; bu dönemler genelde Bitcoin yükselişinin ardından sermayenin riske kaymasıyla yaşanır."
+  ],
+  "related": [
+    "market-cap-piyasa-degeri",
+    "volatilite",
+    "bull-ve-bear-piyasasi"
+  ]
+}

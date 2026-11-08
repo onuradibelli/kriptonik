@@ -1,0 +1,17 @@
+{
+  "slug": "layer-2",
+  "term": "Layer 2",
+  "en": "Layer 2 (L2)",
+  "category": "Teknoloji",
+  "shortDef": "Ana zincirin (Layer 1) üstünde çalışan, daha hızlı ve ucuz işlem sağlayan yan ağlar; Arbitrum, Base, Optimism gibi.",
+  "body": [
+    "Layer 2, ana zincirin güvenliğini miras alarak işlemi dışında toplar (rollup) ve özetini ana zincire gönderir. İki ana yaklaşım: Optimistic rollup (işlemler varsayılan geçerli, itiraz penceresi var — Arbitrum, Optimism, Base) ve ZK rollup (matematiksel doğrulama — zkSync, Starknet).",
+    "Kullanıcı açısından fark hissedilir: L2'de transfer ücreti birkaç sent, blok süresi saniyeler düzeyindedir. Varlıklar ana zincirden köprü (bridge) ile L2'ye taşınır.",
+    "Dikkat edilecekler: L2 çıkış bekleme süresi (optimistic rollup'larda ~7 gün güvenlik penceresi), köprü riski (tarihte köprü hack'leri büyük kayıplar yaşandı) ve ağlar arası token standart farkları."
+  ],
+  "related": [
+    "bridge-kopru",
+    "gas-ucreti",
+    "akilli-sozlesme"
+  ]
+}

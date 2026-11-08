@@ -1,0 +1,56 @@
+{
+  "slug": "kripto-dolandiriciliklari",
+  "title": "Kripto Dolandırıcılık Türleri ve Korunma Yolları",
+  "description": "Kripto dolandırıcılıkları: phishing, rug pull, sahte airdrop, pig butchering, SIM swap ve approve tuzağı — her birinin tanınması ve korunma yöntemleri.",
+  "category": "Güvenlik",
+  "readMinutes": 7,
+  "relatedTool": {
+    "href": "/sozluk/phishing-dolandiricilik/",
+    "label": "Sözlükte: Phishing ve Dolandırıcılık Türleri"
+  },
+  "intro": "Kriptoda işlem geri alınamadığı için dolandırıcılar için ideal ortamdır: bir kez çalınan fon geri gelmez. İyi haber şu ki yaygın dolandırıcılık kalıpları tanınabilir ve birkaç alışkanlıkla büyük ölçüde önlenir. Bu rehber en yaygın tuzakları ve her biri için somut savunmayı toplar.",
+  "sections": [
+    {
+      "heading": "En yaygın beş tuzak",
+      "paragraphs": [
+        "Her birinin imzası vardır — tanımak yarı savunmadır:"
+      ],
+      "bullets": [
+        "Phishing: Gerçek borsa/cüzdan sitesinin birebir kopyası; arama reklamlarında veya e-postadaki linkten gelir. Adres çubuğu her zaman kontrol edilir",
+        "Sahte destek: Telegram/WhatsApp’ta \"destek ekibi\" rolü yapan hesaplar seed veya şifre ister — gerçek destek bunları asla istemez",
+        "Approve tuzağı: Sahte airdrop/mint siteleri cüzdanınıza token harcama yetkisi (approve) verdirtir; imza sonrası bakiye izinsiz boşaltılır",
+        "Pig butchering: Uzun süre güven kuran (genelde sosyal medya/ilişki üzerinden) sonra \"yatırım platformuna\" yönlendiren organizasyonlar — platformdaki kâr sahtedir, çekim isteyince komisyon isterler",
+        "SIM swap: Telefon numaranız ele geçirilerek SMS 2FA ve e-posta sıfırlamaları aşılır"
+      ]
+    },
+    {
+      "heading": "Koruma seti",
+      "paragraphs": [
+        "Savunma katmanları basit ama disiplin ister:"
+      ],
+      "bullets": [
+        "Seed ifadesi asla dijital ortamda değil, asla kimseyle paylaşılmaz",
+        "Borsa ve cüzdan girişleri yalnızca yer imlerinden; arama motoru reklamlarından asla",
+        "Cüzdan imzalarında hangi sözleşmeye hangi yetki verildiğini okumadan imza atılmaz",
+        "2FA authenticator uygulamasıyla; SMS 2FA mümkünse kaldırılır",
+        "Yüksek getiri \"garantisi\", aciliyet baskısı ve \"kaçırma\" anlatısı — üçü birlikte görünse dolandırıcılık varsayılır"
+      ]
+    },
+    {
+      "heading": "Zarar gerçekleştiyse",
+      "paragraphs": [
+        "Fonlar zincirden çıktıysa teknik olarak geri getirilemez; bu yüzden \"kurtarma ekipleri\" de ikinci dalga dolandırıcılıktır. Yapılabilecekler: borsayı derhal bilgilendirmek (giden fonlar borsa adresine ulaştıysa dondurma talebi), diğer cüzdanları/izinleri güvene almak, cihaz temizliği ve Cumhuriyet Savcılığına/CGM’e şikâyet. Hız, hasarı sınırlar."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Destek ekibi benden seed istedi, ne yapmalıyım?",
+      "answer": "Kesinlikle dolandırıcılıktır. Hiçbir gerçek borsa veya cüzdan sağlayıcı seed ifadesi istemez. Hesabınızı derhal güvenceye alın: şifre değiştirin, 2FA’yı kontrol edin, varlıkları yeni cüzdana taşıyın."
+    },
+    {
+      "question": "Cüzdanım onay verdiğim site tarafından boşaltıldı, geri alabilir miyim?",
+      "answer": "Zincir işlemi geri alınamaz. Öncelik: kalan varlıkları derhal güvenli cüzdana taşıyın (aynı seed’i kullanan tüm adresler risk altındadır), approve izinlerini iptal edin, sonra ihbar sürecini başlatın."
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-import guidesJson from '../../content/guides.json';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export interface GuideSection {
   heading: string;
@@ -19,11 +20,30 @@ export interface Guide {
 }
 
 /**
- * Rehber verisi `content/guides.json` dosyasından gelir.
- * Admin paneli (/admin) üzerinden düzenlenebilir; CMS kaydet → commit → deploy akışıyla yayına gider.
+ * Rehber verisi `content/guides/*.json` dosyalarından okunur (build anında, server).
+ * Admin paneli (/admin) her makaleyi ayrı dosya olarak düzenler.
  */
-export const GUIDES: Guide[] = (guidesJson as unknown as { articles: Guide[] }).articles;
+function loadAll(): Guide[] {
+  const dir = path.join(process.cwd(), 'content', 'guides');
+  try {
+    return fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8')) as Guide)
+      .sort((a, b) => a.category.localeCompare(b.category, 'tr') || a.title.localeCompare(b.title, 'tr'));
+  } catch {
+    return [];
+  }
+}
+
+export const GUIDES: Guide[] = loadAll();
 
 export function getGuide(slug: string): Guide | undefined {
-  return GUIDES.find((g) => g.slug === slug);
+  try {
+    return JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), 'content', 'guides', `${slug}.json`), 'utf-8')
+    ) as Guide;
+  } catch {
+    return GUIDES.find((g) => g.slug === slug);
+  }
 }

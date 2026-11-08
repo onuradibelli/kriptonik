@@ -1,0 +1,17 @@
+{
+  "slug": "public-key-acik-anahtar",
+  "term": "Açık Anahtar ve Adres",
+  "en": "Public Key & Address",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Özel anahtarınızdan matematiksel olarak türetilen, herkesin görebildiği ve size para gönderilecek adres.",
+  "body": [
+    "Açık anahtar, eliptik eğri kriptografisiyle özel anahtardan türetilir; özel anahtardan açık anahtar hesaplamak kolaydır, tersi (açık anahtardan özel anahtar çıkarmak) hesaplaması imkânsızdır. Bu tek yönlülük sistemin temelidir.",
+    "Adres, açık anahtarın bir hash'inin daha kısa ve okunabilir biçimidir (Bitcoin'de 1... veya bc1..., Ethereum'da 0x... ile başlar). Adresinizi özgürce paylaşabilirsiniz; bu size para gönderilmesini sağlar.",
+    "Pratik uyarı: adresler ağa özeldir — ERC-20 tokenları yalnızca Ethereum (veya desteklenen ağ) adresine gönderilir. Adresin ilk/son 4 karakterini mutlaka doğrulayın; panolara yapıştırılan zararlı yazılımlar adres değiştirebilir."
+  ],
+  "related": [
+    "private-key-ozel-anahtar",
+    "kripto-cuzdani",
+    "coin-ve-token-farki"
+  ]
+}

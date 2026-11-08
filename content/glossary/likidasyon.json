@@ -1,0 +1,18 @@
+{
+  "slug": "likidasyon",
+  "term": "Likidasyon",
+  "en": "Liquidation",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Teminatın bakım oranının altına düşmesiyle pozisyonun borsa tarafından zorla kapatılması.",
+  "body": [
+    "Likidasyon, kaldıraçlı pozisyonda zarar teminatı tüketince borsanın pozisyonu otomatik kapatmasıdır. Long pozisyonda fiyat aşağı, short pozisyonda yukarı hareketle tetiklenir; kesin fiyat, bakım teminat oranı (MMR) ve fonlamaya bağlıdır.",
+    "Tasfiye zinciri etkisi: büyük likidasyonlar fiyatı daha da aleyhte iter, yeni likidasyonları tetikler — bu \"cascade\" ani şiddetli hareketlerin (mum ışınları) ana sebebidir. Likidasyon ısı haritaları bu yoğunlukları görselleştirmeye çalışır.",
+    "Önleme: düşük kaldıraç, pozisyon boyutu kontrolü, stop-loss ve marjin oranını izlemek. Likidasyon fiyatına yakınsanız \"ek teminat\" eklemek yerine pozisyonu küçültmek genelde daha disiplinli çözümdür."
+  ],
+  "example": "10x kaldıraçla 50.000$'dan BTC long: likidasyon ~45.500$ civarı (MMR dahil). Fiyat tek 5 dakikalık mumda 45.000$'a sarkarsa pozisyon kapanır — ertesi gün 60.000$ olsa bile fark etmez.",
+  "related": [
+    "kaldirac",
+    "marjin",
+    "likidasyon-haritasi-nasil-okunur"
+  ]
+}

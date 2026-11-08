@@ -1,0 +1,17 @@
+{
+  "slug": "fdv",
+  "term": "FDV",
+  "en": "Fully Diluted Valuation",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Tüm tokenlar (kilitli dahil) piyasada olsaydı hesaplanacak toplam değer.",
+  "body": [
+    "FDV = toplam/max arz × güncel fiyat. Market cap'in tamamlayıcısıdır ve gelecekteki arz genişlemesinin fiyat üzerindeki potansiyel baskısını görünür kılar.",
+    "FDV/market cap oranı yüksekse (örn. dolaşan arz %10), gelecek vesting açılımları büyük arz şoku yaratabilir. Yeni tokenlarda bu oran %80+ ise satış baskısı riski ciddi değerlendirilmelidir.",
+    "FDV tek başına hikâye anlatmaz: bazı projeler max arzı sonsuz/enflasyonist tanımlar (yıllık emisyon), bazıları sabitler. Arz planının takvimini de görmek gerekir — Kriptonik'in token unlock takvimi bu amaçla tasarlandı."
+  ],
+  "related": [
+    "market-cap-piyasa-degeri",
+    "token-unlock-vesting-nedir",
+    "token-ve-coin-farki"
+  ]
+}

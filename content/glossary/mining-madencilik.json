@@ -1,0 +1,17 @@
+{
+  "slug": "mining-madencilik",
+  "term": "Madencilik",
+  "en": "Mining",
+  "category": "Temeller",
+  "shortDef": "Proof of Work ağlarında işlem doğrulama karşılığında yeni coin kazma süreci; yoğun hesaplama gücü gerektirir.",
+  "body": [
+    "Madencilik, Proof of Work (PoW) kullanan ağlarda işlem bloklarını doğrulama yarışıdır. Madenciler, belirli bir matematiksel problemi (hash bulma) çözmeye çalışan donanımlarla yarışır; ilk bulan yeni bloğu ekler ve blok ödülü + işlem ücretleri alır.",
+    "Bitcoin'de madencilik ASIC denilen özel donanımlarla yapılır; elektrik maliyeti karlılığı belirleyen ana değişkendir. Ağ hashrate'i (toplam hesaplama gücü) arttıkça zorluk otomatik yükselir ve bireysel madencilik havuzlara katılmadan ekonomik olmaz.",
+    "Ethereum 2022'de Proof of Stake'e geçtiği için artık ETH madenciliği yoktur; PoW madenciliğinin başlıca örneği Bitcoin'dir."
+  ],
+  "related": [
+    "proof-of-work",
+    "halving",
+    "node-dugum"
+  ]
+}
