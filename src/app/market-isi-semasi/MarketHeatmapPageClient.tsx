@@ -1,17 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CoinData } from '../../lib/types';
+import { COINS_DATA } from '../../lib/data';
 import { useBinanceTickers } from '../../lib/useBinanceTickers';
 import CryptoMarketHeatmapGrid from '../../components/CryptoMarketHeatmapGrid';
 import MarketMoversBar from '../../components/MarketMoversBar';
 import { Flame, Layers, Sparkles, Filter } from 'lucide-react';
 
-interface MarketHeatmapPageClientProps {
-  coins: CoinData[];
-}
-
-export default function MarketHeatmapPageClient({ coins }: MarketHeatmapPageClientProps) {
+export default function MarketHeatmapPageClient() {
   const defaultTickers = {
     BTCUSDT: { price: 75728.00, change24h: -0.11 },
     ETHUSDT: { price: 2227.60, change24h: -0.85 },
@@ -25,16 +21,7 @@ export default function MarketHeatmapPageClient({ coins }: MarketHeatmapPageClie
   const { tickers } = useBinanceTickers(defaultTickers);
   const [selectedCategory, setSelectedCategory] = useState<'ALL' | 'layer-1' | 'defi' | 'ai' | 'meme'>('ALL');
 
-  const filteredCoins = selectedCategory === 'ALL'
-    ? coins
-    : coins.filter((c) => {
-        const cat = (c.category || '').toLowerCase();
-        if (selectedCategory === 'layer-1') return cat.includes('katman');
-        if (selectedCategory === 'defi') return cat.includes('defi');
-        if (selectedCategory === 'ai') return cat.includes('yapay') || cat.includes('ai');
-        if (selectedCategory === 'meme') return cat.includes('meme');
-        return true;
-      });
+
 
   return (
     <div className="space-y-6">
@@ -42,7 +29,7 @@ export default function MarketHeatmapPageClient({ coins }: MarketHeatmapPageClie
       <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] p-3 rounded-2xl">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
-            { id: 'ALL', label: `Tüm Varlıklar (${coins.length})` },
+            { id: 'ALL', label: `Tüm Varlıklar (${COINS_DATA.length})` },
             { id: 'layer-1', label: '⛓️ Katman 1 (L1)' },
             { id: 'defi', label: '🏦 DeFi & DEX' },
             { id: 'ai', label: '🤖 Yapay Zeka (AI)' },
@@ -63,12 +50,12 @@ export default function MarketHeatmapPageClient({ coins }: MarketHeatmapPageClie
         </div>
 
         <div className="text-xs font-mono text-[var(--card-muted)] hidden sm:block">
-          Gösterilen: <strong className="text-[var(--foreground)]">{filteredCoins.length} Varlık</strong>
+          Gösterilen: <strong className="text-[var(--foreground)]">{COINS_DATA.length} Varlık</strong>
         </div>
       </div>
 
       {/* Main Heatmap Grid with Translucent Colors */}
-      <CryptoMarketHeatmapGrid coins={filteredCoins} tickers={tickers} />
+      <CryptoMarketHeatmapGrid tickers={tickers} categoryFilter={selectedCategory} />
 
       {/* 24s Market Movers (Top Gainers, Losers, Volume Leaders) */}
       <div className="space-y-3 pt-2">
@@ -76,7 +63,7 @@ export default function MarketHeatmapPageClient({ coins }: MarketHeatmapPageClie
           <Flame className="h-4.5 w-4.5 text-[#FF8A00]" />
           <span>24 Saatlik Piyasa Kutuplaşması (En Çok Kazandıranlar & Düşenler)</span>
         </h2>
-        <MarketMoversBar coins={coins} tickers={tickers} />
+        <MarketMoversBar  tickers={tickers} />
       </div>
     </div>
   );

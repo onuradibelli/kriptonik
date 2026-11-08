@@ -3,22 +3,22 @@
 import React from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
+import { COINS_DATA } from '../lib/data';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import KlinesSparkline from './KlinesSparkline';
 import CoinIcon from './CoinIcon';
 import { TrendingUp, TrendingDown, ArrowUpRight, Zap, Flame, BarChart3, ShieldCheck } from 'lucide-react';
 
 interface MajorAssetsPulseBarProps {
-  coins: CoinData[];
   tickers: Record<string, { price: number; change24h: number; flashDirection?: 'UP' | 'DOWN' | null }>;
 }
 
-export default function MajorAssetsPulseBar({ coins, tickers }: MajorAssetsPulseBarProps) {
+export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProps) {
   const usdtRate = LIVE_CURRENCY_RATES.USDT_TRY;
   const majorSymbols = ['BTC', 'ETH', 'SOL', 'BNB'];
 
   const majorCoins = majorSymbols
-    .map((sym) => coins.find((c) => c.symbol === sym))
+    .map((sym) => COINS_DATA.find((c) => c.symbol === sym))
     .filter((c): c is CoinData => c !== undefined);
 
   return (

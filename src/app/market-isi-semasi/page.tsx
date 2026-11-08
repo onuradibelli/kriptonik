@@ -90,7 +90,7 @@ export default function MarketHeatmapPage() {
       </div>
 
       {/* Interactive Client Component */}
-      <MarketHeatmapPageClient coins={COINS_DATA} />
+      <MarketHeatmapPageClient  />
 
       {/* SEO Educational Guide & SSS Section */}
       <section className="panel-card p-6 space-y-6">

@@ -76,7 +76,7 @@ export default function FundingHubPage() {
       </div>
 
       {/* Main Funding Matrix Component */}
-      <FundingMatrix coins={COINS_DATA} />
+      <FundingMatrix  />
 
       {/* Directory Cards */}
       <div className="panel-card p-6 space-y-4">

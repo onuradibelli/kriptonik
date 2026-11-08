@@ -50,23 +50,6 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="panel-card p-6 space-y-4 text-xs sm:text-sm text-[var(--card-muted)]">
-          <h2 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-[#00E699]" />
-            <span>Açık Kaynak & GitHub</span>
-          </h2>
-          <p>
-            Hata raporları (bug report) ve özellik talepleri (feature request) için GitHub deponun Issues bölümünden topluluk bildirimi oluşturabilirsiniz.
-          </p>
-          <a
-            href="https://github.com/onuradibelli/kriptonik"
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="inline-flex items-center gap-1.5 font-mono font-bold text-xs text-[var(--foreground)] border border-[var(--border)] bg-[var(--background)] px-3 py-2 rounded-xl hover:border-[#2962FF] transition-colors"
-          >
-            <span>GitHub Deposu & Katkı</span>
-            <span>→</span>
-          </a>
         </div>
       </div>
     </div>

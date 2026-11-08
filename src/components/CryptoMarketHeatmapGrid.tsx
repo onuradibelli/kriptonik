@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
+import { COINS_DATA } from '../lib/data';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import { computeSquarifiedTreemap, TreemapNode } from '../lib/squarify';
 import CoinIcon from './CoinIcon';
@@ -18,8 +19,9 @@ import {
 } from 'lucide-react';
 
 interface CryptoMarketHeatmapGridProps {
-  coins: CoinData[];
   tickers: Record<string, { price: number; change24h: number; flashDirection?: 'UP' | 'DOWN' | null }>;
+  /** Sayfa bazlı kategori filtresi (veri yerine filtre gönderilir — flight payload küçük kalır) */
+  categoryFilter?: string;
 }
 
 type CoinFilter = 'ALL' | 'TOP30' | 'TOP50' | 'TOP100' | 'L1' | 'DEFI' | 'AI' | 'MEME';
@@ -99,7 +101,7 @@ const getTradingViewColor = (change: number, isStable: boolean): { bg: string; t
   }; // Deep ruby red
 };
 
-export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarketHeatmapGridProps) {
+export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: CryptoMarketHeatmapGridProps) {
   const [filterGroup, setFilterGroup] = useState<CoinFilter>('ALL');
   const [isSectorMode, setIsSectorMode] = useState<boolean>(false);
   const [weightMetric, setWeightMetric] = useState<'MARKET_CAP' | 'VOLUME'>('MARKET_CAP');
@@ -136,7 +138,18 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
 
   // Map real-time Binance tickers and filter by category/limit
   const mappedCoins = useMemo(() => {
-    const list = coins.map((c) => {
+    const cat = (categoryFilter || 'ALL').toLowerCase();
+    const preFiltered = cat === 'all'
+      ? COINS_DATA
+      : COINS_DATA.filter((c) => {
+          const coinCat = (c.category || '').toLowerCase();
+          if (cat === 'layer-1') return coinCat.includes('katman');
+          if (cat === 'defi') return coinCat.includes('defi');
+          if (cat === 'ai') return coinCat.includes('yapay') || coinCat.includes('ai');
+          if (cat === 'meme') return coinCat.includes('meme');
+          return true;
+        });
+    const list = preFiltered.map((c) => {
       const liveTick = tickers[c.binanceSymbol];
       const livePrice = liveTick?.price || c.price;
       const liveChange = liveTick?.change24h !== undefined ? liveTick.change24h : c.change24h;
@@ -165,7 +178,7 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
     }
 
     return list;
-  }, [coins, tickers, filterGroup]);
+  }, [COINS_DATA, tickers, filterGroup, categoryFilter]);
 
   // Compute global treemap nodes (when Sector is OFF)
   const globalNodes = useMemo(() => {
@@ -277,14 +290,14 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
 
         {/* Right Controls: Filters matching TradingView Dropdowns */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs">
-          {/* 1. Coin Universe Filter (TradingView "Crypto coins ⌄") */}
+          {/* 1. Coin Universe Filter (TradingView "Crypto COINS_DATA ⌄") */}
           <div className="relative">
             <select
               value={filterGroup}
               onChange={(e) => setFilterGroup(e.target.value as CoinFilter)}
               className="appearance-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 pr-8 font-bold text-[var(--foreground)] hover:bg-[var(--card-subtle)] transition-colors cursor-pointer focus:outline-none"
             >
-              <option value="ALL">Tüm Kriptolar ({coins.length}) ⌄</option>
+              <option value="ALL">Tüm Kriptolar ({COINS_DATA.length}) ⌄</option>
               <option value="TOP30">İlk 30 Varlık ⌄</option>
               <option value="TOP50">İlk 50 Varlık ⌄</option>
               <option value="TOP100">İlk 100 Varlık ⌄</option>

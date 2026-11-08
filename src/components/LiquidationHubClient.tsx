@@ -3,29 +3,29 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
+import { COINS_DATA } from '../lib/data';
 import LiquidationHeatmap from './LiquidationHeatmap';
 import { Flame, ArrowRight, Search, Layers, HelpCircle, ArrowUpRight } from 'lucide-react';
 
 interface LiquidationHubClientProps {
-  coins: CoinData[];
 }
 
-export default function LiquidationHubClient({ coins }: LiquidationHubClientProps) {
+export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
   const [selectedSlug, setSelectedSlug] = useState('bitcoin');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState<number>(24);
 
-  const selectedCoin = coins.find((c) => c.slug === selectedSlug) || coins[0];
+  const selectedCoin = COINS_DATA.find((c) => c.slug === selectedSlug) || COINS_DATA[0];
 
   const filteredCoins = useMemo(() => {
-    if (!searchQuery.trim()) return coins;
+    if (!searchQuery.trim()) return COINS_DATA;
     const q = searchQuery.toLowerCase().trim();
-    return coins.filter((c) => c.name.toLowerCase().includes(q) || c.symbol.toLowerCase().includes(q));
-  }, [coins, searchQuery]);
+    return COINS_DATA.filter((c) => c.name.toLowerCase().includes(q) || c.symbol.toLowerCase().includes(q));
+  }, [COINS_DATA, searchQuery]);
 
-  // Featured top coins for quick tabs
+  // Featured top COINS_DATA for quick tabs
   const prioritySlugs = ['bitcoin', 'ethereum', 'solana', 'binancecoin', 'ripple', 'dogecoin', 'sui', 'near', 'pepe', 'bittensor', 'avalanche-2', 'chainlink'];
-  const priorityCoins = prioritySlugs.map((s) => coins.find((c) => c.slug === s)).filter(Boolean) as CoinData[];
+  const priorityCoins = prioritySlugs.map((s) => COINS_DATA.find((c) => c.slug === s)).filter(Boolean) as CoinData[];
 
   return (
     <div className="space-y-8">
@@ -87,9 +87,9 @@ export default function LiquidationHubClient({ coins }: LiquidationHubClientProp
               24 Kart
             </button>
             <button
-              onClick={() => setVisibleCount(coins.length)}
+              onClick={() => setVisibleCount(COINS_DATA.length)}
               className={`rounded-lg px-2.5 py-1 transition-all cursor-pointer ${
-                visibleCount === coins.length ? 'bg-[#FF3B56] text-white' : 'text-[var(--card-muted)] border border-[var(--border)]'
+                visibleCount === COINS_DATA.length ? 'bg-[#FF3B56] text-white' : 'text-[var(--card-muted)] border border-[var(--border)]'
               }`}
             >
               Tüm 60+
@@ -148,7 +148,7 @@ export default function LiquidationHubClient({ coins }: LiquidationHubClientProp
         {visibleCount < filteredCoins.length && (
           <div className="text-center pt-2">
             <button
-              onClick={() => setVisibleCount(coins.length)}
+              onClick={() => setVisibleCount(COINS_DATA.length)}
               className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-6 py-2.5 text-xs font-bold text-[var(--foreground)] hover:border-[#FF3B56] hover:text-[#FF3B56] transition-all cursor-pointer"
             >
               Kalan {filteredCoins.length - visibleCount} Varlığın Likidasyon Haritasını Göster ↓

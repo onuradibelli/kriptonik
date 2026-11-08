@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
+import { COINS_DATA } from '../lib/data';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import {
   DollarSign,
@@ -20,10 +21,9 @@ import {
 } from 'lucide-react';
 
 interface FundingMatrixProps {
-  coins: CoinData[];
 }
 
-export default function FundingMatrix({ coins }: FundingMatrixProps) {
+export default function FundingMatrix({ }: FundingMatrixProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortKey, setSortKey] = useState<'binance' | 'volume' | 'spread'>('spread');
   const [sortDesc, setSortDesc] = useState(true);
@@ -122,9 +122,9 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
     };
   }, []);
 
-  // Merge live API funding rates into coins
+  // Merge live API funding rates into COINS_DATA
   const enrichedCoins = React.useMemo(() => {
-    return coins.map((c) => {
+    return COINS_DATA.map((c) => {
       const liveB = liveRates[c.binanceSymbol]?.binance;
       const liveBy = liveRates[c.binanceSymbol]?.bybit;
       return {
@@ -136,7 +136,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
         }
       };
     });
-  }, [coins, liveRates]);
+  }, [COINS_DATA, liveRates]);
 
   const arbitrageOpps = [...enrichedCoins]
     .map((c) => {
@@ -302,7 +302,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
                 onChange={(e) => setSelectedArbSymbol(e.target.value)}
                 className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-xs font-mono font-bold text-[var(--foreground)] outline-none"
               >
-                {coins.map((c) => (
+                {COINS_DATA.map((c) => (
                   <option key={c.id} value={c.symbol}>
                     {c.symbol} - {c.name}
                   </option>

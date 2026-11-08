@@ -222,7 +222,7 @@ export default function HomeClient() {
         </div>
 
         {/* A) LİDER KRİPTO VARLIKLAR (BTC, ETH, SOL, BNB with Real-Time Ticks) */}
-        <MajorAssetsPulseBar coins={COINS_DATA} tickers={tickers} />
+        <MajorAssetsPulseBar  />
 
         {/* B) PİYASA DUYARLILIĞI - 24S TASFİYE ISI DENGESİ - SPOT ETF KURUMSAL AKIŞ - TETHER & DOLAR KURU (4 Odak Kartı) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -388,17 +388,16 @@ export default function HomeClient() {
         </div>
 
         {/* C) MARKET ISI ŞEMASI (Hacim Ağırlıklı Saydam Treemap) */}
-        <CryptoMarketHeatmapGrid coins={COINS_DATA} tickers={tickers} />
+        <CryptoMarketHeatmapGrid  />
 
         {/* D) EN ÇOK YÜKSELENLER (24S) - EN ÇOK DÜŞENLER (24S) - 24S HACİM LİDERLERİ */}
-        <MarketMoversBar coins={COINS_DATA} tickers={tickers} />
+        <MarketMoversBar  />
       </section>
 
       {/* E) CANLI KRİPTO VARLIKLAR TABLOSU */}
       <section className="space-y-4">
         <LiveCryptoMarketTable
-          coins={COINS_DATA}
-          tickers={tickers}
+          ={tickers}
           watchlist={watchlist}
           onToggleWatchlist={toggleFavorite}
         />

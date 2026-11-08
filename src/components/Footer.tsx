@@ -15,7 +15,7 @@ export default function Footer() {
               <Cpu className="h-4 w-4" />
             </div>
             <div>
-              <div className="font-semibold text-[var(--foreground)]">Halka Açık Kripto & Borsa Veri Arayüzü</div>
+              <div className="font-semibold text-[var(--foreground)]">Sıfır Gürültü, Maksimum Sinyal</div>
               <div className="text-[12px] text-[var(--card-muted)]">Binance Spot & Vadeli İşlemler API • Alternative.me FNG API • TCMB Kurları • Mempool.space</div>
             </div>
           </div>

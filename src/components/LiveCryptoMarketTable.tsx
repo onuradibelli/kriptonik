@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CoinData } from '../lib/types';
+import { COINS_DATA } from '../lib/data';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import { formatUsd, formatTry } from '../lib/format';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
@@ -25,7 +26,6 @@ import {
 } from 'lucide-react';
 
 interface LiveCryptoMarketTableProps {
-  coins: CoinData[];
   tickers: Record<string, { price: number; change24h: number; flashDirection?: 'UP' | 'DOWN' | null }>;
   watchlist: string[];
   onToggleWatchlist: (symbol: string) => void;
@@ -36,7 +36,6 @@ type SortOrder = 'asc' | 'desc';
 type CategoryType = 'ALL' | 'L1' | 'DEFI' | 'AI' | 'MEME' | 'GAINERS' | 'LOSERS' | 'LIQUIDATION' | 'OI' | 'FAVORITES';
 
 export default function LiveCryptoMarketTable({
-  coins,
   tickers,
   watchlist,
   onToggleWatchlist,
@@ -62,7 +61,7 @@ export default function LiveCryptoMarketTable({
   };
 
   const filteredCoins = useMemo(() => {
-    let result = coins.map((c) => {
+    let result = COINS_DATA.map((c) => {
       const liveTick = tickers[c.binanceSymbol];
       const livePrice = liveTick?.price || c.price;
       const liveChange = liveTick?.change24h !== undefined ? liveTick.change24h : c.change24h;
@@ -118,7 +117,7 @@ export default function LiveCryptoMarketTable({
     }
 
     return result;
-  }, [coins, tickers, searchQuery, activeCategory, sortField, sortOrder, watchlist]);
+  }, [COINS_DATA, tickers, searchQuery, activeCategory, sortField, sortOrder, watchlist]);
 
   const totalPages = pageSize === -1 ? 1 : Math.ceil(filteredCoins.length / pageSize);
   const displayedCoins = useMemo(() => {
@@ -144,7 +143,7 @@ export default function LiveCryptoMarketTable({
             </span>
           </div>
           <p className="mt-1 text-xs text-[var(--card-muted)]">
-            Binance vadeli tahta derinliği, tasfiye seviyeleri ve borsalar arası fonlama oranlarıyla anlık güncellenen pazar tarayıcısı ({coins.length} Varlık).
+            Binance vadeli tahta derinliği, tasfiye seviyeleri ve borsalar arası fonlama oranlarıyla anlık güncellenen pazar tarayıcısı ({COINS_DATA.length} Varlık).
           </p>
         </div>
 
@@ -172,7 +171,7 @@ export default function LiveCryptoMarketTable({
       {/* 2. Category Filter Pills */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
         {[
-          { id: 'ALL', label: `Tüm Varlıklar (${coins.length})` },
+          { id: 'ALL', label: `Tüm Varlıklar (${COINS_DATA.length})` },
           { id: 'L1', label: '⛓️ Katman 1' },
           { id: 'DEFI', label: '🏦 DeFi & DEX' },
           { id: 'AI', label: '🤖 Yapay Zeka (AI)' },

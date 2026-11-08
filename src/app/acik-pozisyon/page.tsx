@@ -75,7 +75,7 @@ export default function OpenInterestHubPage() {
         </p>
       </div>
 
-      <OpenInterestRadar coins={COINS_DATA} />
+      <OpenInterestRadar  />
 
       {/* Directory Links — kompakt pill'ler (tüm alt sayfa linkleri korunur, HTML küçük kalır) */}
       <div className="panel-card p-6 space-y-4">

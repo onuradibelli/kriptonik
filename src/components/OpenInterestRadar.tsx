@@ -3,13 +3,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
+import { COINS_DATA } from '../lib/data';
 import { Compass, TrendingUp, TrendingDown, AlertCircle, Search, ArrowUpRight, Flame, Layers } from 'lucide-react';
 
 interface OpenInterestRadarProps {
-  coins: CoinData[];
 }
 
-export default function OpenInterestRadar({ coins }: OpenInterestRadarProps) {
+export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
   const [signalFilter, setSignalFilter] = useState<'ALL' | 'BULL' | 'BEAR' | 'SQUEEZE'>('ALL');
   const [searchTerm, setSearchTerm] = useState('');
   const [viewLimit, setViewLimit] = useState<number>(9);
@@ -53,7 +53,7 @@ export default function OpenInterestRadar({ coins }: OpenInterestRadarProps) {
     }
   };
 
-  const filteredCoins = coins.filter((coin) => {
+  const filteredCoins = COINS_DATA.filter((coin) => {
     const matchesSearch =
       coin.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       coin.symbol.toLowerCase().includes(searchTerm.toLowerCase());
@@ -66,8 +66,8 @@ export default function OpenInterestRadar({ coins }: OpenInterestRadarProps) {
 
   const displayedCoins = filteredCoins.slice(0, viewLimit);
 
-  // Total Open Interest across all coins
-  const totalOiSum = coins.reduce((acc, c) => acc + c.openInterestUsd, 0);
+  // Total Open Interest across all COINS_DATA
+  const totalOiSum = COINS_DATA.reduce((acc, c) => acc + c.openInterestUsd, 0);
 
   return (
     <div className="panel-card p-5 sm:p-6 space-y-5">

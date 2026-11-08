@@ -66,7 +66,7 @@ export default function TokenUnlockHubPage() {
       </div>
 
       {/* Main Calendar Component */}
-      <TokenUnlockCalendar coins={COINS_DATA} />
+      <TokenUnlockCalendar  />
     </div>
   );
 }

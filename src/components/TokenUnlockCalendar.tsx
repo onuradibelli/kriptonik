@@ -3,21 +3,21 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
+import { COINS_DATA } from '../lib/data';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import { Calendar, AlertCircle, Clock, ShieldAlert, ArrowRight, Search, Zap, CheckCircle2, Info } from 'lucide-react';
 
 interface TokenUnlockCalendarProps {
-  coins: CoinData[];
 }
 
-export default function TokenUnlockCalendar({ coins }: TokenUnlockCalendarProps) {
+export default function TokenUnlockCalendar({ }: TokenUnlockCalendarProps) {
   const [filterMode, setFilterMode] = useState<'ALL' | 'HIGH_RISK' | 'THIS_WEEK' | 'CLIFF' | 'LINEAR'>('ALL');
   const [searchTerm, setSearchTerm] = useState('');
 
   const usdtTry = LIVE_CURRENCY_RATES.USDT_TRY; // 50.04
   const [now] = useState(() => new Date());
 
-  const unlockCoins = coins
+  const unlockCoins = COINS_DATA
     .filter((c) => c.tokenUnlock !== undefined && new Date(c.tokenUnlock.nextUnlockDate).getTime() >= now.getTime())
     .sort((a, b) => (b.tokenUnlock?.riskScore || 0) - (a.tokenUnlock?.riskScore || 0));
 

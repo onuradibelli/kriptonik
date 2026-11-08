@@ -3,16 +3,16 @@
 import React from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
+import { COINS_DATA } from '../lib/data';
 import { TrendingUp, TrendingDown, Flame, ArrowUpRight, BarChart2 } from 'lucide-react';
 
 interface MarketMoversBarProps {
-  coins: CoinData[];
   tickers: Record<string, { price: number; change24h: number; flashDirection?: 'UP' | 'DOWN' | null }>;
 }
 
-export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps) {
-  // Map coins with their live ticker values
-  const coinsWithLive = coins.map((c) => {
+export default function MarketMoversBar({ tickers }: MarketMoversBarProps) {
+  // Map COINS_DATA with their live ticker values
+  const coinsWithLive = COINS_DATA.map((c) => {
     const tick = tickers[c.binanceSymbol];
     const livePrice = tick?.price || c.price;
     const liveChange = tick?.change24h !== undefined ? tick.change24h : c.change24h;

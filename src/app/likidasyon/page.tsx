@@ -79,7 +79,7 @@ export default function LiquidationHubPage() {
         </p>
       </div>
 
-      <LiquidationHubClient coins={COINS_DATA} />
+      <LiquidationHubClient  />
     </div>
   );
 }
