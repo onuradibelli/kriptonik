@@ -55,7 +55,7 @@ export default function GlossaryHubPage() {
 
       <SozlukBrowser categories={[...GLOSSARY_CATEGORIES]} terms={GLOSSARY} />
 
-      <AdSlot adClient={ads.client} slotId={ads.slots?.glossaryBottom} className="mt-6" />
+      <AdSlot adClient={ads.client} slotId={ads.glossaryBottom} className="mt-6" />
 
       <p className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-4">
         ⓘ Sözlük içerikleri bilgilendirme amaçlıdır; yatırım veya işlem tavsiyesi değildir. Terim tanımları zamanla

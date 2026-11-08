@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const ads = getAdsConfig();
-  return <HomeClient ads={{ client: ads.client, slots: ads.slots }} />;
+  return <HomeClient ads={ads} />;
 }

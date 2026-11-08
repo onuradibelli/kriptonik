@@ -75,9 +75,16 @@ export function getFooterLinks(): FooterLink[] {
 
 export interface AdsConfig {
   client: string;
-  slots: Record<string, string>;
+  homeMid: string;
+  guideInContent: string;
+  glossaryBottom: string;
 }
 
 export function getAdsConfig(): AdsConfig {
-  return readJson<AdsConfig>('content/ads.json', { client: '', slots: {} });
+  return readJson<AdsConfig>('content/ads.json', {
+    client: '',
+    homeMid: '',
+    guideInContent: '',
+    glossaryBottom: '',
+  });
 }

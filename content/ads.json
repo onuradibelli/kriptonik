@@ -1,8 +1,6 @@
 {
   "client": "",
-  "slots": {
-    "homeMid": "",
-    "guideInContent": "",
-    "glossaryBottom": ""
-  }
+  "homeMid": "",
+  "guideInContent": "",
+  "glossaryBottom": ""
 }

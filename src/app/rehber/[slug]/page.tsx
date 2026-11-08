@@ -107,7 +107,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         ))}
       </article>
 
-      <AdSlot adClient={ads.client} slotId={ads.slots?.guideInContent} className="my-6" />
+      <AdSlot adClient={ads.client} slotId={ads.guideInContent} className="my-6" />
 
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-3">
         <h2 className="text-base font-black text-[var(--foreground)] flex items-center gap-2">

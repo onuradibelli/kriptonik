@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 
 interface HomeClientProps {
-  ads?: { client: string; slots: Record<string, string> };
+  ads?: { client: string; homeMid: string; guideInContent: string; glossaryBottom: string };
 }
 
 export default function HomeClient({ ads }: HomeClientProps) {
@@ -408,7 +408,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
       </section>
 
       {/* Reklam alanı: tablo ile harita arası (AdSense ID girilince görünür) */}
-      <AdSlot adClient={ads?.client} slotId={ads?.slots?.homeMid} className="my-2" />
+      <AdSlot adClient={ads?.client} slotId={ads?.homeMid} className="my-2" />
 
       {/* F) CANLI LİKİDASYON ISI HARİTASI */}
       <section className="space-y-4">
