@@ -351,8 +351,8 @@ export default function HomeClient({ ads }: HomeClientProps) {
           <div className="cockpit-card p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--card-muted)]">Spot ETF Kurumsal Akış</span>
-              <span className="rounded bg-[#FF3B56]/15 text-[#FF3B56] px-2 py-0.5 font-mono text-[11px] font-bold">
-                KONSOLİDE RAPOR
+              <span className="rounded bg-amber-400/15 text-amber-500 px-2 py-0.5 font-mono text-[11px] font-bold" title="Kamuya açık fon raporlarından elle derlenmiş referans veri — canlı akış değildir">
+                REFERANS
               </span>
             </div>
             <div className="flex items-baseline justify-between">
@@ -361,7 +361,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                 -$470.6M
               </div>
               <div className="text-[11px] font-mono text-[#FF3B56] font-bold">
-                Net Akış (Dün)
+                Net Akış (Referans Dönem)
               </div>
             </div>
 

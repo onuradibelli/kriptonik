@@ -310,17 +310,7 @@ export default function Header({ announcements = [] }: HeaderProps) {
               );
             })}
 
-            {/* Direct Bülten Link */}
-            <Link
-              href="/bulten/"
-              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-                pathname.startsWith('/bulten')
-                  ? 'bg-[#2962FF]/15 text-[#2962FF] border border-[#2962FF]/25'
-                  : 'text-[var(--card-muted)] hover:text-[var(--foreground)] hover:bg-[var(--card)]'
-              }`}
-            >
-              Bülten & Analiz
-            </Link>
+
           </nav>
         </div>
 
