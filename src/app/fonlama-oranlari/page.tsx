@@ -81,35 +81,15 @@ export default function FundingHubPage() {
       {/* Directory Cards */}
       <div className="panel-card p-6 space-y-4">
         <h2 className="text-base font-bold text-[var(--foreground)]">Varlık Bazlı Fonlama Detayları</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="flex flex-wrap gap-2">
           {COINS_DATA.map((coin) => (
             <Link
               key={coin.id}
               href={`/fonlama-oranlari/${coin.slug}/`}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4 hover:border-[#00C087] transition-all flex flex-col justify-between group"
+              className="rounded-full border border-[var(--border)] bg-[var(--card-subtle)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--card-muted)] hover:text-[#00C087] hover:border-[#00C087] transition-colors"
+              title={`${coin.name} — Binance fonlama: ${(coin.fundingRates.binance * 100).toFixed(4)}%`}
             >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[var(--foreground)] group-hover:text-[#00C087] transition-colors">
-                    {coin.name} ({coin.symbol})
-                  </span>
-                  <span className={`font-mono text-xs font-bold ${coin.fundingRates.binance >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
-                    {coin.fundingRates.binance >= 0 ? '+' : ''}{(coin.fundingRates.binance * 100).toFixed(4)}%
-                  </span>
-                </div>
-                <div className="mt-2 text-xs text-[var(--card-muted)] flex justify-between font-mono">
-                  <span>Bybit:</span>
-                  <strong className="text-[var(--foreground)]">{(coin.fundingRates.bybit * 100).toFixed(4)}%</strong>
-                </div>
-                <div className="mt-1 text-xs text-[var(--card-muted)] flex justify-between font-mono">
-                  <span>OKX:</span>
-                  <strong className="text-[var(--foreground)]">{(coin.fundingRates.okx * 100).toFixed(4)}%</strong>
-                </div>
-              </div>
-              <div className="mt-3 pt-2 border-t border-[var(--border)] text-[12px] font-semibold text-[#00C087] flex items-center justify-between">
-                <span>Fonlama Raporunu Aç</span>
-                <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-              </div>
+              {coin.symbol}
             </Link>
           ))}
         </div>
