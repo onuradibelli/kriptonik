@@ -51,7 +51,7 @@ export default function GlossaryHubPage() {
         </p>
       </div>
 
-      <SozlukBrowser categories={[...GLOSSARY_CATEGORIES]} total={GLOSSARY.length} />
+      <SozlukBrowser categories={[...GLOSSARY_CATEGORIES]} />
 
       <AdSlot slotId="glossaryBottom" className="mt-6" />
 

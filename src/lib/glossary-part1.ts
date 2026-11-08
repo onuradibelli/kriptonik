@@ -1,6 +1,6 @@
 import { GlossaryTerm } from './glossary-types';
 
-export const GLOSSARY: GlossaryTerm[] = [
+export export const GLOSSARY_PART1: GlossaryTerm[] = [
   // ---------- TEMELLER ----------
   {
     slug: 'bitcoin',

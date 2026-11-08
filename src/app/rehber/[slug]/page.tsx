@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { GUIDES, getGuide } from '../../../lib/guides';
 import { Clock, CheckCircle2, ArrowRight, BookOpen } from 'lucide-react';
+import AdSlot from '../../../components/AdSlot';
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
