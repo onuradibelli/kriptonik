@@ -347,7 +347,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'kripto-cuzdan-guvenligi',
-    title: 'Kripto Cüzdan Güvenliği: Seed'ten Soğuk Cüzdana 10 Altın Kural',
+    title: "Kripto Cüzdan Güvenliği: Seed'ten Soğuk Cüzdana 10 Altın Kural",
     description:
       'Kripto cüzdan güvenliği nasıl sağlanır? Seed ifadesi saklama, soğuk cüzdan seçimi, phishing korunması ve borsa güvenliği için uygulamalı 10 kural.',
     category: 'Güvenlik',
