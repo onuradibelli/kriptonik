@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
+import { TRACKED_BINANCE_REQUEST, TRACKED_BINANCE_SYMBOLS } from '../lib/symbols';
 
 export interface LiveTicker {
   price: number;
@@ -36,17 +37,28 @@ export function TickerProvider({ children }: { children: ReactNode }) {
   const pollTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isTabVisibleRef = useRef<boolean>(true);
 
-  // Fallback REST fetch: ONLY runs if WebSocket is disconnected AND tab is visible
+  // Fallback REST fetch: ONLY runs if WebSocket is disconnected AND tab is visible.
+  // Requests only the tracked symbols (2 chunked calls) instead of the full 2MB+ market dump.
   const fetchRestTickers = async () => {
     if (!isTabVisibleRef.current || isWsActive) return;
 
+    const requestSymbols = [...TRACKED_BINANCE_SYMBOLS.map((s) => `${s}USDT`), 'USDTTRY'];
+    const chunks: string[][] = [];
+    for (let i = 0; i < requestSymbols.length; i += 100) {
+      chunks.push(requestSymbols.slice(i, i + 100));
+    }
+
     try {
-      const res = await fetch('https://api.binance.com/api/v3/ticker/24hr', {
-        cache: 'no-store',
-        headers: { Accept: 'application/json' },
-      });
-      if (!res.ok) return;
-      const data = await res.json();
+      const responses = await Promise.all(
+        chunks.map((chunk) =>
+          fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(chunk))}`, {
+            cache: 'no-store',
+            headers: { Accept: 'application/json' },
+          })
+        )
+      );
+      if (responses.some((r) => !r.ok)) return;
+      const data = (await Promise.all(responses.map((r) => r.json()))).flat();
       if (!Array.isArray(data)) return;
 
       const nextTickers: Record<string, LiveTicker> = { ...tickersRef.current };

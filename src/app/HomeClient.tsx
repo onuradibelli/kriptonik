@@ -692,6 +692,8 @@ export default function HomeClient() {
                             <button
                               onClick={() => toggleFavorite(coin.symbol)}
                               title={isFav ? 'Takip listesinden çıkar' : 'Takip listesine ekle'}
+                              aria-label={isFav ? `${coin.symbol} takip listesinden çıkar` : `${coin.symbol} takip listesine ekle`}
+                              aria-pressed={isFav}
                               className="text-[var(--card-muted)] hover:text-amber-400 transition-colors cursor-pointer"
                             >
                               <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />

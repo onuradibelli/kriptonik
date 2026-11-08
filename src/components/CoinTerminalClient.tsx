@@ -700,6 +700,7 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
               <div key={idx} className="py-3">
                 <button
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
                   className="flex w-full items-center justify-between text-left font-sans font-bold text-sm text-[var(--foreground)] hover:text-[#2962FF] transition-colors cursor-pointer"
                 >
                   <span>{faq.question}</span>

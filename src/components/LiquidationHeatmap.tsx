@@ -222,7 +222,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                   Tasfiye Isı Haritası
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#2962FF]/10 text-[#2962FF] border border-[#2962FF]/20 font-bold hidden sm:inline-block">
-                  Hacim & Volatilite Ağırlıklı Model
+                  {category === 'exchange' ? 'Sabit Borsa Payı Varsayımı (Model)' : 'Hacim & Volatilite Ağırlıklı Model'}
                 </span>
               </div>
 
@@ -450,7 +450,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 <span>Şeffaf Hesaplama Modeli:</span>
               </div>
               <p>
-                Bu değerler doğrudan borsa API tasfiye akışı değil; 24 saatlik spot işlem hacimleri ve fiyat oynaklığı (volatilite) katsayıları kullanılarak modellenmiş Kriptonik Hacim & Volatilite Ağırlıklı Likidasyon Modeli tahminidir.
+                Bu değerler doğrudan borsa API tasfiye akışı değil; 24 saatlik spot işlem hacimleri ve fiyat oynaklığı (volatilite) katsayıları kullanılarak modellenmiş Kriptonik Hacim & Volatilite Ağırlıklı Likidasyon Modeli tahminidir. "Borsalar" görünümündeki borsa dağılımı da sektörel hacim paylarına dayanan sabit bir model varsayımıdır; gerçek borsa bazlı tasfiye verisi değildir.
               </p>
             </div>
 

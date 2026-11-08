@@ -127,6 +127,7 @@ export default function FearGreedWidget() {
       <div className="border-t border-[var(--border)] pt-2">
         <button
           onClick={() => setShowHistory(!showHistory)}
+          aria-expanded={showHistory}
           className="w-full flex items-center justify-between text-xs text-[#2962FF] hover:underline font-mono font-semibold"
         >
           <span>{showHistory ? 'Geçmiş Tabloyu Gizle' : 'Tüm 30 Günlük Geçmişi Gör'}</span>

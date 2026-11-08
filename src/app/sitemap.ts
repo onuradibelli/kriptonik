@@ -9,14 +9,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 1. Static Hub & Legal Pages
   const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
-    { path: '', priority: 1.0, changeFrequency: 'always' },
-    { path: 'market-isi-semasi/', priority: 0.95, changeFrequency: 'always' },
-    { path: 'likidasyon/', priority: 0.95, changeFrequency: 'always' },
+    { path: '', priority: 1.0, changeFrequency: 'hourly' },
+    { path: 'market-isi-semasi/', priority: 0.95, changeFrequency: 'hourly' },
+    { path: 'likidasyon/', priority: 0.95, changeFrequency: 'hourly' },
     { path: 'fonlama-oranlari/', priority: 0.9, changeFrequency: 'hourly' },
     { path: 'acik-pozisyon/', priority: 0.9, changeFrequency: 'hourly' },
     { path: 'etf/', priority: 0.85, changeFrequency: 'hourly' },
-    { path: 'kac-tl/', priority: 0.85, changeFrequency: 'always' },
-    { path: 'balina-takibi/', priority: 0.85, changeFrequency: 'always' },
+    { path: 'kac-tl/', priority: 0.85, changeFrequency: 'hourly' },
+    { path: 'balina-takibi/', priority: 0.85, changeFrequency: 'hourly' },
     { path: 'token-kilit-acilimlari/', priority: 0.8, changeFrequency: 'daily' },
     { path: 'hesaplayici/', priority: 0.8, changeFrequency: 'weekly' },
     { path: 'bulten/', priority: 0.8, changeFrequency: 'daily' },
@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     sitemapEntries.push({
       url: `${baseUrl}/kripto/${coin.slug}/`,
       lastModified: now,
-      changeFrequency: 'always',
+      changeFrequency: 'hourly',
       priority: 0.85
     });
   });
@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     sitemapEntries.push({
       url: `${baseUrl}/kac-tl/${item.slug}/`,
       lastModified: now,
-      changeFrequency: 'always',
+      changeFrequency: 'hourly',
       priority: 0.8
     });
   });

@@ -66,6 +66,11 @@ function determineCategory(c) {
 
     console.log('Total CoinGecko fetched:', allCg.length);
 
+    console.log('Fetching CoinGecko global market cap...');
+    const globalData = await fetchJson('https://api.coingecko.com/api/v3/global');
+    const totalMarketCapUsd = globalData?.data?.total_market_cap?.usd || 2800000000000;
+    console.log('Total market cap:', totalMarketCapUsd);
+
     // Filter to coins listed on Binance or Bybit
     const listedCoins = [];
     allCg.forEach(c => {
@@ -202,7 +207,7 @@ function determineCategory(c) {
         atlChangePercent: cg.atl_change_percentage || 500,
         atlDate: cg.atl_date ? cg.atl_date.split('T')[0] : '2020-03-12',
         fdvUsd: cg.fully_diluted_valuation || marketCapUsd,
-        dominancePercent: parseFloat(((marketCapUsd / 2800000000000) * 100).toFixed(2)),
+        dominancePercent: parseFloat(((marketCapUsd / totalMarketCapUsd) * 100).toFixed(2)),
         category,
         descriptionTr: `${cg.name} (${sym}), ${category} kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.`,
         officialWebsite: links.site,
