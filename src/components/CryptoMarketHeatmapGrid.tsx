@@ -303,8 +303,8 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
               onChange={(e) => setWeightMetric(e.target.value as any)}
               className="appearance-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 pr-8 font-bold text-[var(--foreground)] hover:bg-[var(--card-subtle)] transition-colors cursor-pointer focus:outline-none"
             >
-              <option value="MARKET_CAP">Market cap (Piyasa Değeri) ⌄</option>
-              <option value="VOLUME">Volume 24h (24s Hacim) ⌄</option>
+              <option value="MARKET_CAP">Piyasa Değeri ⌄</option>
+              <option value="VOLUME">24s Hacim ⌄</option>
             </select>
             <ChevronDown className="h-3.5 w-3.5 absolute right-2.5 top-2.5 pointer-events-none text-[var(--card-muted)]" />
           </div>
@@ -331,7 +331,7 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
               onChange={(e) => setIsSectorMode(e.target.checked)}
               className="rounded border-[var(--border)] text-[#2962FF] focus:ring-0 cursor-pointer h-3.5 w-3.5"
             />
-            <span>Sector (Sektör)</span>
+            <span>Sektör</span>
           </label>
 
           {/* 5. Screener Link */}
@@ -339,7 +339,7 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
             href="/kripto/bitcoin/"
             className="hidden xl:inline-flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 font-bold text-[var(--card-muted)] hover:text-[#2962FF] hover:border-[#2962FF] transition-colors"
           >
-            <span>Open in Screener</span>
+            <span>Detaylı Tarayıcı</span>
             <ExternalLink className="h-3 w-3" />
           </Link>
         </div>

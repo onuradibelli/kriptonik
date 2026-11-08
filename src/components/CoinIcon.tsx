@@ -42,6 +42,7 @@ export default function CoinIcon({
         style={{ width: `${size}px`, height: `${size}px`, minWidth: `${size}px` }}
         className={`flex items-center justify-center rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 text-white font-black text-[11px] border border-white/10 shadow-2xs select-none ${className}`}
         title={`${name || cleanSymbol} (${cleanSymbol})`}
+        aria-hidden="true"
       >
         {cleanSymbol.slice(0, 3)}
       </div>
@@ -51,7 +52,7 @@ export default function CoinIcon({
   return (
     <img
       src={currentSrc}
-      alt={`${name || cleanSymbol} (${cleanSymbol}) Logo`}
+      alt=""
       width={size}
       height={size}
       loading="lazy"

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
 import { computeSquarifiedTreemap } from '../lib/squarify';
+import { estimateCoinLiquidation, isStablecoin } from '../lib/liquidationModel';
 import { formatLargeUsd } from '../lib/format';
 import CoinIcon from './CoinIcon';
 import {
@@ -74,20 +75,12 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
   const mult = tfMultipliers[timeframe];
 
   // 100% Real Cryptocurrencies from COINS_DATA (No synthetic stocks like SNDK, SOXL, AKE)
+  // Uses the shared liquidationModel so tiles match the summary chip exactly; stablecoins excluded.
   const realCryptoTiles: LiquidationTileItem[] = useMemo(() => {
-    // Top 20 liquid crypto assets
-    const topCoins = COINS_DATA.slice(0, 20);
+    const topCoins = COINS_DATA.filter((c) => !isStablecoin(c)).slice(0, 20);
 
     return topCoins.map((c) => {
-      // Estimated liquidation derived from real 24h trading volume and price volatility
-      const baseVol = Math.max(500000, c.volume24hUsd || 1000000);
-      const volatilityFactor = Math.min(0.04, 0.008 + Math.abs(c.change24h) * 0.002);
-      const est24hLiqUsd = Math.round(baseVol * volatilityFactor);
-
-      // Dominant direction determined by price movement
-      const isPositive = c.change24h >= 0;
-      const longPct = isPositive ? Math.min(85, 55 + Math.abs(c.change24h) * 2.5) : Math.max(15, 45 - Math.abs(c.change24h) * 2.5);
-      const shortPct = 100 - longPct;
+      const est = estimateCoinLiquidation(c, mult);
 
       return {
         id: c.symbol,
@@ -95,10 +88,10 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
         name: c.name,
         slug: c.slug,
         imageUrl: c.imageUrl,
-        volumeUsd: est24hLiqUsd * mult,
-        weight: est24hLiqUsd * mult,
-        longPct,
-        shortPct
+        volumeUsd: est.estLiqUsd,
+        weight: est.estLiqUsd,
+        longPct: est.longPct,
+        shortPct: est.shortPct
       };
     });
   }, [mult]);

@@ -16,6 +16,7 @@ html {
 }
 
 :root, html.dark {
+  color-scheme: dark;
   --background: #090D16;
   --foreground: #F2F5FC;
   --card: rgba(15, 21, 35, 0.88);
@@ -34,6 +35,7 @@ html {
 }
 
 html.light {
+  color-scheme: light;
   --background: #F8FAFD;
   --foreground: #091228;
   --card: rgba(255, 255, 255, 0.95);

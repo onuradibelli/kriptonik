@@ -195,11 +195,8 @@ export default function Header() {
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-mono text-xl font-black tracking-tight text-[var(--foreground)]">KRİPTONİK</span>
-                <span className="rounded bg-[#2962FF]/15 px-1.5 py-0.5 text-[9px] font-black text-[#2962FF] uppercase tracking-wider border border-[#2962FF]/25">
-                  PRO
-                </span>
               </div>
-              <p className="hidden sm:block text-[10px] text-[var(--card-muted)] font-mono leading-none">
+              <p className="hidden xl:block text-[10px] text-[var(--card-muted)] font-mono leading-none whitespace-nowrap">
                 On-Chain & Türev İstihbarat Terminali
               </p>
             </div>

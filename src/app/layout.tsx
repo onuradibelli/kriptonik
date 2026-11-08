@@ -126,7 +126,8 @@ export default function RootLayout({
   return (
     <html lang="tr" className="dark" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#2962FF" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090D16" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFD" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

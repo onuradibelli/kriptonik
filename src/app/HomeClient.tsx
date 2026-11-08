@@ -19,7 +19,7 @@ import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
 import CryptoMarketHeatmapGrid from '../components/CryptoMarketHeatmapGrid';
 import MajorAssetsPulseBar from '../components/MajorAssetsPulseBar';
 import MarketMoversBar from '../components/MarketMoversBar';
-import Sparkline from '../components/Sparkline';
+import KlinesSparkline from '../components/KlinesSparkline';
 import {
   Flame,
   DollarSign,
@@ -207,7 +207,7 @@ export default function HomeClient() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#2962FF]/30 bg-[#2962FF]/10 px-3 py-1 text-xs font-bold text-[#2962FF]">
               <span className="h-2 w-2 rounded-full bg-[#00E699] pulse-bull" />
-              <span>KRİPTONİK CANLI KOKPİT v2.6</span>
+              <span>CANLI PİYASA KOKPİTİ</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
               Piyasa Nabzı & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2962FF] to-[#00E699]">Anlık Takip</span>
@@ -300,11 +300,11 @@ export default function HomeClient() {
                 {liqSummary.dominantSide}
               </span>
             </div>
-            <div className="flex items-baseline justify-between">
+            <div>
               <div className="text-2xl font-black font-mono text-[var(--foreground)]">
                 {formatLargeUsd(liqSummary.totalLiqUsd)}
               </div>
-              <div className="text-[10px] font-mono text-[var(--card-muted)] bg-[var(--background)] px-1.5 py-0.5 rounded border border-[var(--border)]">
+              <div className="mt-1 self-start text-[10px] font-mono text-[var(--card-muted)] bg-[var(--background)] px-1.5 py-0.5 rounded border border-[var(--border)] w-fit">
                 Model Tahmini (İlk 20 Coin)
               </div>
             </div>
@@ -721,7 +721,7 @@ export default function HomeClient() {
 
                         {/* 24h Trend Sparkline */}
                         <div className="mt-2 flex justify-center">
-                          <Sparkline change24h={displayChange} width={120} height={28} />
+                          <KlinesSparkline symbol={coin.binanceSymbol} change24h={displayChange} width={120} height={28} />
                         </div>
                       </div>
 

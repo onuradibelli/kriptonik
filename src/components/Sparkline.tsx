@@ -17,13 +17,24 @@ export default function Sparkline({
   data,
   className = ''
 }: SparklineProps) {
+  const rawId = useId();
+
+  // Data integrity: never draw synthetic/fake shapes. Without real closes, show a neutral skeleton.
+  if (!data || data.length < 2) {
+    return (
+      <div
+        style={{ width: `${width}px`, height: `${height}px` }}
+        className={`rounded-md bg-[var(--card-subtle)] animate-pulse ${className}`}
+        aria-hidden="true"
+      />
+    );
+  }
+
   const isPositive = change24h >= 0;
   const strokeColor = isPositive ? '#00C087' : '#F6465D';
-  const rawId = useId();
   const fillGradientId = `grad-${isPositive ? 'bull' : 'bear'}-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
-  // If data is provided, normalize it. Otherwise generate realistic 10-point wave ending at change24h
-  const points = data || generateSyntheticPath(change24h);
+  const points = data;
 
   const min = Math.min(...points);
   const max = Math.max(...points);
@@ -90,16 +101,3 @@ export default function Sparkline({
   );
 }
 
-// Generate realistic 12-point trend based on 24h change
-function generateSyntheticPath(change: number): number[] {
-  const points = [100];
-  let current = 100;
-  const drift = change / 11;
-
-  for (let i = 1; i <= 11; i++) {
-    const noise = (Math.sin(i * 1.5) + Math.cos(i * 2.3)) * 0.8;
-    current += drift + noise;
-    points.push(current);
-  }
-  return points;
-}

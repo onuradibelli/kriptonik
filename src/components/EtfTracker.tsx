@@ -474,9 +474,9 @@ export default function EtfTracker() {
       <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between flex-wrap gap-2 text-[11px] text-[var(--card-muted)]">
         <div className="flex items-center gap-1.5">
           <Info className="h-3.5 w-3.5 text-[#2962FF]" />
-          <span>Kaynak: <strong>SEC Kamu İhraç Bildirimleri & Farside / Sosovalue</strong> (Kurumsal Fon Bilançoları)</span>
+          <span>Veri Türü: <strong>REFERANS</strong> — Kamuya açık fon raporları ve ihraç bildirimlerinden <strong>elle derlenmiş</strong> referans veridir; canlı API akışı değildir.</span>
         </div>
-        <span className="italic text-[10px]">Veri Tipi: Piyasa Referans Verisi (Periyodik Fon Raporları Konsolidasyonu).</span>
+        <span className="italic text-[10px]">Vale akış rakamları periyodik olarak elle güncellenir.</span>
       </div>
     </div>
   );

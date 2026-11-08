@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
+import { useKlines, computeRsi, getRsiZone } from '../lib/useKlines';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import { formatUsd, formatTry } from '../lib/format';
 import TradingViewChart from './TradingViewChart';
@@ -70,10 +71,12 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
   const low24 = liveTick?.low24h || coin.low24h || price * 0.972;
   const rangePct = Math.min(100, Math.max(0, ((price - low24) / (high24 - low24)) * 100));
 
-  // Technical Analysis Indicator simulation derived from real momentum
-  const rsi = isPos ? Math.min(78, 54 + change * 2.2) : Math.max(26, 48 + change * 2.2);
-  const taSignal = rsi > 65 ? 'GÜÇLÜ AL' : rsi > 52 ? 'AL' : rsi < 35 ? 'GÜÇLÜ SAT' : 'NÖTR';
-  const taColor = rsi > 52 ? 'text-[#00E699] bg-[#00E699]/15 border-[#00E699]/30' : rsi < 40 ? 'text-[#FF3B56] bg-[#FF3B56]/15 border-[#FF3B56]/30' : 'text-amber-400 bg-amber-400/15 border-amber-400/30';
+  // Real technical indicator: Wilder RSI-14 computed from live 1h Binance klines.
+  // Informational zones only — deliberately NO buy/sell signals.
+  const { closes: klineCloses, failed: klinesFailed } = useKlines(coin.binanceSymbol, 100);
+  const rsi = computeRsi(klineCloses, 14);
+  const rsiZone = rsi !== undefined ? getRsiZone(rsi) : undefined;
+  const sparklineCloses = klineCloses ? klineCloses.slice(-24) : undefined;
 
   // Key Statistics
   const ath = coin.athUsd || (coin.symbol === 'BTC' ? 108900 : coin.symbol === 'ETH' ? 4891 : price * 1.5);
@@ -210,6 +213,7 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
               change24h={coin.change24h}
               width={112}
               height={40}
+              data={sparklineCloses}
             />
           </div>
 
@@ -322,26 +326,34 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
           </div>
         </div>
 
-        {/* Technical Oscillator Signal Gauge */}
+        {/* Technical Oscillator — real Wilder RSI-14 from 1h klines (hidden if data unavailable) */}
+        {klinesFailed ? null : (
         <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[var(--card-muted)]">
             <span className="flex items-center gap-1.5 font-bold font-sans">
               <Gauge className="h-4 w-4 text-[#00E699]" />
-              Teknik Analiz (RSI 14)
+              Teknik Gösterge (RSI 14 · 1s)
             </span>
-            <span className="font-bold">Skor: {rsi.toFixed(0)}/100</span>
+            {rsi !== undefined && <span className="font-bold">RSI: {rsi.toFixed(0)}</span>}
           </div>
-          <div className="mt-2 flex items-center justify-between">
-            <span className="text-[11px] text-[var(--card-muted)]">Aşırı Satış</span>
-            <span className={`rounded-lg border px-3 py-1 font-black text-xs ${taColor}`}>
-              {taSignal}
-            </span>
-            <span className="text-[11px] text-[var(--card-muted)]">Aşırı Alış</span>
-          </div>
-          <div className="mt-2 text-[11px] text-[var(--card-muted)] text-center font-sans">
-            EMA ve Hacim ağırlıklı Kriptonik momentum teşhisi
-          </div>
+          {rsi === undefined || !rsiZone ? (
+            <div className="mt-2 h-9 rounded-md bg-[var(--card-subtle)] animate-pulse" aria-hidden="true" />
+          ) : (
+            <>
+              <div className="mt-2 flex items-center justify-between">
+                <span className="text-[11px] text-[var(--card-muted)]">Aşırı Satış</span>
+                <span className={`rounded-lg border px-3 py-1 font-black text-xs ${rsiZone.colorClass}`}>
+                  {rsiZone.label}
+                </span>
+                <span className="text-[11px] text-[var(--card-muted)]">Aşırı Alış</span>
+              </div>
+              <div className="mt-2 text-[11px] text-[var(--card-muted)] text-center font-sans">
+                Binance 1 saatlik kapanış verisinden Wilder yöntemiyle hesaplanmıştır. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.
+              </div>
+            </>
+          )}
         </div>
+        )}
       </div>
 
       {/* 5. Live Interactive Crypto-to-TRY & USD Converter */}
@@ -506,8 +518,9 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
           <div className="panel-card p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div>
-                <h3 className="text-base font-bold text-[var(--foreground)]">
+                <h3 className="text-base font-bold text-[var(--foreground)] flex items-center flex-wrap gap-2">
                   {coin.symbol}/USDT Borsalar Arası Fonlama Oranı (Funding Rate) Arbitrajı
+                  <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[9px] font-black text-amber-500 border border-amber-400/30 tracking-wider">MODEL</span>
                 </h3>
                 <p className="text-xs text-[var(--card-muted)] mt-0.5">
                   Farklı borsalardaki fonlama farklarından risksiz arbitraj getirisi fırsatları
@@ -558,6 +571,9 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
                 </div>
               </div>
             </div>
+            <p className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-3">
+              ⓘ Bu değerler hacim ve volatilite katsayılarıyla modellenmiş tahminlerdir; borsaların canlı fonlama API'sinden alınmamıştır. Karar vermeden önce güncel oranları borsadan teyit edin.
+            </p>
           </div>
         )}
 

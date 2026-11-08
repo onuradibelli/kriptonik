@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { CoinData } from '../lib/types';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
 import { formatUsd, formatTry } from '../lib/format';
-import Sparkline from './Sparkline';
+import KlinesSparkline from './KlinesSparkline';
 import CoinIcon from './CoinIcon';
 import {
   Search,
@@ -228,15 +228,17 @@ export default function LiveCryptoMarketTable({
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')}>
+              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} title="Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir">
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Fonlama (APR)</span>
+                  <span className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30" title="Model tahmini">M</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')}>
+              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} title="Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir">
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Açık Pozisyon (OI)</span>
+                  <span className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30" title="Model tahmini">M</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
@@ -381,7 +383,7 @@ export default function LiveCryptoMarketTable({
                   {/* Sparkline */}
                   <td className="py-3 px-3 hidden sm:table-cell text-center">
                     <div className="flex justify-center">
-                      <Sparkline change24h={coin.effectiveChange} width={100} height={26} />
+                      <KlinesSparkline symbol={coin.binanceSymbol} change24h={coin.effectiveChange} width={100} height={26} />
                     </div>
                   </td>
 

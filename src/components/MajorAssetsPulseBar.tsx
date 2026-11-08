@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
-import Sparkline from './Sparkline';
+import KlinesSparkline from './KlinesSparkline';
 import CoinIcon from './CoinIcon';
 import { TrendingUp, TrendingDown, ArrowUpRight, Zap, Flame, BarChart3, ShieldCheck } from 'lucide-react';
 
@@ -34,7 +34,7 @@ export default function MajorAssetsPulseBar({ coins, tickers }: MajorAssetsPulse
           </h2>
           <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 text-xs font-mono font-bold flex items-center gap-1">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00E699] pulse-bull" />
-            ANLIK WS FLASHLI
+            CANLI AKIŞ
           </span>
         </div>
         <span className="hidden sm:inline-block text-xs font-mono text-[var(--card-muted)]">
@@ -117,7 +117,8 @@ export default function MajorAssetsPulseBar({ coins, tickers }: MajorAssetsPulse
 
                 {/* Mini Sparkline Chart */}
                 <div className="w-20 h-9 shrink-0">
-                  <Sparkline
+                  <KlinesSparkline
+                    symbol={coin.binanceSymbol}
                     change24h={change}
                     width={80}
                     height={36}
