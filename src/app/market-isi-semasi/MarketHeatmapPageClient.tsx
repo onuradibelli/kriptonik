@@ -63,7 +63,7 @@ export default function MarketHeatmapPageClient() {
           <Flame className="h-4.5 w-4.5 text-[#FF8A00]" />
           <span>24 Saatlik Piyasa Kutuplaşması (En Çok Kazandıranlar & Düşenler)</span>
         </h2>
-        <MarketMoversBar  tickers={tickers} />
+        <MarketMoversBar tickers={tickers} />
       </div>
     </div>
   );
