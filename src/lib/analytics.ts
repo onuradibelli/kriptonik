@@ -11,4 +11,4 @@
 
 export const CF_BEACON_TOKEN = '';
 /** GA4 Measurement ID (G-XXXXXXXXXX) veya Google Tag Manager Container ID (GTM-XXXXXXX). Boşsa yüklenmez. */
-export const GA_MEASUREMENT_ID = 'GTM-W6XZBFXQ';
+export const GA_MEASUREMENT_ID = 'G-DG4W6G7JKK';
