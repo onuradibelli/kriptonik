@@ -50,7 +50,12 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
               borderRadius: 14, backgroundColor: '#121826',
               border: '2px solid #2962FF',
             }}>
-              <span style={{ color: '#00C087', fontSize: 32 }}>◆</span>
+              <div style={{
+                width: 22, height: 22,
+                transform: 'rotate(45deg)',
+                backgroundColor: '#00C087',
+                border: '3px solid #2962FF',
+              }} />
             </div>
             <span style={{ color: '#FFFFFF', fontSize: 34, fontWeight: 700 }}>KRİPTONİK</span>
           </div>
