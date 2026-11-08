@@ -29,7 +29,7 @@ interface HomeClientProps {
   ads?: { client: string; slots: Record<string, string> };
 }
 
-export default function HomeClient({ ads }: HomeClientProps) { {
+export default function HomeClient({ ads }: HomeClientProps) {
   const [selectedCoinSlug, setSelectedCoinSlug] = useState('bitcoin');
   const [watchlist, setWatchlist] = useState<string[]>([]);
   const [copiedBrief, setCopiedBrief] = useState(false);
