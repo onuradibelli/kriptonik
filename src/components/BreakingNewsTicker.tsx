@@ -18,6 +18,7 @@ interface BreakingNewsTickerProps {
 }
 
 export default function BreakingNewsTicker({ items: news = [] }: BreakingNewsTickerProps) {
+  if (news.length === 0) return null;
   
   const [currentIndex, setCurrentIndex] = useState(0);
 

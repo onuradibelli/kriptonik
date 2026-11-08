@@ -43,7 +43,16 @@ export interface AnnouncementItem {
 }
 
 export function getAnnouncements(): AnnouncementItem[] {
-  return readJson<{ items: AnnouncementItem[] }>('content/announcements.json', { items: [] }).items;
+  const dir = path.join(process.cwd(), 'content', 'announcements');
+  try {
+    return fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8')) as AnnouncementItem)
+      .sort((a, b) => a.id - b.id);
+  } catch {
+    return [];
+  }
 }
 
 export interface FooterLink {
@@ -53,7 +62,15 @@ export interface FooterLink {
 }
 
 export function getFooterLinks(): FooterLink[] {
-  return readJson<{ signalLinks: FooterLink[] }>('content/footer-links.json', { signalLinks: [] }).signalLinks;
+  const dir = path.join(process.cwd(), 'content', 'footer-links');
+  try {
+    return fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8')) as FooterLink);
+  } catch {
+    return [];
+  }
 }
 
 export interface AdsConfig {
