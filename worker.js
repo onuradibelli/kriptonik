@@ -15,6 +15,8 @@
 const BINANCE_FAPI = 'https://fapi.binance.com/fapi/v1/premiumIndex';
 const BYBIT_LINEAR = 'https://api.bybit.com/v5/market/tickers?category=linear';
 const OKX_FUNDING = 'https://www.okx.com/api/v5/public/funding-rate';
+const OKX_INSTRUMENTS = 'https://www.okx.com/api/v5/public/instruments?instType=SWAP';
+const OKX_LIQUIDATION = 'https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&state=filled';
 const CACHE_TTL = 120;
 
 
@@ -129,6 +131,63 @@ function toNum(v) {
   return Number.isFinite(n) ? n : null;
 }
 
+/**
+ * OKX gerçek likidasyon verisi: enstrüman sözleşme değerleri (ctVal) + likidasyon geçmişi.
+ * Sadece istenen semboller için çağrılır (N adet REST isteği, 120 sn edge cache ile).
+ */
+async function collectOkxLiquidations(symbols) {
+  // 1) ctVal haritası: tek bulk çağrı (tüm SWAP enstrümanları)
+  let ctValMap = new Map();
+  try {
+    const inst = await fetchJson(OKX_INSTRUMENTS);
+    (inst?.data || []).forEach((row) => {
+      if (row.instFamily) {
+        const ctVal = parseFloat(row.ctVal);
+        if (Number.isFinite(ctVal)) ctValMap.set(row.instFamily, ctVal);
+      }
+    });
+  } catch {
+    // instruments alınamazsa USD hesaplanamaz — boş dön
+    return null;
+  }
+
+  // 2) sembol bazlı likidasyon geçmişi (paralel)
+  const results = {};
+  await Promise.all(
+    symbols.slice(0, 24).map(async (symbol) => {
+      const instFamily = symbol.endsWith('USDT') ? `${symbol.slice(0, -4)}-USDT` : null;
+      if (!instFamily || !ctValMap.has(instFamily)) return;
+      try {
+        const data = await fetchJson(`${OKX_LIQUIDATION}&uly=${encodeURIComponent(instFamily)}`);
+        let longUsd = 0;
+        let shortUsd = 0;
+        let count = 0;
+        let lastTs = null;
+        (data?.data || []).forEach((row) => {
+          (row.details || []).forEach((det) => {
+            const sz = parseFloat(det.sz);
+            const px = parseFloat(det.bkPx);
+            const ctVal = ctValMap.get(instFamily);
+            if (!Number.isFinite(sz) || !Number.isFinite(px)) return;
+            const usd = sz * ctVal * px;
+            if (det.posSide === 'long') longUsd += usd;
+            else if (det.posSide === 'short') shortUsd += usd;
+            count += 1;
+            const ts = parseFloat(det.ts);
+            if (Number.isFinite(ts) && (!lastTs || ts > lastTs)) lastTs = ts;
+          });
+        });
+        if (count > 0) {
+          results[symbol] = { longUsd: Math.round(longUsd), shortUsd: Math.round(shortUsd), count, lastTs };
+        }
+      } catch {
+        // tek sembol başarısız — sessizce atla
+      }
+    })
+  );
+  return results;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -229,6 +288,20 @@ async function handleDerivatives(request, url, ctx) {
     };
   }
 
+  // Gerçek likidasyon verisi (OKX): tekil sembol isteklerinde veya top-20 sette
+  let liquidations = null;
+  let liquidationSource = 'skipped';
+  const liqTargets = requested ? requested.filter((s) => s.endsWith('USDT')).slice(0, 24) : target.filter((s) => s.endsWith('USDT')).slice(0, 20);
+  try {
+    const okxLiq = await collectOkxLiquidations(liqTargets);
+    if (okxLiq && Object.keys(okxLiq).length > 0) {
+      liquidations = okxLiq;
+      liquidationSource = 'okx-live';
+    }
+  } catch {
+    liquidationSource = 'unavailable';
+  }
+
   const payload = {
     ok: binanceList.length > 0 || bybitList.length > 0,
     updatedAt: new Date().toISOString(),
@@ -239,6 +312,8 @@ async function handleDerivatives(request, url, ctx) {
     },
     count: Object.keys(items).length,
     items,
+    liquidations,
+    liquidationSource,
   };
 
   const response = new Response(JSON.stringify(payload), { headers: JSON_HEADERS });
