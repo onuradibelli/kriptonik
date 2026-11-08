@@ -7,6 +7,7 @@ import MobileBottomNav from '../components/MobileBottomNav';
 import { TickerProvider } from '../context/TickerContext';
 import Analytics from '../components/Analytics';
 import { GA_MEASUREMENT_ID } from '../lib/analytics';
+import { ADS_CLIENT } from '../lib/ads';
 import ConsentBanner from '../components/ConsentBanner';
 
 export const metadata: Metadata = {
@@ -147,6 +148,9 @@ export default function RootLayout({
         />
         {GA_MEASUREMENT_ID && (
           <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+        )}
+        {ADS_CLIENT && (
+          <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CLIENT}`} crossOrigin="anonymous" />
         )}
         <script
           dangerouslySetInnerHTML={{

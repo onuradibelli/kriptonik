@@ -9,6 +9,7 @@ import ThemeToggle from './ThemeToggle';
 import PreferencesPanel from './PreferencesPanel';
 import BreakingNewsTicker from './BreakingNewsTicker';
 import {
+  BookOpen,
   Flame,
   DollarSign,
   Calendar,
@@ -170,6 +171,34 @@ export default function Header() {
           desc: 'Dolar, Tether ve Bitcoin anlık Türk Lirası fiyat çeviricisi',
           icon: Calculator,
           color: 'text-cyan-400'
+        }
+      ]
+    },
+    {
+      id: 'resources',
+      title: 'Kaynaklar',
+      icon: BookOpen,
+      items: [
+        {
+          label: 'Kripto Rehberleri',
+          href: '/rehber/',
+          desc: 'Fonlama, likidasyon, OI ve risk konularında sade rehberler',
+          icon: BookOpen,
+          color: 'text-[#2962FF]'
+        },
+        {
+          label: 'Kripto Sözlüğü',
+          href: '/sozluk/',
+          desc: 'Kripto terimlerinin örnekli ve detaylı Türkçe açıklamaları',
+          icon: BookOpen,
+          color: 'text-[#00E699]'
+        },
+        {
+          label: 'Piyasa Bülteni',
+          href: '/bulten/',
+          desc: 'Günlük piyasa özeti ve teknik bakış',
+          icon: Calendar,
+          color: 'text-amber-400'
         }
       ]
     }

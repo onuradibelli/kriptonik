@@ -8,6 +8,7 @@ import { formatLargeUsd } from '../lib/format';
 import { getLiquidationSummary } from '../lib/liquidationModel';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
+import AdSlot from '../components/AdSlot';
 import CryptoMarketHeatmapGrid from '../components/CryptoMarketHeatmapGrid';
 import MajorAssetsPulseBar from '../components/MajorAssetsPulseBar';
 import MarketMoversBar from '../components/MarketMoversBar';
@@ -402,6 +403,9 @@ export default function HomeClient() {
           onToggleWatchlist={toggleFavorite}
         />
       </section>
+
+      {/* Reklam alanı: tablo ile harita arası (AdSense ID girilince görünür) */}
+      <AdSlot slotId="homeMid" className="my-2" />
 
       {/* F) CANLI LİKİDASYON ISI HARİTASI */}
       <section className="space-y-4">

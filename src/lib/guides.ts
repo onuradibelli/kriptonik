@@ -345,6 +345,214 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'kripto-cuzdan-guvenligi',
+    title: 'Kripto Cüzdan Güvenliği: Seed'ten Soğuk Cüzdana 10 Altın Kural',
+    description:
+      'Kripto cüzdan güvenliği nasıl sağlanır? Seed ifadesi saklama, soğuk cüzdan seçimi, phishing korunması ve borsa güvenliği için uygulamalı 10 kural.',
+    category: 'Güvenlik',
+    readMinutes: 7,
+    relatedTool: { href: '/sozluk/seed-phrase-kurtarma-ifadesi/', label: 'Sözlükte: Kurtarma İfadesi' },
+    intro:
+      'Kriptoda en sık duyulan kayıp hikâyeleri tek bir kökten çıkar: anahtarların yanlış saklanması. Blockchain teknolojisi mükemmel korur — ama yalnızca doğru anahtarı doğru şekilde saklayanları. Bu rehber, deneyim farkı gözetmeksizin uygulanabilir 10 güvenlik kuralını toplar.',
+    sections: [
+      {
+        heading: '1-3: Temel savunma hattı',
+        paragraphs: ['İlk üç kural, varlığınızın %90'ını korur:'],
+        bullets: [
+          'Seed ifadesini asla dijital ortamda saklamayın — fotoğraf, bulut notu, e-posta ve mesaj uygulamaları yasaktır; kağıt veya metal yedek kullanın',
+          'Seed'inizi asla kimseyle paylaşmayın — borsa desteği, cüzdan desteği, airdrop doğrulaması isteyen herkes dolandırıcıdır; gerçek kurumlar asla istemez',
+          'Borsanızda 2FA'yı authenticator uygulamasıyla kurun — SMS 2FA SIM swap saldırısına açıktır',
+        ],
+      },
+      {
+        heading: '4-7: Altyapı ve cihaz disiplini',
+        paragraphs: ['Günlük kullanım disiplini uzun vadede fark yaratır:'],
+        bullets: [
+          'Borsanıza her seferinde yer iminden girin — arama motoru reklamlarındaki sahte borsa siteleri en yaygın phishing yöntemidir',
+          'Cüzdan cihazınızda/telefonunuzda kullanmadığınız tarayıcı eklentilerini kaldırın; eklenti izinlerini düzenli gözden geçirin',
+          'Kullandığınız akıllı sözleşme izinlerini (approve) dönemsel olarak iptal edin — eski onaylar kalıcı risk demektir',
+          'Kripto alım-satım cihazınızı diğer işlemlerinizden (banka, e-posta) ayırın; her uygulamada aynı şifreyi kullanmayın',
+        ],
+      },
+      {
+        heading: '8-10: Soğuk cüzdana geçiş',
+        paragraphs: [
+          'Belirli bir birikim eşiğinin üzerinde (kişisel risk toleransına göre) soğuk cüzdana geçiş standart öneridir. Donanım cüzdanını yalnızca resmi satıcıdan alın — ikinci el ve "indirimli" cihazlar kurcalanmış olabilir. Cihaz pin korumasını açın ve seed yedeğini fiziksel olarak iki farklı lokasyonda saklayın.',
+          'Varlık dağıtımını katmanlandırın: günlük işlem için sıcak cüzdan, orta vadeli için borsa, uzun vadeli için soğuk cüzdan. Tek nokta arızası (tek cüzdan, tek borsa, tek anahtar) en yaygın yapısal hatadır.',
+          'Yedek planınızı test edin: küçük bir miktarla cüzdanı sıfırdan seed ile geri yükleme provası yapın — kurtarma ifadesinin gerçekten çalıştığını canlı olarak doğrulamadan büyük varlık taşımayın.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Borsada tutmak güvenli mi?',
+        answer:
+          'İşlem kolaylığı için gereken miktar borsada tutulabilir; ancak "custody" riski her zaman vardır — borsa iflas ederse bakiyeniz kredi alacağına dönüşür. Uzun vadeli birikim için self-custody (kendi cüzdanı) standart öneridir.',
+      },
+      {
+        question: 'Seed ifadem çalırsa ne yapmalıyım?',
+        answer:
+          'Hemen yeni bir cüzdan oluşturup varlıklarınızı yeni seed'e taşıyın. Eski seed güvenli sayılamaz. Hızlı hareket, saldırganın boşaltmasından önce varlıkları kurtarmanın tek yoludur.',
+      },
+      {
+        question: 'Donanım cüzdanı gerçekten gerekli mi?',
+        answer:
+          'Küçük miktarlar için şart değildir. Ancak birikim büyüdükçe phishing ve cihaz zararlısı riski, donanım cüzdanının maliyetinden kat kat ağır basar.',
+      },
+    ],
+  },
+  {
+    slug: 'spot-ve-vadeli-farklari',
+    title: 'Spot ve Vadeli İşlem Arasındaki 7 Temel Fark',
+    description:
+      'Spot ve vadeli (futures/perpetual) işlem arasındaki farklar: sahiplik, kaldıraç, likidasyon riski, fonlama maliyeti, short yapabilme ve risk profili karşılaştırması.',
+    category: 'Türev Piyasası',
+    readMinutes: 6,
+    relatedTool: { href: '/hesaplayici/', label: 'Kaldıraç & Likidasyon Hesaplayıcı' },
+    intro:
+      'Spot ve vadeli işlem aynı borsada, aynı coin için yapılabilir — ama tamamen iki farklı oyun. Birini anlamadan diğerine geçmek, kriptoTrader hatalarının en yaygın kaynağıdır. Bu rehber yedi temel farkı sade örneklerle açıklar.',
+    sections: [
+      {
+        heading: 'Fark 1-3: Sahiplik, kaldıraç ve likidasyon',
+        paragraphs: ['İlk üç fark risk profilini kökten değiştirir:'],
+        bullets: [
+          'Sahiplik: Spotta varlık sizindir; vadeliye teminat karşılığı kontrattasınız, varlık elinizde değildir',
+          'Kaldıraç: Spotta kaldıraç yoktur (marginal ürünler hariç); vadeliye 5x-125x kaldıraç mevcuttur',
+          'Likidasyon: Spotta fiyat ne kadar düşerse düşsün varlığınız sizde kalır; vadeliye aleyhte hareket teminatı bitirince pozisyon zorla kapatılır',
+        ],
+      },
+      {
+        heading: 'Fark 4-5: Fonlama ve short',
+        paragraphs: [
+          'Perpetual vadeli pozisyonlarda 8 saatte bir fonlama ödemesi/alımı olur; pozitif fonlamada long pozisyon kira öder gibi çalışır. Spotta böyle bir maliyet yoktur — varlığı ne kadar tutarsanız o kadar tutarsınız.',
+          'Short yapmak vadelide doğaldır (teminatla satış); spotta short ancak varlık ödünç alarak yapılır ve erime (borrow) maliyeti taşır. Düşüş dönemlerinde pozisyon almak isteyenler için vadeli, teknik açıdan daha erişilebilirdir.',
+        ],
+      },
+      {
+        heading: 'Fark 6-7: Maliyet yapısı ve risk profili',
+        paragraphs: [
+          'Maliyetler farklı toplanır: spotta spread + işlem ücreti; vadelide bunlara fonlama maliyeti ve daha yüksek taker ücretleri eklenir. Sık işlem yapanlar için toplam maliyet farkı ciddiye alınmalıdır.',
+          'Risk profili özeti: spot "sahip olma" oyunu, vadeli "tahmin + kaldıraç" oyunudur. Vadeli işlem deneyim kazanmadan önce spot ile piyasa ritmini öğrenmek, likidasyon matematiğini hesaplayıcılarla test etmek yaygın ve sağlıklı sıralamadır.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Yeni başlayan için hangisi uygundur?',
+        answer:
+          'Spot işlem, kaldıraç ve likidasyon riski taşımadığı için başlangıç için daha uygundur. Vadeli işlem, kaldıraç matematiği ve fonlama mekanizması öğrenilmeden kullanılmamalıdır.',
+      },
+      {
+        question: 'Vadeli işlemde kaybım teminatın üstüne çıkabilir mi?',
+        answer:
+          'Genelde hayır — borsalar bakım marjininin altına inince pozisyonu likide eder. Ancak aşırı volatil anlarda ve likidite daralmasında sosyalized loss (zararın kullanıcı havuzuna dağıtılması) gibi uç durumlar tarihte yaşanmıştır.',
+      },
+    ],
+  },
+  {
+    slug: 'kripto-dolandiriciliklari',
+    title: 'Kripto Dolandırıcılık Türleri ve Korunma Yolları',
+    description:
+      'Kripto dolandırıcılıkları: phishing, rug pull, sahte airdrop, pig butchering, SIM swap ve approve tuzağı — her birinin tanınması ve korunma yöntemleri.',
+    category: 'Güvenlik',
+    readMinutes: 7,
+    relatedTool: { href: '/sozluk/phishing-dolandiricilik/', label: 'Sözlükte: Phishing ve Dolandırıcılık Türleri' },
+    intro:
+      'Kriptoda işlem geri alınamadığı için dolandırıcılar için ideal ortamdır: bir kez çalınan fon geri gelmez. İyi haber şu ki yaygın dolandırıcılık kalıpları tanınabilir ve birkaç alışkanlıkla büyük ölçüde önlenir. Bu rehber en yaygın tuzakları ve her biri için somut savunmayı toplar.',
+    sections: [
+      {
+        heading: 'En yaygın beş tuzak',
+        paragraphs: ['Her birinin imzası vardır — tanımak yarı savunmadır:'],
+        bullets: [
+          'Phishing: Gerçek borsa/cüzdan sitesinin birebir kopyası; arama reklamlarında veya e-postadaki linkten gelir. Adres çubuğu her zaman kontrol edilir',
+          'Sahte destek: Telegram/WhatsApp'ta "destek ekibi" rolü yapan hesaplar seed veya şifre ister — gerçek destek bunları asla istemez',
+          'Approve tuzağı: Sahte airdrop/mint siteleri cüzdanınıza token harcama yetkisi (approve) verdirtir; imza sonrası bakiye izinsiz boşaltılır',
+          'Pig butchering: Uzun süre güven kuran (genelde sosyal medya/ilişki üzerinden) sonra "yatırım platformuna" yönlendiren organizasyonlar — platformdaki kâr sahtedir, çekim isteyince komisyon isterler',
+          'SIM swap: Telefon numaranız ele geçirilerek SMS 2FA ve e-posta sıfırlamaları aşılır',
+        ],
+      },
+      {
+        heading: 'Koruma seti',
+        paragraphs: ['Savunma katmanları basit ama disiplin ister:'],
+        bullets: [
+          'Seed ifadesi asla dijital ortamda değil, asla kimseyle paylaşılmaz',
+          'Borsa ve cüzdan girişleri yalnızca yer imlerinden; arama motoru reklamlarından asla',
+          'Cüzdan imzalarında hangi sözleşmeye hangi yetki verildiğini okumadan imza atılmaz',
+          '2FA authenticator uygulamasıyla; SMS 2FA mümkünse kaldırılır',
+          'Yüksek getiri "garantisi", aciliyet baskısı ve "kaçırma" anlatısı — üçü birlikte görünse dolandırıcılık varsayılır',
+        ],
+      },
+      {
+        heading: 'Zarar gerçekleştiyse',
+        paragraphs: [
+          'Fonlar zincirden çıktıysa teknik olarak geri getirilemez; bu yüzden "kurtarma ekipleri" de ikinci dalga dolandırıcılıktır. Yapılabilecekler: borsayı derhal bilgilendirmek (giden fonlar borsa adresine ulaştıysa dondurma talebi), diğer cüzdanları/izinleri güvene almak, cihaz temizliği ve Cumhuriyet Savcılığına/CGM'e şikâyet. Hız, hasarı sınırlar.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Destek ekibi benden seed istedi, ne yapmalıyım?',
+        answer:
+          'Kesinlikle dolandırıcılıktır. Hiçbir gerçek borsa veya cüzdan sağlayıcı seed ifadesi istemez. Hesabınızı derhal güvenceye alın: şifre değiştirin, 2FA'yı kontrol edin, varlıkları yeni cüzdana taşıyın.',
+      },
+      {
+        question: 'Cüzdanım onay verdiğim site tarafından boşaltıldı, geri alabilir miyim?',
+        answer:
+          'Zincir işlemi geri alınamaz. Öncelik: kalan varlıkları derhal güvenli cüzdana taşıyın (aynı seed'i kullanan tüm adresler risk altındadır), approve izinlerini iptal edin, sonra ihbar sürecini başlatın.',
+      },
+    ],
+  },
+  {
+    slug: 'temel-vs-teknik-analiz',
+    title: 'Kriptoda Temel Analiz ve Teknik Analiz: Ne Zaman Hangisi?',
+    description:
+      'Kripto analizinde temel analiz ve teknik analiz farkları: tokenomics, on-chain veri, zincir metrikleri ve grafik okuma — hangi araç hangi soruya cevap verir?',
+    category: 'Analiz',
+    readMinutes: 6,
+    relatedTool: { href: '/kripto/bitcoin/', label: 'Örnek: BTC Canlı Terminali' },
+    intro:
+      '"Ne alsam?" sorusu iki farklı soruyu içerir: "ne değerli?" (temel analiz) ve "ne zaman?" (teknik analiz). İkisi birbirinin alternatifi değil, tamamlayıcısıdır. Bu rehber her birinin kriptoya özgü araçlarını ve sınırlarını açıklar.',
+    sections: [
+      {
+        heading: 'Temel analiz: değer sorusuna cevap',
+        paragraphs: ['Kriptoda temel analiz geleneksel finanstan farklı araçlar kullanır:'],
+        bullets: [
+          'Tokenomics: toplam arz, emisyon planı, FDV/market cap oranı, ekip-investisyoner kilit süreleri',
+          'Zincir üstü veri: aktif adres sayısı, gerçek işlem hacmi, uzun vadeli tutucu davranışı, borsa akışları',
+          'Ürün gerçekliği: protokol kullanıcısı var mı (TVL, benzersiz cüzdan), GitHub aktivitesi, ekibin teslim geçmişi',
+          'Yapısal konum: kategori rekabeti, regülasyon riski, likidite ve borsa listing kalitesi',
+        ],
+      },
+      {
+        heading: 'Teknik analiz: zamanlama sorusuna cevap',
+        paragraphs: [
+          'Teknik analiz, fiyat ve hacim geçmişinden kalıp okuma disiplinidir. Destek/direnç, trend kanalları, hacim teyidi ve volatilite ölçüleri (ATR, bollinger) temel araçlardır. Amaç geleceği bilmek değil, olasılıklı senaryolara göre riski konumlandırmaktır.',
+          'Teknik analizin zayıf yanı: kriptoda haber şokları ve likidasyon zincirleri grafik dilini bir saniyede geçersiz kılabilir. Bu yüzden teknik analiz stop-loss ve pozisyon boyutu olmadan tek başına kullanılmaz.',
+        ],
+      },
+      {
+        heading: 'Pratik birleşim',
+        paragraphs: [
+          'Sağlıklı akış: temel analizle bir aday havuzu belirleyin (değerli görünen projeler) → teknik analizle giriş/çıkış zamanlaması yapın → zincir üstü veriyle tezin bozulup bozulmadığını periyodik kontrol edin → risk yönetimi tüm süreci sarar.',
+          'Dürüst not: hiçbir analiz yöntemi garantili getirinin yoktur; kripto volatilitesinde pozisyon boyutu kontrolü, analiz kalitesinden bile daha belirleyici bir değişkendir.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Teknik analiz gerçekten çalışıyor mu?',
+        answer:
+          'Kalıp ve seviyeler istatistiksel eğilim verir, garanti vermez. Etkili kullanımı, risk yönetimiyle (stop, pozisyon boyutu) birleştirmekten geçer.',
+      },
+      {
+        question: 'On-chain veri nereden bakılır?',
+        answer:
+          'Blok gezginleri (mempool.space gibi) ve zincir analitiği platformları; Kriptonik balina takibi ve OI radarı da zincir üstü/türev verileriyle bağlam sağlar.',
+      },
+    ],
+  },
+];
 ];
 
 export function getGuide(slug: string): Guide | undefined {

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { COINS_DATA, getKacTlItems } from '../lib/data';
 import { GUIDES } from '../lib/guides';
+import { GLOSSARY } from '../lib/glossary';
 
 export const dynamic = 'force-static';
 
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'token-kilit-acilimlari/', priority: 0.8, changeFrequency: 'daily' },
     { path: 'hesaplayici/', priority: 0.8, changeFrequency: 'weekly' },
     { path: 'rehber/', priority: 0.8, changeFrequency: 'weekly' },
+    { path: 'sozluk/', priority: 0.85, changeFrequency: 'weekly' },
     { path: 'bulten/', priority: 0.8, changeFrequency: 'daily' },
     { path: 'hakkimizda/', priority: 0.5, changeFrequency: 'monthly' },
     { path: 'iletisim/', priority: 0.5, changeFrequency: 'monthly' },
@@ -41,6 +43,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   GUIDES.forEach((g) => {
     sitemapEntries.push({
       url: `${baseUrl}/rehber/${g.slug}/`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.7
+    });
+  });
+
+  // 1.6 Glossary term pages (yüksek index potansiyeli)
+  GLOSSARY.forEach((t) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/sozluk/${t.slug}/`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7

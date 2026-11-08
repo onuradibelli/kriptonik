@@ -103,6 +103,8 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         ))}
       </article>
 
+      <AdSlot slotId="guideInContent" className="my-6" />
+
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-3">
         <h2 className="text-base font-black text-[var(--foreground)] flex items-center gap-2">
           <BookOpen className="h-4 w-4 text-[#2962FF]" />
