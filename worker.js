@@ -74,12 +74,35 @@ async function handleCmsCallback(request, env) {
     return new Response('Token alınamadı: ' + (tokenJson.error_description || tokenJson.error || 'bilinmeyen hata'), { status: 401 });
   }
 
-  // Decap/Sveltia beklenen format: URL fragment'inde access_token
-  return new Response(null, {
-    status: 302,
+  // Sveltia protokolü: callback sayfası, CMS penceresine postMessage ile
+  // `authorization:github:success:{...}` string'i gönderir (BroadcastChannel + opener).
+  const pageOrigin = 'https://kriptonik.com';
+  const html = `<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Kriptonik CMS — Giriş</title>
+<style>body{font-family:system-ui,sans-serif;background:#0B0E14;color:#E2EAF8;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}p{font-size:14px}</style></head>
+<body><p>✅ Giriş tamamlandı — bu pencere birkaç saniye içinde kapanacak...</p>
+<script>
+  const token = ${JSON.stringify(accessToken)};
+  const provider = 'github';
+  const msg = 'authorization:github:success:' + JSON.stringify({ provider, token });
+
+  const send = () => {
+    if (window.opener) {
+      try { window.opener.postMessage(msg, '${pageOrigin}'); } catch (e) {}
+      try { window.opener.postMessage('authorizing:github', '${pageOrigin}'); } catch (e) {}
+    }
+  };
+  send();
+  setTimeout(send, 300);
+  setTimeout(send, 1200);
+  setTimeout(() => { try { window.close(); } catch (e) {} }, 2500);
+</script></body></html>`;
+
+  return new Response(html, {
+    status: 200,
     headers: {
+      'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store, no-cache, must-revalidate',
-      Location: `https://kriptonik.com/admin/#access_token=${accessToken}&token_type=Bearer&provider=github`,
       'Set-Cookie': 'cms_state=; HttpOnly; Secure; Path=/api/cms/callback; Max-Age=0; SameSite=Lax',
     },
   });
