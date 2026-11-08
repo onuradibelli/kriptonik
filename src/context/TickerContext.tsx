@@ -49,7 +49,8 @@ export function TickerProvider({ children }: { children: ReactNode }) {
     }
 
     try {
-      const responses = await Promise.all(
+      // Chunk'lar birbirinden bağımsız işlenir: biri 400 dönse bile diğerleri işlenir.
+      const results = await Promise.allSettled(
         chunks.map((chunk) =>
           fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(chunk))}`, {
             cache: 'no-store',
@@ -57,9 +58,23 @@ export function TickerProvider({ children }: { children: ReactNode }) {
           })
         )
       );
-      if (responses.some((r) => !r.ok)) return;
-      const data = (await Promise.all(responses.map((r) => r.json()))).flat();
-      if (!Array.isArray(data)) return;
+      const data: any[] = [];
+      for (const result of results) {
+        if (result.status === 'fulfilled' && result.value.ok) {
+          const json = await result.value.json();
+          if (Array.isArray(json)) data.push(...json);
+        }
+      }
+      // Sembol filtreli istek tamamen başarısız olduysa (delist vb.) tüm piyasa fallback'i
+      if (data.length === 0) {
+        const res = await fetch('https://api.binance.com/api/v3/ticker/24hr', {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) return;
+        const full = await res.json();
+        if (Array.isArray(full)) data.push(...full);
+      }
 
       const nextTickers: Record<string, LiveTicker> = { ...tickersRef.current };
       let changed = false;
@@ -173,7 +188,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
               };
             }
 
-            if (hasSignificantUpdate) {
+            if (hasSignificantUpdate || Object.keys(tickersRef.current).length === 0) {
               tickersRef.current = next;
               setTickers(next);
             }
