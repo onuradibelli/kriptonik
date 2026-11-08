@@ -77,40 +77,18 @@ export default function OpenInterestHubPage() {
 
       <OpenInterestRadar coins={COINS_DATA} />
 
-      {/* Directory Cards */}
+      {/* Directory Links — kompakt pill'ler (tüm alt sayfa linkleri korunur, HTML küçük kalır) */}
       <div className="panel-card p-6 space-y-4">
         <h2 className="text-base font-bold text-[var(--foreground)]">Varlık Bazlı Açık Pozisyon Sayfaları</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="flex flex-wrap gap-2">
           {COINS_DATA.map((coin) => (
             <Link
               key={coin.id}
               href={`/acik-pozisyon/${coin.slug}/`}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4 hover:border-[#2962FF] transition-all flex flex-col justify-between group"
+              className="rounded-full border border-[var(--border)] bg-[var(--card-subtle)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--card-muted)] hover:text-[var(--tab-active-bg)] hover:border-[var(--tab-active-bg)] transition-colors"
+              title={`${coin.name} — Açık pozisyon: $${(coin.openInterestUsd / 1_000_000_000).toFixed(2)}B`}
             >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors">
-                    {coin.name} ({coin.symbol})
-                  </span>
-                  <span className="font-mono text-xs text-[var(--card-muted)]">
-                    ${(coin.openInterestUsd / 1_000_000_000).toFixed(2)}B OI
-                  </span>
-                </div>
-                <div className="mt-2 text-xs text-[var(--card-muted)] flex justify-between font-mono">
-                  <span>24s Değişim:</span>
-                  <strong className={coin.openInterestChange24h >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}>
-                    {coin.openInterestChange24h >= 0 ? '+' : ''}{coin.openInterestChange24h.toFixed(2)}%
-                  </strong>
-                </div>
-                <div className="mt-1 text-xs text-[var(--card-muted)] flex justify-between font-mono">
-                  <span>Long / Short:</span>
-                  <strong className="text-[var(--foreground)]">{coin.longShortRatio.toFixed(2)}</strong>
-                </div>
-              </div>
-              <div className="mt-3 pt-2 border-t border-[var(--border)] text-[12px] font-semibold text-[#2962FF] flex items-center justify-between">
-                <span>OI Raporunu Aç</span>
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </div>
+              {coin.symbol}
             </Link>
           ))}
         </div>

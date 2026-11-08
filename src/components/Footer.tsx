@@ -64,6 +64,7 @@ export default function Footer() {
               <li><Link href="/acik-pozisyon/" className="hover:text-[#2962FF] transition-colors">Açık Pozisyon (OI) Sapması</Link></li>
               <li><Link href="/balina-takibi/" className="hover:text-[#2962FF] transition-colors">Büyük Cüzdan / On-Chain Radar</Link></li>
               <li><Link href="/bulten/" className="hover:text-[#2962FF] transition-colors">Piyasa Analiz Bülteni</Link></li>
+              <li><Link href="/rehber/" className="hover:text-[#2962FF] transition-colors">Kripto Rehberleri</Link></li>
             </ul>
           </div>
 

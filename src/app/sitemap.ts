@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { COINS_DATA, getKacTlItems } from '../lib/data';
+import { GUIDES } from '../lib/guides';
 
 export const dynamic = 'force-static';
 
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'balina-takibi/', priority: 0.85, changeFrequency: 'hourly' },
     { path: 'token-kilit-acilimlari/', priority: 0.8, changeFrequency: 'daily' },
     { path: 'hesaplayici/', priority: 0.8, changeFrequency: 'weekly' },
+    { path: 'rehber/', priority: 0.8, changeFrequency: 'weekly' },
     { path: 'bulten/', priority: 0.8, changeFrequency: 'daily' },
     { path: 'hakkimizda/', priority: 0.5, changeFrequency: 'monthly' },
     { path: 'iletisim/', priority: 0.5, changeFrequency: 'monthly' },
@@ -34,6 +36,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: r.changeFrequency,
     priority: r.priority
   }));
+
+  // 1.5 Guide pages
+  GUIDES.forEach((g) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/rehber/${g.slug}/`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.7
+    });
+  });
 
   // 2. Dynamic Coin Terminal Pages (High-value indexable assets)
   COINS_DATA.forEach((coin) => {

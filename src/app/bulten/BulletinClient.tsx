@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { COINS_DATA, FEAR_AND_GREED, BITCOIN_ETF_SUMMARY, ETHEREUM_ETF_SUMMARY, SOLANA_ETF_SUMMARY, LIVE_CURRENCY_RATES } from '../../lib/data';
 import { formatLargeUsd } from '../../lib/format';
@@ -40,32 +40,24 @@ interface ReportArticle {
   content: string[];
 }
 
+// Statik export'ta bu değerler BUILD anında hesaplanır ve HTML'e donar.
+// Bülten içeriği de o build'deki veri snapshot'ı olduğu için tarih dürüst kalır.
+const BUILD_DATE = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+const BUILD_TIME = `${new Date().getHours().toString().padStart(2, '0')}:${new Date().getMinutes().toString().padStart(2, '0')}`;
+
 export default function BulletinClient() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [activeArticle, setActiveArticle] = useState<ReportArticle | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedBrief, setCopiedBrief] = useState(false);
 
-  // Dynamic automatic today's date formatted in Turkish
-  const [todayDate, setTodayDate] = useState('7 Kasım 2026');
-  const [lastUpdated, setLastUpdated] = useState('Bugün, 11:30');
-
-  useEffect(() => {
-    try {
-      const now = new Date();
-      const formatted = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-      setTodayDate(formatted);
-      setLastUpdated(`Bugün, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`);
-    } catch {
-      // Safe fallback
-    }
-  }, []);
+  const [todayDate] = useState(BUILD_DATE);
+  const [lastUpdated, setLastUpdated] = useState(`Yayın, ${BUILD_TIME}`);
 
   const handleRefresh = () => {
     setIsRefreshing(true);
     setTimeout(() => {
-      const now = new Date();
-      setLastUpdated(`Bugün, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`);
+      setLastUpdated(`Yayın, ${BUILD_TIME}`);
       setIsRefreshing(false);
     }, 600);
   };

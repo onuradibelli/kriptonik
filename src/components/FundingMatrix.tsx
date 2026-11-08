@@ -33,6 +33,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
   const [selectedArbSymbol, setSelectedArbSymbol] = useState<string>('SUI');
   const [arbCapital, setArbCapital] = useState<number>(10000);
   const [showCalculator, setShowCalculator] = useState<boolean>(true);
+  const [visibleCount, setVisibleCount] = useState<number>(25);
 
   // Countdown to next 8-hour funding settlement (03:00, 11:00, 19:00 TSİ)
   const [countdownStr, setCountdownStr] = useState<string>('04:18:22');
@@ -497,7 +498,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)] font-mono bg-[var(--card)]">
-            {sortedCoins.map((coin) => {
+            {(searchTerm || filterMode !== 'ALL' ? sortedCoins : sortedCoins.slice(0, visibleCount)).map((coin) => {
               const binanceRate = coin.fundingRates.binance;
               const bybitRate = coin.fundingRates.bybit;
               const okxRate = coin.fundingRates.okx;
@@ -612,6 +613,15 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
           </tbody>
         </table>
       </div>
+
+            {visibleCount < sortedCoins.length && (
+              <button
+                onClick={() => setVisibleCount((v) => v + 25)}
+                className="w-full mt-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-[var(--card-muted)] hover:text-[var(--foreground)] hover:border-[var(--tab-active-bg)] transition-all cursor-pointer"
+              >
+                Daha Fazla Göster ({sortedCoins.length - visibleCount} varlık kaldı)
+              </button>
+            )}
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-[12px] text-[var(--card-muted)] pt-1 gap-2">
         <span>* Fonlama oranları her 8 saatte bir (03:00, 11:00, 19:00 TSİ) takas edilir.</span>
