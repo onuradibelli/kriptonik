@@ -60,7 +60,7 @@ export const GUIDES: Guide[] = [
           'Fonlamayı tek başına trend sinyali sanmak — fiyat + açık pozisyon + fonlama birlikte okunmalı',
           'Tarihsel zirve oranların her zaman tersine dönüş sinyali olduğunu varsaymak',
           'APR hesabını komisyon ve slipaj olmadan "garanti kazanç" gibi yorumlamak',
-          'Düşük likiditeli coinlerde tek seferlik ani fonlama spike\'larını kalıcı eğilim sanmak',
+          'Düşük likiditeli coinlerde tek seferlik ani fonlama spike’larını kalıcı eğilim sanmak',
         ],
       },
     ],
@@ -68,7 +68,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Fonlama oranı ne sıklıkla güncellenir?',
         answer:
-          'Ödeme 8 saatte bir gerçekleşir (bazı borsalarda 1 veya 4 saat). Oran ise ödeme anına kadar sürekli değişir; Kriptonik tabloları borsa API\'lerinden canlı takip eder.',
+          'Ödeme 8 saatte bir gerçekleşir (bazı borsalarda 1 veya 4 saat). Oran ise ödeme anına kadar sürekli değişir; Kriptonik tabloları borsa API’lerinden canlı takip eder.',
       },
       {
         question: 'Negatif fonlama al sinyali midir?',
@@ -123,7 +123,7 @@ export const GUIDES: Guide[] = [
         bullets: [
           'Haritadaki sayıyı gerçek tasfiye verisi sanmak (model tahmini olduğu unutulmamalı)',
           'Büyük kutu = kesin fiyat hedefi sanmak; likidasyon bölgeleri mıknatıs gibi davranabilir ama garantisi yoktur',
-          'Stablecoin kutularını tasfiye riski sanmak (Kriptonik modeli stablecoin\'leri zaten hariç tutar)',
+          'Stablecoin kutularını tasfiye riski sanmak (Kriptonik modeli stablecoin’leri zaten hariç tutar)',
         ],
       },
     ],
@@ -174,13 +174,13 @@ export const GUIDES: Guide[] = [
         bullets: [
           'OI artışı + fiyat hareketi aynı yönde güçlüyse: "trend yakıtı" sinyali',
           'OI artarken fiyatın dursun/ters yönlesin: "squeeze" baskısı — ters yönlü volatilite riski',
-          'OI\'nın ani düşüşü: Büyük tasfiye ya da kâr realizasyonu — volatilite genelde sakinleşir',
+          'OI’nın ani düşüşü: Büyük tasfiye ya da kâr realizasyonu — volatilite genelde sakinleşir',
         ],
         },
       {
         heading: 'Dürüstlük notu',
         paragraphs: [
-          'Kriptonik\'te OI değerleri canlı borsa verisiyle (Bybit) veya borsalar veri vermediğinde hacim/volatilite katsayılarıyla modellenmiş tahminle gösterilir; hangisinin hangisi olduğunu rozetler açıkça işaretler.',
+          'Kriptonik’te OI değerleri canlı borsa verisiyle (Bybit) veya borsalar veri vermediğinde hacim/volatilite katsayılarıyla modellenmiş tahminle gösterilir; hangisinin hangisi olduğunu rozetler açıkça işaretler.',
         ],
       },
     ],
@@ -211,7 +211,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Temel formül (yaklaşık)',
         paragraphs: [
-          'Basitleştirilmiş uzun (long) pozisyon için: Likidasyon fiyatı ≈ Giriş fiyatı × (1 − 1/kaldıraç + bakım oranı). 10x kaldıraçla 75.000 $\'dan açılan long pozisyonda, bakım oranı ihmal edilirse likidasyon yaklaşık 67.500 $ civarındadır.',
+          'Basitleştirilmiş uzun (long) pozisyon için: Likidasyon fiyatı ≈ Giriş fiyatı × (1 − 1/kaldıraç + bakım oranı). 10x kaldıraçla 75.000 $’dan açılan long pozisyonda, bakım oranı ihmal edilirse likidasyon yaklaşık 67.500 $ civarındadır.',
           'Kısa (short) pozisyonda hesap ters yönde çalışır: Likidasyon fiyatı ≈ Giriş fiyatı × (1 + 1/kaldıraç − bakım oranı).',
           'Gerçek hesapta borsanın Bakım Teminat Oranı (MMR) ve fonlama maliyetleri devreye girer; formül yaklaşıktır, kesin değeri borsa paneliniz gösterir.',
         ],
@@ -227,7 +227,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Pozisyon boyutu için pratik kural',
         paragraphs: [
-          'Deneyimli traderların çoğu, tek bir pozisyonun toplam sermayenin %1-2\'sinden fazla zarar vermemesini hedefler. Kaldıracı büyütmek yerine pozisyon boyutunu kontrol etmek, likidasyona mesafeyi asıl koruyan değişkendir.',
+          'Deneyimli traderların çoğu, tek bir pozisyonun toplam sermayenin %1-2’sinden fazla zarar vermemesini hedefler. Kaldıracı büyütmek yerine pozisyon boyutunu kontrol etmek, likidasyona mesafeyi asıl koruyan değişkendir.',
           'Likidasyon fiyatı ile giriş fiyatı arasındaki mesafe, volatiliteye göre kıyaslanmalıdır: BTC %5 günlük oynaklıkla hareket ediyorsa, %1 mesafedeki likidasyon neredeyse anında tetiklenir.',
         ],
       },
@@ -236,7 +236,7 @@ export const GUIDES: Guide[] = [
       {
         question: '100x kaldıraçta likidasyon mesafesi ne kadardır?',
         answer:
-          'Yaklaşık %1 (bakım oranıyla birlikte biraz daha az). Yani BTC\'de günlük oynaklığın altında bir hareket, pozisyonu anında likide edebilir.',
+          'Yaklaşık %1 (bakım oranıyla birlikte biraz daha az). Yani BTC’de günlük oynaklığın altında bir hareket, pozisyonu anında likide edebilir.',
       },
       {
         question: 'Likidasyon fiyatı neden hesaplayıcıyla uyuşmuyor?',
@@ -254,12 +254,12 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     relatedTool: { href: '/kac-tl/', label: 'Kaç TL? Canlı Çevirici & Prim Takibi' },
     intro:
-      'Türkiye\'de kripto fiyatlarını aslında iki kur belirler: global USD fiyatı ve USDT/TRY serbest piyasa kuru. Bu ikisinin farkı — "prim" — yerel piyasada alım satımın gerçek maliyetini gösterir.',
+      'Türkiye’de kripto fiyatlarını aslında iki kur belirler: global USD fiyatı ve USDT/TRY serbest piyasa kuru. Bu ikisinin farkı — "prim" — yerel piyasada alım satımın gerçek maliyetini gösterir.',
     sections: [
       {
         heading: 'Prim nasıl hesaplanır?',
         paragraphs: [
-          'Prim = (USDT/TRY ÷ USD/TRY − 1) × 100. Örneğin dolar 42,00 TL ve USDT 42,80 TL ise prim ≈ %1,9\'dur; yani yerel piyasada USDT dolara göre %1,9 pahalıdır.',
+          'Prim = (USDT/TRY ÷ USD/TRY − 1) × 100. Örneğin dolar 42,00 TL ve USDT 42,80 TL ise prim ≈ %1,9’dur; yani yerel piyasada USDT dolara göre %1,9 pahalıdır.',
           'Primi yüksekken TL ile USDT almak, global fiyat üzerinden bakıldığında daha pahalıya gelir. Prim düşerken ya da negatifken (iskonto) tablo tersine döner.',
         ],
       },
@@ -277,7 +277,7 @@ export const GUIDES: Guide[] = [
         heading: 'Pratik kullanım',
         paragraphs: [
           'Kripto alım-satımında işlem zamanlaması tek başına fiyat değil, prim de belirler: primli dönemde USDT alıp prim gerileyince bozmak, başlı başına bir getiri kalemidir — buna karşılık kur hareketi riski de taşır.',
-          'Kriptonik\'in "Kaç TL" aracı, dolar serbest piyasa ve TCMB göstergesini yan yana vererek primi canlı takip eder.',
+          'Kriptonik’in "Kaç TL" aracı, dolar serbest piyasa ve TCMB göstergesini yan yana vererek primi canlı takip eder.',
         ],
       },
     ],
@@ -347,7 +347,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'kripto-cuzdan-guvenligi',
-    title: "Kripto Cüzdan Güvenliği: Seed'ten Soğuk Cüzdana 10 Altın Kural",
+    title: "Kripto Cüzdan Güvenliği: Seed’ten Soğuk Cüzdana 10 Altın Kural",
     description:
       'Kripto cüzdan güvenliği nasıl sağlanır? Seed ifadesi saklama, soğuk cüzdan seçimi, phishing korunması ve borsa güvenliği için uygulamalı 10 kural.',
     category: 'Güvenlik',
@@ -358,11 +358,11 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         heading: '1-3: Temel savunma hattı',
-        paragraphs: ['İlk üç kural, varlığınızın %90'ını korur:'],
+        paragraphs: ['İlk üç kural, varlığınızın %90’ını korur:'],
         bullets: [
           'Seed ifadesini asla dijital ortamda saklamayın — fotoğraf, bulut notu, e-posta ve mesaj uygulamaları yasaktır; kağıt veya metal yedek kullanın',
-          'Seed'inizi asla kimseyle paylaşmayın — borsa desteği, cüzdan desteği, airdrop doğrulaması isteyen herkes dolandırıcıdır; gerçek kurumlar asla istemez',
-          'Borsanızda 2FA'yı authenticator uygulamasıyla kurun — SMS 2FA SIM swap saldırısına açıktır',
+          'Seed’inizi asla kimseyle paylaşmayın — borsa desteği, cüzdan desteği, airdrop doğrulaması isteyen herkes dolandırıcıdır; gerçek kurumlar asla istemez',
+          'Borsanızda 2FA’yı authenticator uygulamasıyla kurun — SMS 2FA SIM swap saldırısına açıktır',
         ],
       },
       {
@@ -393,7 +393,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Seed ifadem çalırsa ne yapmalıyım?',
         answer:
-          'Hemen yeni bir cüzdan oluşturup varlıklarınızı yeni seed'e taşıyın. Eski seed güvenli sayılamaz. Hızlı hareket, saldırganın boşaltmasından önce varlıkları kurtarmanın tek yoludur.',
+          'Hemen yeni bir cüzdan oluşturup varlıklarınızı yeni seed’e taşıyın. Eski seed güvenli sayılamaz. Hızlı hareket, saldırganın boşaltmasından önce varlıkları kurtarmanın tek yoludur.',
       },
       {
         question: 'Donanım cüzdanı gerçekten gerekli mi?',
@@ -466,7 +466,7 @@ export const GUIDES: Guide[] = [
         paragraphs: ['Her birinin imzası vardır — tanımak yarı savunmadır:'],
         bullets: [
           'Phishing: Gerçek borsa/cüzdan sitesinin birebir kopyası; arama reklamlarında veya e-postadaki linkten gelir. Adres çubuğu her zaman kontrol edilir',
-          'Sahte destek: Telegram/WhatsApp'ta "destek ekibi" rolü yapan hesaplar seed veya şifre ister — gerçek destek bunları asla istemez',
+          'Sahte destek: Telegram/WhatsApp’ta "destek ekibi" rolü yapan hesaplar seed veya şifre ister — gerçek destek bunları asla istemez',
           'Approve tuzağı: Sahte airdrop/mint siteleri cüzdanınıza token harcama yetkisi (approve) verdirtir; imza sonrası bakiye izinsiz boşaltılır',
           'Pig butchering: Uzun süre güven kuran (genelde sosyal medya/ilişki üzerinden) sonra "yatırım platformuna" yönlendiren organizasyonlar — platformdaki kâr sahtedir, çekim isteyince komisyon isterler',
           'SIM swap: Telefon numaranız ele geçirilerek SMS 2FA ve e-posta sıfırlamaları aşılır',
@@ -486,7 +486,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Zarar gerçekleştiyse',
         paragraphs: [
-          'Fonlar zincirden çıktıysa teknik olarak geri getirilemez; bu yüzden "kurtarma ekipleri" de ikinci dalga dolandırıcılıktır. Yapılabilecekler: borsayı derhal bilgilendirmek (giden fonlar borsa adresine ulaştıysa dondurma talebi), diğer cüzdanları/izinleri güvene almak, cihaz temizliği ve Cumhuriyet Savcılığına/CGM'e şikâyet. Hız, hasarı sınırlar.',
+          'Fonlar zincirden çıktıysa teknik olarak geri getirilemez; bu yüzden "kurtarma ekipleri" de ikinci dalga dolandırıcılıktır. Yapılabilecekler: borsayı derhal bilgilendirmek (giden fonlar borsa adresine ulaştıysa dondurma talebi), diğer cüzdanları/izinleri güvene almak, cihaz temizliği ve Cumhuriyet Savcılığına/CGM’e şikâyet. Hız, hasarı sınırlar.',
         ],
       },
     ],
@@ -494,12 +494,12 @@ export const GUIDES: Guide[] = [
       {
         question: 'Destek ekibi benden seed istedi, ne yapmalıyım?',
         answer:
-          'Kesinlikle dolandırıcılıktır. Hiçbir gerçek borsa veya cüzdan sağlayıcı seed ifadesi istemez. Hesabınızı derhal güvenceye alın: şifre değiştirin, 2FA'yı kontrol edin, varlıkları yeni cüzdana taşıyın.',
+          'Kesinlikle dolandırıcılıktır. Hiçbir gerçek borsa veya cüzdan sağlayıcı seed ifadesi istemez. Hesabınızı derhal güvenceye alın: şifre değiştirin, 2FA’yı kontrol edin, varlıkları yeni cüzdana taşıyın.',
       },
       {
         question: 'Cüzdanım onay verdiğim site tarafından boşaltıldı, geri alabilir miyim?',
         answer:
-          'Zincir işlemi geri alınamaz. Öncelik: kalan varlıkları derhal güvenli cüzdana taşıyın (aynı seed'i kullanan tüm adresler risk altındadır), approve izinlerini iptal edin, sonra ihbar sürecini başlatın.',
+          'Zincir işlemi geri alınamaz. Öncelik: kalan varlıkları derhal güvenli cüzdana taşıyın (aynı seed’i kullanan tüm adresler risk altındadır), approve izinlerini iptal edin, sonra ihbar sürecini başlatın.',
       },
     ],
   },
