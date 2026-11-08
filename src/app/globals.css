@@ -209,3 +209,251 @@ html.light .badge-bear {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ------------------------------------------------------------------
+   Kullanıcı Tercihleri (PreferencesPanel) — html[data-*] ile yönetilir
+   ------------------------------------------------------------------ */
+html[data-accent='teal'] {
+  --primary: #00B8A9;
+  --tab-active-bg: #00B8A9;
+}
+html[data-accent='purple'] {
+  --primary: #8B5CF6;
+  --tab-active-bg: #8B5CF6;
+}
+html[data-accent='orange'] {
+  --primary: #F97316;
+  --tab-active-bg: #F97316;
+}
+
+/* OLED siyah tema (pil tasarrufu) */
+html.dark[data-oled='true'] {
+  --background: #000000;
+  --card: rgba(10, 10, 12, 0.92);
+  --card-subtle: rgba(6, 6, 8, 0.88);
+  --border: rgba(255, 255, 255, 0.09);
+  --hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* Yazı boyutu tercihleri */
+html[data-fontsize='sm'] body {
+  font-size: 14px;
+}
+html[data-fontsize='lg'] body {
+  font-size: 16.5px;
+}
+
+/* Hareketi azalt: flash/pulse/transition animasyonlarını kapat */
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Cam efektini azalt: backdrop-blur'u düşür */
+html[data-blur='reduced'] [class*='backdrop-blur'] {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *,
+  html:not([data-motion='full']) *::before,
+  html:not([data-motion='full']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Renk şeması (palet) override'ları: hardcoded bull/bear utility class'larını
+   CSS değişkenlerine bağlar. data-palette='default' iken değişkenler temaya
+   göre zaten doğru değerdedir; colorblind/inverted'te yeniden eşleşir.
+   ------------------------------------------------------------------ */
+html[data-palette='colorblind'] {
+  --bull: #2E86FF;
+  --bear: #FF8A00;
+}
+html[data-palette='inverted'] {
+  --bull: #FF3B56;
+  --bear: #00E699;
+}
+.bg-\[\#00C087\] {
+  background-color: var(--bull);
+}
+.bg-\[\#00C087\]\/10 {
+  background-color: color-mix(in srgb, var(--bull) 10%, transparent);
+}
+.bg-\[\#00C087\]\/15 {
+  background-color: color-mix(in srgb, var(--bull) 15%, transparent);
+}
+.bg-\[\#00C087\]\/20 {
+  background-color: color-mix(in srgb, var(--bull) 20%, transparent);
+}
+.bg-\[\#00E699\] {
+  background-color: var(--bull);
+}
+.bg-\[\#00E699\]\/10 {
+  background-color: color-mix(in srgb, var(--bull) 10%, transparent);
+}
+.bg-\[\#00E699\]\/15 {
+  background-color: color-mix(in srgb, var(--bull) 15%, transparent);
+}
+.bg-\[\#00E699\]\/20 {
+  background-color: color-mix(in srgb, var(--bull) 20%, transparent);
+}
+.bg-\[\#00E699\]\/5 {
+  background-color: color-mix(in srgb, var(--bull) 5%, transparent);
+}
+.bg-\[\#059669\] {
+  background-color: var(--bull);
+}
+.bg-\[\#F6465D\] {
+  background-color: var(--bear);
+}
+.bg-\[\#F6465D\]\/10 {
+  background-color: color-mix(in srgb, var(--bear) 10%, transparent);
+}
+.bg-\[\#F6465D\]\/15 {
+  background-color: color-mix(in srgb, var(--bear) 15%, transparent);
+}
+.bg-\[\#F6465D\]\/20 {
+  background-color: color-mix(in srgb, var(--bear) 20%, transparent);
+}
+.bg-\[\#FF3B56\] {
+  background-color: var(--bear);
+}
+.bg-\[\#FF3B56\]\/15 {
+  background-color: color-mix(in srgb, var(--bear) 15%, transparent);
+}
+.border-\[\#00C087\] {
+  border-color: var(--bull);
+}
+.border-\[\#00C087\]\/20 {
+  border-color: color-mix(in srgb, var(--bull) 20%, transparent);
+}
+.border-\[\#00C087\]\/25 {
+  border-color: color-mix(in srgb, var(--bull) 25%, transparent);
+}
+.border-\[\#00C087\]\/30 {
+  border-color: color-mix(in srgb, var(--bull) 30%, transparent);
+}
+.border-\[\#00E699\] {
+  border-color: var(--bull);
+}
+.border-\[\#00E699\]\/20 {
+  border-color: color-mix(in srgb, var(--bull) 20%, transparent);
+}
+.border-\[\#00E699\]\/25 {
+  border-color: color-mix(in srgb, var(--bull) 25%, transparent);
+}
+.border-\[\#00E699\]\/30 {
+  border-color: color-mix(in srgb, var(--bull) 30%, transparent);
+}
+.border-\[\#00E699\]\/40 {
+  border-color: color-mix(in srgb, var(--bull) 40%, transparent);
+}
+.border-\[\#00E699\]\/50 {
+  border-color: color-mix(in srgb, var(--bull) 50%, transparent);
+}
+.border-\[\#00E699\]\/70 {
+  border-color: color-mix(in srgb, var(--bull) 70%, transparent);
+}
+.border-\[\#F6465D\]\/25 {
+  border-color: color-mix(in srgb, var(--bear) 25%, transparent);
+}
+.border-\[\#F6465D\]\/30 {
+  border-color: color-mix(in srgb, var(--bear) 30%, transparent);
+}
+.border-\[\#F6465D\]\/40 {
+  border-color: color-mix(in srgb, var(--bear) 40%, transparent);
+}
+.border-\[\#FF3B56\] {
+  border-color: var(--bear);
+}
+.border-\[\#FF3B56\]\/25 {
+  border-color: color-mix(in srgb, var(--bear) 25%, transparent);
+}
+.border-\[\#FF3B56\]\/30 {
+  border-color: color-mix(in srgb, var(--bear) 30%, transparent);
+}
+.border-\[\#FF3B56\]\/70 {
+  border-color: color-mix(in srgb, var(--bear) 70%, transparent);
+}
+.text-\[\#00A86B\] {
+  color: var(--bull);
+}
+.text-\[\#00C087\] {
+  color: var(--bull);
+}
+.text-\[\#00E699\] {
+  color: var(--bull);
+}
+.text-\[\#F6465D\] {
+  color: var(--bear);
+}
+.text-\[\#FF3B56\] {
+  color: var(--bear);
+}
+
+/* Vurgu rengi (accent): hardcoded mavi utility class'larını --primary'e bağlar.
+   Böylece vurgu rengi tercihi tüm arayüzü tutarlı şekilde boyar. */
+.accent-\[\#2962FF\] {
+  accent-color: var(--primary);
+}
+.bg-\[\#1E4BD8\] {
+  background-color: var(--primary);
+}
+.bg-\[\#2563EB\] {
+  background-color: var(--primary);
+}
+.bg-\[\#2962FF\] {
+  background-color: var(--primary);
+}
+.bg-\[\#2962FF\]\/10 {
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+.bg-\[\#2962FF\]\/15 {
+  background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+}
+.bg-\[\#2962FF\]\/20 {
+  background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.bg-\[\#2962FF\]\/25 {
+  background-color: color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.bg-\[\#2962FF\]\/5 {
+  background-color: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+.border-\[\#2962FF\] {
+  border-color: var(--primary);
+}
+.border-\[\#2962FF\]\/20 {
+  border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.border-\[\#2962FF\]\/25 {
+  border-color: color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.border-\[\#2962FF\]\/30 {
+  border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.border-\[\#2962FF\]\/35 {
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.border-\[\#2962FF\]\/40 {
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+.border-\[\#2962FF\]\/50 {
+  border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+}
+.text-\[\#2563EB\] {
+  color: var(--primary);
+}
+.text-\[\#2962FF\] {
+  color: var(--primary);
+}

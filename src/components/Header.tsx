@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { FEAR_AND_GREED, LIVE_CURRENCY_RATES } from '../lib/data';
 import ThemeToggle from './ThemeToggle';
+import PreferencesPanel from './PreferencesPanel';
 import BreakingNewsTicker from './BreakingNewsTicker';
 import {
   Flame,
@@ -314,6 +315,9 @@ export default function Header() {
 
           {/* Theme Toggle Button */}
           <ThemeToggle />
+
+          {/* Görünüm ve Tercihler Paneli */}
+          <PreferencesPanel />
 
           {/* Mobile Hamburger Toggle */}
           <button

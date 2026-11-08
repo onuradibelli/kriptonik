@@ -138,7 +138,20 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('kriptonik-theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches&&t!=='dark')){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}else{document.documentElement.classList.remove('light');document.documentElement.classList.add('dark');}}catch(e){}})();`
+            __html: `(function(){try{var raw=localStorage.getItem('kriptonik-prefs');var p=null;try{p=raw?JSON.parse(raw):null}catch(e){}
+var t=(p&&p.theme)||localStorage.getItem('kriptonik-theme')||'system';
+var eff=(t==='system')?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):(t==='light'?'light':'dark');
+var d=document.documentElement;
+d.classList.remove('dark','light');d.classList.add(eff);
+if(p){
+if(p.theme==='oled')d.setAttribute('data-oled','true');
+d.setAttribute('data-accent',p.accent||'blue');
+d.setAttribute('data-palette',p.palette||'default');
+d.setAttribute('data-fontsize',p.fontSize||'md');
+d.setAttribute('data-motion',p.reduceMotion?'reduced':'full');
+d.setAttribute('data-blur',p.reduceBlur?'reduced':'full');
+}
+}catch(e){}})();`
           }}
         />
       </head>

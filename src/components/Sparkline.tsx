@@ -31,7 +31,7 @@ export default function Sparkline({
   }
 
   const isPositive = change24h >= 0;
-  const strokeColor = isPositive ? '#00C087' : '#F6465D';
+  const strokeColor = isPositive ? 'var(--bull)' : 'var(--bear)';
   const fillGradientId = `grad-${isPositive ? 'bull' : 'bear'}-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   const points = data;
