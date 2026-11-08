@@ -544,7 +544,11 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
               <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
                 <div className="text-[var(--card-muted)] flex items-center justify-between">
                   <span>Binance Futures</span>
-                  <span className="text-[10px] text-[#00E699]">Aktif</span>
+                  {liveDeriv?.funding.binance != null ? (
+                    <span className="text-[10px] text-[#00E699]">Canlı</span>
+                  ) : (
+                    <span className="text-[10px] text-amber-500">Model</span>
+                  )}
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
                   %{((liveDeriv?.funding.binance ?? coin.fundingRates.binance) * 100).toFixed(4)}
@@ -557,7 +561,11 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
               <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
                 <div className="text-[var(--card-muted)] flex items-center justify-between">
                   <span>Bybit Vadeli</span>
-                  <span className="text-[10px] text-[#00E699]">Aktif</span>
+                  {liveDeriv?.funding.bybit != null ? (
+                    <span className="text-[10px] text-[#00E699]">Canlı</span>
+                  ) : (
+                    <span className="text-[10px] text-amber-500">Model</span>
+                  )}
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
                   %{((liveDeriv?.funding.bybit ?? coin.fundingRates.bybit) * 100).toFixed(4)}
@@ -570,7 +578,11 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
               <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
                 <div className="text-[var(--card-muted)] flex items-center justify-between">
                   <span>OKX Futures</span>
-                  <span className="text-[10px] text-[#00E699]">Aktif</span>
+                  {liveDeriv?.funding.okx != null ? (
+                    <span className="text-[10px] text-[#00E699]">Canlı</span>
+                  ) : (
+                    <span className="text-[10px] text-amber-500">Model</span>
+                  )}
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
                   %{((liveDeriv?.funding.okx ?? coin.fundingRates.okx) * 100).toFixed(4)}
@@ -582,7 +594,7 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
             </div>
             {liveDeriv?.funding.binance != null || liveDeriv?.funding.bybit != null ? (
               <p className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-3">
-                ✓ Binance ve Bybit değerleri borsa API'sinden <strong>gerçek zamanlı</strong> olarak alınmaktadır{derivsUpdatedAt ? ` (son güncelleme: ${new Date(derivsUpdatedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })})` : ''}. OKX değeri canlı akışa dahil değilse model tahminidir.
+                ✓ Canlı etiketli borsa değerleri borsa API'lerinden <strong>gerçek zamanlı</strong> alınmaktadır{derivsUpdatedAt ? ` (son güncelleme: ${new Date(derivsUpdatedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })})` : ''}. OKX değeri canlı akışa dahil değilse model tahminidir.
               </p>
             ) : (
               <p className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-3">
