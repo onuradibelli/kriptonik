@@ -10,5 +10,5 @@
  */
 
 export const CF_BEACON_TOKEN = '';
-/** GA4 Measurement ID — boşsa GA yüklenmez. Google Analytics panelinden alınır (G-XXXXXXXXXX). */
-export const GA_MEASUREMENT_ID = '';
+/** GA4 Measurement ID (G-XXXXXXXXXX) veya Google Tag Manager Container ID (GTM-XXXXXXX). Boşsa yüklenmez. */
+export const GA_MEASUREMENT_ID = 'GTM-W6XZBFXQ';
