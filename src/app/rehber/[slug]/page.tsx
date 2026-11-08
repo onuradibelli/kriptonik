@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { GUIDES, getGuide } from '../../../lib/guides';
 import { Clock, CheckCircle2, ArrowRight, BookOpen } from 'lucide-react';
 import AdSlot from '../../../components/AdSlot';
+import { getAdsConfig } from '../../../lib/site-content';
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -104,7 +105,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         ))}
       </article>
 
-      <AdSlot slotId="guideInContent" className="my-6" />
+      <AdSlot adClient={ads.client} slotId={ads.slots?.guideInContent} className="my-6" />
 
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-3">
         <h2 className="text-base font-black text-[var(--foreground)] flex items-center gap-2">

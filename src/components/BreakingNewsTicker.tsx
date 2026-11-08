@@ -13,50 +13,12 @@ interface NewsItem {
   highlight?: string;
 }
 
-export default function BreakingNewsTicker() {
-  const news: NewsItem[] = [
-    {
-      id: 1,
-      tag: 'SPOT ETF AKIŞLARI',
-      title: "Bitcoin ve Ethereum Spot ETF'lerinde net kurumsal akışlar takip ediliyor.",
-      highlight: 'BlackRock (IBIT) ve Fidelity (FBTC) akışları canlı izleniyor.',
-      date: 'Günlük Analiz',
-      link: '/etf/'
-    },
-    {
-      id: 2,
-      tag: 'TÜREV & LİKİDASYON',
-      title: 'Türev piyasasında kritik kaldıraçlı tasfiye havuzları ve ısı haritası güncellendi.',
-      highlight: 'Bitcoin ve Ethereum için dominant tasfiye seviyeleri radarda.',
-      date: 'Canlı Radar',
-      link: '/likidasyon/'
-    },
-    {
-      id: 3,
-      tag: 'PİYASA PSİKOLOJİSİ',
-      title: 'Kripto Korku ve Açgözlülük Endeksi piyasa duyarlılığını ölçümlüyor.',
-      highlight: 'Tarihsel kurumsal akümülasyon seviyeleriyle karşılaştırmalı analiz.',
-      date: 'Piyasa Notu',
-      link: '/bulten/'
-    },
-    {
-      id: 4,
-      tag: 'DÖVİZ & ARBİTRAJ',
-      title: 'USD/TRY serbest piyasa kuru ile Binance TR USDT kuru arasındaki arbitraj makası.',
-      highlight: 'Borsalar ve fiziki döviz makası takip ediliyor.',
-      date: 'Döviz Takip',
-      link: '/kac-tl/'
-    },
-    {
-      id: 5,
-      tag: 'KİLİT AÇILIMI',
-      title: 'Kripto ekosisteminde kilitli token açılım takvimi ve dolaşıma etki oranları.',
-      highlight: 'SUI, ARB ve APT için kilit açılış tarihleri listelendi.',
-      date: 'Takvim Raporu',
-      link: '/token-kilit-acilimlari/'
-    }
-  ];
+interface BreakingNewsTickerProps {
+  items?: NewsItem[];
+}
 
+export default function BreakingNewsTicker({ items: news = [] }: BreakingNewsTickerProps) {
+  
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {

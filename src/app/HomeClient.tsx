@@ -25,7 +25,11 @@ import {
   ArrowRightLeft
 } from 'lucide-react';
 
-export default function HomeClient() {
+interface HomeClientProps {
+  ads?: { client: string; slots: Record<string, string> };
+}
+
+export default function HomeClient({ ads }: HomeClientProps) { {
   const [selectedCoinSlug, setSelectedCoinSlug] = useState('bitcoin');
   const [watchlist, setWatchlist] = useState<string[]>([]);
   const [copiedBrief, setCopiedBrief] = useState(false);
@@ -404,7 +408,7 @@ export default function HomeClient() {
       </section>
 
       {/* Reklam alanı: tablo ile harita arası (AdSense ID girilince görünür) */}
-      <AdSlot slotId="homeMid" className="my-2" />
+      <AdSlot adClient={ads?.client} slotId={ads?.slots?.homeMid} className="my-2" />
 
       {/* F) CANLI LİKİDASYON ISI HARİTASI */}
       <section className="space-y-4">

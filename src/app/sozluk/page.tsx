@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { GLOSSARY, GLOSSARY_CATEGORIES } from '../../lib/glossary';
 import SozlukBrowser from './SozlukBrowser';
 import AdSlot from '../../components/AdSlot';
+import { getAdsConfig } from '../../lib/site-content';
 
 export const metadata: Metadata = {
   title: 'Kripto Sözlüğü — 60+ Terimin Örnekli Türkçe Açıklaması',
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function GlossaryHubPage() {
+  const ads = getAdsConfig();
   const definedTermSetJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'DefinedTermSet',
@@ -53,7 +55,7 @@ export default function GlossaryHubPage() {
 
       <SozlukBrowser categories={[...GLOSSARY_CATEGORIES]} terms={GLOSSARY} />
 
-      <AdSlot slotId="glossaryBottom" className="mt-6" />
+      <AdSlot adClient={ads.client} slotId={ads.slots?.glossaryBottom} className="mt-6" />
 
       <p className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-4">
         ⓘ Sözlük içerikleri bilgilendirme amaçlıdır; yatırım veya işlem tavsiyesi değildir. Terim tanımları zamanla

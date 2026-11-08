@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import HomeClient from './HomeClient';
+import { getAdsConfig } from '../lib/site-content';
 
 export const metadata: Metadata = {
   title: 'Kriptonik — Canlı Kripto ve Likidasyon Terminali',
@@ -12,5 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <HomeClient />;
+  const ads = getAdsConfig();
+  return <HomeClient ads={{ client: ads.client, slots: ads.slots }} />;
 }

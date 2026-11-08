@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const settings = getSiteSettings();
   return (
     <div className="max-w-4xl mx-auto space-y-8 py-4">
       <nav className="flex items-center gap-2 text-xs text-[var(--card-muted)] font-mono">
@@ -40,13 +41,13 @@ export default function ContactPage() {
             Teknik geri bildirimler, veri düzeltme talepleri veya genel sorularınız için bize e-posta ile ulaşabilirsiniz:
           </p>
           <a
-            href="mailto:destek@kriptonik.com"
+            href={`mailto:${settings.contactEmail}`}
             className="inline-block font-mono font-bold text-sm text-[#2962FF] hover:underline"
           >
-            destek@kriptonik.com
+            {settings.contactEmail}
           </a>
           <p className="text-[12px]">
-            * Gönderilen tüm teknik ve veri bildirimleri 24-48 saat içerisinde incelenmektedir.
+            * {settings.responseNote}
           </p>
         </div>
       </div>

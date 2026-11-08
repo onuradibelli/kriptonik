@@ -29,7 +29,11 @@ import {
   LayoutGrid
 } from 'lucide-react';
 
-export default function Header() {
+interface HeaderProps {
+  announcements?: import('../lib/site-content').AnnouncementItem[];
+}
+
+export default function Header({ announcements = [] }: HeaderProps) { {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -411,7 +415,7 @@ export default function Header() {
       )}
 
       {/* 4. Breaking News Ticker Bar */}
-      <BreakingNewsTicker />
+      <BreakingNewsTicker items={announcements} />
     </header>
   );
 }

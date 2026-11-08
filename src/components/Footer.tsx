@@ -1,10 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { COINS_DATA } from '../lib/data';
+import { getFooterLinks, getSiteSettings } from '../lib/site-content';
 import { formatUsd } from '../lib/format';
 import { Cpu, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
+  const footerLinks = getFooterLinks();
+  const settings = getSiteSettings();
   return (
     <footer className="mt-20 border-t border-[var(--border)] bg-[var(--card)] text-[var(--card-muted)] transition-colors">
       {/* Upper Data Integrity & Transparency Banner */}
@@ -54,17 +57,23 @@ export default function Footer() {
           <div className="space-y-3">
             <h4 className="text-xs font-semibold text-[var(--foreground)] uppercase tracking-wider font-mono">Sinyal Merkezleri</h4>
             <ul className="space-y-2 text-xs">
-              <li><Link href="/market-isi-semasi/" className="text-[#00A86B] dark:text-[#00E699] font-semibold hover:underline">Market Isı Şeması (Heatmap)</Link></li>
-              <li><Link href="/likidasyon/" className="hover:text-[#2962FF] transition-colors">Likidasyon Isı Haritası</Link></li>
-              <li><Link href="/hesaplayici/" className="text-[#2962FF] font-semibold hover:underline flex items-center gap-1.5"><span>Kaldıraç & Komisyon</span><span className="rounded bg-[#2962FF]/15 text-[10px] px-1 font-mono">HESAPLA</span></Link></li>
-              <li><Link href="/fonlama-oranlari/" className="hover:text-[#2962FF] transition-colors">Borsalar Arası Fonlama</Link></li>
-              <li><Link href="/etf/" className="text-[#00C087] font-semibold hover:underline">Spot ETF Akışları</Link></li>
-              <li><Link href="/kac-tl/" className="text-[#2962FF] font-semibold hover:underline">Kaç TL? Canlı Çevirici</Link></li>
-              <li><Link href="/token-kilit-acilimlari/" className="hover:text-[#2962FF] transition-colors">Token Kilit Açılım Takvimi</Link></li>
-              <li><Link href="/acik-pozisyon/" className="hover:text-[#2962FF] transition-colors">Açık Pozisyon (OI) Sapması</Link></li>
-              <li><Link href="/balina-takibi/" className="hover:text-[#2962FF] transition-colors">Büyük Cüzdan / On-Chain Radar</Link></li>
-              <li><Link href="/bulten/" className="hover:text-[#2962FF] transition-colors">Piyasa Analiz Bülteni</Link></li>
-              <li><Link href="/rehber/" className="hover:text-[#2962FF] transition-colors">Kripto Rehberleri</Link></li>
+              {footerLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={
+                      link.highlight === 'green'
+                        ? 'text-[#00A86B] dark:text-[#00E699] font-semibold hover:underline'
+                        : 'hover:text-[#2962FF] transition-colors'
+                    }
+                  >
+                    {link.label}
+                    {link.highlight === 'hesapla' && (
+                      <span className="ml-1.5 rounded bg-[#2962FF]/15 text-[#00A86B] dark:text-[#00E699] px-1 py-0.5 text-[10px] font-mono">HESAPLA</span>
+                    )}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

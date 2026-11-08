@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { ADS_CLIENT } from '../lib/ads';
+
 
 interface AdSlotProps {
+  adClient?: string;
   slotId?: string;
   /** Bileşenin minimum yüksekliği — CLS (yerleşim kayması) önlemek için */
   minHeight?: number;
@@ -23,12 +24,12 @@ declare global {
  * - AdSense onayı gelip ID girilince otomatik aktifleşir.
  * - data-ad-client + data-ad-slot ile resmi <ins> etiketi kullanır.
  */
-export default function AdSlot({ slotId, minHeight = 120, label = 'Reklam', className = '' }: AdSlotProps) {
+export default function AdSlot({ adClient, slotId, minHeight = 120, label = 'Reklam', className = '' }: AdSlotProps) {
   const ref = useRef<HTMLDivElement>(null);
   const pushed = useRef(false);
 
   useEffect(() => {
-    if (!ADS_CLIENT || !slotId || pushed.current) return;
+    if (!adClient || !slotId || pushed.current) return;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
       pushed.current = true;
@@ -37,14 +38,14 @@ export default function AdSlot({ slotId, minHeight = 120, label = 'Reklam', clas
     }
   }, [slotId]);
 
-  if (!ADS_CLIENT || !slotId) return null;
+  if (!adClient || !slotId) return null;
 
   return (
     <div ref={ref} className={`overflow-hidden ${className}`} style={{ minHeight }} aria-label={label}>
       <ins
         className="adsbygoogle block"
         style={{ display: 'block', minHeight }}
-        data-ad-client={ADS_CLIENT}
+        data-ad-client={adClient}
         data-ad-slot={slotId}
         data-full-width-responsive="true"
       />

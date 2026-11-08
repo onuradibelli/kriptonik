@@ -137,3 +137,104 @@ collections:
           - label: Cevap
             name: answer
             widget: text
+
+  - name: settings
+    label: Site Ayarları
+    file: content/site-settings.json
+    format: json
+    editor:
+      preview: false
+    fields:
+      - label: "İletişim e-postası"
+        name: contactEmail
+        widget: string
+      - label: "Yanıt süresi notu"
+        name: responseNote
+        widget: text
+      - label: "X (Twitter) URL — boşsa görünmez"
+        name: xUrl
+        widget: string
+        required: false
+      - label: "Telegram URL — boşsa görünmez"
+        name: telegramUrl
+        widget: string
+        required: false
+
+  - name: announcements
+    label: Haber Şeridi
+    label_singular: Duyuru
+    folder: content/announcements
+    format: json
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [id, tag, title]
+    fields:
+      - label: Etiket (rozet)
+        name: tag
+        widget: string
+        hint: "örn: SPOT ETF AKIŞLARI"
+      - label: Başlık
+        name: title
+        widget: text
+      - label: "Alt bilgi (highlight)"
+        name: highlight
+        widget: text
+        required: false
+      - label: Tarih etiketi
+        name: date
+        widget: string
+        hint: "örn: Günlük Analiz"
+      - label: Bağlantı
+        name: link
+        widget: string
+        hint: "örn: /etf/"
+      - label: "Sıra no"
+        name: id
+        widget: number
+
+  - name: footer_links
+    label: Footer Bağlantıları
+    label_singular: Footer Bağlantısı
+    folder: content/footer-links
+    format: json
+    create: true
+    slug: "{{label}}"
+    identifier_field: label
+    editor:
+      preview: false
+    fields:
+      - label: Etiket
+        name: label
+        widget: string
+      - label: URL
+        name: href
+        widget: string
+      - label: Vurgu
+        name: highlight
+        widget: select
+        required: false
+        options: ["", "green", "hesapla"]
+
+  - name: ads
+    label: Reklam Ayarları
+    file: content/ads.json
+    format: json
+    editor:
+      preview: false
+    fields:
+      - label: "AdSense Client ID (boşsa reklamlar kapalı)"
+        name: client
+        widget: string
+        hint: "örn: ca-pub-1234567890123456"
+      - label: "Slot: Ana sayfa orta"
+        name: homeMid
+        widget: string
+        required: false
+      - label: "Slot: Rehber makale içi"
+        name: guideInContent
+        widget: string
+        required: false
+      - label: "Slot: Sözlük altı"
+        name: glossaryBottom
+        widget: string
+        required: false

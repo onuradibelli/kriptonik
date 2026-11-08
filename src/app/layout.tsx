@@ -7,7 +7,7 @@ import MobileBottomNav from '../components/MobileBottomNav';
 import { TickerProvider } from '../context/TickerContext';
 import Analytics from '../components/Analytics';
 import { GA_MEASUREMENT_ID } from '../lib/analytics';
-import { ADS_CLIENT } from '../lib/ads';
+import { getSiteSettings, getAnnouncements, getAdsConfig } from '../lib/site-content';
 import ConsentBanner from '../components/ConsentBanner';
 
 export const metadata: Metadata = {
@@ -91,6 +91,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const announcements = getAnnouncements();
+  const { client: adsClient } = getAdsConfig();
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -149,8 +151,8 @@ export default function RootLayout({
         {GA_MEASUREMENT_ID && (
           <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
         )}
-        {ADS_CLIENT && (
-          <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CLIENT}`} crossOrigin="anonymous" />
+        {adsClient && (
+          <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`} crossOrigin="anonymous" />
         )}
         <script
           dangerouslySetInnerHTML={{
@@ -173,7 +175,7 @@ d.setAttribute('data-blur',p.reduceBlur?'reduced':'full');
       </head>
       <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-[#2962FF] selection:text-white flex flex-col transition-colors duration-200">
         <TickerProvider>
-          <Header />
+          <Header announcements={announcements} />
           <main id="main-content" className="flex-1 w-full max-w-7xl mx-auto px-4 py-6 pb-20 md:pb-6">
             {children}
           </main>
