@@ -6,6 +6,7 @@ import CommandPalette from '../components/CommandPalette';
 import MobileBottomNav from '../components/MobileBottomNav';
 import { TickerProvider } from '../context/TickerContext';
 import Analytics from '../components/Analytics';
+import ConsentBanner from '../components/ConsentBanner';
 
 export const metadata: Metadata = {
   title: {
@@ -167,6 +168,7 @@ d.setAttribute('data-blur',p.reduceBlur?'reduced':'full');
           <MobileBottomNav />
         </TickerProvider>
         <Analytics />
+        <ConsentBanner />
       </body>
     </html>
   );

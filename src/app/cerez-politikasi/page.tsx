@@ -45,13 +45,19 @@ export default function CookiePolicyPage() {
               <strong>Zorunlu ve Teknik Çerezler:</strong> Sitenin güvenliğini ve Cloudflare DDoS korumasını sağlamak amacıyla kullanılan çerezlerdir.
             </li>
             <li>
-              <strong>Tercih ve Fonksiyonellik (Yerel Depolama):</strong> Aydınlık/karanlık tema tercihiniz ve takip listenize eklediğiniz kripto paralar yalnızca tarayıcınızın <code>localStorage</code> alanında tutulur, sunucularımıza iletilmez.
+              <strong>Tercih ve Fonksiyonellik (Yerel Depolama):</strong> Aydınlık/karanlık tema tercihiniz, görünüm tercihleri ve takip listenize eklediğiniz kripto paralar yalnızca tarayıcınızın <code>localStorage</code> alanında tutulur, sunucularımıza iletilmez.
+            </li>
+            <li>
+              <strong>Anonim Trafik Ölçümü (İsteğe Bağlı):</strong> Site kullanım istatistiklerini ölçmek için Google Analytics 4 kullanılabilir. Bu ölçüm <strong>yalnızca çerez onay banner'ından "Kabul Et" seçeneğini seçtiğinizde</strong> devreye girer; reddettiğinizde hiçbir ölçüm çerezi yüklenmez. Google Analytics IP adreslerinizi anonimleştirerek (<code>anonymize_ip</code>) işler. Ölçümü reddetmek site kullanımını hiçbir şekilde etkilemez.
             </li>
           </ul>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-base font-bold text-[var(--foreground)]">3. Çerezleri Nasıl Yönetebilirsiniz?</h2>
+          <p>
+            Ekranın altında görebileceğiniz çerez onay banner'ından dilediğiniz zaman tercihinizi değiştirebilirsiniz; tercih tarayıcınızda saklanır. Banner'ı görmüyorsanız tarayıcı belleğini temizleyerek tekrar seçim yapabilirsiniz.
+          </p>
           <p>
             Tarayıcınızın ayarlar menüsünden dilediğiniz zaman tüm çerezleri silebilir veya engelleyebilirsiniz. Ancak zorunlu çerezlerin kapatılması sitenin bazı görsel temalarının sıfırlanmasına sebep olabilir.
           </p>
