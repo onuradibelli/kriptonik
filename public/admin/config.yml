@@ -20,18 +20,52 @@ collections:
     folder: content/glossary
     format: json
     create: true
-    slug: '{{slug}}'
+    slug: "{{slug}}"
     editor:
       preview: false
     fields:
-      - { label: 'Terim (TR)', name: 'term', widget: 'string' }
-          - { label: 'Slug (URL)', name: 'slug', widget: 'string', hint: 'küçük harf + tire: orn likidasyon' }
-          - { label: 'İngilizce karşılığı', name: 'en', widget: 'string' }
-          - { label: 'Kategori', name: 'category', widget: 'select', options: ['Temeller', 'Cüzdan & Güvenlik', 'Teknoloji', 'Piyasa & İşlem', 'Topluluk & Kültür'] }
-          - { label: 'Kısa tanım (meta description)', name: 'shortDef', widget: 'text', hint: '1-2 cümle — arama sonucunda görünür' }
-          - { label: 'Detaylı açıklama paragrafları', name: 'body', widget: 'list', field: { label: Paragraf, name: paragraph, widget: text } }
-          - { label: 'Örnek (opsiyonel)', name: 'example', widget: 'text', required: false }
-          - { label: 'İlgili terim slugları', name: 'related', widget: 'list', required: false, field: { label: Slug, name: slug, widget: string } }
+      - label: "Terim (TR)"
+        name: term
+        widget: string
+      - label: "Slug (URL)"
+        name: slug
+        widget: string
+        hint: "küçük harf + tire, örn: likidasyon"
+      - label: "İngilizce karşılığı"
+        name: en
+        widget: string
+      - label: Kategori
+        name: category
+        widget: select
+        options:
+          - Temeller
+          - Cüzdan & Güvenlik
+          - Teknoloji
+          - "Piyasa & İşlem"
+          - Topluluk & Kültür
+      - label: "Kısa tanım (meta description)"
+        name: shortDef
+        widget: text
+        hint: "1-2 cümle — arama sonucunda görünür"
+      - label: "Detaylı açıklama paragrafları"
+        name: body
+        widget: list
+        field:
+          label: Paragraf
+          name: paragraph
+          widget: text
+      - label: "Örnek (opsiyonel)"
+        name: example
+        widget: text
+        required: false
+      - label: "İlgili terim slugları"
+        name: related
+        widget: list
+        required: false
+        field:
+          label: Slug
+          name: slug
+          widget: string
 
   - name: guides
     label: Rehber Makaleleri
@@ -39,32 +73,67 @@ collections:
     folder: content/guides
     format: json
     create: true
-    slug: '{{slug}}'
+    slug: "{{slug}}"
     editor:
       preview: false
     fields:
-      - { label: 'Slug (URL)', name: 'slug', widget: 'string' }
-      - { label: 'Başlık', name: 'title', widget: 'string' }
-      - { label: 'Açıklama (meta)', name: 'description', widget: 'text' }
-      - { label: 'Kategori', name: 'category', widget: 'string' }
-      - { label: 'Okuma süresi (dk)', name: 'readMinutes', widget: 'number' }
-      - { label: 'Giriş paragrafı', name: 'intro', widget: 'text' }
-          - label: Bölümler
-            name: sections
+      - label: "Slug (URL)"
+        name: slug
+        widget: string
+      - label: Başlık
+        name: title
+        widget: string
+      - label: "Açıklama (meta)"
+        name: description
+        widget: text
+      - label: Kategori
+        name: category
+        widget: string
+      - label: "Okuma süresi (dk)"
+        name: readMinutes
+        widget: number
+      - label: "Giriş paragrafı"
+        name: intro
+        widget: text
+      - label: Bölümler
+        name: sections
+        widget: list
+        fields:
+          - label: "Bölüm başlığı"
+            name: heading
+            widget: string
+          - label: Paragraflar
+            name: paragraphs
             widget: list
-            fields:
-              - { label: 'Bölüm başlığı', name: 'heading', widget: 'string' }
-              - { label: 'Paragraflar', name: 'paragraphs', widget: 'list', field: { label: Paragraf, name: p, widget: text } }
-              - { label: 'Madde listesi (opsiyonel)', name: 'bullets', widget: 'list', required: false, field: { label: Madde, name: b, widget: text } }
-          - label: 'İlgili araç bağlantısı'
-            name: relatedTool
-            widget: object
-            fields:
-              - { label: 'URL', name: 'href', widget: 'string' }
-              - { label: 'Etiket', name: 'label', widget: 'string' }
-          - label: SSS
-            name: faqs
+            field:
+              label: Paragraf
+              name: p
+              widget: text
+          - label: "Madde listesi (opsiyonel)"
+            name: bullets
             widget: list
-            fields:
-              - { label: Soru, name: question, widget: string }
-              - { label: Cevap, name: answer, widget: text }
+            required: false
+            field:
+              label: Madde
+              name: b
+              widget: text
+      - label: "İlgili araç bağlantısı"
+        name: relatedTool
+        widget: object
+        fields:
+          - label: URL
+            name: href
+            widget: string
+          - label: Etiket
+            name: label
+            widget: string
+      - label: SSS
+        name: faqs
+        widget: list
+        fields:
+          - label: Soru
+            name: question
+            widget: string
+          - label: Cevap
+            name: answer
+            widget: text
