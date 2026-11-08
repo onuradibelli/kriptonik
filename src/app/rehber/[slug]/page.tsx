@@ -58,6 +58,8 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
     })),
   };
 
+  const ads = getAdsConfig();
+
   return (
     <div className="space-y-8 max-w-3xl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />

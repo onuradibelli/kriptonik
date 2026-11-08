@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { Mail, MessageSquare, Send } from 'lucide-react';
+import { getSiteSettings } from '../../lib/site-content';
 
 export const metadata: Metadata = {
   title: 'İletişim & Geri Bildirim',
