@@ -2,53 +2,32 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { COINS_DATA, WHALE_TRANSACTIONS, LIVE_CURRENCY_RATES, FEAR_AND_GREED } from '../lib/data';
+import { COINS_DATA, LIVE_CURRENCY_RATES } from '../lib/data';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { formatLargeUsd } from '../lib/format';
 import { getLiquidationSummary } from '../lib/liquidationModel';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
-import FundingMatrix from '../components/FundingMatrix';
-import TokenUnlockCalendar from '../components/TokenUnlockCalendar';
-import WhaleTracker from '../components/WhaleTracker';
-import FearGreedWidget from '../components/FearGreedWidget';
-import OpenInterestRadar from '../components/OpenInterestRadar';
-import EtfTracker from '../components/EtfTracker';
-import KacTlConverter from '../components/KacTlConverter';
-import UsdtPremiumWidget from '../components/UsdtPremiumWidget';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
 import CryptoMarketHeatmapGrid from '../components/CryptoMarketHeatmapGrid';
 import MajorAssetsPulseBar from '../components/MajorAssetsPulseBar';
 import MarketMoversBar from '../components/MarketMoversBar';
-import KlinesSparkline from '../components/KlinesSparkline';
 import {
   Flame,
   DollarSign,
-  Calendar,
   Compass,
-  ShieldAlert,
   ArrowUpRight,
-  Zap,
-  TrendingUp,
   TrendingDown,
   BarChart3,
   Calculator,
-  Star,
-  Sparkles,
   Share2,
   CheckCircle2,
-  SlidersHorizontal,
-  ChevronRight,
-  Layers,
   ArrowRightLeft
 } from 'lucide-react';
 
 export default function HomeClient() {
   const [selectedCoinSlug, setSelectedCoinSlug] = useState('bitcoin');
   const [watchlist, setWatchlist] = useState<string[]>([]);
-  const [activeTab, setActiveTab] = useState<'ALL' | 'FAVORITES'>('ALL');
   const [copiedBrief, setCopiedBrief] = useState(false);
-  const [activeCockpitTab, setActiveCockpitTab] = useState<'funding' | 'etf' | 'whales' | 'converter' | 'directory'>('funding');
-  const [expandAllModules, setExpandAllModules] = useState(false);
 
   const defaultTickers = {
     BTCUSDT: { price: 75728.00, change24h: -0.11 },
@@ -192,11 +171,6 @@ export default function HomeClient() {
       setTimeout(() => setCopiedBrief(false), 2500);
     }
   };
-
-  const displayedCoins =
-    activeTab === 'FAVORITES'
-      ? COINS_DATA.filter((c) => watchlist.includes(c.symbol))
-      : COINS_DATA;
 
   return (
     <div className="space-y-8">
@@ -475,284 +449,45 @@ export default function HomeClient() {
         />
       </section>
 
-      {/* 3. SEGMENTED COCKPIT NAVIGATION BAR (Derli Toplu Görsel Sekmeler) */}
-      <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
-          {/* Scrollable Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full sm:w-auto">
-            <button
-              onClick={() => setActiveCockpitTab('funding')}
-              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                activeCockpitTab === 'funding'
-                  ? 'bg-[#2962FF] text-white shadow-md shadow-[#2962FF]/20'
-                  : 'text-[var(--card-muted)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]'
-              }`}
-            >
-              <DollarSign className="h-3.5 w-3.5 text-[#00E699]" />
-              <span>Fonlama & Açık Pozisyon</span>
-            </button>
-
-            <button
-              onClick={() => setActiveCockpitTab('etf')}
-              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                activeCockpitTab === 'etf'
-                  ? 'bg-[#2962FF] text-white shadow-md shadow-[#2962FF]/20'
-                  : 'text-[var(--card-muted)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]'
-              }`}
-            >
-              <BarChart3 className="h-3.5 w-3.5 text-[#FF8A00]" />
-              <span>Spot ETF Akışları</span>
-            </button>
-
-            <button
-              onClick={() => setActiveCockpitTab('whales')}
-              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                activeCockpitTab === 'whales'
-                  ? 'bg-[#2962FF] text-white shadow-md shadow-[#2962FF]/20'
-                  : 'text-[var(--card-muted)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]'
-              }`}
-            >
-              <ShieldAlert className="h-3.5 w-3.5 text-indigo-400" />
-              <span>Balina & Kilit Açılımı</span>
-            </button>
-
-            <button
-              onClick={() => setActiveCockpitTab('converter')}
-              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                activeCockpitTab === 'converter'
-                  ? 'bg-[#2962FF] text-white shadow-md shadow-[#2962FF]/20'
-                  : 'text-[var(--card-muted)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]'
-              }`}
-            >
-              <Calculator className="h-3.5 w-3.5 text-cyan-400" />
-              <span>Kaç TL? & Arbitraj</span>
-            </button>
-
-            <button
-              onClick={() => setActiveCockpitTab('directory')}
-              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                activeCockpitTab === 'directory'
-                  ? 'bg-[#2962FF] text-white shadow-md shadow-[#2962FF]/20'
-                  : 'text-[var(--card-muted)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]'
-              }`}
-            >
-              <Star className="h-3.5 w-3.5 text-amber-400" />
-              <span>Tüm Varlıklar ({COINS_DATA.length})</span>
-            </button>
-          </div>
-
-          {/* Toggle Expand All View */}
-          <button
-            onClick={() => setExpandAllModules(!expandAllModules)}
-            className="shrink-0 flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[11px] font-semibold text-[var(--card-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-          >
-            <SlidersHorizontal className="h-3 w-3" />
-            <span>{expandAllModules ? 'Sekmeli Mod' : 'Tüm Panelleri Aç'}</span>
-          </button>
+      {/* 3. MODÜL HUB'I — detaylı paneller adanmış sayfalarında yaşar (ana sayfa hızlı kalır) */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+          <h2 className="text-lg sm:text-xl font-black text-[var(--foreground)] tracking-tight">
+            Detaylı Modüller
+          </h2>
+          <span className="text-[10px] font-mono text-[var(--card-muted)] hidden sm:inline">
+            Her modül kendi sayfasında canlı veriyle çalışır
+          </span>
         </div>
-
-        {/* 3. DYNAMIC TAB CONTENT / PANELS */}
-
-        {/* Panel A: Funding & Open Interest */}
-        {(activeCockpitTab === 'funding' || expandAllModules) && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2">
-                <FundingMatrix coins={COINS_DATA} />
-              </div>
-              <div>
-                <FearGreedWidget />
-              </div>
-            </div>
-
-            <OpenInterestRadar coins={COINS_DATA} />
-          </div>
-        )}
-
-        {/* Panel C: Spot ETF Flows */}
-        {(activeCockpitTab === 'etf' || expandAllModules) && (
-          <div className="space-y-4">
-            <EtfTracker />
-          </div>
-        )}
-
-        {/* Panel D: Whale Tracking & Token Unlocks */}
-        {(activeCockpitTab === 'whales' || expandAllModules) && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <WhaleTracker transactions={WHALE_TRANSACTIONS} />
-              <div className="space-y-4">
-                {/* Leverage Calculator Interactive Promo Banner */}
-                <div className="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[var(--card)] via-[var(--card-subtle)] to-[var(--card)] p-5 shadow-xs space-y-3">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#00E699]/15 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#00E699] border border-[#00E699]/30">
-                    <Sparkles className="h-3 w-3" />
-                    TÜRKİYE BORSA KOMİSYON SİMÜLATÖRÜ
-                  </div>
-                  <h3 className="text-base font-black text-[var(--foreground)]">
-                    Binance TR, BtcTurk, Paribu Komisyon Kıyaslama
-                  </h3>
-                  <p className="text-xs text-[var(--card-muted)] leading-relaxed">
-                    Alış ve satış işlemlerinde hangi borsanın ne kadar komisyon kestiğini ve net kârınızı işlem öncesinde hesaplayın.
-                  </p>
-                  <Link
-                    href="/hesaplayici/"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#2962FF] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#2962FF]/20 hover:bg-[#1E4BD8] transition-all"
-                  >
-                    <Calculator className="h-4 w-4" />
-                    Kıyaslamayı Başlat
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-
-                <div className="panel-card p-5 space-y-2">
-                  <h4 className="text-xs font-bold text-[var(--foreground)] uppercase tracking-wider flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4 text-[#FF8A00]" />
-                    Yaklaşan Büyük Kilit Açılımları
-                  </h4>
-                  <p className="text-xs text-[var(--card-muted)]">
-                    Ayrıntılı 30 günlük kilit açılış takvimi ve satış baskısı risk analizleri için kilit açılım merkezini ziyaret edin.
-                  </p>
-                  <Link
-                    href="/token-kilit-acilimlari/"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#2962FF] hover:underline pt-2"
-                  >
-                    Tam Takvimi İncele <ArrowRightLeft className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <TokenUnlockCalendar coins={COINS_DATA} />
-          </div>
-        )}
-
-        {/* Panel E: Currency & Converters */}
-        {(activeCockpitTab === 'converter' || expandAllModules) && (
-          <div className="space-y-6">
-            <UsdtPremiumWidget />
-            <KacTlConverter />
-          </div>
-        )}
-
-        {/* Panel F: 360 Coin Directory with Watchlist Support */}
-        {(activeCockpitTab === 'directory' || expandAllModules) && (
-          <div className="panel-card p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-              <div>
-                <h3 className="text-base font-bold text-[var(--foreground)]">
-                  Kriptonik Türev ve On-Chain Varlık İndeksi
-                </h3>
-                <p className="text-xs text-[var(--card-muted)] mt-0.5">
-                  Her coin için algoritmik olarak oluşturulan anlık likidasyon duvarları, fonlama geçmişi ve kilit açılım raporları.
-                </p>
-              </div>
-
-              {/* Watchlist Filter Tabs */}
-              <div className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-1 text-xs">
-                <button
-                  onClick={() => setActiveTab('ALL')}
-                  className={`rounded-lg px-3 py-1 font-mono font-semibold transition-all cursor-pointer ${
-                    activeTab === 'ALL'
-                      ? 'bg-[#2962FF] text-white shadow-xs'
-                      : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
-                  }`}
-                >
-                  Tüm Varlıklar ({COINS_DATA.length})
-                </button>
-                <button
-                  onClick={() => setActiveTab('FAVORITES')}
-                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono font-semibold transition-all cursor-pointer ${
-                    activeTab === 'FAVORITES'
-                      ? 'bg-[#2962FF] text-white shadow-xs'
-                      : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
-                  }`}
-                >
-                  <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                  Takip Listem ({watchlist.length})
-                </button>
-              </div>
-            </div>
-
-            {displayedCoins.length > 0 ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 text-xs">
-                {displayedCoins.map((coin) => {
-                  const isFav = watchlist.includes(coin.symbol);
-                  const liveTick = tickers[coin.binanceSymbol];
-                  const displayPrice = liveTick?.price || coin.price;
-                  const displayChange = liveTick?.change24h !== undefined ? liveTick.change24h : coin.change24h;
-
-                  return (
-                    <div
-                      key={coin.id}
-                      className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3 hover:border-[#2962FF] transition-all flex flex-col justify-between group"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              onClick={() => toggleFavorite(coin.symbol)}
-                              title={isFav ? 'Takip listesinden çıkar' : 'Takip listesine ekle'}
-                              aria-label={isFav ? `${coin.symbol} takip listesinden çıkar` : `${coin.symbol} takip listesine ekle`}
-                              aria-pressed={isFav}
-                              className="text-[var(--card-muted)] hover:text-amber-400 transition-colors cursor-pointer"
-                            >
-                              <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
-                            </button>
-                            <Link href={`/kripto/${coin.slug}/`} className="font-bold text-[var(--foreground)] hover:text-[#2962FF]">
-                              {coin.symbol}
-                            </Link>
-                          </div>
-                          <span className={`font-mono text-[11px] font-bold ${displayChange >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
-                            {displayChange >= 0 ? '+' : ''}{displayChange.toFixed(1)}%
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-[var(--card-muted)] truncate mt-0.5">{coin.name}</div>
-                        {liveTick?.price ? (
-                          <div className={`font-mono text-xs font-bold text-[var(--foreground)] mt-1 transition-colors px-1 rounded inline-block ${
-                            liveTick?.flashDirection === 'UP' ? 'tick-flash-up text-[#00E699]' : liveTick?.flashDirection === 'DOWN' ? 'tick-flash-down text-[#FF3B56]' : ''
-                          }`}>
-                            ${liveTick.price > 10 ? liveTick.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : liveTick.price.toFixed(4)}
-                          </div>
-                        ) : (
-                          <div className="text-[10px] font-mono text-[var(--card-muted)] mt-1 truncate">
-                            #{coin.marketCapRank} • ${(coin.volume24hUsd / 1_000_000).toFixed(0)}M Hacim
-                          </div>
-                        )}
-
-                        {/* 24h Trend Sparkline */}
-                        <div className="mt-2 flex justify-center">
-                          <KlinesSparkline symbol={coin.binanceSymbol} change24h={displayChange} width={120} height={28} />
-                        </div>
-                      </div>
-
-                      <div className="mt-3 pt-2 border-t border-[var(--border)] flex flex-col gap-1 text-[10px] font-mono">
-                        <Link href={`/kripto/${coin.slug}/`} className="text-[#2962FF] hover:underline font-semibold flex items-center justify-between">
-                          <span>Canlı Terminal</span>
-                          <span>→</span>
-                        </Link>
-                        <Link href={`/likidasyon/${coin.slug}/`} className="text-[var(--card-muted)] hover:text-[var(--foreground)] hover:underline">
-                          Likidasyon Isı Haritası
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="py-12 text-center text-xs text-[var(--card-muted)] space-y-2">
-                <Star className="mx-auto h-8 w-8 text-amber-400/40" />
-                <p className="font-bold text-[var(--foreground)]">Takip listeniz henüz boş</p>
-                <p>Coin kartlarındaki yıldız (⭐) ikonuna tıklayarak sık takip ettiğiniz varlıkları buraya sabitleyebilirsiniz.</p>
-                <button
-                  onClick={() => setActiveTab('ALL')}
-                  className="mt-2 rounded-lg bg-[#2962FF]/15 text-[#2962FF] px-3 py-1 font-semibold text-xs border border-[#2962FF]/30 hover:bg-[#2962FF]/25 transition-colors cursor-pointer"
-                >
-                  Tüm Varlıkları Göster
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {[
+            { href: '/fonlama-oranlari/', icon: DollarSign, color: '#00E699', title: 'Fonlama & Açık Pozisyon', desc: 'Borsalar arası fonlama tablosu ve OI radarı' },
+            { href: '/market-isi-semasi/', icon: Flame, color: '#F2C14E', title: 'Piyasa Isı Şeması', desc: 'Hacim ağırlıklı tam ekran treemap' },
+            { href: '/etf/', icon: BarChart3, color: '#2962FF', title: 'Spot ETF Akışları', desc: 'BTC, ETH ve SOL kurumsal net akışlar' },
+            { href: '/balina-takibi/', icon: Compass, color: '#8B5CF6', title: 'Balina & Kilit Açılımı', desc: 'Zincir üstü büyük transferler ve vesting' },
+            { href: '/kac-tl/', icon: ArrowRightLeft, color: '#00C087', title: 'Kaç TL & USDT Primi', desc: 'Canlı kur çevirici ve arbitraj primi' },
+            { href: '/hesaplayici/', icon: Calculator, color: '#FF8A00', title: 'Hesaplayıcılar', desc: 'Delta-nötr, kaldıraç, DCA ve komisyon' },
+          ].map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <Link
+                key={mod.href}
+                href={mod.href}
+                className="group rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex flex-col gap-1.5 hover:border-[var(--tab-active-bg)] hover:shadow-lg hover:shadow-[#2962FF]/5 transition-all"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ backgroundColor: `${mod.color}1A` }}>
+                  <Icon className="h-4 w-4" style={{ color: mod.color }} />
+                </span>
+                <span className="text-xs font-black text-[var(--foreground)] group-hover:text-[var(--tab-active-bg)] transition-colors leading-tight">
+                  {mod.title}
+                </span>
+                <span className="text-[10px] text-[var(--card-muted)] leading-snug">
+                  {mod.desc}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </section>
     </div>
   );
