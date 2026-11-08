@@ -229,7 +229,7 @@ export default function HomeClient() {
           <div className="cockpit-card p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--card-muted)]">Piyasa Duyarlılığı</span>
-              <span className="rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] px-2 py-0.5 font-mono text-[10px] font-bold border border-[#00E699]/30 flex items-center gap-1">
+              <span className="rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] px-2 py-0.5 font-mono text-[11px] font-bold border border-[#00E699]/30 flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#00E699] animate-pulse" />
                 CANLI İNDEKS
               </span>
@@ -243,7 +243,7 @@ export default function HomeClient() {
                   {liveFearGreed.classification}
                 </div>
               </div>
-              <div className="text-right text-[10px] font-mono text-[var(--card-muted)]">
+              <div className="text-right text-[11px] font-mono text-[var(--card-muted)]">
                 Dün: <strong>{liveFearGreed.yesterday}</strong>
               </div>
             </div>
@@ -256,7 +256,7 @@ export default function HomeClient() {
                 <div className="h-full w-1/4 bg-[#F2C14E]" />
                 <div className="h-full w-1/4 bg-[#00E699]" />
               </div>
-              <div className="flex justify-between text-[9px] font-mono text-[var(--card-muted)]">
+              <div className="flex justify-between text-[10px] font-mono text-[var(--card-muted)]">
                 <span className="text-[#FF3B56] font-bold">▲ Aşırı Korku</span>
                 <span>Nötr</span>
                 <span>Açgözlülük</span>
@@ -268,7 +268,7 @@ export default function HomeClient() {
           <div className="cockpit-card p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--card-muted)]">24s Tasfiye Isı Dengesi</span>
-              <span className={`font-mono text-[10px] font-bold ${
+              <span className={`font-mono text-[11px] font-bold ${
                 liqSummary.longPct >= 50 ? 'text-[#00A86B] dark:text-[#00E699]' : 'text-[#FF3B56]'
               }`}>
                 {liqSummary.dominantSide}
@@ -278,7 +278,7 @@ export default function HomeClient() {
               <div className="text-2xl font-black font-mono text-[var(--foreground)]">
                 {formatLargeUsd(liqSummary.totalLiqUsd)}
               </div>
-              <div className="mt-1 self-start text-[10px] font-mono text-[var(--card-muted)] bg-[var(--background)] px-1.5 py-0.5 rounded border border-[var(--border)] w-fit">
+              <div className="mt-1 self-start text-[11px] font-mono text-[var(--card-muted)] bg-[var(--background)] px-1.5 py-0.5 rounded border border-[var(--border)] w-fit">
                 Model Tahmini (İlk 20 Coin)
               </div>
             </div>
@@ -297,7 +297,7 @@ export default function HomeClient() {
                   title={`Short Tasfiyeleri: %${liqSummary.shortPct.toFixed(1)} (${formatLargeUsd(liqSummary.totalShortUsd)})`} 
                 />
               </div>
-              <div className="flex justify-between text-[10px] font-mono">
+              <div className="flex justify-between text-[11px] font-mono">
                 <span className="text-[#00A86B] dark:text-[#00E699] font-bold">
                   %{liqSummary.longPct.toFixed(1)} Long ({formatLargeUsd(liqSummary.totalLongUsd)})
                 </span>
@@ -312,7 +312,7 @@ export default function HomeClient() {
           <div className="cockpit-card p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--card-muted)]">Spot ETF Kurumsal Akış</span>
-              <span className="rounded bg-[#FF3B56]/15 text-[#FF3B56] px-2 py-0.5 font-mono text-[10px] font-bold">
+              <span className="rounded bg-[#FF3B56]/15 text-[#FF3B56] px-2 py-0.5 font-mono text-[11px] font-bold">
                 KONSOLİDE RAPOR
               </span>
             </div>
@@ -321,7 +321,7 @@ export default function HomeClient() {
                 <TrendingDown className="h-5 w-5" />
                 -$470.6M
               </div>
-              <div className="text-[10px] font-mono text-[#FF3B56] font-bold">
+              <div className="text-[11px] font-mono text-[#FF3B56] font-bold">
                 Net Akış (Dün)
               </div>
             </div>
@@ -333,7 +333,7 @@ export default function HomeClient() {
                 <div style={{ width: '13%' }} className="bg-[#FF8A00] h-full" title="ETH ETF: -$68.4M" />
                 <div style={{ width: '7%' }} className="bg-[#00E699] h-full" title="SOL ETF: +$36.2M" />
               </div>
-              <div className="flex justify-between text-[10px] font-mono text-[var(--card-muted)]">
+              <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)]">
                 <span>BTC: <strong className="text-[#FF3B56]">-$438M</strong></span>
                 <span>ETH: <strong className="text-[#FF8A00]">-$68M</strong></span>
                 <span>SOL: <strong className="text-[#00E699]">+$36M</strong></span>
@@ -350,7 +350,7 @@ export default function HomeClient() {
               <div className="cockpit-card p-4 space-y-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[var(--card-muted)]">Tether & Dolar Kuru</span>
-                  <span className="rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] px-2 py-0.5 font-mono text-[10px] font-bold flex items-center gap-1 border border-[#00E699]/30">
+                  <span className="rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] px-2 py-0.5 font-mono text-[11px] font-bold flex items-center gap-1 border border-[#00E699]/30">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#00E699] animate-pulse" />
                     CANLI TAHTA
                   </span>
@@ -373,7 +373,7 @@ export default function HomeClient() {
 
                 {/* Visual Premium Spread Indicator */}
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[10px] font-mono">
+                  <div className="flex items-center justify-between text-[11px] font-mono">
                     <span className="text-[var(--card-muted)]">Bybit TR & Binance TR: <strong>₺{liveUsdt.toFixed(2)}</strong></span>
                     <span className="text-[#00A86B] dark:text-[#00E699] font-bold">%{spread.toFixed(2)} {spread <= 0 ? 'İskonto' : 'Prim'}</span>
                   </div>
@@ -455,7 +455,7 @@ export default function HomeClient() {
           <h2 className="text-lg sm:text-xl font-black text-[var(--foreground)] tracking-tight">
             Detaylı Modüller
           </h2>
-          <span className="text-[10px] font-mono text-[var(--card-muted)] hidden sm:inline">
+          <span className="text-[11px] font-mono text-[var(--card-muted)] hidden sm:inline">
             Her modül kendi sayfasında canlı veriyle çalışır
           </span>
         </div>
@@ -481,7 +481,7 @@ export default function HomeClient() {
                 <span className="text-xs font-black text-[var(--foreground)] group-hover:text-[var(--tab-active-bg)] transition-colors leading-tight">
                   {mod.title}
                 </span>
-                <span className="text-[10px] text-[var(--card-muted)] leading-snug">
+                <span className="text-[11px] text-[var(--card-muted)] leading-snug">
                   {mod.desc}
                 </span>
               </Link>

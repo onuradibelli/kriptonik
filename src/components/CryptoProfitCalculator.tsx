@@ -67,7 +67,7 @@ export default function CryptoProfitCalculator() {
             <div>
               <h2 className="text-base sm:text-lg font-black text-[var(--foreground)] flex items-center gap-2">
                 <span>Kripto Kâr/Zarar (PnL) & Hedef Fiyat Simülatörü</span>
-                <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 text-[10px] font-mono font-bold">
+                <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 text-[11px] font-mono font-bold">
                   SPOT & VADELİ
                 </span>
               </h2>
@@ -114,7 +114,7 @@ export default function CryptoProfitCalculator() {
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[var(--foreground)] flex items-center justify-between">
                 <span>Alış (Giriş) Fiyatı:</span>
-                <span className="font-mono text-[10px] text-[var(--card-muted)]">USD ($)</span>
+                <span className="font-mono text-[11px] text-[var(--card-muted)]">USD ($)</span>
               </label>
               <div className="flex items-center rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 focus-within:border-[#2962FF] transition-all">
                 <span className="text-sm font-bold text-[var(--card-muted)] mr-2">$</span>
@@ -133,7 +133,7 @@ export default function CryptoProfitCalculator() {
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[var(--foreground)] flex items-center justify-between">
                 <span>Hedef Satış (Çıkış) Fiyatı:</span>
-                <span className="font-mono text-[10px] text-[var(--card-muted)]">USD ($)</span>
+                <span className="font-mono text-[11px] text-[var(--card-muted)]">USD ($)</span>
               </label>
               <div className="flex items-center rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 focus-within:border-[#2962FF] transition-all">
                 <span className="text-sm font-bold text-[var(--card-muted)] mr-2">$</span>
@@ -151,7 +151,7 @@ export default function CryptoProfitCalculator() {
 
           {/* Quick Target ROI presets */}
           <div className="space-y-1.5">
-            <span className="text-[11px] font-semibold text-[var(--card-muted)] flex items-center gap-1">
+            <span className="text-[12px] font-semibold text-[var(--card-muted)] flex items-center gap-1">
               <Target className="h-3 w-3 text-[#2962FF]" />
               <span>Hızlı Kâr & Zarar Hedefleri:</span>
             </span>
@@ -181,7 +181,7 @@ export default function CryptoProfitCalculator() {
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[var(--foreground)] flex items-center justify-between">
                 <span>Yatırılan Ana Para:</span>
-                <span className="font-mono text-[10px] text-[var(--card-muted)]">
+                <span className="font-mono text-[11px] text-[var(--card-muted)]">
                   ≈ ₺{(investmentUsd * usdtTry).toLocaleString('tr-TR', { maximumFractionDigits: 0 })} TRY
                 </span>
               </label>
@@ -216,7 +216,7 @@ export default function CryptoProfitCalculator() {
                   onChange={(e) => setLeverage(parseInt(e.target.value) || 1)}
                   className="w-full accent-[#2962FF] cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] font-mono text-[var(--card-muted)] mt-1">
+                <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)] mt-1">
                   <span>1x (Spot)</span>
                   <span>10x</span>
                   <span>25x</span>
@@ -229,12 +229,12 @@ export default function CryptoProfitCalculator() {
 
           {/* Quick presets for investment */}
           <div className="flex items-center gap-1.5 pt-1">
-            <span className="text-[11px] text-[var(--card-muted)]">Hızlı Tutar:</span>
+            <span className="text-[12px] text-[var(--card-muted)]">Hızlı Tutar:</span>
             {[250, 500, 1000, 2500, 5000, 10000].map((amt) => (
               <button
                 key={amt}
                 onClick={() => setInvestmentUsd(amt)}
-                className={`rounded-lg border px-2 py-0.5 text-[11px] font-mono font-semibold transition-all ${
+                className={`rounded-lg border px-2 py-0.5 text-[12px] font-mono font-semibold transition-all ${
                   investmentUsd === amt
                     ? 'border-[#2962FF] bg-[#2962FF]/15 text-[#2962FF]'
                     : 'border-[var(--border)] bg-[var(--background)] text-[var(--card-muted)] hover:text-[var(--foreground)]'
@@ -250,9 +250,9 @@ export default function CryptoProfitCalculator() {
             <div className="text-[var(--card-muted)]">
               <span>Borsa Taker Komisyonu:</span>
               <span className="ml-1 font-mono font-bold text-[var(--foreground)]">%{feeRatePercent}</span>
-              <span className="text-[10px] text-[var(--card-muted)] block">(Binance / Bybit VIP 0 standart)</span>
+              <span className="text-[11px] text-[var(--card-muted)] block">(Binance / Bybit VIP 0 standart)</span>
             </div>
-            <div className="flex items-center gap-1 font-mono text-[11px]">
+            <div className="flex items-center gap-1 font-mono text-[12px]">
               {[0.02, 0.05, 0.1].map((f) => (
                 <button
                   key={f}
@@ -344,13 +344,13 @@ export default function CryptoProfitCalculator() {
                   ${totalReturnUsd.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
                 </span>
               </div>
-              <div className="text-right text-[11px] text-[var(--card-muted)]">
+              <div className="text-right text-[12px] text-[var(--card-muted)]">
                 ≈ ₺{totalReturnTry.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} TRY
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#2962FF]/10 border border-[#2962FF]/20 p-2.5 text-[11px] text-[var(--card-muted)] leading-relaxed">
+          <div className="rounded-xl bg-[#2962FF]/10 border border-[#2962FF]/20 p-2.5 text-[12px] text-[var(--card-muted)] leading-relaxed">
             💡 <strong>İpucu:</strong> Kaldıraçlı işlemlerde komisyonlar ana paranız üzerinden değil, kaldıraçla çarpılmış toplam pozisyon büyüklüğü (${positionSizeUsd.toLocaleString('tr-TR')}) üzerinden hesaplanır.
           </div>
         </div>

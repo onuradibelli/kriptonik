@@ -69,13 +69,13 @@ export default function TokenUnlockCalendar({ coins }: TokenUnlockCalendarProps)
         {/* Global Total Unlock Value */}
         <div className="flex items-center gap-3 font-mono text-xs rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2">
           <div>
-            <span className="text-[var(--card-muted)] text-[11px] block">30G Toplam Açılacak Değer:</span>
+            <span className="text-[var(--card-muted)] text-[12px] block">30G Toplam Açılacak Değer:</span>
             <strong className="text-sm font-black text-[#FF3B56]">
               ${(totalUnlockValueUsd / 1_000_000).toFixed(1)}M USD
             </strong>
           </div>
           <div className="text-right border-l border-[var(--border)] pl-3">
-            <span className="text-[var(--card-muted)] text-[11px] block">TRY Büyüklüğü:</span>
+            <span className="text-[var(--card-muted)] text-[12px] block">TRY Büyüklüğü:</span>
             <span className="font-bold text-[var(--foreground)]">
               ₺{(totalUnlockValueTry / 1_000_000_000).toFixed(2)}B
             </span>
@@ -145,14 +145,14 @@ export default function TokenUnlockCalendar({ coins }: TokenUnlockCalendarProps)
                       <div className="font-bold text-[var(--foreground)] text-sm group-hover:text-[#2962FF] transition-colors">
                         {coin.name} ({coin.symbol})
                       </div>
-                      <div className="text-[10px] text-[var(--card-muted)] font-mono">
+                      <div className="text-[11px] text-[var(--card-muted)] font-mono">
                         Spot: ${coin.price.toLocaleString('tr-TR')}
                       </div>
                     </div>
                   </Link>
 
                   <div className="text-right">
-                    <div className="text-[10px] font-mono text-[var(--card-muted)]">Risk Skoru</div>
+                    <div className="text-[11px] font-mono text-[var(--card-muted)]">Risk Skoru</div>
                     <div
                       className={`font-mono text-sm font-black ${
                         isHighRisk ? 'text-[#FF3B56]' : isMediumRisk ? 'text-[#FF8A00]' : 'text-[#00E699]'
@@ -189,12 +189,12 @@ export default function TokenUnlockCalendar({ coins }: TokenUnlockCalendarProps)
 
                   <div className="flex items-center justify-between">
                     <span className="text-[var(--card-muted)]">Kilit Tipi:</span>
-                    <span className="rounded bg-[var(--border)] px-2 py-0.5 text-[10px] font-bold text-[var(--foreground)]">
+                    <span className="rounded bg-[var(--border)] px-2 py-0.5 text-[11px] font-bold text-[var(--foreground)]">
                       {unlock.unlockType} UNLOCK
                     </span>
                   </div>
 
-                  <div className="pt-1.5 text-[11px] text-[var(--card-muted)] border-t border-[var(--border)]">
+                  <div className="pt-1.5 text-[12px] text-[var(--card-muted)] border-t border-[var(--border)]">
                     Hedef: <strong className="text-[var(--foreground)] font-sans">{unlock.targetAudience}</strong>
                   </div>
                 </div>
@@ -212,12 +212,12 @@ export default function TokenUnlockCalendar({ coins }: TokenUnlockCalendarProps)
                 </div>
 
                 <div className="mt-2.5 flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-[var(--card-muted)]">
+                  <span className="text-[11px] font-mono text-[var(--card-muted)]">
                     {isHighRisk ? '⚠️ Yüksek Satış Baskısı Riski' : 'Düşük/Orta Risk'}
                   </span>
                   <Link
                     href={`/token-kilit-acilimlari/${coin.slug}/`}
-                    className="text-[11px] text-[#2962FF] hover:underline flex items-center gap-1 font-semibold"
+                    className="text-[12px] text-[#2962FF] hover:underline flex items-center gap-1 font-semibold"
                   >
                     Detaylı Rapor <ArrowRight className="h-3 w-3" />
                   </Link>
@@ -229,12 +229,12 @@ export default function TokenUnlockCalendar({ coins }: TokenUnlockCalendarProps)
       </div>
 
       {/* Sample Vesting Reference Footnote (B-02) */}
-      <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between flex-wrap gap-2 text-[11px] text-[var(--card-muted)]">
+      <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between flex-wrap gap-2 text-[12px] text-[var(--card-muted)]">
         <div className="flex items-center gap-1.5">
           <Info className="h-3.5 w-3.5 text-[#2962FF]" />
           <span>Veri Tipi: <strong>Protokol Takvimi Referans Vesting Verileri</strong> (Örnek Seçilmiş Projeler)</span>
         </div>
-        <span className="italic text-[10px]">Tarihler ve miktarlar protokol dağıtım dokümanlarından derlenmiş olup, DAO oylamaları veya vesting ertelemelerine göre değişiklik gösterebilir.</span>
+        <span className="italic text-[11px]">Tarihler ve miktarlar protokol dağıtım dokümanlarından derlenmiş olup, DAO oylamaları veya vesting ertelemelerine göre değişiklik gösterebilir.</span>
       </div>
     </div>
   );

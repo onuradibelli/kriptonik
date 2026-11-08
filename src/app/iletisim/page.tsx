@@ -45,7 +45,7 @@ export default function ContactPage() {
           >
             destek@kriptonik.com
           </a>
-          <p className="text-[11px]">
+          <p className="text-[12px]">
             * Gönderilen tüm teknik ve veri bildirimleri 24-48 saat içerisinde incelenmektedir.
           </p>
         </div>

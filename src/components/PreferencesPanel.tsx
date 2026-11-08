@@ -105,14 +105,14 @@ export default function PreferencesPanel() {
         >
           {/* Tema */}
           <div>
-            <div className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1.5">Tema</div>
+            <div className="text-[12px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1.5">Tema</div>
             <div className="grid grid-cols-4 gap-1 rounded-xl border border-[var(--border)] bg-[var(--background)] p-1">
               {THEME_OPTIONS.map((opt) => (
                 <button
                   key={opt.value}
                   onClick={() => update({ theme: opt.value })}
                   aria-pressed={prefs.theme === opt.value}
-                  className={`flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-[10px] font-bold transition-all cursor-pointer ${
+                  className={`flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
                     prefs.theme === opt.value
                       ? 'bg-[var(--tab-active-bg)] text-white shadow-xs'
                       : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
@@ -127,7 +127,7 @@ export default function PreferencesPanel() {
 
           {/* Vurgu rengi */}
           <div>
-            <div className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1.5">Vurgu Rengi</div>
+            <div className="text-[12px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1.5">Vurgu Rengi</div>
             <div className="flex items-center gap-2">
               {ACCENT_OPTIONS.map((opt) => (
                 <button
@@ -152,7 +152,7 @@ export default function PreferencesPanel() {
 
           {/* Yükseliş/düşüş paleti */}
           <div>
-            <div className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1.5">Yükseliş / Düşüş Renkleri</div>
+            <div className="text-[12px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1.5">Yükseliş / Düşüş Renkleri</div>
             <div className="space-y-1">
               {PALETTE_OPTIONS.map((opt) => (
                 <button
@@ -166,7 +166,7 @@ export default function PreferencesPanel() {
                   }`}
                 >
                   <span>{opt.label}</span>
-                  <span className="text-[10px] font-normal opacity-70">{opt.hint}</span>
+                  <span className="text-[11px] font-normal opacity-70">{opt.hint}</span>
                 </button>
               ))}
             </div>
@@ -174,7 +174,7 @@ export default function PreferencesPanel() {
 
           {/* Yazı boyutu */}
           <div>
-            <div className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1.5">Yazı Boyutu</div>
+            <div className="text-[12px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1.5">Yazı Boyutu</div>
             <div className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--border)] bg-[var(--background)] p-1">
               {FONT_OPTIONS.map((opt) => (
                 <button
@@ -215,7 +215,7 @@ export default function PreferencesPanel() {
             </label>
           </div>
 
-          <div className="text-[10px] text-[var(--card-muted)] border-t border-[var(--border)] pt-2">
+          <div className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-2">
             Tercihler bu cihazda saklanır. Etkin tema: {effTheme === 'dark' ? 'Koyu' : 'Aydınlık'}
           </div>
         </div>

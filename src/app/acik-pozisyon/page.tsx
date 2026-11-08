@@ -107,7 +107,7 @@ export default function OpenInterestHubPage() {
                   <strong className="text-[var(--foreground)]">{coin.longShortRatio.toFixed(2)}</strong>
                 </div>
               </div>
-              <div className="mt-3 pt-2 border-t border-[var(--border)] text-[11px] font-semibold text-[#2962FF] flex items-center justify-between">
+              <div className="mt-3 pt-2 border-t border-[var(--border)] text-[12px] font-semibold text-[#2962FF] flex items-center justify-between">
                 <span>OI Raporunu Aç</span>
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>

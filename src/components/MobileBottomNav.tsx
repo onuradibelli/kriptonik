@@ -62,7 +62,7 @@ export default function MobileBottomNav() {
                   <span className="absolute -top-1 -right-1 h-1.5 w-1.5 rounded-full bg-[#2962FF] animate-pulse" />
                 )}
               </div>
-              <span className={`text-[10px] mt-1 font-medium ${item.isActive ? 'font-bold' : ''}`}>
+              <span className={`text-[11px] mt-1 font-medium ${item.isActive ? 'font-bold' : ''}`}>
                 {item.label}
               </span>
             </Link>
@@ -80,7 +80,7 @@ export default function MobileBottomNav() {
               ⌘K
             </span>
           </div>
-          <span className="text-[10px] mt-1 font-medium">
+          <span className="text-[11px] mt-1 font-medium">
             Ara
           </span>
         </button>

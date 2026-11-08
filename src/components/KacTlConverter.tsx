@@ -26,7 +26,7 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
             </div>
             <h2 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
               <span>Canlı Türk Lirası (TL) Hesaplama & Çevirici</span>
-              <span className="rounded bg-[#2962FF]/15 text-[#2962FF] px-2 py-0.5 text-[10px] font-mono font-bold">GERÇEK ZAMANLI KUR</span>
+              <span className="rounded bg-[#2962FF]/15 text-[#2962FF] px-2 py-0.5 text-[11px] font-mono font-bold">GERÇEK ZAMANLI KUR</span>
             </h2>
           </div>
           <p className="mt-1 text-xs text-[var(--card-muted)]">
@@ -34,7 +34,7 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
           </p>
         </div>
 
-        <div className="text-right text-[11px] font-mono text-[var(--card-muted)]">
+        <div className="text-right text-[12px] font-mono text-[var(--card-muted)]">
           <span>Canlı USD/TRY: <strong className="text-[var(--foreground)]">{LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)} ₺</strong></span>
           <span className="mx-2">•</span>
           <span>USDT/TRY: <strong className="text-[#00C087]">{LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)} ₺</strong></span>
@@ -54,7 +54,7 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
             }`}
           >
             <span>{it.unitAmount} {it.symbol}</span>
-            <span className="text-[10px] opacity-75">→ TL</span>
+            <span className="text-[11px] opacity-75">→ TL</span>
           </button>
         ))}
       </div>
@@ -75,7 +75,7 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
             />
             <span className="font-mono text-xs font-bold text-[var(--foreground)] ml-2">{active.symbol}</span>
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">
+          <div className="text-[12px] text-[var(--card-muted)]">
             Birim Fiyat: 1 {active.symbol} = {active.rateTry > 10 ? active.rateTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : active.rateTry.toFixed(4)} TL
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
             </div>
             <span className="font-mono text-xs font-bold text-[#00C087]">TRY</span>
           </div>
-          <div className="text-[11px] text-[var(--card-muted)] flex items-center justify-between">
+          <div className="text-[12px] text-[var(--card-muted)] flex items-center justify-between">
             <span>Dolar Karşılığı: ${(amount * active.rateUsd).toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</span>
             <span className="text-[#00C087] font-semibold">Komisyonsuz Canlı Değer</span>
           </div>
@@ -99,27 +99,27 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
       {/* Three-Way Market Comparison (TCMB vs Serbest Piyasa vs Binance TR) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
         <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-          <div className="text-[11px] text-[var(--card-muted)]">TCMB Resmi Gösterge</div>
+          <div className="text-[12px] text-[var(--card-muted)]">TCMB Resmi Gösterge</div>
           <div className="mt-1 text-base font-bold text-[var(--foreground)]">
             {(amount * active.tcmbTry).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺
           </div>
-          <div className="text-[10px] text-[var(--card-muted)] mt-0.5">T.C. Merkez Bankası Gösterge</div>
+          <div className="text-[11px] text-[var(--card-muted)] mt-0.5">T.C. Merkez Bankası Gösterge</div>
         </div>
 
         <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-          <div className="text-[11px] text-[var(--card-muted)]">Serbest Piyasa / Kapalıçarşı</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Serbest Piyasa / Kapalıçarşı</div>
           <div className="mt-1 text-base font-bold text-[#2962FF]">
             {(amount * active.rateTry * 1.003).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺
           </div>
-          <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Nakit Alış/Satış Ortalaması</div>
+          <div className="text-[11px] text-[var(--card-muted)] mt-0.5">Nakit Alış/Satış Ortalaması</div>
         </div>
 
         <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-          <div className="text-[11px] text-[var(--card-muted)]">Binance TR Spot Tahtası</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Binance TR Spot Tahtası</div>
           <div className="mt-1 text-base font-bold text-[#00C087]">
             {(amount * active.binanceTrTry).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺
           </div>
-          <div className="text-[10px] text-[#00C087] mt-0.5">Anlık Kripto Tahtası</div>
+          <div className="text-[11px] text-[#00C087] mt-0.5">Anlık Kripto Tahtası</div>
         </div>
       </div>
     </div>

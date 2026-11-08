@@ -289,15 +289,15 @@ export default function CommandPalette() {
               <X className="h-4 w-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center gap-1 rounded bg-[var(--background)] px-2 py-0.5 text-[10px] font-mono font-semibold text-[var(--card-muted)] border border-[var(--border)]">
+          <kbd className="hidden sm:inline-flex items-center gap-1 rounded bg-[var(--background)] px-2 py-0.5 text-[11px] font-mono font-semibold text-[var(--card-muted)] border border-[var(--border)]">
             ESC
           </kbd>
         </div>
 
         {/* Quick Category Suggestions if no query */}
         {!query && (
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[var(--border)] bg-[var(--card-subtle)] px-4 py-2 text-[11px]">
-            <span className="font-mono text-[10px] font-semibold text-[var(--card-muted)] uppercase">Hızlı Seç:</span>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[var(--border)] bg-[var(--card-subtle)] px-4 py-2 text-[12px]">
+            <span className="font-mono text-[11px] font-semibold text-[var(--card-muted)] uppercase">Hızlı Seç:</span>
             {['Likidasyon', 'Hesaplayıcı', 'ETF', 'Bitcoin', 'Solana', 'Kaç TL'].map((tag) => (
               <button
                 key={tag}
@@ -349,11 +349,11 @@ export default function CommandPalette() {
                         <span className="truncate text-xs font-bold text-[var(--foreground)]">
                           {item.title}
                         </span>
-                        <span className="shrink-0 rounded bg-[var(--card-subtle)] px-1.5 py-0.2 font-mono text-[9px] font-semibold text-[var(--card-muted)] border border-[var(--border)]">
+                        <span className="shrink-0 rounded bg-[var(--card-subtle)] px-1.5 py-0.2 font-mono text-[10px] font-semibold text-[var(--card-muted)] border border-[var(--border)]">
                           {item.category}
                         </span>
                       </div>
-                      <p className="truncate text-[11px] text-[var(--card-muted)]">
+                      <p className="truncate text-[12px] text-[var(--card-muted)]">
                         {item.subtitle}
                       </p>
                     </div>
@@ -361,7 +361,7 @@ export default function CommandPalette() {
 
                   <div className="ml-2 flex items-center gap-2 shrink-0">
                     {isSelected && (
-                      <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] text-[#2962FF]">
+                      <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-[#2962FF]">
                         Git <ArrowRight className="h-3 w-3" />
                       </span>
                     )}
@@ -379,7 +379,7 @@ export default function CommandPalette() {
         </div>
 
         {/* Footer Navigation Hints */}
-        <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--card-subtle)] px-4 py-2 text-[10px] font-mono text-[var(--card-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--card-subtle)] px-4 py-2 text-[11px] font-mono text-[var(--card-muted)]">
           <div className="flex items-center gap-3">
             <span><strong className="text-[var(--foreground)]">↑↓</strong> Gezin</span>
             <span><strong className="text-[var(--foreground)]">↵</strong> Seç</span>

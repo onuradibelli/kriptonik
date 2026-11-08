@@ -78,7 +78,7 @@ export default function BreakingNewsTicker() {
             <span className="hidden sm:inline">PİYASA GÜNDEMİ</span>
             <span className="sm:hidden">GÜNDEM</span>
           </span>
-          <span className="rounded bg-[var(--card)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--card-muted)] border border-[var(--border)] hidden md:inline">
+          <span className="rounded bg-[var(--card)] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[var(--card-muted)] border border-[var(--border)] hidden md:inline">
             {currentNews.tag}
           </span>
         </div>
@@ -91,7 +91,7 @@ export default function BreakingNewsTicker() {
           >
             <span className="truncate font-medium">{currentNews.title}</span>
             {currentNews.highlight && (
-              <span className="hidden lg:inline text-[var(--card-muted)] font-mono text-[11px] truncate">
+              <span className="hidden lg:inline text-[var(--card-muted)] font-mono text-[12px] truncate">
                 — {currentNews.highlight}
               </span>
             )}
@@ -101,7 +101,7 @@ export default function BreakingNewsTicker() {
 
         {/* Right Date & Controls */}
         <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-[var(--card-muted)]">
-          <span className="hidden sm:inline text-[11px] font-semibold">{currentNews.date}</span>
+          <span className="hidden sm:inline text-[12px] font-semibold">{currentNews.date}</span>
           <div className="flex items-center gap-0.5 border-l border-[var(--border)] pl-2">
             <button
               onClick={() => setCurrentIndex((prev) => (prev - 1 + news.length) % news.length)}
@@ -110,7 +110,7 @@ export default function BreakingNewsTicker() {
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
-            <span className="text-[10px] font-bold px-1">
+            <span className="text-[11px] font-bold px-1">
               {currentIndex + 1}/{news.length}
             </span>
             <button

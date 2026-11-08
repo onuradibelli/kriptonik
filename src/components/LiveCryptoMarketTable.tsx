@@ -139,7 +139,7 @@ export default function LiveCryptoMarketTable({
             <h2 className="text-lg font-black text-[var(--foreground)]">
               Canlı Kripto Varlıklar Pazar Tablosu
             </h2>
-            <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 text-[10px] font-mono font-bold">
+            <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 text-[11px] font-mono font-bold">
               ANLIK WS SİNYALİ
             </span>
           </div>
@@ -313,7 +313,7 @@ export default function LiveCryptoMarketTable({
                           <span>{coin.name}</span>
                           <span className="font-mono text-xs text-[var(--card-muted)]">{coin.symbol}</span>
                         </div>
-                        <div className="text-[11px] text-[var(--card-muted)] font-mono">
+                        <div className="text-[12px] text-[var(--card-muted)] font-mono">
                           {coin.binanceSymbol}
                         </div>
                       </div>
@@ -343,7 +343,7 @@ export default function LiveCryptoMarketTable({
                   {/* 24h Price Range Slider */}
                   <td className="py-3 px-3 hidden lg:table-cell">
                     <div className="space-y-1 w-32">
-                      <div className="flex justify-between text-[9px] font-mono text-[var(--card-muted)]">
+                      <div className="flex justify-between text-[10px] font-mono text-[var(--card-muted)]">
                         <span>{formatUsd(low24)}</span>
                         <span>{formatUsd(high24)}</span>
                       </div>
@@ -362,7 +362,7 @@ export default function LiveCryptoMarketTable({
                       <div className="font-mono font-bold text-[var(--foreground)]">
                         ${liqTotal}M
                       </div>
-                      <div className="flex items-center gap-1 text-[10px] font-mono">
+                      <div className="flex items-center gap-1 text-[11px] font-mono">
                         <span className="text-[#FF3B56]">S:%{shortPercent}</span>
                         <span className="text-[var(--border)]">•</span>
                         <span className="text-[#00E699]">L:%{100 - shortPercent}</span>
@@ -372,12 +372,12 @@ export default function LiveCryptoMarketTable({
 
                   {/* Funding Rate (APR) */}
                   <td className="py-3 px-3 hidden sm:table-cell">
-                    <span className={`font-mono font-bold text-[11px] ${
+                    <span className={`font-mono font-bold text-[12px] ${
                       isFundingPos ? 'text-[#00E699]' : 'text-[#FF3B56]'
                     }`}>
                       {isFundingPos ? '+' : ''}{fundingApr}%
                     </span>
-                    <div className="text-[10px] text-[var(--card-muted)] font-mono">
+                    <div className="text-[11px] text-[var(--card-muted)] font-mono">
                       {isFundingPos ? 'Long Öder' : 'Short Öder'}
                     </div>
                   </td>
@@ -388,9 +388,9 @@ export default function LiveCryptoMarketTable({
                       ${(oiUsd / 1_000_000_000).toFixed(2)}B
                     </div>
                     {liveDeriv?.openInterestUsd != null ? (
-                      <div className="text-[10px] font-mono text-[#00E699]">canlı</div>
+                      <div className="text-[11px] font-mono text-[#00E699]">canlı</div>
                     ) : (
-                      <div className={`text-[10px] font-mono ${
+                      <div className={`text-[11px] font-mono ${
                         coin.openInterestChange24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'
                       }`}>
                         {coin.openInterestChange24h >= 0 ? '+' : ''}{coin.openInterestChange24h.toFixed(1)}% (24s)
@@ -410,7 +410,7 @@ export default function LiveCryptoMarketTable({
                     <Link
                       href={`/kripto/${coin.slug}/`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] hover:border-[#2962FF] hover:bg-[#2962FF] hover:text-white px-2.5 py-1 text-[11px] font-bold text-[var(--foreground)] transition-all font-sans"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] hover:border-[#2962FF] hover:bg-[#2962FF] hover:text-white px-2.5 py-1 text-[12px] font-bold text-[var(--foreground)] transition-all font-sans"
                     >
                       <span>Terminal</span>
                       <ArrowUpRight className="h-3 w-3" />
@@ -439,7 +439,7 @@ export default function LiveCryptoMarketTable({
           </div>
 
           <div className="flex items-center gap-1 bg-[var(--background)] p-1 rounded-xl border border-[var(--border)]">
-            <span className="px-2 text-[11px] text-[var(--card-muted)]">Sayfa Başı:</span>
+            <span className="px-2 text-[12px] text-[var(--card-muted)]">Sayfa Başı:</span>
             {[25, 50, 100, -1].map((size) => (
               <button
                 key={size}

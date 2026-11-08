@@ -266,14 +266,14 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
               </span>
             </div>
 
-            <div className="text-[11px] text-[var(--card-muted)] flex items-center justify-between">
+            <div className="text-[12px] text-[var(--card-muted)] flex items-center justify-between">
               <span>Arbitraj Rotası:</span>
               <span className="text-[var(--foreground)] font-bold">
                 Long {opp.longEx} / Short {opp.shortEx}
               </span>
             </div>
 
-            <div className="text-[10px] text-[var(--card-muted)] pt-1 border-t border-[var(--border)] flex justify-between">
+            <div className="text-[11px] text-[var(--card-muted)] pt-1 border-t border-[var(--border)] flex justify-between">
               <span>8s Spread: %{(opp.spread * 100).toFixed(4)}</span>
               <span className="text-[#00E699] font-bold">Hesaplamak İçin Tıkla →</span>
             </div>
@@ -334,7 +334,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
                   <button
                     key={amt}
                     onClick={() => setArbCapital(amt)}
-                    className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-all ${
+                    className={`rounded-lg border px-2 py-0.5 text-[12px] font-semibold transition-all ${
                       arbCapital === amt
                         ? 'border-[#00E699] bg-[#00E699]/15 text-[#00E699]'
                         : 'border-[var(--border)] bg-[var(--background)] text-[var(--card-muted)] hover:text-[var(--foreground)]'
@@ -347,11 +347,11 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
 
               {/* Execution Strategy Blueprint */}
               <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-2">
-                <span className="font-bold text-[var(--foreground)] flex items-center gap-1 text-[11px]">
+                <span className="font-bold text-[var(--foreground)] flex items-center gap-1 text-[12px]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#00E699]" />
                   <span>Risksiz Pozisyon Kurulumu (Hedge):</span>
                 </span>
-                <div className="text-[11px] text-[var(--card-muted)] space-y-1">
+                <div className="text-[12px] text-[var(--card-muted)] space-y-1">
                   <div className="flex justify-between">
                     <span>1. {longExchange} Borsasında:</span>
                     <strong className="text-[#00E699]">${halfCapital.toLocaleString('tr-TR')} LONG</strong>
@@ -361,7 +361,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
                     <strong className="text-[#FF3B56]">${halfCapital.toLocaleString('tr-TR')} SHORT</strong>
                   </div>
                 </div>
-                <p className="text-[10px] text-[var(--card-muted)] leading-tight pt-1 border-t border-[var(--border)]">
+                <p className="text-[11px] text-[var(--card-muted)] leading-tight pt-1 border-t border-[var(--border)]">
                   Fiyat ister %100 yükselsin ister %90 düşsün, net portföy kâr/zararı 0 kalır; sadece fonlama faiz farkı her 8 saatte bir hesabınıza yatar.
                 </p>
               </div>
@@ -370,31 +370,31 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
             {/* Calculated Yields */}
             <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
               <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
-                <span className="text-[11px] text-[var(--card-muted)] block">8 Saatlik Net Gelir</span>
+                <span className="text-[12px] text-[var(--card-muted)] block">8 Saatlik Net Gelir</span>
                 <div className="text-lg font-black text-[#00E699]">
                   +${returnPer8hUsd.toFixed(2)}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)]">
+                <div className="text-[11px] text-[var(--card-muted)]">
                   ≈ ₺{(returnPer8hUsd * usdtTry).toFixed(1)} TRY
                 </div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
-                <span className="text-[11px] text-[var(--card-muted)] block">24 Saatlik Günlük Gelir</span>
+                <span className="text-[12px] text-[var(--card-muted)] block">24 Saatlik Günlük Gelir</span>
                 <div className="text-lg font-black text-[#00E699]">
                   +${returnPer24hUsd.toFixed(2)}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)]">
+                <div className="text-[11px] text-[var(--card-muted)]">
                   ≈ ₺{(returnPer24hUsd * usdtTry).toFixed(1)} TRY
                 </div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
-                <span className="text-[11px] text-[var(--card-muted)] block">30 Günlük Aylık Kâr</span>
+                <span className="text-[12px] text-[var(--card-muted)] block">30 Günlük Aylık Kâr</span>
                 <div className="text-lg font-black text-[#00E699]">
                   +${returnMonthlyUsd.toFixed(1)}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)]">
+                <div className="text-[11px] text-[var(--card-muted)]">
                   ≈ ₺{(returnMonthlyUsd * usdtTry).toLocaleString('tr-TR', { maximumFractionDigits: 0 })} TRY
                 </div>
               </div>
@@ -457,7 +457,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
       <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-[var(--border)] bg-[var(--card-subtle)] font-mono text-[11px] text-[var(--card-muted)]">
+            <tr className="border-b border-[var(--border)] bg-[var(--card-subtle)] font-mono text-[12px] text-[var(--card-muted)]">
               <th className="py-2.5 px-3">Parite / Varlık</th>
               <th className="py-2.5 px-3">Spot Fiyat</th>
               <th
@@ -523,14 +523,14 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
                   {/* Symbol */}
                   <td className="py-3 px-3">
                     <Link href={`/fonlama-oranlari/${coin.slug}/`} className="flex items-center gap-2 group">
-                      <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--border)] font-bold text-[10px] text-[var(--foreground)]">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--border)] font-bold text-[11px] text-[var(--foreground)]">
                         {coin.symbol.slice(0, 3)}
                       </div>
                       <div>
                         <div className="font-sans font-bold text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors">
                           {coin.symbol}
                         </div>
-                        <div className="text-[10px] text-[var(--card-muted)] font-sans">{coin.name}</div>
+                        <div className="text-[11px] text-[var(--card-muted)] font-sans">{coin.name}</div>
                       </div>
                     </Link>
                   </td>
@@ -580,7 +580,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
                         %{(maxSpread * 100).toFixed(4)}
                       </span>
                       {isArbitrageHot && (
-                        <span className="flex items-center gap-0.5 rounded bg-[#00E699]/15 text-[#00E699] px-1.5 py-0.2 text-[9px] font-bold">
+                        <span className="flex items-center gap-0.5 rounded bg-[#00E699]/15 text-[#00E699] px-1.5 py-0.2 text-[10px] font-bold">
                           <Zap className="h-2.5 w-2.5" /> FIRSAT
                         </span>
                       )}
@@ -601,7 +601,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
                         setSelectedArbSymbol(coin.symbol);
                         setShowCalculator(true);
                       }}
-                      className="rounded-lg bg-[var(--card-subtle)] hover:bg-[#00E699]/20 hover:text-[#00E699] text-[var(--card-muted)] border border-[var(--border)] px-2 py-1 text-[10px] font-bold transition-all cursor-pointer"
+                      className="rounded-lg bg-[var(--card-subtle)] hover:bg-[#00E699]/20 hover:text-[#00E699] text-[var(--card-muted)] border border-[var(--border)] px-2 py-1 text-[11px] font-bold transition-all cursor-pointer"
                     >
                       Hesapla
                     </button>
@@ -613,7 +613,7 @@ export default function FundingMatrix({ coins }: FundingMatrixProps) {
         </table>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-[11px] text-[var(--card-muted)] pt-1 gap-2">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-[12px] text-[var(--card-muted)] pt-1 gap-2">
         <span>* Fonlama oranları her 8 saatte bir (03:00, 11:00, 19:00 TSİ) takas edilir.</span>
         <div className="flex items-center gap-3">
           <Link href="/fonlama-oranlari/" className="text-[#2962FF] hover:underline flex items-center gap-1 font-semibold">

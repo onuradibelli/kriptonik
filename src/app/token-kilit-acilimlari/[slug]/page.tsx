@@ -137,7 +137,7 @@ export default async function CoinTokenUnlockPage({ params }: { params: Promise<
               <Clock className="h-4 w-4 text-[#2962FF]" />
               {new Date(unlock.nextUnlockDate).toLocaleDateString('tr-TR')}
             </div>
-            <div className="text-[11px] text-[var(--card-muted)]">Tür: {unlock.unlockType} UNLOCK</div>
+            <div className="text-[12px] text-[var(--card-muted)]">Tür: {unlock.unlockType} UNLOCK</div>
           </div>
 
           <div className="panel-card p-4 space-y-1">
@@ -145,7 +145,7 @@ export default async function CoinTokenUnlockPage({ params }: { params: Promise<
             <div className="text-lg font-mono font-bold text-[#F6465D]">
               ${(unlock.unlockValueUsd / 1_000_000).toFixed(1)}M
             </div>
-            <div className="text-[11px] text-[var(--card-muted)]">{unlock.unlockedTokens.toLocaleString('tr-TR')} {coin.symbol}</div>
+            <div className="text-[12px] text-[var(--card-muted)]">{unlock.unlockedTokens.toLocaleString('tr-TR')} {coin.symbol}</div>
           </div>
 
           <div className="panel-card p-4 space-y-1">
@@ -153,7 +153,7 @@ export default async function CoinTokenUnlockPage({ params }: { params: Promise<
             <div className="text-lg font-mono font-bold text-[#D97706] dark:text-[#F2C14E]">
               %{unlock.unlockedPercent}
             </div>
-            <div className="text-[11px] text-[var(--card-muted)]">Dolaşımdaki toplam arza kıyasla</div>
+            <div className="text-[12px] text-[var(--card-muted)]">Dolaşımdaki toplam arza kıyasla</div>
           </div>
 
           <div className="panel-card p-4 space-y-1">
@@ -161,7 +161,7 @@ export default async function CoinTokenUnlockPage({ params }: { params: Promise<
             <div className={`text-lg font-mono font-bold ${unlock.riskScore > 70 ? 'text-[#F6465D]' : 'text-[#00C087]'}`}>
               {unlock.riskScore}/100
             </div>
-            <div className="text-[11px] text-[var(--card-muted)]">{unlock.riskScore > 70 ? 'Yüksek Risk' : 'Orta / Düşük Risk'}</div>
+            <div className="text-[12px] text-[var(--card-muted)]">{unlock.riskScore > 70 ? 'Yüksek Risk' : 'Orta / Düşük Risk'}</div>
           </div>
         </div>
       ) : (

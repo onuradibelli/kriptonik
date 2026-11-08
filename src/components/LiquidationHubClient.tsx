@@ -44,7 +44,7 @@ export default function LiquidationHubClient({ coins }: LiquidationHubClientProp
               }`}
             >
               <span>{c.symbol}</span>
-              <span className="text-[10px] opacity-80">${(c.totalLiquidation24hUsd / 1_000_000).toFixed(0)}M</span>
+              <span className="text-[11px] opacity-80">${(c.totalLiquidation24hUsd / 1_000_000).toFixed(0)}M</span>
             </button>
           ))}
         </div>

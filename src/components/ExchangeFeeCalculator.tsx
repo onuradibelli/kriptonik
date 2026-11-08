@@ -214,7 +214,7 @@ export default function ExchangeFeeCalculator() {
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-black text-[10px] px-1.5 py-0.5 rounded bg-[var(--border)]">
+                    <span className="font-mono font-black text-[11px] px-1.5 py-0.5 rounded bg-[var(--border)]">
                       {ex.logoText}
                     </span>
                     <span>{ex.name}</span>
@@ -316,33 +316,33 @@ export default function ExchangeFeeCalculator() {
           {/* Key Metric Highlights */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5">
-              <div className="text-[11px] font-medium text-[var(--card-muted)]">Uygulanan Komisyon</div>
+              <div className="text-[12px] font-medium text-[var(--card-muted)]">Uygulanan Komisyon</div>
               <div className="mt-1 font-mono text-lg font-black text-[#2962FF]">
                 %{calculation.ratePercent}
               </div>
-              <div className="text-[10px] text-[var(--card-muted)] mt-0.5">
+              <div className="text-[11px] text-[var(--card-muted)] mt-0.5">
                 {orderType.toUpperCase()} {useBnbDiscount && selectedExchange.bnbDiscount ? '• %25 İndirimli' : ''}
               </div>
             </div>
 
             <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5">
-              <div className="text-[11px] font-medium text-[var(--card-muted)]">Toplam Komisyon Kesintisi</div>
+              <div className="text-[12px] font-medium text-[var(--card-muted)]">Toplam Komisyon Kesintisi</div>
               <div className="mt-1 font-mono text-lg font-black text-[#FF3B56]">
                 {currency === 'TRY' ? '₺' : '$'}{calculation.totalFees.toFixed(2)}
               </div>
-              <div className="text-[10px] text-[var(--card-muted)] mt-0.5">
+              <div className="text-[11px] text-[var(--card-muted)] mt-0.5">
                 Alış: {currency === 'TRY' ? '₺' : '$'}{calculation.buyFee.toFixed(1)} + Satış: {currency === 'TRY' ? '₺' : '$'}{calculation.sellFee.toFixed(1)}
               </div>
             </div>
 
             <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 col-span-2 sm:col-span-1">
-              <div className="text-[11px] font-medium text-[var(--card-muted)]">Net Kâr / Zarar (ROI)</div>
+              <div className="text-[12px] font-medium text-[var(--card-muted)]">Net Kâr / Zarar (ROI)</div>
               <div className={`mt-1 font-mono text-lg font-black ${
                 calculation.netProfit >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'
               }`}>
                 {calculation.netProfit >= 0 ? '+' : ''}{currency === 'TRY' ? '₺' : '$'}{calculation.netProfit.toFixed(2)}
               </div>
-              <div className={`text-[10px] font-mono font-bold mt-0.5 ${
+              <div className={`text-[11px] font-mono font-bold mt-0.5 ${
                 calculation.roiPercentage >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'
               }`}>
                 %{calculation.roiPercentage.toFixed(2)} Net Getiri
@@ -357,7 +357,7 @@ export default function ExchangeFeeCalculator() {
                 <ArrowRightLeft className="h-3.5 w-3.5 text-[#2962FF]" />
                 Tüm Borsalar Arasında Komisyon Kıyaslaması
               </h3>
-              <span className="text-[10px] font-mono text-[var(--card-muted)]">Aynı İşlem İçin</span>
+              <span className="text-[11px] font-mono text-[var(--card-muted)]">Aynı İşlem İçin</span>
             </div>
 
             <div className="divide-y divide-[var(--border)] text-xs">
@@ -371,19 +371,19 @@ export default function ExchangeFeeCalculator() {
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--border)] font-bold">
+                      <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[var(--border)] font-bold">
                         {item.logoText}
                       </span>
                       <div>
                         <div className="text-[var(--foreground)] flex items-center gap-1.5">
                           {item.name}
                           {isSelected && (
-                            <span className="text-[9px] bg-[#2962FF] text-white px-1 rounded font-bold">
+                            <span className="text-[10px] bg-[#2962FF] text-white px-1 rounded font-bold">
                               Seçili
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-[var(--card-muted)]">
+                        <div className="text-[11px] text-[var(--card-muted)]">
                           Komisyon: %{item.ratePercent}
                         </div>
                       </div>
@@ -393,7 +393,7 @@ export default function ExchangeFeeCalculator() {
                       <div className="text-[var(--foreground)] font-bold">
                         {currency === 'TRY' ? '₺' : '$'}{item.totalFees.toFixed(2)}
                       </div>
-                      <div className={`text-[10px] ${
+                      <div className={`text-[11px] ${
                         item.diffFromSelected > 0 
                           ? 'text-[#FF3B56]' 
                           : item.diffFromSelected < 0 

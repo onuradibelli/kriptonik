@@ -21,7 +21,7 @@ export default function FearGreedWidget() {
           </div>
           <h3 className="text-sm font-bold text-[var(--foreground)]">Korku ve Açgözlülük Göstergesi</h3>
         </div>
-        <span className="font-mono text-[10px] text-[#00C087] flex items-center gap-1 font-bold">
+        <span className="font-mono text-[11px] text-[#00C087] flex items-center gap-1 font-bold">
           <span className="h-1.5 w-1.5 rounded-full bg-[#00C087] pulse-bull" />
           CANLI VERİ
         </span>
@@ -90,12 +90,12 @@ export default function FearGreedWidget() {
 
       {/* Visual Sentiment Trajectory Trend Mini-Chart (Last 14 days) */}
       <div className="space-y-1.5 pt-1 border-t border-[var(--border)]">
-        <div className="flex items-center justify-between text-[11px] font-mono text-[var(--card-muted)]">
+        <div className="flex items-center justify-between text-[12px] font-mono text-[var(--card-muted)]">
           <span className="flex items-center gap-1">
             <BarChart2 className="h-3.5 w-3.5 text-[#2962FF]" />
             <span>Son 14 Günlük Duyarlılık Trendi</span>
           </span>
-          <span className="text-[10px]">28 → 64</span>
+          <span className="text-[11px]">28 → 64</span>
         </div>
 
         {/* Mini Bars */}

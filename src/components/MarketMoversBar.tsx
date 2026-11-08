@@ -46,7 +46,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
               En Çok Yükselenler (24s)
             </h3>
           </div>
-          <span className="text-[10px] font-mono font-bold text-[#00E699]">BOĞA LİDERLERİ</span>
+          <span className="text-[11px] font-mono font-bold text-[#00E699]">BOĞA LİDERLERİ</span>
         </div>
 
         <div className="space-y-2">
@@ -64,7 +64,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
                   <div className="font-bold text-xs text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors">
                     {c.name}
                   </div>
-                  <div className="text-[10px] text-[var(--card-muted)] font-mono">{c.symbol}</div>
+                  <div className="text-[11px] text-[var(--card-muted)] font-mono">{c.symbol}</div>
                 </div>
               </div>
 
@@ -72,7 +72,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
                 <div className="text-xs font-bold text-[var(--foreground)]">
                   ${c.price > 10 ? c.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : c.price.toFixed(4)}
                 </div>
-                <div className="text-[11px] font-bold text-[#00E699]">
+                <div className="text-[12px] font-bold text-[#00E699]">
                   +{c.change24h.toFixed(2)}%
                 </div>
               </div>
@@ -92,7 +92,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
               En Çok Düşenler (24s)
             </h3>
           </div>
-          <span className="text-[10px] font-mono font-bold text-[#FF3B56]">FIRSAT / DÜZELTME</span>
+          <span className="text-[11px] font-mono font-bold text-[#FF3B56]">FIRSAT / DÜZELTME</span>
         </div>
 
         <div className="space-y-2">
@@ -110,7 +110,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
                   <div className="font-bold text-xs text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors">
                     {c.name}
                   </div>
-                  <div className="text-[10px] text-[var(--card-muted)] font-mono">{c.symbol}</div>
+                  <div className="text-[11px] text-[var(--card-muted)] font-mono">{c.symbol}</div>
                 </div>
               </div>
 
@@ -118,7 +118,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
                 <div className="text-xs font-bold text-[var(--foreground)]">
                   ${c.price > 10 ? c.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : c.price.toFixed(4)}
                 </div>
-                <div className="text-[11px] font-bold text-[#FF3B56]">
+                <div className="text-[12px] font-bold text-[#FF3B56]">
                   {c.change24h.toFixed(2)}%
                 </div>
               </div>
@@ -138,7 +138,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
               24s Hacim Liderleri
             </h3>
           </div>
-          <span className="text-[10px] font-mono font-bold text-[#2962FF]">LİKİDİTE DERİNLİĞİ</span>
+          <span className="text-[11px] font-mono font-bold text-[#2962FF]">LİKİDİTE DERİNLİĞİ</span>
         </div>
 
         <div className="space-y-2">
@@ -156,7 +156,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
                   <div className="font-bold text-xs text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors">
                     {c.name}
                   </div>
-                  <div className="text-[10px] text-[var(--card-muted)] font-mono">{c.symbol}</div>
+                  <div className="text-[11px] text-[var(--card-muted)] font-mono">{c.symbol}</div>
                 </div>
               </div>
 
@@ -164,7 +164,7 @@ export default function MarketMoversBar({ coins, tickers }: MarketMoversBarProps
                 <div className="text-xs font-bold text-[var(--foreground)]">
                   ${(c.volume24hUsd / 1_000_000_000).toFixed(2)}B USD
                 </div>
-                <div className={`text-[11px] font-bold ${c.change24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
+                <div className={`text-[12px] font-bold ${c.change24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
                   {c.change24h >= 0 ? '+' : ''}{c.change24h.toFixed(2)}%
                 </div>
               </div>

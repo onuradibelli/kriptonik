@@ -88,7 +88,7 @@ export default function MajorAssetsPulseBar({ coins, tickers }: MajorAssetsPulse
                         {coin.symbol}
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-[var(--card-muted)]">
+                    <span className="text-[12px] font-mono text-[var(--card-muted)]">
                       Sıralama: #{coin.marketCapRank}
                     </span>
                   </div>
@@ -128,7 +128,7 @@ export default function MajorAssetsPulseBar({ coins, tickers }: MajorAssetsPulse
 
               {/* 24h High / Low Range Slider */}
               <div className="mt-3.5 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-[var(--card-muted)]">
+                <div className="flex items-center justify-between text-[12px] font-mono text-[var(--card-muted)]">
                   <span>En Düşük: ${low24 > 10 ? low24.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : low24.toFixed(2)}</span>
                   <span>En Yüksek: ${high24 > 10 ? high24.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : high24.toFixed(2)}</span>
                 </div>

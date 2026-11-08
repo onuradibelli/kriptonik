@@ -75,6 +75,13 @@ export default function CalculatorPage() {
         <span className="text-[var(--foreground)] font-bold">Kaldıraç & Likidasyon Hesaplayıcı</span>
       </div>
 
+      <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
+        Kripto Kaldıraç, Komisyon ve Kâr Hesaplayıcı
+      </h1>
+      <p className="mt-1.5 text-sm text-[var(--card-muted)] max-w-2xl">
+        Kâr/zarar simülatörü, likidasyon fiyatı, DCA maliyet düşürme ve borsa komisyon kıyaslaması — hepsi tek ekranda.
+      </p>
+
       {/* Main Interactive Tool Suite */}
       <CalculatorSuite />
 

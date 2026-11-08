@@ -178,7 +178,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
               {item.name} ({item.symbol}) Hızlı Dönüşüm ve Fiyat Çizelgesi
             </h2>
           </div>
-          <span className="font-mono text-[11px] text-[var(--card-muted)]">
+          <span className="font-mono text-[12px] text-[var(--card-muted)]">
             Serbest Piyasa & Binance TR Canlı Tahtası
           </span>
         </div>
@@ -186,7 +186,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
         <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
           <table className="w-full text-left text-xs font-mono">
             <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--subtle)] text-[11px] text-[var(--card-muted)]">
+              <tr className="border-b border-[var(--border)] bg-[var(--subtle)] text-[12px] text-[var(--card-muted)]">
                 <th className="py-2.5 px-3.5">Miktar ({item.symbol})</th>
                 <th className="py-2.5 px-3.5">Serbest Piyasa (TRY)</th>
                 <th className="py-2.5 px-3.5">TCMB Gösterge (TRY)</th>

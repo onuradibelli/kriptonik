@@ -172,7 +172,7 @@ export default function LeverageCalculator() {
                   }`}
                 >
                   <span className="font-extrabold">{c.symbol}</span>
-                  <span className="text-[10px] opacity-80 mt-0.5">
+                  <span className="text-[11px] opacity-80 mt-0.5">
                     ${c.price > 10 ? c.price.toLocaleString('tr-TR') : c.price.toFixed(4)}
                   </span>
                 </button>
@@ -239,7 +239,7 @@ export default function LeverageCalculator() {
                 <button
                   key={lev}
                   onClick={() => setLeverage(lev)}
-                  className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-bold transition-colors ${
+                  className={`rounded-lg px-2.5 py-1 font-mono text-[12px] font-bold transition-colors ${
                     leverage === lev
                       ? 'bg-[#2962FF] text-white'
                       : 'border border-[var(--border)] bg-[var(--card-subtle)] text-[var(--card-muted)] hover:text-[var(--foreground)]'
@@ -292,7 +292,7 @@ export default function LeverageCalculator() {
               <label className="font-semibold text-[var(--card-muted)]">
                 Hedef Çıkış Fiyatı ($ USDT)
               </label>
-              <span className="font-mono text-[11px] text-[var(--card-muted)]">
+              <span className="font-mono text-[12px] text-[var(--card-muted)]">
                 Fark: {(((exitPrice - entryPrice) / entryPrice) * 100).toFixed(2)}%
               </span>
             </div>
@@ -317,7 +317,7 @@ export default function LeverageCalculator() {
               <span className="text-xs font-bold text-[var(--card-muted)] uppercase tracking-wider font-mono">
                 TASFİYE EŞİĞİ
               </span>
-              <span className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold border ${riskBadge.color}`}>
+              <span className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-extrabold border ${riskBadge.color}`}>
                 {riskBadge.text}
               </span>
             </div>
@@ -338,39 +338,39 @@ export default function LeverageCalculator() {
             {/* Key Metrics Grid */}
             <div className="grid grid-cols-2 gap-3 text-xs font-mono">
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-                <div className="text-[10px] text-[var(--card-muted)]">Toplam Pozisyon Hacmi</div>
+                <div className="text-[11px] text-[var(--card-muted)]">Toplam Pozisyon Hacmi</div>
                 <div className="mt-1 text-sm font-bold text-[var(--foreground)]">
                   ${notionalSize.toLocaleString('tr-TR')}
                 </div>
-                <div className="text-[9px] text-[var(--card-muted)] mt-0.5">
+                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">
                   {quantity.toFixed(4)} {selectedCoin.symbol}
                 </div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-                <div className="text-[10px] text-[var(--card-muted)]">Tahmini Taker Komisyon</div>
+                <div className="text-[11px] text-[var(--card-muted)]">Tahmini Taker Komisyon</div>
                 <div className="mt-1 text-sm font-bold text-[var(--foreground)]">
                   ${estimatedFee.toFixed(2)}
                 </div>
-                <div className="text-[9px] text-[var(--card-muted)] mt-0.5">Giriş + Çıkış</div>
+                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Giriş + Çıkış</div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-                <div className="text-[10px] text-[var(--card-muted)]">Hedef Kâr / Zarar (PnL)</div>
+                <div className="text-[11px] text-[var(--card-muted)]">Hedef Kâr / Zarar (PnL)</div>
                 <div className={`mt-1 text-sm font-bold ${pnl >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                   {pnl >= 0 ? '+' : ''}${pnl.toFixed(2)}
                 </div>
-                <div className="text-[9px] text-[var(--card-muted)] mt-0.5">
+                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">
                   Net: {netPnl >= 0 ? '+' : ''}${netPnl.toFixed(2)}
                 </div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-                <div className="text-[10px] text-[var(--card-muted)]">Tahmini ROE %</div>
+                <div className="text-[11px] text-[var(--card-muted)]">Tahmini ROE %</div>
                 <div className={`mt-1 text-sm font-black ${roePercent >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                   {roePercent >= 0 ? '+' : ''}{roePercent.toFixed(2)}%
                 </div>
-                <div className="text-[9px] text-[var(--card-muted)] mt-0.5">
+                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">
                   Teminat Getirisi
                 </div>
               </div>
@@ -396,7 +396,7 @@ export default function LeverageCalculator() {
         <div className="overflow-x-auto no-scrollbar">
           <table className="w-full text-left text-xs font-mono">
             <thead>
-              <tr className="border-b border-[var(--border)] text-[var(--card-muted)] text-[10px] uppercase">
+              <tr className="border-b border-[var(--border)] text-[var(--card-muted)] text-[11px] uppercase">
                 <th className="py-2.5 px-3">Fiyat Değişimi</th>
                 <th className="py-2.5 px-3">Simüle Fiyat</th>
                 <th className="py-2.5 px-3">Net Kâr / Zarar ($)</th>
@@ -449,15 +449,15 @@ export default function LeverageCalculator() {
                     </td>
                     <td className="py-2.5 px-3 text-right">
                       {isLiquidated ? (
-                        <span className="rounded bg-[#F6465D]/20 px-2 py-0.5 text-[10px] font-bold text-[#F6465D]">
+                        <span className="rounded bg-[#F6465D]/20 px-2 py-0.5 text-[11px] font-bold text-[#F6465D]">
                           LİKİDASYON
                         </span>
                       ) : simPnl > 0 ? (
-                        <span className="rounded bg-[#00C087]/20 px-2 py-0.5 text-[10px] font-bold text-[#00C087]">
+                        <span className="rounded bg-[#00C087]/20 px-2 py-0.5 text-[11px] font-bold text-[#00C087]">
                           KÂRDA
                         </span>
                       ) : (
-                        <span className="rounded bg-[var(--card-subtle)] px-2 py-0.5 text-[10px] text-[var(--card-muted)]">
+                        <span className="rounded bg-[var(--card-subtle)] px-2 py-0.5 text-[11px] text-[var(--card-muted)]">
                           ZARARDA
                         </span>
                       )}

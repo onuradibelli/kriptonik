@@ -197,7 +197,7 @@ export default function Header() {
               <div className="flex items-center gap-1.5">
                 <span className="font-mono text-xl font-black tracking-tight text-[var(--foreground)]">KRİPTONİK</span>
               </div>
-              <p className="hidden xl:block text-[10px] text-[var(--card-muted)] font-mono leading-none whitespace-nowrap">
+              <p className="hidden xl:block text-[11px] text-[var(--card-muted)] font-mono leading-none whitespace-nowrap">
                 On-Chain & Türev İstihbarat Terminali
               </p>
             </div>
@@ -263,7 +263,7 @@ export default function Header() {
                                   <span className="truncate">{item.label}</span>
                                   {isItemActive && <span className="h-1.5 w-1.5 rounded-full bg-[#2962FF] shrink-0" />}
                                 </div>
-                                <p className="text-[11px] text-[var(--card-muted)] truncate mt-0.5 font-sans">
+                                <p className="text-[12px] text-[var(--card-muted)] truncate mt-0.5 font-sans">
                                   {item.desc}
                                 </p>
                               </div>
@@ -299,8 +299,8 @@ export default function Header() {
             className="hidden sm:flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-xs text-[var(--card-muted)] hover:text-[var(--foreground)] hover:border-[#2962FF]/40 transition-all cursor-pointer shadow-xs"
           >
             <Search className="h-3.5 w-3.5 text-[#2962FF]" />
-            <span className="text-[11px] font-medium">Varlık veya araç ara...</span>
-            <kbd className="rounded border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[var(--card-muted)]">
+            <span className="text-[12px] font-medium">Varlık veya araç ara...</span>
+            <kbd className="rounded border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--card-muted)]">
               ⌘K
             </kbd>
           </button>
@@ -362,7 +362,7 @@ export default function Header() {
                           <item.icon className={`h-4 w-4 ${item.color}`} />
                           <span>{item.label}</span>
                         </div>
-                        <span className="text-[var(--card-muted)] text-[10px]">→</span>
+                        <span className="text-[var(--card-muted)] text-[11px]">→</span>
                       </Link>
                     ))}
                   </div>

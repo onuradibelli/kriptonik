@@ -166,7 +166,7 @@ export default function OpenInterestRadar({ coins }: OpenInterestRadarProps) {
                       <span className="font-sans font-bold text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors text-sm">
                         {coin.name}
                       </span>
-                      <span className="text-[10px] text-[var(--card-muted)] font-mono ml-1">
+                      <span className="text-[11px] text-[var(--card-muted)] font-mono ml-1">
                         ({coin.symbol})
                       </span>
                     </div>
@@ -175,7 +175,7 @@ export default function OpenInterestRadar({ coins }: OpenInterestRadarProps) {
                     <div className="font-bold text-[var(--foreground)]">
                       ${coin.price > 10 ? coin.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : coin.price.toFixed(4)}
                     </div>
-                    <div className={`text-[10px] font-bold ${isPriceUp ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
+                    <div className={`text-[11px] font-bold ${isPriceUp ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
                       {isPriceUp ? '+' : ''}{coin.change24h.toFixed(2)}%
                     </div>
                   </div>
@@ -200,7 +200,7 @@ export default function OpenInterestRadar({ coins }: OpenInterestRadarProps) {
 
                   {/* Dual Long / Short Bar */}
                   <div className="space-y-1 pt-1">
-                    <div className="flex justify-between text-[11px]">
+                    <div className="flex justify-between text-[12px]">
                       <span className="text-[#00E699] font-bold">%{coin.longPercentage.toFixed(1)} Long</span>
                       <span className="text-[#FF3B56] font-bold">%{coin.shortPercentage.toFixed(1)} Short</span>
                     </div>
@@ -211,7 +211,7 @@ export default function OpenInterestRadar({ coins }: OpenInterestRadarProps) {
                   </div>
 
                   {/* OI / Market Cap Ratio */}
-                  <div className="flex justify-between items-center pt-1 text-[11px] text-[var(--card-muted)]">
+                  <div className="flex justify-between items-center pt-1 text-[12px] text-[var(--card-muted)]">
                     <span>Kaldıraç Doygunluğu (OI/MCap):</span>
                     <span className={`font-bold ${isLeverageHeavy ? 'text-[#FF8A00]' : 'text-[var(--foreground)]'}`}>
                       %{oiRatioPercent.toFixed(2)} {isLeverageHeavy && '⚠️ Yüksek'}
@@ -223,7 +223,7 @@ export default function OpenInterestRadar({ coins }: OpenInterestRadarProps) {
               {/* Footer Signal Badge & Link */}
               <div className="mt-3.5 pt-2.5 border-t border-[var(--border)] flex items-center justify-between">
                 <div>
-                  <div className="text-[9px] uppercase tracking-wider text-[var(--card-muted)] font-mono">Algoritmik Trend Sinyali</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[var(--card-muted)] font-mono">Algoritmik Trend Sinyali</div>
                   <div className={`text-xs font-sans font-black mt-0.5 ${sig.color}`}>
                     {sig.label}
                   </div>

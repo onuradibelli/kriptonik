@@ -413,21 +413,21 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
 
                   {/* 2. Coin Name / Symbol (TradingView Screenshot 2: "Bitcoin", "Ethereum", "BNB", "XRP") */}
                   <span className={`font-black tracking-tight leading-none drop-shadow-sm truncate max-w-full px-0.5 ${
-                    isHuge ? 'text-lg sm:text-xl' : isLarge ? 'text-xs sm:text-sm' : isMedium ? 'text-[11px]' : 'text-[9px]'
+                    isHuge ? 'text-lg sm:text-xl' : isLarge ? 'text-xs sm:text-sm' : isMedium ? 'text-[12px]' : 'text-[10px]'
                   }`}>
                     {isHuge || (isLarge && coin.name.length <= 10) ? coin.name : coin.symbol}
                   </span>
 
                   {/* 3. 24h Change % */}
                   <span className={`font-mono font-bold leading-tight drop-shadow-sm mt-0.5 truncate max-w-full ${
-                    isHuge ? 'text-sm sm:text-base' : isLarge ? 'text-xs' : 'text-[10px]'
+                    isHuge ? 'text-sm sm:text-base' : isLarge ? 'text-xs' : 'text-[11px]'
                   }`}>
                     {coin.effectiveChange >= 0 ? '+' : ''}{coin.effectiveChange.toFixed(2)}%
                   </span>
 
                   {/* 4. Formatted Price on Big Tiles */}
                   {isHuge && (
-                    <span className="text-[11px] font-mono opacity-90 mt-1 drop-shadow-sm font-semibold">
+                    <span className="text-[12px] font-mono opacity-90 mt-1 drop-shadow-sm font-semibold">
                       ${formatPrice(coin.effectivePrice)}
                     </span>
                   )}
@@ -455,7 +455,7 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
               >
                 <div className="w-full h-full rounded-lg border border-[var(--border)] bg-[var(--card)]/95 flex flex-col overflow-hidden shadow-xs">
                   {/* Sector Header Banner */}
-                  <div className="h-6 shrink-0 bg-[var(--background)] px-2 flex items-center justify-between border-b border-[var(--border)] text-[11px] font-bold">
+                  <div className="h-6 shrink-0 bg-[var(--background)] px-2 flex items-center justify-between border-b border-[var(--border)] text-[12px] font-bold">
                     <span className="truncate text-[var(--foreground)]">{sector.category}</span>
                     <span className={`font-mono font-black ${isSectorPositive ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
                       {isSectorPositive ? '+' : ''}{sector.avgChange.toFixed(2)}%
@@ -514,10 +514,10 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
                                 />
                               </div>
                             )}
-                            <span className="font-black text-[10px] leading-tight truncate max-w-full">
+                            <span className="font-black text-[11px] leading-tight truncate max-w-full">
                               {coin.symbol}
                             </span>
-                            <span className="font-mono text-[9px] font-bold leading-tight truncate max-w-full opacity-95">
+                            <span className="font-mono text-[10px] font-bold leading-tight truncate max-w-full opacity-95">
                               {coin.effectiveChange >= 0 ? '+' : ''}{coin.effectiveChange.toFixed(1)}%
                             </span>
                           </div>
@@ -556,7 +556,7 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
                   <span>{hoveredCoin.coin.name}</span>
                   <span className="font-mono text-xs text-white/60">({hoveredCoin.coin.symbol})</span>
                 </div>
-                <div className="text-[11px] font-mono text-white/60">
+                <div className="text-[12px] font-mono text-white/60">
                   Sıralama #{hoveredCoin.coin.marketCapRank} • {hoveredCoin.coin.category}
                 </div>
               </div>
@@ -584,13 +584,13 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
                   {hoveredCoin.coin.effectiveChange >= 0 ? '+' : ''}{hoveredCoin.coin.effectiveChange.toFixed(2)}%
                 </span>
               </div>
-              <div className="flex justify-between items-center border-t border-white/10 pt-1.5 text-[11px]">
+              <div className="flex justify-between items-center border-t border-white/10 pt-1.5 text-[12px]">
                 <span className="text-white/60">Piyasa Değeri:</span>
                 <span className="font-bold text-white/90">
                   {formatLargeUsd(hoveredCoin.coin.marketCapUsd)}
                 </span>
               </div>
-              <div className="flex justify-between items-center text-[11px]">
+              <div className="flex justify-between items-center text-[12px]">
                 <span className="text-white/60">24s Hacim:</span>
                 <span className="font-bold text-white/90">
                   {formatLargeUsd(hoveredCoin.coin.volume24hUsd)}
@@ -598,7 +598,7 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
               </div>
             </div>
 
-            <div className="mt-2.5 pt-2 border-t border-white/10 text-[10px] text-white/50 text-center font-sans">
+            <div className="mt-2.5 pt-2 border-t border-white/10 text-[11px] text-white/50 text-center font-sans">
               Detaylı analiz ve likidasyon haritası için tıklayın
             </div>
           </div>
@@ -610,13 +610,13 @@ export default function CryptoMarketHeatmapGrid({ coins, tickers }: CryptoMarket
         <div className="flex items-center gap-1.5">
           <span className="font-bold">Renk Skalası:</span>
           <div className="flex items-center gap-1">
-            <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#991B1B] text-white font-bold">&lt;-5%</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#DC2626] text-white font-bold">-3%</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#F87171] text-white font-bold">-1%</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#64748B] text-white font-bold">0%</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#10B981] text-white font-bold">+1%</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#00A859] text-white font-bold">+3%</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#005A32] text-white font-bold">&gt;+5%</span>
+            <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#991B1B] text-white font-bold">&lt;-5%</span>
+            <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#DC2626] text-white font-bold">-3%</span>
+            <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#F87171] text-white font-bold">-1%</span>
+            <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#64748B] text-white font-bold">0%</span>
+            <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#10B981] text-white font-bold">+1%</span>
+            <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#00A859] text-white font-bold">+3%</span>
+            <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#005A32] text-white font-bold">&gt;+5%</span>
           </div>
         </div>
 

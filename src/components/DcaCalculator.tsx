@@ -138,7 +138,7 @@ export default function DcaCalculator() {
 
                 <div className="flex-1 grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] font-mono text-[var(--card-muted)] block mb-1">
+                    <label className="text-[11px] font-mono text-[var(--card-muted)] block mb-1">
                       Miktar ({selectedCoin.symbol})
                     </label>
                     <input
@@ -152,7 +152,7 @@ export default function DcaCalculator() {
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-mono text-[var(--card-muted)] block mb-1">
+                    <label className="text-[11px] font-mono text-[var(--card-muted)] block mb-1">
                       Alış Fiyatı ($ USDT)
                     </label>
                     <input
@@ -167,7 +167,7 @@ export default function DcaCalculator() {
                 </div>
 
                 <div className="text-right font-mono text-xs min-w-[70px]">
-                  <div className="text-[10px] text-[var(--card-muted)]">Ara Toplam</div>
+                  <div className="text-[11px] text-[var(--card-muted)]">Ara Toplam</div>
                   <div className="font-bold text-[var(--foreground)]">
                     ${((buy.amount || 0) * (buy.price || 0)).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}
                   </div>
@@ -188,7 +188,7 @@ export default function DcaCalculator() {
           <div className="pt-2 border-t border-[var(--border)]">
             <label className="text-xs font-semibold text-[var(--card-muted)] block mb-1.5 flex items-center justify-between">
               <span>Hedef Satış / Çıkış Fiyatı ($ USDT)</span>
-              <span className="font-mono text-[11px] text-[#00C087]">
+              <span className="font-mono text-[12px] text-[#00C087]">
                 Maliyete Göre: +{averagePrice > 0 ? (((targetExitPrice - averagePrice) / averagePrice) * 100).toFixed(1) : 0}%
               </span>
             </label>
@@ -228,35 +228,35 @@ export default function DcaCalculator() {
             {/* 4 Key Metrics */}
             <div className="grid grid-cols-2 gap-3 font-mono text-xs">
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-                <div className="text-[10px] text-[var(--card-muted)]">Toplam Yatırılan Tutar</div>
+                <div className="text-[11px] text-[var(--card-muted)]">Toplam Yatırılan Tutar</div>
                 <div className="mt-1 text-sm font-bold text-[var(--foreground)]">
                   ${totalInvestedUsd.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}
                 </div>
-                <div className="text-[9px] text-[var(--card-muted)] mt-0.5">{buys.length} kademe alım</div>
+                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">{buys.length} kademe alım</div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-                <div className="text-[10px] text-[var(--card-muted)]">Toplam Varlık Miktarı</div>
+                <div className="text-[11px] text-[var(--card-muted)]">Toplam Varlık Miktarı</div>
                 <div className="mt-1 text-sm font-bold text-[var(--foreground)]">
                   {totalCoins.toFixed(4)} {selectedCoin.symbol}
                 </div>
-                <div className="text-[9px] text-[var(--card-muted)] mt-0.5">Kümülatif pozisyon</div>
+                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Kümülatif pozisyon</div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-                <div className="text-[10px] text-[var(--card-muted)]">Hedef Net Kâr ($)</div>
+                <div className="text-[11px] text-[var(--card-muted)]">Hedef Net Kâr ($)</div>
                 <div className={`mt-1 text-sm font-black ${netProfit >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                   {netProfit >= 0 ? '+' : ''}${netProfit.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}
                 </div>
-                <div className="text-[9px] text-[var(--card-muted)] mt-0.5">Hedefte toplam kâr</div>
+                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Hedefte toplam kâr</div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-                <div className="text-[10px] text-[var(--card-muted)]">Hedef ROI (%)</div>
+                <div className="text-[11px] text-[var(--card-muted)]">Hedef ROI (%)</div>
                 <div className={`mt-1 text-sm font-black ${roiPercent >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                   {roiPercent >= 0 ? '+' : ''}{roiPercent.toFixed(2)}%
                 </div>
-                <div className="text-[9px] text-[var(--card-muted)] mt-0.5">Sermaye büyümesi</div>
+                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Sermaye büyümesi</div>
               </div>
             </div>
 

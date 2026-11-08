@@ -106,7 +106,7 @@ export default function FundingHubPage() {
                   <strong className="text-[var(--foreground)]">{(coin.fundingRates.okx * 100).toFixed(4)}%</strong>
                 </div>
               </div>
-              <div className="mt-3 pt-2 border-t border-[var(--border)] text-[11px] font-semibold text-[#00C087] flex items-center justify-between">
+              <div className="mt-3 pt-2 border-t border-[var(--border)] text-[12px] font-semibold text-[#00C087] flex items-center justify-between">
                 <span>Fonlama Raporunu Aç</span>
                 <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
               </div>

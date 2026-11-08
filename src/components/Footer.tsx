@@ -16,11 +16,11 @@ export default function Footer() {
             </div>
             <div>
               <div className="font-semibold text-[var(--foreground)]">Halka Açık Kripto & Borsa Veri Arayüzü</div>
-              <div className="text-[11px] text-[var(--card-muted)]">Binance Spot & Vadeli İşlemler API • Alternative.me FNG API • TCMB Kurları • Mempool.space</div>
+              <div className="text-[12px] text-[var(--card-muted)]">Binance Spot & Vadeli İşlemler API • Alternative.me FNG API • TCMB Kurları • Mempool.space</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px]">
+          <div className="flex items-center gap-4 text-[12px]">
             <span className="flex items-center gap-1.5 text-[#00C087]">
               <span className="h-2 w-2 rounded-full bg-[#00C087]" />
               Cloudflare Edge Dağıtımı
@@ -45,7 +45,7 @@ export default function Footer() {
             <p className="text-xs leading-relaxed max-w-sm text-[var(--card-muted)]">
               Türev ve on-chain dünyasının sinyallerini (Likidasyon Isı Haritası, Fonlama Oranları, Spot ETF Akışları, Balina Hareketleri, Token Kilit Açılımları) sadeleştirilmiş, estetik ve saniyelik çalışan bileşenlerle sunan bağımsız veri terminali.
             </p>
-            <div className="text-[11px] font-mono text-[var(--foreground)] bg-[var(--background)] border border-[var(--border)] rounded-md p-2.5 max-w-sm">
+            <div className="text-[12px] font-mono text-[var(--foreground)] bg-[var(--background)] border border-[var(--border)] rounded-md p-2.5 max-w-sm">
               💡 <strong>Sıfır Gürültü Prensibi:</strong> Kriptonik seed phrase veya cüzdan özel anahtarı (private key) ASLA talep etmez.
             </div>
           </div>
@@ -56,7 +56,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               <li><Link href="/market-isi-semasi/" className="text-[#00A86B] dark:text-[#00E699] font-semibold hover:underline">Market Isı Şeması (Heatmap)</Link></li>
               <li><Link href="/likidasyon/" className="hover:text-[#2962FF] transition-colors">Likidasyon Isı Haritası</Link></li>
-              <li><Link href="/hesaplayici/" className="text-[#2962FF] font-semibold hover:underline flex items-center gap-1.5"><span>Kaldıraç & Komisyon</span><span className="rounded bg-[#2962FF]/15 text-[9px] px-1 font-mono">HESAPLA</span></Link></li>
+              <li><Link href="/hesaplayici/" className="text-[#2962FF] font-semibold hover:underline flex items-center gap-1.5"><span>Kaldıraç & Komisyon</span><span className="rounded bg-[#2962FF]/15 text-[10px] px-1 font-mono">HESAPLA</span></Link></li>
               <li><Link href="/fonlama-oranlari/" className="hover:text-[#2962FF] transition-colors">Borsalar Arası Fonlama</Link></li>
               <li><Link href="/etf/" className="text-[#00C087] font-semibold hover:underline">Spot ETF Akışları</Link></li>
               <li><Link href="/kac-tl/" className="text-[#2962FF] font-semibold hover:underline">Kaç TL? Canlı Çevirici</Link></li>
@@ -75,7 +75,7 @@ export default function Footer() {
                 <li key={coin.id}>
                   <Link href={`/kripto/${coin.slug}/`} className="hover:text-[#2962FF] transition-colors flex items-center justify-between">
                     <span>{coin.name} ({coin.symbol})</span>
-                    <span className="font-mono text-[10px] text-[var(--card-muted)]">{formatUsd(coin.price)}</span>
+                    <span className="font-mono text-[11px] text-[var(--card-muted)]">{formatUsd(coin.price)}</span>
                   </Link>
                 </li>
               ))}
@@ -92,13 +92,13 @@ export default function Footer() {
               <li><Link href="/gizlilik/" className="hover:text-[#2962FF] transition-colors">Gizlilik & KVKK</Link></li>
               <li><Link href="/risk-bildirimi/" className="hover:text-[#2962FF] transition-colors">Risk Bildirimi & Yasal Uyarı</Link></li>
               <li><Link href="/cerez-politikasi/" className="hover:text-[#2962FF] transition-colors">Çerez Politikası</Link></li>
-              <li><Link href="/sitemap.xml" className="text-[var(--card-muted)] hover:text-[#2962FF] font-mono text-[11px]">→ Site Haritası (Sitemap)</Link></li>
+              <li><Link href="/sitemap.xml" className="text-[var(--card-muted)] hover:text-[#2962FF] font-mono text-[12px]">→ Site Haritası (Sitemap)</Link></li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Disclaimer & Legal */}
-        <div className="mt-12 border-t border-[var(--border)] pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px]">
+        <div className="mt-12 border-t border-[var(--border)] pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[12px]">
           <p>
             © 2026 Kriptonik.com. Tüm hakları saklıdır. Sunulan veriler ve göstergeler yatırım tavsiyesi niteliğinde olmayıp eğitim ve teşhis amaçlıdır.
           </p>

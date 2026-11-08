@@ -95,31 +95,31 @@ export default function EtfTracker() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#2962FF]" />
                 <span>Bitcoin Spot ETF (8 Fon)</span>
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2962FF]/15 text-[#2962FF] font-bold">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#2962FF]/15 text-[#2962FF] font-bold">
                 AKTİF TİCARET
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">1G Net Akış:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">1G Net Akış:</span>
                 <strong className="text-sm font-black text-[#FF3B56]">
                   -${Math.abs(btcSummary.lastDayNetFlowUsd / 1_000_000).toFixed(1)}M
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Toplam AUM:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Toplam AUM:</span>
                 <strong className="text-sm font-black text-[var(--foreground)]">
                   ${(btcSummary.totalAumUsd / 1_000_000_000).toFixed(2)}B
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Kümülatif Giriş:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Kümülatif Giriş:</span>
                 <strong className="text-xs font-black text-[#00A86B] dark:text-[#00E699]">
                   +${(btcSummary.cumulativeNetInflowUsd / 1_000_000_000).toFixed(2)}B
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Rezerv:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Rezerv:</span>
                 <strong className="text-xs font-black text-[var(--foreground)]">
                   1.15M BTC
                 </strong>
@@ -139,31 +139,31 @@ export default function EtfTracker() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#00E699]" />
                 <span>Ethereum Spot ETF (4 Fon)</span>
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] font-bold">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] font-bold">
                 AKTİF TİCARET
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">1G Net Akış:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">1G Net Akış:</span>
                 <strong className="text-sm font-black text-[#FF3B56]">
                   -${Math.abs(ethSummary.lastDayNetFlowUsd / 1_000_000).toFixed(1)}M
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Toplam AUM:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Toplam AUM:</span>
                 <strong className="text-sm font-black text-[var(--foreground)]">
                   ${(ethSummary.totalAumUsd / 1_000_000_000).toFixed(2)}B
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Kümülatif Giriş:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Kümülatif Giriş:</span>
                 <strong className="text-xs font-black text-[#00A86B] dark:text-[#00E699]">
                   +${(ethSummary.cumulativeNetInflowUsd / 1_000_000_000).toFixed(2)}B
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Rezerv:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Rezerv:</span>
                 <strong className="text-xs font-black text-[var(--foreground)]">
                   3.84M ETH
                 </strong>
@@ -183,31 +183,31 @@ export default function EtfTracker() {
                 <span className="h-2.5 w-2.5 rounded-full bg-purple-500" />
                 <span>Solana Spot ETF & Fon (5 Fon)</span>
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-bold">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-bold">
                 AKTİF TİCARET
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">1G Net Akış:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">1G Net Akış:</span>
                 <strong className="text-sm font-black text-[#00A86B] dark:text-[#00E699]">
                   +${Math.abs(solSummary.lastDayNetFlowUsd / 1_000_000).toFixed(1)}M
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Toplam AUM:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Toplam AUM:</span>
                 <strong className="text-sm font-black text-[var(--foreground)]">
                   ${(solSummary.totalAumUsd / 1_000_000_000).toFixed(2)}B
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Kümülatif Giriş:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Kümülatif Giriş:</span>
                 <strong className="text-xs font-black text-[#00A86B] dark:text-[#00E699]">
                   +${(solSummary.cumulativeNetInflowUsd / 1_000_000_000).toFixed(2)}B
                 </strong>
               </div>
               <div>
-                <span className="text-[var(--card-muted)] block text-[11px]">Rezerv:</span>
+                <span className="text-[var(--card-muted)] block text-[12px]">Rezerv:</span>
                 <strong className="text-xs font-black text-[var(--foreground)]">
                   28.9M SOL
                 </strong>
@@ -227,7 +227,7 @@ export default function EtfTracker() {
               {combinedTotalDay >= 0 ? <TrendingUp className="h-5 w-5" /> : <TrendingDown className="h-5 w-5" />}
               <span>{combinedTotalDay >= 0 ? '+' : '-'}${Math.abs(combinedTotalDay / 1_000_000).toFixed(1)}M</span>
             </div>
-            <div className="text-[11px] text-[var(--card-muted)] font-mono">
+            <div className="text-[12px] text-[var(--card-muted)] font-mono">
               BTC: -${Math.abs(btcSummary.lastDayNetFlowUsd / 1_000_000).toFixed(1)}M | SOL: +${(solSummary.lastDayNetFlowUsd / 1_000_000).toFixed(1)}M
             </div>
           </div>
@@ -238,7 +238,7 @@ export default function EtfTracker() {
             <div className="font-mono text-xl sm:text-2xl font-black text-[var(--foreground)]">
               ${(totalCombinedAum / 1_000_000_000).toFixed(2)}B USD
             </div>
-            <div className="text-[11px] text-[var(--card-muted)] font-mono">
+            <div className="text-[12px] text-[var(--card-muted)] font-mono">
               BTC + ETH + SOL Kurumsal Rezervleri
             </div>
           </div>
@@ -249,7 +249,7 @@ export default function EtfTracker() {
             <div className="font-mono text-xl sm:text-2xl font-black text-[#00A86B] dark:text-[#00E699]">
               +${(totalCumulativeInflow / 1_000_000_000).toFixed(2)}B
             </div>
-            <div className="text-[11px] text-[var(--card-muted)] font-mono">
+            <div className="text-[12px] text-[var(--card-muted)] font-mono">
               Wall Street Tarihsel Net Girişi
             </div>
           </div>
@@ -260,7 +260,7 @@ export default function EtfTracker() {
             <div className="font-mono text-xl sm:text-2xl font-black text-[#2962FF] truncate">
               BlackRock (IBIT)
             </div>
-            <div className="text-[11px] text-[var(--card-muted)] font-mono">
+            <div className="text-[12px] text-[var(--card-muted)] font-mono">
               $48.6B AUM (%45.7 Pazar Payı)
             </div>
           </div>
@@ -383,7 +383,7 @@ export default function EtfTracker() {
                     />
 
                     {/* Date label */}
-                    <div className="mt-2 text-[11px] font-mono text-[var(--card-muted)] group-hover:text-[var(--foreground)] text-center leading-none">
+                    <div className="mt-2 text-[12px] font-mono text-[var(--card-muted)] group-hover:text-[var(--foreground)] text-center leading-none">
                       {flow.date.split(' ')[0]}
                     </div>
                   </div>
@@ -429,7 +429,7 @@ export default function EtfTracker() {
                         <div className="font-bold text-sm text-[var(--foreground)] font-sans">
                           {fund.fundName}
                         </div>
-                        <span className="text-[11px] text-[var(--card-muted)]">
+                        <span className="text-[12px] text-[var(--card-muted)]">
                           {fund.asset} Spot ETF
                         </span>
                       </div>
@@ -471,12 +471,12 @@ export default function EtfTracker() {
       </div>
 
       {/* ETF Reference Footnote (B-02) */}
-      <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between flex-wrap gap-2 text-[11px] text-[var(--card-muted)]">
+      <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between flex-wrap gap-2 text-[12px] text-[var(--card-muted)]">
         <div className="flex items-center gap-1.5">
           <Info className="h-3.5 w-3.5 text-[#2962FF]" />
           <span>Veri Türü: <strong>REFERANS</strong> — Kamuya açık fon raporları ve ihraç bildirimlerinden <strong>elle derlenmiş</strong> referans veridir; canlı API akışı değildir.</span>
         </div>
-        <span className="italic text-[10px]">Vale akış rakamları periyodik olarak elle güncellenir.</span>
+        <span className="italic text-[11px]">Vale akış rakamları periyodik olarak elle güncellenir.</span>
       </div>
     </div>
   );

@@ -210,7 +210,7 @@ export default function BulletinClient() {
 
         <div className="flex items-center gap-3">
           <div className="text-right hidden sm:block">
-            <div className="text-[11px] font-mono text-[var(--card-muted)]">Son Güncelleme</div>
+            <div className="text-[12px] font-mono text-[var(--card-muted)]">Son Güncelleme</div>
             <div className="text-xs font-mono font-bold text-[var(--foreground)]">{lastUpdated}</div>
           </div>
           <button
@@ -284,41 +284,41 @@ export default function BulletinClient() {
         {/* 4 Macro Telemetry Badges */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
-            <span className="text-[11px] text-[var(--card-muted)] block">Bitcoin Spot</span>
+            <span className="text-[12px] text-[var(--card-muted)] block">Bitcoin Spot</span>
             <strong className="text-base sm:text-lg font-black text-[var(--foreground)]">
               ${btc.price.toLocaleString('tr-TR')}
             </strong>
-            <span className={`text-[10px] font-bold block mt-0.5 ${btc.change24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
+            <span className={`text-[11px] font-bold block mt-0.5 ${btc.change24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
               {btc.change24h >= 0 ? '+' : ''}{btc.change24h.toFixed(2)}%
             </span>
           </div>
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
-            <span className="text-[11px] text-[var(--card-muted)] block">24s Modellenen Tasfiye</span>
+            <span className="text-[12px] text-[var(--card-muted)] block">24s Modellenen Tasfiye</span>
             <strong className="text-base sm:text-lg font-black text-[#FF3B56]">
               {formatLargeUsd(liqSummary.totalLiqUsd)}
             </strong>
-            <span className="text-[10px] text-[var(--card-muted)] block mt-0.5">
+            <span className="text-[11px] text-[var(--card-muted)] block mt-0.5">
               %{liqSummary.longPct.toFixed(1)} Long ({liqSummary.dominantSide.split(' ')[0]})
             </span>
           </div>
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
-            <span className="text-[11px] text-[var(--card-muted)] block">Tether & Dolar</span>
+            <span className="text-[12px] text-[var(--card-muted)] block">Tether & Dolar</span>
             <strong className="text-base sm:text-lg font-black text-[#00A86B] dark:text-[#00E699]">
               ₺{LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)}
             </strong>
-            <span className="text-[10px] text-[var(--card-muted)] block mt-0.5">
+            <span className="text-[11px] text-[var(--card-muted)] block mt-0.5">
               USD: ₺{LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)}
             </span>
           </div>
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
-            <span className="text-[11px] text-[var(--card-muted)] block">Piyasa Duyarlılığı</span>
+            <span className="text-[12px] text-[var(--card-muted)] block">Piyasa Duyarlılığı</span>
             <strong className="text-base sm:text-lg font-black text-[#FF3B56]">
               {FEAR_AND_GREED.value} / 100
             </strong>
-            <span className="text-[10px] text-[#FF3B56] font-bold block mt-0.5">
+            <span className="text-[11px] text-[#FF3B56] font-bold block mt-0.5">
               {FEAR_AND_GREED.classification.split(' ')[0]}
             </span>
           </div>
@@ -434,7 +434,7 @@ export default function BulletinClient() {
             <div className="grid grid-cols-3 gap-2 py-2 border-y border-[var(--border)] text-xs font-mono">
               {art.metrics.map((m, idx) => (
                 <div key={idx}>
-                  <span className="text-[11px] text-[var(--card-muted)] block truncate">{m.label}</span>
+                  <span className="text-[12px] text-[var(--card-muted)] block truncate">{m.label}</span>
                   <strong className="text-xs font-bold text-[var(--foreground)] truncate block">{m.value}</strong>
                 </div>
               ))}
@@ -488,7 +488,7 @@ export default function BulletinClient() {
             <div className="grid grid-cols-3 gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs font-mono">
               {activeArticle.metrics.map((m, idx) => (
                 <div key={idx}>
-                  <div className="text-[11px] text-[var(--card-muted)]">{m.label}</div>
+                  <div className="text-[12px] text-[var(--card-muted)]">{m.label}</div>
                   <div className="mt-0.5 text-sm font-bold text-[var(--foreground)]">{m.value}</div>
                 </div>
               ))}

@@ -214,7 +214,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 <h3 className="text-base sm:text-lg font-black text-[var(--foreground)] tracking-tight">
                   Tasfiye Isı Haritası
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#2962FF]/10 text-[#2962FF] border border-[#2962FF]/20 font-bold hidden sm:inline-block">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#2962FF]/10 text-[#2962FF] border border-[#2962FF]/20 font-bold hidden sm:inline-block">
                   {category === 'exchange' ? 'Sabit Borsa Payı Varsayımı (Model)' : 'Hacim & Volatilite Ağırlıklı Model'}
                 </span>
               </div>
@@ -299,7 +299,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
 
                     {/* Symbol */}
                     <span className={`font-black tracking-tight leading-none drop-shadow-sm truncate max-w-full px-0.5 ${
-                      isHuge ? 'text-2xl sm:text-3xl' : isLarge ? 'text-base sm:text-lg' : isMedium ? 'text-xs' : 'text-[10px]'
+                      isHuge ? 'text-2xl sm:text-3xl' : isLarge ? 'text-base sm:text-lg' : isMedium ? 'text-xs' : 'text-[11px]'
                     }`}>
                       {item.symbol}
                     </span>
@@ -307,7 +307,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                     {/* Volume Usd */}
                     {(isHuge || isLarge || isMedium) && (
                       <span className={`font-mono font-bold leading-tight drop-shadow-sm mt-1 truncate max-w-full ${
-                        isHuge ? 'text-lg sm:text-xl font-black' : isLarge ? 'text-xs sm:text-sm font-bold' : 'text-[10px]'
+                        isHuge ? 'text-lg sm:text-xl font-black' : isLarge ? 'text-xs sm:text-sm font-bold' : 'text-[11px]'
                       }`}>
                         {formatLargeUsd(item.volumeUsd)}
                       </span>
@@ -315,7 +315,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
 
                     {/* Dominant Direction % */}
                     {(isHuge || isLarge) && (
-                      <span className="text-[10px] sm:text-xs font-mono font-semibold opacity-90 mt-0.5 drop-shadow-sm">
+                      <span className="text-[11px] sm:text-xs font-mono font-semibold opacity-90 mt-0.5 drop-shadow-sm">
                         {isGreen ? `Uzun %${item.longPct.toFixed(1)}` : `Kısa %${item.shortPct.toFixed(1)}`}
                       </span>
                     )}
@@ -367,7 +367,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 <div className="h-2 w-28 rounded-full bg-gradient-to-r from-[#00C087] via-[#00C087]/50 to-[#F6465D]/50" />
                 <span className="font-bold text-[var(--foreground)]">Kısa ağırlıklı</span>
               </div>
-              <span className="text-[11px]">Gerçek Kripto Varlıklar ({realCryptoTiles.length})</span>
+              <span className="text-[12px]">Gerçek Kripto Varlıklar ({realCryptoTiles.length})</span>
             </div>
           </div>
 
@@ -391,7 +391,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 <div className="text-xl sm:text-2xl font-black font-mono text-[var(--foreground)]">
                   {formatLargeUsd(totalLiqUsd)}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)]">
+                <div className="text-[11px] text-[var(--card-muted)]">
                   Aktif {activeItems.length} varlık toplamı
                 </div>
               </div>
@@ -402,7 +402,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 <div className="text-xl sm:text-2xl font-black font-mono text-[#2962FF] truncate">
                   {topLiquidatedCoin.symbol}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] font-mono">
+                <div className="text-[11px] text-[var(--card-muted)] font-mono">
                   {formatLargeUsd(topLiquidatedCoin.volumeUsd)} (%{((topLiquidatedCoin.volumeUsd / (totalLiqUsd || 1)) * 100).toFixed(1)})
                 </div>
               </div>
@@ -416,7 +416,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 <div className="text-lg sm:text-xl font-black font-mono text-[#00C087]">
                   {formatLargeUsd(totalLongUsd)}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] font-mono">
+                <div className="text-[11px] text-[var(--card-muted)] font-mono">
                   %{overallLongPct.toFixed(1)} pay
                 </div>
               </div>
@@ -430,7 +430,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 <div className="text-lg sm:text-xl font-black font-mono text-[#F6465D]">
                   {formatLargeUsd(totalShortUsd)}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] font-mono">
+                <div className="text-[11px] text-[var(--card-muted)] font-mono">
                   %{overallShortPct.toFixed(1)} pay
                 </div>
               </div>
@@ -451,7 +451,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
             <div className="space-y-2 border-t border-[var(--border)] pt-3 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[var(--card-muted)]">Tasfiye Eğilimi Dağılımı</span>
-                <span className="text-[11px] font-mono text-[var(--card-muted)]">{timeframe}</span>
+                <span className="text-[12px] font-mono text-[var(--card-muted)]">{timeframe}</span>
               </div>
               <div className="flex items-center justify-between font-mono font-bold">
                 <span className="text-[#00C087] flex items-center gap-1.5">
@@ -473,7 +473,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
             <div className="flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
               <span className="text-[var(--card-muted)]">Türev Hacim Lideri</span>
               <div className="flex items-center gap-1.5 font-bold font-mono text-[var(--foreground)]">
-                <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#F0B90B]/20 text-[#F0B90B] text-[10px] font-black">
+                <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#F0B90B]/20 text-[#F0B90B] text-[11px] font-black">
                   ❖
                 </span>
                 <span>Binance & Bybit</span>
@@ -510,7 +510,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 >
                   <div className="flex items-center gap-3">
                     <span
-                      className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                      className={`rounded px-2 py-0.5 text-[11px] font-bold ${
                         isShort ? 'bg-[#FF3B56]/15 text-[#FF3B56]' : 'bg-[#00E699]/15 text-[#00E699]'
                       }`}
                     >
@@ -519,7 +519,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                     <span className="font-bold text-[var(--foreground)]">
                       ${cluster.price > 10 ? cluster.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : cluster.price.toFixed(4)}
                     </span>
-                    <span className="text-[10px] text-[var(--card-muted)]">
+                    <span className="text-[11px] text-[var(--card-muted)]">
                       ({diffPct >= 0 ? '+' : ''}{diffPct.toFixed(2)}%)
                     </span>
                   </div>

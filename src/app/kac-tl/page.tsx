@@ -121,18 +121,18 @@ export default function KacTlHubPage() {
                     {it.change24h >= 0 ? '+' : ''}{it.change24h.toFixed(2)}%
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">{it.name}</div>
+                <div className="text-[12px] text-[var(--card-muted)] mt-0.5">{it.name}</div>
 
                 <div className="mt-3 font-mono text-lg font-black text-[var(--foreground)]">
                   {it.rateTry > 10 ? it.rateTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : it.rateTry.toFixed(4)} ₺
                 </div>
 
-                <div className="mt-1 text-[11px] font-mono text-[var(--card-muted)]">
+                <div className="mt-1 text-[12px] font-mono text-[var(--card-muted)]">
                   ${it.rateUsd.toLocaleString('tr-TR')} USD
                 </div>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-[var(--border)] text-[11px] font-semibold text-[#00C087] flex items-center justify-between">
+              <div className="mt-3 pt-2.5 border-t border-[var(--border)] text-[12px] font-semibold text-[#00C087] flex items-center justify-between">
                 <span>Canlı Çeviriyi Aç</span>
                 <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
               </div>

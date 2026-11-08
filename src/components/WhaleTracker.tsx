@@ -204,7 +204,7 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
           <div className="text-lg font-black font-mono text-[var(--foreground)]">
             {formatLargeUsd(totalVolumeDetected)}
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Son 30 işlem toplamı</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Son 30 işlem toplamı</div>
         </div>
 
         <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
@@ -212,7 +212,7 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
           <div className="text-lg font-black font-mono text-[#F0B90B]">
             {totalBtcDetected.toFixed(1)} BTC
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Canlı BTC kuru: {formatUsd(btcPrice)}</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Canlı BTC kuru: {formatUsd(btcPrice)}</div>
         </div>
 
         <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
@@ -221,7 +221,7 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
             <Activity className="h-4 w-4" />
             <span>Mempool.space API</span>
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">
+          <div className="text-[12px] text-[var(--card-muted)]">
             0-Konfirmasyon Onaysız Havuz
           </div>
         </div>
@@ -246,7 +246,7 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
           ))}
         </div>
 
-        <div className="text-[11px] font-mono text-[var(--card-muted)]">
+        <div className="text-[12px] font-mono text-[var(--card-muted)]">
           Gösterilen: <strong className="text-[var(--foreground)]">{filtered.length}</strong> / {liveList.length} İşlem
         </div>
       </div>
@@ -255,7 +255,7 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-[var(--border)] text-[var(--card-muted)] font-mono text-[11px]">
+            <tr className="border-b border-[var(--border)] text-[var(--card-muted)] font-mono text-[12px]">
               <th className="pb-2.5 font-bold">Zaman</th>
               <th className="pb-2.5 font-bold">Varlık</th>
               <th className="pb-2.5 font-bold">Miktar / Değer</th>
@@ -266,12 +266,12 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
           <tbody className="divide-y divide-[var(--border)] font-mono">
             {filtered.map((tx) => (
               <tr key={tx.id} className="hover:bg-[var(--card-subtle)] transition-colors">
-                <td className="py-3 text-[var(--card-muted)] text-[11px]">
+                <td className="py-3 text-[var(--card-muted)] text-[12px]">
                   {tx.secondsAgo < 60 ? `${tx.secondsAgo} sn önce` : `${Math.floor(tx.secondsAgo / 60)} dk önce`}
                 </td>
                 <td className="py-3 font-bold text-[var(--foreground)]">
                   <div className="flex items-center gap-1.5">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F0B90B]/20 text-[#F0B90B] text-[10px] font-black">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F0B90B]/20 text-[#F0B90B] text-[11px] font-black">
                       ₿
                     </span>
                     <span>{tx.symbol}</span>
@@ -281,19 +281,19 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
                   <div className="font-black text-[var(--foreground)]">
                     {tx.amount.toLocaleString('tr-TR')} {tx.symbol}
                   </div>
-                  <div className="text-[11px] text-[var(--card-muted)]">
+                  <div className="text-[12px] text-[var(--card-muted)]">
                     ≈ {formatLargeUsd(tx.amountUsd)}
                   </div>
                 </td>
-                <td className="py-3 text-[11px]">
+                <td className="py-3 text-[12px]">
                   <div className="flex items-center gap-1.5 text-[var(--card-muted)]">
                     <span>{tx.fromName}</span>
                     <ArrowRight className="h-3 w-3 text-[var(--card-muted)]" />
                     <span>{tx.toName}</span>
                   </div>
-                  <span className="text-[10px] text-amber-500/80">0-Konfirmasyon Mempool</span>
+                  <span className="text-[11px] text-amber-500/80">0-Konfirmasyon Mempool</span>
                 </td>
-                <td className="py-3 text-[11px]">
+                <td className="py-3 text-[12px]">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[var(--card-muted)]">{tx.hash}</span>
                     {tx.fullHash && (

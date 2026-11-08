@@ -133,7 +133,7 @@ export default async function CoinOpenInterestPage({ params }: { params: Promise
           <div className="text-xl font-mono font-bold text-[var(--foreground)]">
             ${(coin.openInterestUsd / 1_000_000_000).toFixed(2)}B
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Tüm türev borsaları</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Tüm türev borsaları</div>
         </div>
 
         <div className="panel-card p-4 space-y-1">
@@ -142,7 +142,7 @@ export default async function CoinOpenInterestPage({ params }: { params: Promise
             {isOiUp ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
             {isOiUp ? '+' : ''}{coin.openInterestChange24h.toFixed(2)}%
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Sermaye Akış Yönü</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Sermaye Akış Yönü</div>
         </div>
 
         <div className="panel-card p-4 space-y-1">
@@ -150,7 +150,7 @@ export default async function CoinOpenInterestPage({ params }: { params: Promise
           <div className="text-xl font-mono font-bold text-[#2962FF]">
             {coin.longShortRatio.toFixed(2)}
           </div>
-          <div className="text-[11px] text-[var(--card-muted)] font-mono">%{coin.longPercentage.toFixed(1)} Long • %{coin.shortPercentage.toFixed(1)} Short</div>
+          <div className="text-[12px] text-[var(--card-muted)] font-mono">%{coin.longPercentage.toFixed(1)} Long • %{coin.shortPercentage.toFixed(1)} Short</div>
         </div>
 
         <div className="panel-card p-4 space-y-1">
@@ -158,7 +158,7 @@ export default async function CoinOpenInterestPage({ params }: { params: Promise
           <div className="text-xl font-mono font-bold text-[var(--foreground)]">
             ${(coin.volume24hUsd / 1_000_000_000).toFixed(2)}B
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Yüksek Likidite</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Yüksek Likidite</div>
         </div>
       </div>
 

@@ -86,44 +86,44 @@ export default function UsdtPremiumWidget() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {/* TCMB */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3.5">
-          <div className="flex items-center justify-between text-[11px] text-[var(--card-muted)]">
+          <div className="flex items-center justify-between text-[12px] text-[var(--card-muted)]">
             <span>TCMB Gösterge Kuru</span>
-            <span className="font-mono text-[10px] rounded bg-[var(--card)] px-1.5 py-0.2 border border-[var(--border)]">Resmi Gösterge</span>
+            <span className="font-mono text-[11px] rounded bg-[var(--card)] px-1.5 py-0.2 border border-[var(--border)]">Resmi Gösterge</span>
           </div>
           <div className="mt-1 font-mono text-xl font-black text-[var(--foreground)]">
             ₺{tcmb.toFixed(2)}
           </div>
-          <div className="mt-0.5 text-[10px] text-[var(--card-muted)]">
+          <div className="mt-0.5 text-[11px] text-[var(--card-muted)]">
             TCMB bülten referans kuru
           </div>
         </div>
 
         {/* Serbest Piyasa */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3.5">
-          <div className="flex items-center justify-between text-[11px] text-[var(--card-muted)]">
+          <div className="flex items-center justify-between text-[12px] text-[var(--card-muted)]">
             <span>Serbest Piyasa (Forex / Nakit)</span>
-            <span className="font-mono text-[10px] rounded bg-[var(--card)] px-1.5 py-0.2 border border-[var(--border)]">
+            <span className="font-mono text-[11px] rounded bg-[var(--card)] px-1.5 py-0.2 border border-[var(--border)]">
               {liveForexUsd > 0 ? 'Forex Canlı' : 'Piyasa Referans'}
             </span>
           </div>
           <div className="mt-1 font-mono text-xl font-black text-[var(--foreground)]">
             ₺{kapalicarsi.toFixed(2)}
           </div>
-          <div className="mt-0.5 text-[10px] text-[var(--card-muted)] font-mono">
+          <div className="mt-0.5 text-[11px] text-[var(--card-muted)] font-mono">
             Banka Makası: <strong className="text-[#00C087]">+{bankSpreadPercent.toFixed(2)}%</strong>
           </div>
         </div>
 
         {/* USDT Binance */}
         <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3.5 relative overflow-hidden">
-          <div className="flex items-center justify-between text-[11px] text-[var(--card-muted)]">
+          <div className="flex items-center justify-between text-[12px] text-[var(--card-muted)]">
             <span>Tether (USDT/TRY)</span>
-            <span className="font-mono text-[10px] rounded bg-[#2962FF]/15 text-[#2962FF] px-1.5 py-0.2 border border-[#2962FF]/30 font-bold">Binance Canlı</span>
+            <span className="font-mono text-[11px] rounded bg-[#2962FF]/15 text-[#2962FF] px-1.5 py-0.2 border border-[#2962FF]/30 font-bold">Binance Canlı</span>
           </div>
           <div className="mt-1 font-mono text-xl font-black text-[#2962FF]">
             ₺{liveUsdt.toFixed(2)}
           </div>
-          <div className="mt-0.5 text-[10px] text-[var(--card-muted)] font-mono">
+          <div className="mt-0.5 text-[11px] text-[var(--card-muted)] font-mono">
             Net Arbitraj Makası:{' '}
             <strong className={tetherPremiumPercent >= 0 ? 'text-[#00C087]' : 'text-[#2962FF]'}>
               {tetherPremiumPercent >= 0 ? '+' : ''}{tetherPremiumPercent.toFixed(2)}%

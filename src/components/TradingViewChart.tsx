@@ -110,8 +110,8 @@ export default function TradingViewChart({
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 font-mono text-sm font-black text-[var(--foreground)]">
             <span className="text-[#2962FF]">{cleanSymbol}</span>
-            <span className="text-[10px] text-[var(--card-muted)]">/ USDT</span>
-            <span className="rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] px-2 py-0.5 text-[10px] font-mono font-bold ml-1">
+            <span className="text-[11px] text-[var(--card-muted)]">/ USDT</span>
+            <span className="rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] px-2 py-0.5 text-[11px] font-mono font-bold ml-1">
               CANLI TİCK
             </span>
           </div>
@@ -146,13 +146,13 @@ export default function TradingViewChart({
           <button
             onClick={() => setChartKey((k) => k + 1)}
             title="Grafiği Yenile"
-            className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] px-2 py-1 text-[11px] font-mono text-[var(--card-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+            className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] px-2 py-1 text-[12px] font-mono text-[var(--card-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
           >
             <RefreshCw className="h-3 w-3" />
             <span className="hidden sm:inline">Yenile</span>
           </button>
 
-          <span className="flex items-center gap-1.5 font-mono text-[10px] text-[#00C087] rounded-lg bg-[#00C087]/10 px-2.5 py-1 border border-[#00C087]/25 font-bold">
+          <span className="flex items-center gap-1.5 font-mono text-[11px] text-[#00C087] rounded-lg bg-[#00C087]/10 px-2.5 py-1 border border-[#00C087]/25 font-bold">
             <span className="h-2 w-2 rounded-full bg-[#00C087] animate-pulse" />
             TRADINGVIEW ADVANCED MOTORU
           </span>
@@ -165,7 +165,7 @@ export default function TradingViewChart({
       </div>
 
       {/* Chart Footer Ticker Data */}
-      <div className="flex flex-wrap items-center justify-between border-t border-[var(--border)] bg-[var(--card-subtle)] px-4 py-2 font-mono text-[11px] text-[var(--card-muted)]">
+      <div className="flex flex-wrap items-center justify-between border-t border-[var(--border)] bg-[var(--card-subtle)] px-4 py-2 font-mono text-[12px] text-[var(--card-muted)]">
         <div className="flex items-center gap-4">
           <span>
             24s Yüksek:{' '}
@@ -186,7 +186,7 @@ export default function TradingViewChart({
             </strong>
           </span>
         </div>
-        <div className="text-[10px] hidden md:block">
+        <div className="text-[11px] hidden md:block">
           Grafik araç çubuğundan göstergeleri (RSI, MA, MACD) ekleyebilir veya tam ekrana geçebilirsiniz.
         </div>
       </div>

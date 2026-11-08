@@ -42,7 +42,7 @@ export default function InteractiveKacTlBox({
             Canlı Miktar Dönüştürücü
           </h3>
         </div>
-        <span className="font-mono text-[11px] text-[var(--card-muted)]">
+        <span className="font-mono text-[12px] text-[var(--card-muted)]">
           1 {symbol} = ₺{rateTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
         </span>
       </div>
@@ -80,14 +80,14 @@ export default function InteractiveKacTlBox({
         {/* Right: Calculated Result */}
         <div className="md:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4 flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-semibold text-[var(--card-muted)]">
+            <div className="text-[12px] font-semibold text-[var(--card-muted)]">
               {amount} {name} Karşılığı (TL)
             </div>
             <div className="font-mono text-xl sm:text-2xl font-black text-[#00C087] mt-0.5">
               ₺{totalTry.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             {totalUsd && symbol !== 'USD' && (
-              <div className="text-[11px] font-mono text-[var(--card-muted)] mt-0.5">
+              <div className="text-[12px] font-mono text-[var(--card-muted)] mt-0.5">
                 Dolar Eşdeğeri: ${totalUsd.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
               </div>
             )}
@@ -114,7 +114,7 @@ export default function InteractiveKacTlBox({
 
       {/* Preset Amount Chips */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
-        <span className="text-[11px] font-mono text-[var(--card-muted)]">Hızlı Seç:</span>
+        <span className="text-[12px] font-mono text-[var(--card-muted)]">Hızlı Seç:</span>
         {presetAmounts.map((preset) => (
           <button
             key={preset}

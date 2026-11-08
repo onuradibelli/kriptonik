@@ -135,7 +135,7 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
           <div className={`text-xl font-mono font-bold ${binanceRate >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
             {binanceRate >= 0 ? '+' : ''}{(binanceRate * 100).toFixed(4)}%
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
         </div>
 
         <div className="panel-card p-4 space-y-1">
@@ -143,7 +143,7 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
           <div className={`text-xl font-mono font-bold ${bybitRate >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
             {bybitRate >= 0 ? '+' : ''}{(bybitRate * 100).toFixed(4)}%
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
         </div>
 
         <div className="panel-card p-4 space-y-1">
@@ -151,7 +151,7 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
           <div className={`text-xl font-mono font-bold ${okxRate >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
             {okxRate >= 0 ? '+' : ''}{(okxRate * 100).toFixed(4)}%
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
         </div>
 
         <div className="panel-card p-4 space-y-1">
@@ -159,7 +159,7 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
           <div className="text-xl font-mono font-bold text-[#2962FF]">
             {predictedRate >= 0 ? '+' : ''}{(predictedRate * 100).toFixed(4)}%
           </div>
-          <div className="text-[11px] text-[var(--card-muted)]">Kriptonik Algoritması</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Kriptonik Algoritması</div>
         </div>
       </div>
 
