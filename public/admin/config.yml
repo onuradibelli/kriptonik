@@ -3,7 +3,7 @@ backend:
   repo: onuradibelli/kriptonik
   branch: main
   base_url: https://kriptonik.com
-  auth_endpoint: /api/cms/auth
+  auth_endpoint: /api/cms/login
 
 site_url: https://kriptonik.com
 display_url: https://kriptonik.com

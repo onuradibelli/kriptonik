@@ -114,7 +114,7 @@ export default {
       return handleDerivatives(request, url, ctx);
     }
 
-    if (url.pathname === '/api/cms/auth') return handleCmsAuth(env);
+    if (url.pathname === '/api/cms/login' || url.pathname === '/api/cms/auth') return handleCmsAuth(env);
     if (url.pathname === '/api/cms/callback') return handleCmsCallback(request, env);
 
     if (url.pathname === '/api/health') {
