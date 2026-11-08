@@ -6,6 +6,7 @@ import CommandPalette from '../components/CommandPalette';
 import MobileBottomNav from '../components/MobileBottomNav';
 import { TickerProvider } from '../context/TickerContext';
 import Analytics from '../components/Analytics';
+import { GA_MEASUREMENT_ID } from '../lib/analytics';
 import ConsentBanner from '../components/ConsentBanner';
 
 export const metadata: Metadata = {
@@ -138,6 +139,15 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
+        {/* Google Consent Mode v2 — varsayılan: tüm ölçüm kapalı; banner onayı ile açılır */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});`
+          }}
+        />
+        {GA_MEASUREMENT_ID && (
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+        )}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var raw=localStorage.getItem('kriptonik-prefs');var p=null;try{p=raw?JSON.parse(raw):null}catch(e){}

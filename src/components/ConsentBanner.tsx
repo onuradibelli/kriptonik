@@ -19,27 +19,24 @@ function loadConsent(): Consent {
   }
 }
 
-/** GA4'ü yalnızca onay verilmişse yükler. */
-function injectGa() {
-  if (!GA_MEASUREMENT_ID || document.querySelector('script[data-ga]')) return;
-
-  // Consent-mode: analytics_storage granted
+/** Onay verildiğinde Consent Mode v2 çerezlerini açar (gtag zaten head'de yüklüdür). */
+function grantConsent() {
   const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
-  w.dataLayer = w.dataLayer || [];
-  w.gtag = function gtag(...args: unknown[]) {
-    w.dataLayer!.push(args);
-  };
-  w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied' });
-  w.gtag('js', new Date());
-  w.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
-
-  const script = document.createElement('script');
-  script.src = GA_MEASUREMENT_ID.startsWith('GTM-')
-    ? `https://www.googletagmanager.com/gtm.js?id=${GA_MEASUREMENT_ID}`
-    : `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  script.async = true;
-  script.dataset.ga = 'true';
-  document.head.appendChild(script);
+  if (!w.gtag) {
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function gtag(...args: unknown[]) {
+      w.dataLayer!.push(args);
+    };
+  }
+  w.gtag('consent', 'update', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  if (GA_MEASUREMENT_ID && !GA_MEASUREMENT_ID.startsWith('GTM-')) {
+    w.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
+  }
 }
 
 export default function ConsentBanner() {
@@ -47,7 +44,7 @@ export default function ConsentBanner() {
 
   useEffect(() => {
     const consent = loadConsent();
-    if (consent === 'granted') injectGa();
+    if (consent === 'granted') grantConsent();
     else if (consent === null) setShow(true);
   }, []);
 
@@ -58,7 +55,7 @@ export default function ConsentBanner() {
       // localStorage kapalı olabilir
     }
     setShow(false);
-    if (value === 'granted') injectGa();
+    if (value === 'granted') grantConsent();
   };
 
   if (!show) return null;
