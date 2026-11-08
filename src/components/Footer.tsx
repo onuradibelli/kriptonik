@@ -16,7 +16,7 @@ export default function Footer() {
             </div>
             <div>
               <div className="font-semibold text-[var(--foreground)]">Sıfır Gürültü, Maksimum Sinyal</div>
-              <div className="text-[12px] text-[var(--card-muted)]">Binance Spot & Vadeli İşlemler API • Alternative.me FNG API • TCMB Kurları • Mempool.space</div>
+              <div className="text-[12px] text-[var(--card-muted)]">Canlı Piyasa Verisi · Şeffaf Veri Etiketleri · Türkçe Arayüz</div>
             </div>
           </div>
 
