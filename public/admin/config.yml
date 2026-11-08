@@ -51,10 +51,7 @@ collections:
       - label: "Detaylı açıklama paragrafları"
         name: body
         widget: list
-        field:
-          label: Paragraf
-          name: paragraph
-          widget: text
+        hint: "Her satır bir paragraf" 
       - label: "Örnek (opsiyonel)"
         name: example
         widget: text
@@ -63,10 +60,7 @@ collections:
         name: related
         widget: list
         required: false
-        field:
-          label: Slug
-          name: slug
-          widget: string
+        hint: "Örn: bitcoin, likidasyon" 
 
   - name: guides
     label: Rehber Makaleleri
@@ -107,18 +101,12 @@ collections:
           - label: Paragraflar
             name: paragraphs
             widget: list
-            field:
-              label: Paragraf
-              name: p
-              widget: text
+            hint: "Her satır bir paragraf" 
           - label: "Madde listesi (opsiyonel)"
             name: bullets
             widget: list
             required: false
-            field:
-              label: Madde
-              name: b
-              widget: text
+            hint: "Her satır bir madde" 
       - label: "İlgili araç bağlantısı"
         name: relatedTool
         widget: object

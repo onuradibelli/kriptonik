@@ -13,17 +13,35 @@ export interface LiveDerivativeItem {
   nextFundingTime: number | null;
 }
 
+export interface LiquidationBucket {
+  longUsd: number;
+  shortUsd: number;
+  count: number;
+  lastTs: number | null;
+}
+
 export interface LiveDerivativesState {
   data: Record<string, LiveDerivativeItem>;
   isLive: boolean;
   updatedAt: string | null;
+  liquidations: Record<string, LiquidationBucket> | null;
+  liquidationSource: string | null;
 }
 
-const cache: { data: Record<string, LiveDerivativeItem>; isLive: boolean; updatedAt: string | null; fetchedAt: number } = {
+const cache: {
+  data: Record<string, LiveDerivativeItem>;
+  isLive: boolean;
+  updatedAt: string | null;
+  fetchedAt: number;
+  liquidations: Record<string, LiquidationBucket> | null;
+  liquidationSource: string | null;
+} = {
   data: {},
   isLive: false,
   updatedAt: null,
   fetchedAt: 0,
+  liquidations: null,
+  liquidationSource: null,
 };
 
 let inflight: Promise<void> | null = null;
@@ -37,6 +55,8 @@ async function fetchAll(): Promise<void> {
   cache.isLive = true;
   cache.updatedAt = json.updatedAt ?? null;
   cache.fetchedAt = Date.now();
+  cache.liquidations = json.liquidations ?? null;
+  cache.liquidationSource = json.liquidationSource ?? null;
 }
 
 /**
@@ -45,7 +65,13 @@ async function fetchAll(): Promise<void> {
  * model tahminine (MODEL rozetli) döner.
  */
 export function useLiveDerivatives(refreshMs: number = 120000): LiveDerivativesState {
-  const [state, setState] = useState<LiveDerivativesState>({ data: cache.data, isLive: cache.isLive, updatedAt: cache.updatedAt });
+  const [state, setState] = useState<LiveDerivativesState>({
+    data: cache.data,
+    isLive: cache.isLive,
+    updatedAt: cache.updatedAt,
+    liquidations: cache.liquidations,
+    liquidationSource: cache.liquidationSource,
+  });
 
   useEffect(() => {
     let active = true;
@@ -62,7 +88,14 @@ export function useLiveDerivatives(refreshMs: number = 120000): LiveDerivativesS
       }
       try {
         await inflight;
-        if (active) setState({ data: cache.data, isLive: cache.isLive, updatedAt: cache.updatedAt });
+        if (active)
+          setState({
+            data: cache.data,
+            isLive: cache.isLive,
+            updatedAt: cache.updatedAt,
+            liquidations: cache.liquidations,
+            liquidationSource: cache.liquidationSource,
+          });
       } catch {
         // sessizce model veride kal
       }
