@@ -21,6 +21,7 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
+    summary: "{{term}} — {{en}}"
     editor:
       preview: false
     fields:
@@ -74,6 +75,7 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
+    summary: "{{category}} · {{title}}"
     editor:
       preview: false
     fields:
