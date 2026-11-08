@@ -25,7 +25,7 @@ const CMS_CLIENT_ID = 'Ov23li2qccOvFiMF6hzW';
 
 async function handleCmsAuth(env) {
   if (!env.CMS_GITHUB_SECRET) {
-    return new Response(JSON.stringify({ error: 'CMS_GITHUB_SECRET tanımlı değil. Cloudflare dashboard → Workers → kriptonik → Settings → Variables & Secrets bölümünden ekleyin.' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ error: 'CMS_GITHUB_SECRET tanımlı değil. Cloudflare dashboard → Workers → kriptonik → Settings → Variables & Secrets bölümünden ekleyin.' }), { status: 500, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
   }
   const state = crypto.randomUUID();
   const params = new URLSearchParams({
@@ -39,6 +39,7 @@ async function handleCmsAuth(env) {
     headers: {
       Location: `https://github.com/login/oauth/authorize?${params}`,
       'Set-Cookie': `cms_state=${state}; HttpOnly; Secure; Path=/api/cms/callback; Max-Age=600; SameSite=Lax`,
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
     },
   });
 }
@@ -50,7 +51,7 @@ async function handleCmsCallback(request, env) {
   const cookieState = (request.headers.get('Cookie') || '').match(/cms_state=([^;]+)/)?.[1];
 
   if (!code || !state || state !== cookieState) {
-    return new Response('CSRF doğrulaması başarısız — giriş sayfasından tekrar deneyin.', { status: 400 });
+    return new Response('CSRF doğrulaması başarısız — giriş sayfasından tekrar deneyin.', { status: 400, headers: { 'Cache-Control': 'no-store' } });
   }
   if (!env.CMS_GITHUB_SECRET) {
     return new Response('CMS_GITHUB_SECRET tanımlı değil.', { status: 500 });
@@ -77,6 +78,7 @@ async function handleCmsCallback(request, env) {
   return new Response(null, {
     status: 302,
     headers: {
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
       Location: `https://kriptonik.com/admin/#access_token=${accessToken}&token_type=Bearer&provider=github`,
       'Set-Cookie': 'cms_state=; HttpOnly; Secure; Path=/api/cms/callback; Max-Age=0; SameSite=Lax',
     },
