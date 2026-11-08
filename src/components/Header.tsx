@@ -33,7 +33,7 @@ interface HeaderProps {
   announcements?: import('../lib/site-content').AnnouncementItem[];
 }
 
-export default function Header({ announcements = [] }: HeaderProps) { {
+export default function Header({ announcements = [] }: HeaderProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
