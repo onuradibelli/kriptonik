@@ -49,8 +49,6 @@ export default function ContactPage() {
             * Gönderilen tüm teknik ve veri bildirimleri 24-48 saat içerisinde incelenmektedir.
           </p>
         </div>
-
-        </div>
       </div>
     </div>
   );

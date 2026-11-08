@@ -397,7 +397,7 @@ export default function HomeClient() {
       {/* E) CANLI KRİPTO VARLIKLAR TABLOSU */}
       <section className="space-y-4">
         <LiveCryptoMarketTable
-          ={tickers}
+          tickers={tickers}
           watchlist={watchlist}
           onToggleWatchlist={toggleFavorite}
         />
