@@ -9,7 +9,10 @@
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS",
-		"not_found_handling": "404-page"
+		"not_found_handling": "404-page",
+		"run_worker_first": [
+			"/api/*"
+		]
 	},
 	"vars": {
 		"CMS_GITHUB_SECRET": "7d486bb1722d241333c56361b8e2c9e81634119f"
