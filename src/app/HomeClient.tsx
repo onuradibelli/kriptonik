@@ -8,6 +8,7 @@ import { formatLargeUsd } from '../lib/format';
 import { getLiquidationSummary } from '../lib/liquidationModel';
 import { useBinanceLiquidationStream } from '../lib/useBinanceLiquidationStream';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
+import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
 import AdSlot from '../components/AdSlot';
@@ -55,6 +56,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
   // GERÇEK canlı likidasyon akışı: Binance forceOrder WS (30 dk pencere) + OKX REST (120 sn cache)
   const liveLiq = useBinanceLiquidationStream(30);
   const { liquidations: okxLiq, liquidationSource } = useLiveDerivatives();
+  const real24 = useRealLiquidation24h();
   // OKX gerçek verisini toparla (sayfa açılışından bu yana / son pencere)
   const okxTotals = useMemo(() => {
     let longUsd = 0, shortUsd = 0, count = 0;
@@ -291,25 +293,29 @@ export default function HomeClient({ ads }: HomeClientProps) {
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--card-muted)]">Likidasyon Durumu</span>
               <span className={`font-mono text-[11px] font-bold ${
-                liveTotal > 0 ? 'text-[#00E699]' : 'text-amber-400'
+                real24.hasData || liveTotal > 0 ? 'text-[#00E699]' : 'text-amber-400'
               }`}>
-                {liveTotal > 0 ? 'CANLI AKIŞ' : 'MODEL'}
+                {real24.hasData ? 'CANLI · GERÇEK' : liveTotal > 0 ? 'CANLI AKIŞ' : 'MODEL'}
               </span>
             </div>
             <div>
               <div className="text-2xl font-black font-mono text-[var(--foreground)]">
-                {liveTotal > 0
-                  ? formatLargeUsd(liveTotal)
-                  : formatLargeUsd(liqSummary.totalLiqUsd)}
+                {real24.hasData
+                  ? formatLargeUsd(real24.total.longUsd + real24.total.shortUsd)
+                  : liveTotal > 0
+                    ? formatLargeUsd(liveTotal)
+                    : formatLargeUsd(liqSummary.totalLiqUsd)}
               </div>
               <div className={`mt-1 self-start text-[11px] font-mono px-1.5 py-0.5 rounded border w-fit ${
-                liveTotal > 0
+                real24.hasData || liveTotal > 0
                   ? 'text-[#00E699] bg-[#00E699]/5 border-[#00E699]/30'
                   : 'text-[var(--card-muted)] bg-[var(--background)] border-[var(--border)]'
               }`}>
-                {liveTotal > 0
-                  ? `CANLI — Son ${liveLiq.windowMinutes} dk Gerçek Veri`
-                  : 'Model Tahmini (İlk 20 Coin)'}
+                {real24.hasData
+                  ? `CANLI · Gerçek 24s — ${real24.total.count} emir (OKX)`
+                  : liveTotal > 0
+                    ? `CANLI — Son ${liveLiq.windowMinutes} dk Gerçek Veri`
+                    : 'Model Tahmini (İlk 20 Coin)'}
               </div>
             </div>
 
@@ -317,33 +323,33 @@ export default function HomeClient({ ads }: HomeClientProps) {
             <div className="space-y-1">
               <div className="h-2.5 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
                 <div
-                  style={{ width: `${liveTotal > 0 ? liveLongPct : liqSummary.longPct}%` }}
+                  style={{ width: `${real24.hasData ? (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? liveLongPct : liqSummary.longPct}%` }}
                   className="bg-[#00C087] h-full transition-all duration-300"
-                  title={liveTotal > 0 ? `Gerçek Long Tasfiye: ${formatLargeUsd(liveLongUsd)}` : `Model Long: ${formatLargeUsd(liqSummary.totalLongUsd)}`}
+                  title={real24.hasData ? `Gerçek 24s Long: ${formatLargeUsd(real24.total.longUsd)}` : liveTotal > 0 ? `Gerçek Long Tasfiye: ${formatLargeUsd(liveLongUsd)}` : `Model Long: ${formatLargeUsd(liqSummary.totalLongUsd)}`}
                 />
                 <div
-                  style={{ width: `${liveTotal > 0 ? 100 - liveLongPct : liqSummary.shortPct}%` }}
+                  style={{ width: `${real24.hasData ? 100 - (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? 100 - liveLongPct : liqSummary.shortPct}%` }}
                   className="bg-[#FF3B56] h-full transition-all duration-300"
-                  title={liveTotal > 0 ? `Gerçek Short Tasfiye: ${formatLargeUsd(liveShortUsd)}` : `Model Short: ${formatLargeUsd(liqSummary.totalShortUsd)}`}
+                  title={real24.hasData ? `Gerçek 24s Short: ${formatLargeUsd(real24.total.shortUsd)}` : liveTotal > 0 ? `Gerçek Short Tasfiye: ${formatLargeUsd(liveShortUsd)}` : `Model Short: ${formatLargeUsd(liqSummary.totalShortUsd)}`}
                 />
               </div>
               <div className="flex justify-between text-[11px] font-mono">
                 <span className="text-[#00A86B] dark:text-[#00E699] font-bold">
-                  %{(liveTotal > 0 ? liveLongPct : liqSummary.longPct).toFixed(1)} Long ({formatLargeUsd(liveTotal > 0 ? liveLongUsd : liqSummary.totalLongUsd)})
+                  %{(real24.hasData ? (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? liveLongPct : liqSummary.longPct).toFixed(1)} Long ({formatLargeUsd(real24.hasData ? real24.total.longUsd : liveTotal > 0 ? liveLongUsd : liqSummary.totalLongUsd)})
                 </span>
                 <span className="text-[#FF3B56] font-bold">
-                  %{(liveTotal > 0 ? 100 - liveLongPct : liqSummary.shortPct).toFixed(1)} Short ({formatLargeUsd(liveTotal > 0 ? liveShortUsd : liqSummary.totalShortUsd)})
+                  %{(real24.hasData ? 100 - (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? 100 - liveLongPct : liqSummary.shortPct).toFixed(1)} Short ({formatLargeUsd(real24.hasData ? real24.total.shortUsd : liveTotal > 0 ? liveShortUsd : liqSummary.totalShortUsd)})
                 </span>
               </div>
-              {liveTotal > 0 ? (
-                <div className="text-[10px] font-mono text-[var(--card-muted)]">
-                  Kaynak: Binance canlı tasfiye akışı{liveLiq.connected ? ' (bağlı' : ' (yeniden bağlanıyor'}{okxTotals.hasData ? `) + OKX gerçek geçmişi (${okxTotals.count} emir)` : ')'}
-                </div>
-              ) : (
-                <div className="text-[10px] font-mono text-[var(--card-muted)]">
-                  {liquidationSource === 'okx-live' ? 'OKX canlı verisi bağlanıyor...' : 'Canlı akış açılıyor — geçici olarak model tahmini'}
-                </div>
-              )}
+              <div className="text-[10px] font-mono text-[var(--card-muted)]">
+                {real24.hasData
+                  ? `Kaynak: OKX gerçek tasfiye kayıtları — 19 coin, cron ile 5 dk'da bir biriktirilir`
+                  : liveTotal > 0
+                    ? `Kaynak: Binance canlı akışı (${liveLiq.connected ? 'bağlı' : 'yeniden bağlanıyor'}) + OKX (${okxTotals.count} emir)`
+                    : liquidationSource === 'okx-live'
+                      ? 'OKX canlı verisi bağlanıyor...'
+                      : 'Canlı akış açılıyor — geçici olarak model tahmini'}
+              </div>
             </div>
           </div>
 
