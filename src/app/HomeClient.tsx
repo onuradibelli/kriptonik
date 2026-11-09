@@ -17,6 +17,7 @@ import CryptoMarketHeatmapGrid from '../components/CryptoMarketHeatmapGrid';
 import MajorAssetsPulseBar from '../components/MajorAssetsPulseBar';
 import MarketMoversBar from '../components/MarketMoversBar';
 import {
+  TrendingUp,
   Flame,
   DollarSign,
   Compass,
