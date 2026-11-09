@@ -1,0 +1,23 @@
+name: Lighthouse Performance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'  # Her Pazartesi 06:00 UTC
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lighthouse CI
+        run: |
+          npx -y @lhci/cli@0.14.x autorun \
+            --collect.url=https://kriptonik.com/ \
+            --collect.url=https://kriptonik.com/kripto/bitcoin/ \
+            --collect.url=https://kriptonik.com/sozluk/ \
+            --collect.url=https://kriptonik.com/rehber/ \
+            --collect.numberOfRuns=1 \
+            --assert.assertions.performance=0.7 \
+            --assert.assertions.accessibility=0.8 \
+            --assert.assertions.best-practices=0.7 \
+            --assert.assertions.seo=0.8 \
+            || echo "Lighthouse skorları threshold altında — gözden geçirin"

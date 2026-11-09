@@ -48,6 +48,16 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
     publisher: { '@type': 'Organization', name: 'Kriptonik', url: 'https://kriptonik.com' },
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com' },
+      { '@type': 'ListItem', position: 2, name: 'Rehber', item: 'https://kriptonik.com/rehber/' },
+      { '@type': 'ListItem', position: 3, name: guide.category },
+    ],
+  };
+
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -63,14 +73,15 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   return (
     <div className="space-y-8 max-w-3xl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <div className="space-y-2">
-        <nav className="flex items-center gap-2 text-xs text-[var(--card-muted)] font-mono">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--card-muted)] font-mono">
           <Link href="/" className="hover:text-[var(--foreground)]">Kriptonik</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <Link href="/rehber/" className="hover:text-[var(--foreground)]">Rehber</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span className="text-[var(--foreground)] font-semibold">{guide.category}</span>
         </nav>
         {guide.hero && (
