@@ -191,6 +191,11 @@ const CRON_SYMBOLS = [
   'BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPUSDT', 'DOGEUSDT', 'BNBUSDT', 'ADAUSDT',
   'LINKUSDT', 'LTCUSDT', 'AVAXUSDT', 'TRXUSDT', 'DOTUSDT', 'TONUSDT', 'SUIUSDT',
   'PEPEUSDT', 'SHIBUSDT', 'XLMUSDT', 'BCHUSDT', 'NEARUSDT', 'APTUSDT',
+  'OPUSDT', 'ARBUSDT', 'INJUSDT', 'SEIUSDT', 'TIAUSDT', 'WLDUSDT', 'ORDIUSDT',
+  'FILUSDT', 'ATOMUSDT', 'ETCUSDT', 'UNIUSDT', 'AAVEUSDT', 'CRVUSDT', 'GALAUSDT',
+  'AXSUSDT', 'SANDUSDT', 'MANAUSDT', 'EGLDUSDT', 'FTMUSDT', 'HBARUSDT', 'KASUSDT',
+  'RNDRUSDT', 'ICPUSDT', 'ALGOUSDT', 'EOSUSDT', 'THETAUSDT', 'RUNEUSDT',
+  'GMXUSDT', 'SNXUSDT', 'COMPUSDT', 'MKRUSDT', 'LDOUSDT', 'DYDXUSDT',
 ];
 
 async function ensureSchema(env) {
@@ -264,8 +269,8 @@ async function runCollector(env) {
     })
   );
 
-  for (let i = 0; i < statements.length; i += 40) {
-    await env.LIQ_DB.batch(statements.slice(i, i + 40));
+  for (let i = 0; i < statements.length; i += 80) {
+    await env.LIQ_DB.batch(statements.slice(i, i + 80));
   }
   try {
     await env.LIQ_DB.prepare('DELETE FROM liq_ticks WHERE ts < ?').bind(now - 48 * 3600_000).run();
