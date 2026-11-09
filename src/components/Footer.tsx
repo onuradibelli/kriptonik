@@ -40,10 +40,11 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#2962FF] text-white font-mono font-bold text-sm">
-                ◈
-              </div>
-              <span className="font-mono text-lg font-bold text-[var(--foreground)] tracking-tight">KRİPTONİK</span>
+              <img
+                src="/logo-header-acik.svg"
+                alt="Kriptonik"
+                className="h-8 w-auto"
+              />
             </div>
             <p className="text-xs leading-relaxed max-w-sm text-[var(--card-muted)]">
               Türev ve on-chain dünyasının sinyallerini (Likidasyon Isı Haritası, Fonlama Oranları, Spot ETF Akışları, Balina Hareketleri, Token Kilit Açılımları) sadeleştirilmiş, estetik ve saniyelik çalışan bileşenlerle sunan bağımsız veri terminali.

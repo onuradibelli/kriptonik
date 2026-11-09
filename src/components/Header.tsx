@@ -222,15 +222,19 @@ export default function Header({ announcements = [] }: HeaderProps) {
         <div className="flex items-center gap-6 lg:gap-10">
           {/* Brand Logo & Emblem */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#2962FF] via-[#1E4BD8] to-[#00E699] text-white shadow-lg shadow-[#2962FF]/25 group-hover:scale-105 transition-all">
-              <span className="font-mono text-xl font-black">◈</span>
-              <div className="absolute inset-0 rounded-xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-mono text-xl font-black tracking-tight text-[var(--foreground)]">KRİPTONİK</span>
-              </div>
-              <p className="hidden xl:block text-[11px] text-[var(--card-muted)] font-mono leading-none whitespace-nowrap">
+            <div className="group-hover:opacity-90 transition-opacity">
+              {/* Marka logosu: koyu zemin → renkli-koyu, açık zemin → renkli-acik */}
+              <img
+                src="/logo-header-koyu.svg"
+                alt="Kriptonik"
+                className="h-9 w-auto hidden dark:block"
+              />
+              <img
+                src="/logo-header-acik.svg"
+                alt="Kriptonik"
+                className="h-9 w-auto block dark:hidden"
+              />
+              <p className="hidden xl:block text-[11px] text-[var(--card-muted)] font-mono leading-none whitespace-nowrap mt-1">
                 On-Chain & Türev İstihbarat Terminali
               </p>
             </div>
