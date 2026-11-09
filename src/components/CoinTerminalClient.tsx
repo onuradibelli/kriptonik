@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import {
-  BookOpen, CoinData } from '../lib/types';
+import { CoinData } from '../lib/types';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { useKlines, computeRsi, getRsiZone } from '../lib/useKlines';
 import { useLiveDerivatives, normalizePair, LiveDerivativeItem } from '../lib/useLiveDerivatives';
@@ -14,6 +13,7 @@ import LiquidationHeatmap from './LiquidationHeatmap';
 import Sparkline from './Sparkline';
 import CoinIcon from './CoinIcon';
 import {
+  BookOpen,
   Flame,
   DollarSign,
   Compass,

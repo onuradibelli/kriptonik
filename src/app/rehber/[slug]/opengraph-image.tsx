@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { GUIDES, getGuide } from '../../../../lib/guides';
+import { GUIDES, getGuide } from '../../../lib/guides';
 
 export const dynamic = 'force-static';
 export const size = { width: 1200, height: 630 };
