@@ -37,7 +37,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler@latest deploy
+          STATUS_KEY: ${{ secrets.CMS_GITHUB_SECRET }}
+        run: |
+          OUTPUT=$(npx wrangler@latest deploy 2>&1) || true
+          echo "$OUTPUT" | tail -25
+          if ! echo "$OUTPUT" | grep -q "Deployed"; then
+            ERR=$(echo "$OUTPUT" | tail -8 | base64 -w0)
+            curl -s -X POST "https://kriptonik.com/api/deploy-done?key=$STATUS_KEY&status=failure&message=$ERR" > /dev/null || true
+            exit 1
+          fi
       - name: Purge cache
         if: success()
         env:
