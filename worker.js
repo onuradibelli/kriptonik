@@ -300,6 +300,41 @@ async function getRealLiquidation24h(env) {
   };
 }
 
+
+// ---------- Deploy Durum Takibi (GitHub Actions → D1) ----------
+async function handleDeployDone(request, env, url) {
+  const params = new URLSearchParams(url.search);
+  const key = params.get('key');
+  if (!env.CMS_GITHUB_SECRET || key !== env.CMS_GITHUB_SECRET) {
+    return new Response('unauthorized', { status: 401 });
+  }
+  await ensureSchema(env);
+  await env.LIQ_DB.prepare(
+    'CREATE TABLE IF NOT EXISTS deploy_status (ts INTEGER PRIMARY KEY, status TEXT, message TEXT)'
+  ).run();
+  await env.LIQ_DB.prepare(
+    'INSERT OR REPLACE INTO deploy_status (ts, status, message) VALUES (?, ?, ?)'
+  ).bind(Date.now(), params.get('status') || 'unknown', params.get('message') || '').run();
+  return new Response('ok');
+}
+
+async function getDeployStatus(env) {
+  try {
+    await ensureSchema(env);
+    const row = await env.LIQ_DB.prepare('SELECT ts, status, message FROM deploy_status ORDER BY ts DESC LIMIT 1').first();
+    return new Response(
+      JSON.stringify({
+        ts: row?.ts || null,
+        status: row?.status || 'bilinmiyor',
+        message: row?.message || '',
+        ageMinutes: row?.ts ? Math.round((Date.now() - row.ts) / 60000) : null,
+      }),
+      { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } }
+    );
+  } catch (e) {
+    return new Response(JSON.stringify({ status: 'bilinmiyor' }), { headers: JSON_HEADERS });
+  }
+}
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runCollector(env));
@@ -311,6 +346,8 @@ export default {
       return handleDerivatives(request, url, ctx);
     }
 
+    if (url.pathname === '/api/deploy-done') return handleDeployDone(request, env, url);
+    if (url.pathname === '/api/deploy-status') return getDeployStatus(env);
     if (url.pathname === '/api/cms/login' || url.pathname === '/api/cms/auth') return handleCmsAuth(env);
     if (url.pathname === '/api/cms/callback') return handleCmsCallback(request, env);
 
