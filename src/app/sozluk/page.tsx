@@ -7,9 +7,9 @@ import AdSlot from '../../components/AdSlot';
 import { getAdsConfig } from '../../lib/site-content';
 
 export const metadata: Metadata = {
-  title: 'Kripto Sözlüğü — 60+ Terimin Örnekli Türkçe Açıklaması',
+  title: 'Kripto Sözlüğü — Türkçe Açıklamalar',
   description:
-    'Bitcoin, DeFi, fonlama oranı, likidasyon, OI, NFT ve daha fazlası: kripto terimlerinin sade Türkçe açıklamaları, örnekleri ve ilgili rehberlerle bağlantıları.',
+    'Bitcoin, DeFi, likidasyon, OI ve daha fazlası: kripto terimlerinin örnekli Türkçe açıklamaları.',
   alternates: {
     canonical: 'https://kriptonik.com/sozluk/'
   },

@@ -6,7 +6,7 @@ import { BarChart3, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Spot Kripto ETF Akışları & Rezervler',
-  description: 'BlackRock (IBIT), Fidelity (FBTC), Grayscale ve tüm kurumsal ETF ihraççılarının günlük net sermaye akışları, kurumsal konsolide giriş/çıkış bilançosu ve AUM rezervleri.',
+  description: 'BlackRock, Fidelity ve Grayscale dahil kurumsal kripto ETF günlük net akışları ve AUM rezervleri.',
   keywords: [
     'spot etf akışları',
     'bitcoin etf girişleri',

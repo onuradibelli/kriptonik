@@ -8,7 +8,7 @@ import { LayoutGrid, Sparkles, TrendingUp, HelpCircle } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Kripto Market Isı Şeması (Heatmap)',
   description:
-    'Bitcoin, Ethereum, Solana ve 60+ kripto paranın canlı 24 saatlik getiri, hacim ağırlıklı market ısı şeması (Crypto Heatmap). Ayı ve boğa piyasası renk ve likidite dağılımı.',
+    'Bitcoin, Ethereum ve 60+ kripto paranın canlı 24 saatlik getiri ve hacim ağırlıklı ısı şeması.',
   keywords: [
     'kripto market ısı şeması',
     'crypto heatmap türkçe',
