@@ -2,11 +2,13 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { CoinData } from '../lib/types';
+import {
+  BookOpen, CoinData } from '../lib/types';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { useKlines, computeRsi, getRsiZone } from '../lib/useKlines';
 import { useLiveDerivatives, normalizePair, LiveDerivativeItem } from '../lib/useLiveDerivatives';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
+import { getCoinRelatedGlossary } from '../lib/coin-glossary-map';
 import { formatUsd, formatTry } from '../lib/format';
 import TradingViewChart from './TradingViewChart';
 import LiquidationHeatmap from './LiquidationHeatmap';
@@ -78,6 +80,10 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
   const rsi = computeRsi(klineCloses, 14);
   const rsiZone = rsi !== undefined ? getRsiZone(rsi) : undefined;
   const sparklineCloses = klineCloses ? klineCloses.slice(-24) : undefined;
+
+  // Coin sayfasına özgü sözlük terimleri
+  const glossaryTerms = getCoinRelatedGlossary(coin.symbol, coin.category);
+
 
   // Gerçek türev verileri (worker /api/derivatives). Yoksa model tahminine düşer.
   const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt } = useLiveDerivatives();
@@ -360,6 +366,25 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
         </div>
         )}
       </div>
+
+
+        {glossaryTerms.length > 0 && (
+          <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+            <h3 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-[#2962FF]" />
+              İlgili Sözlük Terimleri
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {glossaryTerms.map((t) => (
+                <Link key={t.slug} href={`/sozluk/${t.slug}/`} className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 hover:border-[var(--tab-active-bg)] transition-all group">
+                  <p className="text-sm font-bold text-[var(--foreground)] group-hover:text-[var(--tab-active-bg)] transition-colors">{t.term}</p>
+                  <p className="mt-1 text-[11px] text-[var(--card-muted)] line-clamp-2">{t.shortDef}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
 
       {/* 5. Live Interactive Crypto-to-TRY & USD Converter */}
       <div className="panel-card p-5 sm:p-6 space-y-4 border border-[#00E699]/20">
