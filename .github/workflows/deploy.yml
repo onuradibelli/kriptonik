@@ -35,7 +35,7 @@ jobs:
         run: npm run build
       - name: Deploy (wrangler)
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           STATUS_KEY: ${{ secrets.CMS_GITHUB_SECRET }}
         run: |
