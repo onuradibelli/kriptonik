@@ -1,4 +1,9 @@
-import { GlossaryTerm, getTerm } from './glossary';
+/**
+ * Coin kategorisine göre ilgili sözlük terim sluglarını döner.
+ * Bu modül SADECE slug listesi döner — terim detayları sunucu tarafında
+ * getTerm() ile çözülür ve client'a prop olarak geçirilir.
+ * (glossary.ts'in fs importunu client bundle'a taşımamak için ayrı modül)
+ */
 
 /**
  * Coin kategorisine göre ilgili sözlük terimlerini döner.
@@ -27,10 +32,10 @@ const SYMBOL_MAP: Record<string, string[]> = {
   'TRX': ['blockchain-blok-zinciri', 'stablecoin'],
 };
 
-export function getCoinRelatedGlossary(
+export function getCoinRelatedGlossarySlugs(
   coinSymbol: string,
   coinCategory?: string
-): GlossaryTerm[] {
+): string[] {
   const slugs = new Set<string>();
 
   // Sembol bazlı eşleştirme
@@ -49,8 +54,5 @@ export function getCoinRelatedGlossary(
     ['blockchain-blok-zinciri', 'coin-ve-token-farki', 'likidite'].forEach((s) => slugs.add(s));
   }
 
-  return [...slugs]
-    .map((s) => getTerm(s))
-    .filter((t): t is GlossaryTerm => Boolean(t))
-    .slice(0, 6);
+  return [...slugs].slice(0, 6);
 }

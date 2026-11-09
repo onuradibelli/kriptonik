@@ -8,7 +8,6 @@ import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { useKlines, computeRsi, getRsiZone } from '../lib/useKlines';
 import { useLiveDerivatives, normalizePair, LiveDerivativeItem } from '../lib/useLiveDerivatives';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
-import { getCoinRelatedGlossary } from '../lib/coin-glossary-map';
 import { formatUsd, formatTry } from '../lib/format';
 import TradingViewChart from './TradingViewChart';
 import LiquidationHeatmap from './LiquidationHeatmap';
@@ -51,9 +50,10 @@ import {
 
 interface CoinTerminalClientProps {
   coin: CoinData;
+  glossaryTerms?: { slug: string; term: string; shortDef: string }[];
 }
 
-export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
+export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTerminalClientProps) {
   const { tickers } = useBinanceTickers();
   const [activeTab, setActiveTab] = useState<'chart' | 'heatmap' | 'arbitrage' | 'markets'>('chart');
   const [copied, setCopied] = useState(false);
@@ -81,8 +81,6 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
   const rsiZone = rsi !== undefined ? getRsiZone(rsi) : undefined;
   const sparklineCloses = klineCloses ? klineCloses.slice(-24) : undefined;
 
-  // Coin sayfasına özgü sözlük terimleri
-  const glossaryTerms = getCoinRelatedGlossary(coin.symbol, coin.category);
 
 
   // Gerçek türev verileri (worker /api/derivatives). Yoksa model tahminine düşer.
@@ -368,7 +366,7 @@ export default function CoinTerminalClient({ coin }: CoinTerminalClientProps) {
       </div>
 
 
-        {glossaryTerms.length > 0 && (
+        {glossaryTerms && glossaryTerms.length > 0 && (
           <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
             <h3 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-[#2962FF]" />

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { COINS_DATA } from '../../../lib/data';
 import CoinTerminalClient from '../../../components/CoinTerminalClient';
+import { getCoinRelatedGlossarySlugs } from '../../../lib/coin-glossary-map';
+import { getTerm } from '../../../lib/glossary';
 
 export async function generateStaticParams() {
   return COINS_DATA.map((coin) => ({ slug: coin.slug }));
@@ -92,7 +94,12 @@ export default async function CoinTerminalPage({ params }: { params: Promise<{ s
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
-      <CoinTerminalClient coin={coin} />
+      <CoinTerminalClient
+        coin={coin}
+        glossaryTerms={getCoinRelatedGlossarySlugs(coin.symbol, coin.category)
+          .map((s) => getTerm(s))
+          .filter(Boolean)}
+      />
     </div>
   );
 }
