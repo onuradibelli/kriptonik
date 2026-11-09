@@ -363,17 +363,21 @@ export default function HomeClient({ ads }: HomeClientProps) {
             </div>
             <div className="flex items-baseline justify-between">
               <div className={`text-2xl font-black font-mono flex items-center gap-1 ${etfOverview.isLive && etfOverview.items[0] ? (etfOverview.items[0].netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]') : 'text-[#FF3B56]'}`}>
-                {etfOverview.isLive && etfOverview.items[0] ? (
-                  etfOverview.items[0].netInflow1d >= 0
-                    ? <TrendingUp className="h-5 w-5" />
-                    : <TrendingDown className="h-5 w-5" />
+                {etfOverview.isLive && etfOverview.items.length > 0 ? (
+                  (() => {
+                    const total = etfOverview.items.reduce((s, i) => s + i.netInflow1d, 0);
+                    return total >= 0 ? <TrendingUp key="tu" className="h-5 w-5" /> : <TrendingDown key="td" className="h-5 w-5" />;
+                  })()
                 ) : <TrendingDown className="h-5 w-5" />}
-                {etfOverview.isLive && etfOverview.items[0]
-                  ? `${etfOverview.items[0].netInflow1d >= 0 ? '+' : '-'}$${Math.abs(etfOverview.items[0].netInflow1d / 1e6).toFixed(1)}M`
-                  : '-$470.6M'}
+                {etfOverview.isLive && etfOverview.items.length > 0
+                  ? (() => {
+                      const total = etfOverview.items.reduce((s, i) => s + i.netInflow1d, 0);
+                      return `${total >= 0 ? '+' : '-'}$${Math.abs(total / 1e6).toFixed(1)}M`;
+                    })()
+                  : '—'}
               </div>
               <div className="text-[11px] font-mono text-[var(--card-muted)] font-bold">
-                {etfOverview.isLive && etfOverview.items[0] ? etfOverview.items[0].date : 'Net Akış'}
+                {etfOverview.isLive ? 'TÜM VARLIKLAR · Günlük Net Akış' : 'Net Akış'}
               </div>
             </div>
             {/* Visual Distribution Bar */}
