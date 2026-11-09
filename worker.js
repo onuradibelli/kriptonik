@@ -188,7 +188,122 @@ async function collectOkxLiquidations(symbols) {
   return results;
 }
 
+// ---------- Gerçek 24s Likidasyon Toplayıcı (Cron + D1) ----------
+// Her 5 dakikada OKX'in gerçek tasfiye kayıtlarını çeker; pencere tekrarlarını
+// dedupe ederek D1'e yazar. /api/likidasyon-durumu 24 saatlik gerçek toplamı döner.
+const CRON_SYMBOLS = [
+  'BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPUSDT', 'DOGEUSDT', 'BNBUSDT', 'ADAUSDT',
+  'LINKUSDT', 'LTCUSDT', 'AVAXUSDT', 'TRXUSDT', 'DOTUSDT', 'TONUSDT', 'SUIUSDT',
+  'PEPEUSDT', 'SHIBUSDT', 'XLMUSDT', 'BCHUSDT', 'NEARUSDT', 'APTUSDT',
+];
+
+async function ensureSchema(env) {
+  await env.LIQ_DB.prepare(
+    'CREATE TABLE IF NOT EXISTS liq_ticks (ts INTEGER NOT NULL, symbol TEXT NOT NULL, long_usd INTEGER, short_usd INTEGER, count INTEGER)'
+  ).run();
+  await env.LIQ_DB.prepare(
+    'CREATE TABLE IF NOT EXISTS liq_state (symbol TEXT PRIMARY KEY, last_ts INTEGER)'
+  ).run();
+}
+
+async function runCollector(env) {
+  await ensureSchema(env);
+  const stateRows = await env.LIQ_DB.prepare('SELECT symbol, last_ts FROM liq_state').all();
+  const lastTsMap = new Map((stateRows.results || []).map((r) => [r.symbol, r.last_ts]));
+
+  const ctValMap = new Map();
+  try {
+    const inst = await fetchJson(OKX_INSTRUMENTS);
+    (inst?.data || []).forEach((row) => {
+      const ctVal = parseFloat(row.ctVal);
+      if (row.instFamily && Number.isFinite(ctVal)) ctValMap.set(row.instFamily, ctVal);
+    });
+  } catch {
+    return; // enstrümanlar alınamazsa bu tur atlanır
+  }
+
+  const now = Date.now();
+  const statements = [];
+
+  await Promise.all(
+    CRON_SYMBOLS.map(async (symbol) => {
+      const instFamily = `${symbol.slice(0, -4)}-USDT`;
+      const ctVal = ctValMap.get(instFamily);
+      if (!ctVal) return;
+      try {
+        const data = await fetchJson(`${OKX_LIQUIDATION}&uly=${encodeURIComponent(instFamily)}&limit=100`);
+        let longUsd = 0;
+        let shortUsd = 0;
+        let count = 0;
+        let maxTs = 0;
+        (data?.data || []).forEach((row) => {
+          (row.details || []).forEach((det) => {
+            const ts = parseFloat(det.ts);
+            if (ts <= (lastTsMap.get(symbol) || 0)) return; // zaten işlendi
+            const sz = parseFloat(det.sz);
+            const px = parseFloat(det.bkPx);
+            if (!Number.isFinite(sz) || !Number.isFinite(px)) return;
+            const usd = sz * ctVal * px;
+            if (det.posSide === 'long') longUsd += usd;
+            else if (det.posSide === 'short') shortUsd += usd;
+            count += 1;
+            if (ts > maxTs) maxTs = ts;
+          });
+        });
+        if (count > 0) {
+          statements.push(
+            env.LIQ_DB.prepare(
+              'INSERT INTO liq_ticks (ts, symbol, long_usd, short_usd, count) VALUES (?, ?, ?, ?, ?)'
+            ).bind(now, symbol, Math.round(longUsd), Math.round(shortUsd), count)
+          );
+          statements.push(
+            env.LIQ_DB.prepare(
+              'INSERT INTO liq_state (symbol, last_ts) VALUES (?, ?) ON CONFLICT(symbol) DO UPDATE SET last_ts = excluded.last_ts'
+            ).bind(symbol, maxTs)
+          );
+        }
+      } catch {
+        // tek sembol hatası — atla
+      }
+    })
+  );
+
+  for (let i = 0; i < statements.length; i += 40) {
+    await env.LIQ_DB.batch(statements.slice(i, i + 40));
+  }
+  try {
+    await env.LIQ_DB.prepare('DELETE FROM liq_ticks WHERE ts < ?').bind(now - 48 * 3600_000).run();
+  } catch { /* yoksay */ }
+}
+
+async function getRealLiquidation24h(env) {
+  await ensureSchema(env);
+  const since = Date.now() - 24 * 3600_000;
+  const rows = await env.LIQ_DB.prepare(
+    'SELECT symbol, SUM(long_usd) AS long_usd, SUM(short_usd) AS short_usd, SUM(count) AS count FROM liq_ticks WHERE ts >= ? GROUP BY symbol'
+  ).bind(since).all();
+  const symbols = {};
+  let totalLong = 0;
+  let totalShort = 0;
+  let totalCount = 0;
+  (rows.results || []).forEach((r) => {
+    symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0 };
+    totalLong += r.long_usd || 0;
+    totalShort += r.short_usd || 0;
+    totalCount += r.count || 0;
+  });
+  return {
+    updatedAt: new Date().toISOString(),
+    source: 'okx-real-24h',
+    symbols,
+    total: { longUsd: totalLong, shortUsd: totalShort, count: totalCount },
+  };
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runCollector(env));
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
@@ -198,6 +313,11 @@ export default {
 
     if (url.pathname === '/api/cms/login' || url.pathname === '/api/cms/auth') return handleCmsAuth(env);
     if (url.pathname === '/api/cms/callback') return handleCmsCallback(request, env);
+
+    if (url.pathname === '/api/likidasyon-durumu') {
+      const data = await getRealLiquidation24h(env);
+      return new Response(JSON.stringify(data), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+    }
 
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });

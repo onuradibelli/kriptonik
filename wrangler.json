@@ -16,5 +16,17 @@
 	},
 	"vars": {
 		"CMS_GITHUB_SECRET": "7d486bb1722d241333c56361b8e2c9e81634119f"
+	},
+	"d1_databases": [
+		{
+			"binding": "LIQ_DB",
+			"database_name": "kriptonik-likidasyon",
+			"database_id": "e96c8fad-243a-41ee-9800-2b6c9eef7596"
+		}
+	],
+	"triggers": {
+		"crons": [
+			"*/5 * * * *"
+		]
 	}
 }
