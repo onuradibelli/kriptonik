@@ -59,6 +59,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // 1.7 Token unlock detail pages (SAMPLE_TOKEN_UNLOCKS slugları)
+  const UNLOCK_SLUGS = ['celestia', 'aptos', 'arbitrum', 'sui'];
+  UNLOCK_SLUGS.forEach((slug) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/token-kilit-acilimlari/${slug}/`,
+      lastModified: now,
+      changeFrequency: 'weekly' as import('next').MetadataRoute.Sitemap[number]['changeFrequency'],
+      priority: 0.7
+    });
+  });
+
   // 2. Dynamic Coin Terminal Pages (High-value indexable assets)
   COINS_DATA.forEach((coin) => {
     // /kripto/[slug]/
