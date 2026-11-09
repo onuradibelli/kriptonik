@@ -366,9 +366,6 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
       </div>
 
 
-        )}
-
-
       {/* 5. Live Interactive Crypto-to-TRY & USD Converter */}
       <div className="panel-card p-5 sm:p-6 space-y-4 border border-[#00E699]/20">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
@@ -767,7 +764,6 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
           })}
         </div>
       </div>
-    </div>
         {glossaryTerms && glossaryTerms.length > 0 && (
           <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
             <h3 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
@@ -783,6 +779,9 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
               ))}
             </div>
           </section>
+        )}
+
+    </div>
 
   );
 }
