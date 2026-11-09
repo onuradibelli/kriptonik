@@ -350,6 +350,70 @@ async function handleEtfFlows(env, url) {
   }
 }
 
+
+// ---------- SoSoValue ETF Genel Görünüm (tüm semboller) ----------
+async function handleEtfOverview(env) {
+  if (!env.SOSO_API_KEY) {
+    return new Response(JSON.stringify({ error: 'SOSO_API_KEY tanımlı değil.' }), { status: 500, headers: JSON_HEADERS });
+  }
+
+  const SYMBOLS = ['BTC', 'ETH', 'XRP', 'SOL', 'LTC', 'HBAR', 'DOGE', 'LINK', 'AVAX', 'DOT'];
+  const now = Date.now();
+
+  // Paralel tüm sembolleri çek (30 kayıt = 30 gün)
+  const results = await Promise.all(
+    SYMBOLS.map(async (symbol) => {
+      try {
+        const res = await fetch(
+          `${'https://openapi.sosovalue.com/openapi/v1'}/etfs/summary-history?symbol=${symbol}&country_code=US&limit=30`,
+          { headers: { 'x-soso-api-key': env.SOSO_API_KEY, Accept: 'application/json' },
+            signal: AbortSignal.timeout(10000),
+            cf: { cacheTtl: 300, cacheEverything: true } }
+        );
+        if (!res.ok) return { symbol, items: [] };
+        const json = await res.json();
+        const items = (json.data || []).map((row) => ({
+          date: row.date,
+          netInflowUsd: parseFloat(row.total_net_inflow) || 0,
+          valueTradedUsd: parseFloat(row.total_value_traded) || 0,
+          netAssetsUsd: parseFloat(row.total_net_assets) || 0,
+          cumNetInflowUsd: parseFloat(row.cum_net_inflow) || 0,
+        }));
+        return { symbol, items };
+      } catch {
+        return { symbol, items: [] };
+      }
+    })
+  );
+
+  // Her sembol için 1s, 30s, cum, netAssets hesapla
+  const overview = results.map(({ symbol, items }) => {
+    const latest = items[0] || {};
+    // 30 gün net toplam
+    let net30d = 0;
+    items.forEach((row) => { net30d += row.netInflowUsd; });
+    return {
+      symbol,
+      etfCount: 0, // /etfs list endpoint'ten alınabilir
+      date: latest.date || null,
+      netInflow1d: Math.round(latest.netInflowUsd || 0),
+      netInflow30d: Math.round(net30d),
+      cumNetInflowUsd: Math.round(latest.cumNetInflowUsd || 0),
+      netAssetsUsd: Math.round(latest.netAssetsUsd || 0),
+      valueTradedUsd: Math.round(latest.valueTradedUsd || 0),
+    };
+  });
+
+  // Sıralama: netAssets'e göre büyükten küçüğe
+  overview.sort((a, b) => b.netAssetsUsd - a.netAssetsUsd);
+
+  return new Response(JSON.stringify({
+    source: 'sosovalue-live',
+    updatedAt: new Date().toISOString(),
+    items: overview,
+  }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+}
+
 // ---------- Deploy Durum Takibi (GitHub Actions → D1) ----------
 async function handleDeployDone(request, env, url) {
   const params = new URLSearchParams(url.search);
@@ -404,6 +468,7 @@ export default {
     }
 
     if (url.pathname === '/api/etf-flows') return handleEtfFlows(env, url);
+    if (url.pathname === '/api/etf-overview') return handleEtfOverview(env);
 
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });
