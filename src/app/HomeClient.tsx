@@ -344,13 +344,6 @@ export default function HomeClient({ ads }: HomeClientProps) {
                   %{(real24.hasData ? 100 - (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? 100 - liveLongPct : liqSummary.shortPct).toFixed(1)} Short ({formatLargeUsd(real24.hasData ? real24.total.shortUsd : liveTotal > 0 ? liveShortUsd : liqSummary.totalShortUsd)})
                 </span>
               </div>
-              <div className="text-[10px] font-mono text-[var(--card-muted)]">
-                {real24.hasData
-                  : liveTotal > 0
-                    : liquidationSource === 'okx-live'
-                      ? 'OKX canlı verisi bağlanıyor...'
-                      : 'Canlı akış açılıyor — geçici olarak model tahmini'}
-              </div>
             </div>
           </div>
 
