@@ -2,8 +2,8 @@ import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { TrendingUp, TrendingDown, ExternalLink } from 'lucide-react';
-import { useEtfOverview, ASSET_NAMES } from '../lib/useEtfOverview';
-import { EtfOverviewItem } from '../lib/useEtfOverview';
+import { useEtfOverview, ASSET_NAMES } from '../../lib/useEtfOverview';
+import { EtfOverviewItem } from '../../lib/useEtfOverview';
 
 export const metadata: Metadata = {
   title: 'ABD Kripto Spot ETF Genel Görünümü',
