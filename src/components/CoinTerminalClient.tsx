@@ -366,21 +366,6 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
       </div>
 
 
-        {glossaryTerms && glossaryTerms.length > 0 && (
-          <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
-            <h3 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#2962FF]" />
-              İlgili Sözlük Terimleri
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {glossaryTerms.map((t) => (
-                <Link key={t.slug} href={`/sozluk/${t.slug}/`} className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 hover:border-[var(--tab-active-bg)] transition-all group">
-                  <p className="text-sm font-bold text-[var(--foreground)] group-hover:text-[var(--tab-active-bg)] transition-colors">{t.term}</p>
-                  <p className="mt-1 text-[11px] text-[var(--card-muted)] line-clamp-2">{t.shortDef}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
         )}
 
 
@@ -783,5 +768,21 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
         </div>
       </div>
     </div>
+        {glossaryTerms && glossaryTerms.length > 0 && (
+          <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+            <h3 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-[#2962FF]" />
+              İlgili Sözlük Terimleri
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {glossaryTerms.map((t) => (
+                <Link key={t.slug} href={`/sozluk/${t.slug}/`} className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 hover:border-[var(--tab-active-bg)] transition-all group">
+                  <p className="text-sm font-bold text-[var(--foreground)] group-hover:text-[var(--tab-active-bg)] transition-colors">{t.term}</p>
+                  <p className="mt-1 text-[11px] text-[var(--card-muted)] line-clamp-2">{t.shortDef}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+
   );
 }
