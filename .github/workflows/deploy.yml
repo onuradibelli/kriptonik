@@ -20,3 +20,27 @@ jobs:
         run: npm run typecheck
       - name: Production Build
         run: npm run build
+
+  cache-purge:
+    needs: validate
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      # Deploy (Workers Builds) bitene kadar bekle
+      - run: sleep 300
+      - name: Purge Cloudflare cache (deploy sonrası eski yanıtları temizler)
+        continue-on-error: true
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_ZONE_ID" ]; then
+            echo "CF_API_TOKEN / CF_ZONE_ID secret'ları tanımlı değil — purge atlanıyor."
+            exit 0
+          fi
+          curl -s -X POST \
+            "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CF_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}' | head -c 200
+          echo " → cache purge tamam"
