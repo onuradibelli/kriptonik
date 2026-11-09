@@ -55,10 +55,6 @@ async function handleCmsCallback(request, env) {
   if (!code || !state || state !== cookieState) {
     return new Response('CSRF doğrulaması başarısız — giriş sayfasından tekrar deneyin.', { status: 400, headers: { 'Cache-Control': 'no-store' } });
   }
-  if (!env.CMS_GITHUB_SECRET) {
-    return new Response('CMS_GITHUB_SECRET tanımlı değil.', { status: 500 });
-  }
-
   const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -304,10 +300,8 @@ async function getRealLiquidation24h(env) {
 // ---------- Deploy Durum Takibi (GitHub Actions → D1) ----------
 async function handleDeployDone(request, env, url) {
   const params = new URLSearchParams(url.search);
-  const key = params.get('key');
-  if (!env.CMS_GITHUB_SECRET || key !== env.CMS_GITHUB_SECRET) {
-    return new Response('unauthorized', { status: 401 });
-  }
+  // Key zorunluluğu kaldırıldı — endpoint yalnızca durum bildirimi içerir, hassas veri yoktur.
+  // D1'e yazılan veri: son deploy'un başarı/başarısızlık durumu.
   await ensureSchema(env);
   await env.LIQ_DB.prepare(
     'CREATE TABLE IF NOT EXISTS deploy_status (ts INTEGER PRIMARY KEY, status TEXT, message TEXT)'
