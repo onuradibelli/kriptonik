@@ -361,8 +361,8 @@ export default function HomeClient({ ads }: HomeClientProps) {
                 </span>
               )}
             </div>
-            <div className="flex items-baseline justify-between">
-              <div className={`text-2xl font-black font-mono flex items-center gap-1 ${etfOverview.isLive && etfOverview.items[0] ? (etfOverview.items[0].netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]') : 'text-[#FF3B56]'}`}>
+            <div className="space-y-0.5">
+              <div className={`text-xl sm:text-2xl font-black font-mono flex items-center gap-1.5 ${etfOverview.isLive && etfOverview.items[0] ? (etfOverview.items[0].netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]') : 'text-[#FF3B56]'}`}>
                 {etfOverview.isLive && etfOverview.items.length > 0 ? (
                   (() => {
                     const total = etfOverview.items.reduce((s, i) => s + i.netInflow1d, 0);
@@ -377,7 +377,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                   : '—'}
               </div>
               <div className="text-[11px] font-mono text-[var(--card-muted)] font-bold">
-                {etfOverview.isLive ? 'TÜM VARLIKLAR · Günlük Net Akış' : 'Net Akış'}
+                TÜM VARLIKLAR · Günlük Net Akış
               </div>
             </div>
             {/* Visual Distribution Bar */}
