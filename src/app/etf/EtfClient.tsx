@@ -314,17 +314,6 @@ export default function EtfClient() {
         <TopMovers items={items} />
       </div>
 
-      {/* BTC Sparkline */}
-      {items.length > 0 && items.find((i) => i.symbol === 'BTC') && (
-        <div className="cockpit-card p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider">BTC ETF 7 Günlük Net Akış Trendi</div>
-            <span className="text-[10px] font-mono text-[var(--card-muted)]">SoSoValue · Gerçek</span>
-          </div>
-          <MiniSparkline items={items.find((i) => i.symbol === 'BTC')!.netInflowUsd ? items.filter(i => i.symbol === 'BTC') : items.filter(i => i.symbol === 'BTC')} color="#2962FF" />
-        </div>
-      )}
-
       {/* Main Table */}
       <div className="space-y-3">
         <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
