@@ -79,6 +79,11 @@ collections:
       - label: Başlık
         name: title
         widget: string
+      - label: "Hero görsel (opsiyonel)"
+        name: hero
+        widget: string
+        required: false
+        hint: "/rehber-gorseller/ altındaki bir görsel veya boş bırakın"
       - label: "Açıklama (meta)"
         name: description
         widget: text
