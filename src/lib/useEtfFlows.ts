@@ -1,7 +1,5 @@
 'use client';
-
 import { useEffect, useState } from 'react';
-
 export interface EtfFlowItem {
   date: string;
   netInflowUsd: number;
@@ -9,22 +7,18 @@ export interface EtfFlowItem {
   netAssetsUsd: number;
   cumNetInflowUsd: number;
 }
-
 export interface EtfFlowState {
   items: EtfFlowItem[];
   total: { netInflow: number; valueTraded: number };
   isLive: boolean;
   updatedAt: string | null;
 }
-
 const cache: { data: EtfFlowState | null; fetchedAt: number } = { data: null, fetchedAt: 0 };
-
 /** SoSoValue gerçek ETF günlük net akış verisi (BTC/ETH/SOL vb). */
 export function useEtfFlows(symbol = 'BTC', refreshMs = 300000): EtfFlowState {
   const [state, setState] = useState<EtfFlowState>(
     cache.data || { items: [], total: { netInflow: 0, valueTraded: 0 }, isLive: false, updatedAt: null }
   );
-
   useEffect(() => {
     let active = true;
     const load = async () => {
@@ -49,9 +43,5 @@ export function useEtfFlows(symbol = 'BTC', refreshMs = 300000): EtfFlowState {
     const timer = setInterval(load, refreshMs);
     return () => { active = false; clearInterval(timer); };
   }, [symbol, refreshMs]);
-
   return state;
 }
-
-
-echo "hook dosya ok"
