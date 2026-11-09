@@ -52,6 +52,6 @@ export function useEtfFlows(symbol = 'BTC', refreshMs = 300000): EtfFlowState {
 
   return state;
 }
-HOOKENOF
+
 
 echo "hook dosya ok"
