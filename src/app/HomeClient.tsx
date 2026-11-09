@@ -9,6 +9,7 @@ import { getLiquidationSummary } from '../lib/liquidationModel';
 import { useMultiExchangeLiquidationStream } from '../lib/useMultiExchangeLiquidationStream';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
 import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
+import { useEtfFlows } from '../lib/useEtfFlows';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
 import AdSlot from '../components/AdSlot';
@@ -57,6 +58,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
   const liveLiq = useMultiExchangeLiquidationStream(30);
   const { liquidations: okxLiq, liquidationSource } = useLiveDerivatives();
   const real24 = useRealLiquidation24h();
+  const etfFlows = useEtfFlows('BTC');
   // OKX gerçek verisini toparla (sayfa açılışından bu yana / son pencere)
   const okxTotals = useMemo(() => {
     let longUsd = 0, shortUsd = 0, count = 0;
@@ -353,37 +355,66 @@ export default function HomeClient({ ads }: HomeClientProps) {
             </div>
           </div>
 
-          {/* Card 3: Spot ETF Institutional Outflow */}
+          {/* Card 3: Spot ETF Institutional Outflow — CANLI (SoSoValue) */}
           <div className="cockpit-card p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--card-muted)]">Spot ETF Kurumsal Akış</span>
-              <span className="rounded bg-amber-400/15 text-amber-500 px-2 py-0.5 font-mono text-[11px] font-bold" title="Kamuya açık fon raporlarından elle derlenmiş referans veri — canlı akış değildir">
-                REFERANS
-              </span>
+              {etfFlows.isLive ? (
+                <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 font-mono text-[11px] font-bold" title="SoSoValue gerçek günlük veri">
+                  CANLI · GERÇEK
+                </span>
+              ) : (
+                <span className="rounded bg-amber-400/15 text-amber-500 px-2 py-0.5 font-mono text-[11px] font-bold" title="Elle derlenmiş referans veri">
+                  REFERANS
+                </span>
+              )}
             </div>
             <div className="flex items-baseline justify-between">
-              <div className="text-2xl font-black font-mono text-[#FF3B56] flex items-center gap-1">
-                <TrendingDown className="h-5 w-5" />
-                -$470.6M
+              <div className={`text-2xl font-black font-mono flex items-center gap-1 ${etfFlows.isLive && etfFlows.items[0]?.netInflowUsd >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
+                {etfFlows.isLive && etfFlows.items[0]?.netInflowUsd >= 0 ? <TrendingUp className="h-5 w-5" /> : <TrendingDown className="h-5 w-5" />}
+                {etfFlows.isLive && etfFlows.items[0] ? (
+                  `${etfFlows.items[0].netInflowUsd >= 0 ? '+' : '-'}$${Math.abs(etfFlows.items[0].netInflowUsd / 1e6).toFixed(1)}M`
+                ) : '-$470.6M'}
               </div>
-              <div className="text-[11px] font-mono text-[#FF3B56] font-bold">
-                Net Akış (Referans Dönem)
+              <div className="text-[11px] font-mono text-[var(--card-muted)] font-bold">
+                {etfFlows.isLive && etfFlows.items[0] ? etfFlows.items[0].date : 'Net Akış (Referans Dönem)'}
               </div>
             </div>
 
             {/* Visual Distribution */}
             <div className="space-y-1">
               <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden flex gap-1">
-                <div style={{ width: '80%' }} className="bg-[#FF3B56] h-full" title="BTC ETF: -$438.4M" />
-                <div style={{ width: '13%' }} className="bg-[#FF8A00] h-full" title="ETH ETF: -$68.4M" />
-                <div style={{ width: '7%' }} className="bg-[#00E699] h-full" title="SOL ETF: +$36.2M" />
+                {etfFlows.isLive && etfFlows.items.slice(0, 3).map((row) => {
+                  const total = etfFlows.items.slice(0, 3).reduce((s, r) => s + Math.abs(r.netInflowUsd), 0);
+                  const pct = total > 0 ? (Math.abs(row.netInflowUsd) / total) * 100 : 33;
+                  const color = row.netInflowUsd >= 0 ? '#00E699' : '#FF3B56';
+                  return <div key={row.date} style={{ width: `${pct}%` }} className="h-full" title={`${row.date}: ${row.netInflowUsd >= 0 ? '+' : '-'}$${Math.abs(row.netInflowUsd / 1e6).toFixed(1)}M`} />;
+                })}
+                {!etfFlows.isLive && <>
+                  <div style={{ width: '80%' }} className="bg-[#FF3B56] h-full" title="BTC ETF: -$438.4M" />
+                  <div style={{ width: '13%' }} className="bg-[#FF8A00] h-full" title="ETH ETF: -$68.4M" />
+                  <div style={{ width: '7%' }} className="bg-[#00E699] h-full" title="SOL ETF: +$36.2M" />
+                </>}
               </div>
               <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)]">
-                <span>BTC: <strong className="text-[#FF3B56]">-$438M</strong></span>
-                <span>ETH: <strong className="text-[#FF8A00]">-$68M</strong></span>
-                <span>SOL: <strong className="text-[#00E699]">+$36M</strong></span>
+                {etfFlows.isLive && etfFlows.items.length >= 3 ? etfFlows.items.slice(0, 3).map((row) => (
+                  <span key={row.date}>
+                    {row.date.slice(5)}: <strong className={row.netInflowUsd >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
+                      {row.netInflowUsd >= 0 ? '+' : '-'}${Math.abs(row.netInflowUsd / 1e6).toFixed(1)}M
+                    </strong>
+                  </span>
+                )) : <>
+                  <span>BTC: <strong className="text-[#FF3B56]">-$438M</strong></span>
+                  <span>ETH: <strong className="text-[#FF8A00]">-$68M</strong></span>
+                  <span>SOL: <strong className="text-[#00E699]">+$36M</strong></span>
+                </>}
               </div>
             </div>
+            {etfFlows.isLive && (
+              <div className="text-[10px] font-mono text-[var(--card-muted)]">
+                Kaynak: SoSoValue gerçek günlük veri
+              </div>
+            )}
           </div>
 
           {/* Card 4: USDT/TRY and USD/TRY Live Spread */}
