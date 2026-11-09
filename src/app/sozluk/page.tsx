@@ -53,6 +53,7 @@ export default function GlossaryHubPage() {
         </p>
       </div>
 
+      <h2 className="text-xl font-black text-[var(--foreground)] tracking-tight">Terimleri Keşfet</h2>
       <SozlukBrowser categories={[...GLOSSARY_CATEGORIES]} terms={GLOSSARY} />
 
       <AdSlot adClient={ads.client} slotId={ads.glossaryBottom} className="mt-6" />
