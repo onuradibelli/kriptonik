@@ -10,6 +10,7 @@ export interface GuideSection {
 export interface Guide {
   slug: string;
   title: string;
+  hero?: string;
   description: string;
   category: string;
   readMinutes: number;

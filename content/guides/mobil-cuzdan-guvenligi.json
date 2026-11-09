@@ -1,0 +1,48 @@
+{
+  "slug": "mobil-cuzdan-guvenligi",
+  "title": "Mobil Cüzdan Güvenliği: Telefonunuzda Kripto Tutmanın Riskleri",
+  "description": "Mobil kripto cüzdan güvenliği: zararlı uygulamalar, klon cüzdanlar, kopyala-yapıştır saldırıları ve güvenli mobil kullanım kuralları.",
+  "category": "Cüzdan & Güvenlik",
+  "hero": "/rehber-gorseller/cuzdan.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/sicak-cuzdan/",
+    "label": "Sözlükte: Sıcak Cüzdan"
+  },
+  "intro": "Mobil cüzdanlar pratik ama cihaz düzeyinde risklere açıktır. Telefonunuzu kaybetmeniz, zararlı uygulama indirmeniz veya yanlış izin vermeniz en yaygın kayıp senaryolarındandır.",
+  "sections": [
+    {
+      "heading": "Mobil cüzdan riskleri",
+      "paragraphs": [
+        "Telefonunuz günlük hayatta en fazla saldırıya açık cihazınızdır: kötücül uygulama, phishing SMS, klavye uygulaması, ekran kopyalama uygulaması — hepsi seed ifadesi veya özel anahtara erişim sağlayabilir."
+      ],
+      "bullets": [
+        "Cüzdan uygulamalarını yalnızca resmi mağazadan (App Store / Google Play) indirin — APK dosyası olarak değil",
+        "Klavye uygulamalarına güvenilmeyen izinler vermeyin — klavye üzerinden veri sızdırılabilir",
+        "Kopyalanan adresi mutlaka cihaz ekranında doğrulayın — bazı kötücül yazılımlar panoyu değiştirir"
+      ]
+    },
+    {
+      "heading": "Mobil güvenlik en iyi uygulamalar",
+      "paragraphs": [
+        "Telefonunuzu güncel tutun — işletim sistemi güvenlik yamaları yüklenmezse zararlı yazılımlar erişim alabilir. Cüzdan uygulamasına biyometrik, PIN ve 2FA üç katmanı birden ekleyin. Mobil cüzdanınızda büyük miktar tutmayın — günlük harcamanız kadar bakiye yeterlidir. Ekran kaydedici ve izin verilen uygulama erişimlerini gözden geçirin."
+      ]
+    },
+    {
+      "heading": "Cihaz kaybı ve yedekleme",
+      "paragraphs": [
+        "Telefonunuz kaybolursa veya bozulursa: seed ifadeniz fiziksel ortamdaysa cüzdanı sıfırlayıp yeni cihazda geri yükleyebilirsiniz. Bu yüzden seed ifadesi asla telefonun fotoğrafında veya bulut notunda olmamalıdır. Yedek kodlarınızı da fiziksel ortamda saklayın — telefon kaybı tüm 2FA kodlarınızı da kaybetmenize neden olabilir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Mobil cüzdan hacklenebilir mi?",
+      "answer": "Cüzdan uygulaması hacklenebilir ama en büyük risk telefona yüklenen zararlı yazılımlar ve kullanıcının verdiği aşırı izinlerdir. Bu riskler azaltılabilmektedir."
+    },
+    {
+      "question": "Mobil cüzdanla hangi işlemleri yapmalıyım?",
+      "answer": "Günlük harcama ve küçük transferler mobil cüzdan için idealdir. Büyük tutarlar ve uzun vadeli varlıklar için donanım cüzdanı önerilir."
+    }
+  ]
+}

@@ -50,5 +50,6 @@
       "question": "Kriptonik takvim verileri nereden geliyor?",
       "answer": "Veriler protokol dağıtım dokümanlarından derlenmiş referans verilerdir; DAO oyları veya vesting değişiklikleriyle güncellenebilir. Sayfada veri türü açıkça etiketlenir."
     }
-  ]
+  ],
+  "hero": "/rehber-gorseller/tokenomics.jpg"
 }

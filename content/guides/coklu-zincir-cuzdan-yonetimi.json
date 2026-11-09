@@ -1,0 +1,49 @@
+{
+  "slug": "coklu-zincir-cuzdan-yonetimi",
+  "title": "Çoklu Zincir Cüzdan Yönetimi: Ethereum, BNB Chain, Solana Farkları",
+  "description": "Çoklu zincir (multichain) cüzdan kullanımı: ağ farkları, gas ücreti, token standartları (ERC-20, BEP-20, SPL) ve yanlış ağ transferi riskleri.",
+  "category": "Cüzdan & Güvenlik",
+  "hero": "/rehber-gorseller/cuzdan.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/coin-ve-token-farki/",
+    "label": "Sözlükte: Coin ve Token Farkı"
+  },
+  "intro": "Aynı token birkaç ağda var olabilir: USDT hem Ethereum hem Tron hem Solana ağındadır. Ağ farkını bilmemek, yanlış ağ transferi ile varlık kaybına yol açar.",
+  "sections": [
+    {
+      "heading": "Token standartları ne anlama gelir?",
+      "paragraphs": [
+        "ERC-20 Ethereum ağı tokenıdır; BEP-20 BNB Chain; SPL Solana. Aynı isimli token birden fazla ağda bulunabilir — ama aynı token değildir, farklı zincirlerde ayrı ayrı basılır. Transfer sırasında ağ seçimi kritiktir."
+      ],
+      "bullets": [
+        "Ethereum: en yaygın ama gas pahalı (birkaç dolar — yoğunlukta onlarca dolar)",
+        "BNB Chain: ucuz ama ekosistem farklı",
+        "Solana: çok ucuz ve hızlı — token standardı farklı (SPL)",
+        "Tron: USDT transferleri yaygın — TRC-20 standardı"
+      ]
+    },
+    {
+      "heading": "Yanlış ağ transferi — en sık hata",
+      "paragraphs": [
+        "Alıcının adresi Ethereum adresi ama siz BNB Chain ağından gönderirseniz fonlar alıcının beklediği ağa ulaşmaz. Geri alınamaz. Ağ seçimini mutlaka alıcıyla doğrulayın ve küçük test transferi yapın."
+      ]
+    },
+    {
+      "heading": "Pratik ipuçları",
+      "paragraphs": [
+        "Borsalar bazı ağlarda aynı tokenı listelemez — çekim sırasında sadece desteklenen ağlar görünür. Köprü (bridge) ile varlık taşıma ekstra risk yaratır: resmi köprüleri ve küçük test transferleri kullanın. Ayrıca her ağda gas tokenı farklıdır — Ethereum'da ETH, BNB Chain'de BNB, Solana'da SOL gerekir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Aynı tokenı farklı ağlardan alabilir miyim?",
+      "answer": "Evet ama alıcı ile aynı ağda olmanız gerekir. Ethereum ağından alınan USDT, Tron ağındaki USDT'den farklıdır ve doğrudan transfer edilmez."
+    },
+    {
+      "question": "Hangi ağ daha ucuz?",
+      "answer": "Solana en ucuzu, BNB Chain ve Tron da ucuza yakındır. Ethereum en pahalıdır ama en likit ve en geniş ekosisteme sahiptir."
+    }
+  ]
+}

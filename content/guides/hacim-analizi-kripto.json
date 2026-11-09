@@ -1,0 +1,48 @@
+{
+  "slug": "hacim-analizi-kripto",
+  "title": "Kripto Hacim Analizi: Fiyat Hareketini Destekleyen Veri",
+  "description": "Kripto hacim analizi: gerçek hacim ile sahte hacim farkı, fiyat-hacim ilişkisi, OBV göstergesi ve likidite yönü okuma yöntemleri.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/analiz.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/kripto/bitcoin/",
+    "label": "BTC Hacim Verilerini İzle"
+  },
+  "intro": "Hacim, fiyat hareketinin kaç oyuncu tarafından desteklendiğini gösterir. Yükseliş ama hacimsiz — bu, güçsüzlük belirtisidir ve genelde geri dönüş olur.",
+  "sections": [
+    {
+      "heading": "Fiyat ve hacim ilişkisi",
+      "paragraphs": [
+        "Sağlıklı yükseliş: fiyat artışı ve hacim artışı birlikte. Sağlıksız yükseliş: fiyat artışı, hacim düşüşü — bu, katılımcı azlığına işaret eder ve momentum kırılgandır."
+      ],
+      "bullets": [
+        "Düşüş ve yüksek hacim: panik satışı veya büyük kurumsal çıkış",
+        "Düşüş ve düşük hacim: güçlü bir satış baskısı yok — trend yorgunluğu",
+        "Yatay hareket ve düşük hacim: sıkışma, büyük hareket öncesi bekleme"
+      ]
+    },
+    {
+      "heading": "Sahte hacim nasıl tespit edilir?",
+      "paragraphs": [
+        "Düşük likiditeli coinlerde wash trading (aynı hesaplar arası döndürme) yaygındır: hacim yüksek görünür ama emir defterinde gerçek likidite yoktur. Hacim ile emir defteri derinliğini karşılaştırın — ikisi orantılı değilse hacim güvenilir değildir. Borsaların ücretli hacim raporlarını izleyin: bazı borsalar gerçek hacim ile sahte hacim ayrımını kendi panelinde gösterir."
+      ]
+    },
+    {
+      "heading": "OBV (On-Balance Volume) göstergesi",
+      "paragraphs": [
+        "OBV, hacmi yönlü olarak toplayan basit bir gösterge: kapanış bir öncekinden yüksekse hacim pozitif, düşükse negatif toplanır. Fiyat OBV'den ayrılıyorsa momentum kırılganlığından şüphelenilir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Hangi borsadan hacim almalıyım?",
+      "answer": "Likidite en yüksek borsalardan (Binance, Bybit, OKX) — düşük likiditeli borsalardaki hacim gerçek piyasa katılımcısını yansıtmayabilir."
+    },
+    {
+      "question": "Yükselişte hacim düşükse pozisyonumu kapatmalı mıyım?",
+      "answer": "Tek başına hayır — ama stop-loss seviyenizi ve pozisyon boyutunu gözden geçirmek için sağlıklı bir uyumdur. Hacim momentum sinyalidir; kesin çıkış kararı değildir."
+    }
+  ]
+}

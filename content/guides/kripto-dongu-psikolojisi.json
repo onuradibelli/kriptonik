@@ -1,0 +1,49 @@
+{
+  "slug": "kripto-dongu-psikolojisi",
+  "title": "Kripto Döngü Psikolojisi: Kaç Aşamadan Geçer?",
+  "description": "Kripto döngüsünün psikolojik aşamaları: dip umutsuzluğu, yükseliş şüphesi, Euforia ve teslimiyet — her aşamada yatırımcı davranışı nasıl değişir?",
+  "category": "Piyasa Döngüsü",
+  "hero": "/rehber-gorseller/piyasa.jpg",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/bulten/",
+    "label": "Günlük Piyasa Bülteni"
+  },
+  "intro": "Kripto döngüsü sadece fiyattan oluşmaz — katılımcıların duygusal aşamaları da döngünün bir parçasıdır. Aşamaları tanımak, kendi duygusal kararlarınızı yönetmenize yardımcı olur.",
+  "sections": [
+    {
+      "heading": "Döngünün klasik aşamaları",
+      "paragraphs": [
+        "Piyasa psikolojisi döngüsü, klasik modele göre şu sırayla ilerler: umutsuzluk (dip), inanç (yavaş yükseliş), şüphe (ilk sıçrama), kabul (geniş katılım), euforia (tepe), teslimiyet (düşüş)."
+      ],
+      "bullets": [
+        "Dip umutsuzluk: fiyat dibe vurmuştur, kimse konuşmaz — en iyi alım zamanı ama en zor psikolojik an",
+        "Şüphe ve ilk sıçrama: fiyat yükselmiş ama kimse inanmıyor — hâlâ fırsat ama risk de var",
+        "Euforia: herkes konuşuyor, sosyal medya dolu — genelde tepeye yakın",
+        "Teslimiyet: fiyat düşerken bile satış — döngünün en kötü anı"
+      ]
+    },
+    {
+      "heading": "Aşamaları tanımak kendi kararlarınızı etkiler",
+      "paragraphs": [
+        "Duygusal aşamaları tanıyıp kendi kararlarınızı ne zaman etkileyeceğini bilebilirsiniz. Örnek: 'herkes konuşuyor' aşamasında yeni pozisyon açmak yerine, var olan pozisyonunuzu korumak daha sağlıklı olabilir. Bu, kural tabanlı işlemin temelidir."
+      ]
+    },
+    {
+      "heading": "Duygusal döngüye karşı disiplin",
+      "paragraphs": [
+        "En pratik panzehir: işlem planınızı önceden yazın ve duyguyla değiştirmeyin. Stop-loss, pozisyon boyutu ve giriş fiyatı planın parçasıdır. Duyguyla değiştirilen planlar, döngünün tam ters yönünde zarar verir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Döngü her zaman aynı uzunlukta mı?",
+      "answer": "Hayır — halving döngüsü yaklaşık 4 yıl ama makro ekonomik koşullar döngünün uzunluğunu değiştirebilir."
+    },
+    {
+      "question": "Döngü aşamasını nasıl ölçebilirim?",
+      "answer": "Fear & Greed index, MVRV değeri, social media volume, uzun vadeli tutucu davranışı gibi veriler — farklı ölçütlerin birlikte kullanımı daha sağlıklıdır."
+    }
+  ]
+}

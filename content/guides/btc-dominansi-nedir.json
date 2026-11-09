@@ -1,0 +1,48 @@
+{
+  "slug": "btc-dominansi-nedir",
+  "title": "BTC Dominansı Nedir? Altcoin Sezonunu Nasıl Okurum?",
+  "description": "BTC dominansı nedir, altcoin sezonu nasıl belirlenir, dominans düşüşü ne anlama gelir ve döngü okuma pratikleri.",
+  "category": "Piyasa Döngüsü",
+  "hero": "/rehber-gorseller/piyasa.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/kripto/bitcoin/",
+    "label": "BTC Canlı Terminal"
+  },
+  "intro": "BTC dominansı, toplam kripto piyasa değerinde Bitcoin'in payıdır. Yükseldiğinde sermaye Bitcoin'e akar; düştüğünde sermaye altcoinlere yayılır — buna 'altcoin sezonu' denir.",
+  "sections": [
+    {
+      "heading": "Dominans nasıl hesaplanır?",
+      "paragraphs": [
+        "BTC market cap ÷ toplam kripto market cap × 100. 2021 peak'te %70'e yakın, bazı düşüş dönemlerinde %40'ın altına inmiştir. Düşüş, sermayenin altcoinlere geçtiğinin göstergesidir — ama bu her zaman altcoinlerin yükselmesi anlamına gelmez, genel piyasa da düşüşte olabilir."
+      ],
+      "bullets": [
+        "Dominans ↑ + fiyat↑: kalabalık Bitcoin'e sığınmış — güvenli liman etkisi",
+        "Dominans ↓ + altcoin fiyatı↑: sermaye riske yayılıyor — altcoin sezonu",
+        "Dominans ↑ + altcoin fiyatı↓: altcoinlerde para çıkışı — boğa piyasasında bile olabilir"
+      ]
+    },
+    {
+      "heading": "Dominans düşüşü neden olur?",
+      "paragraphs": [
+        "Altcoin piyasasının hızlı büyümesi, kurumsal yatırımcıların Ethereum veya L2'lere geçişi, yeni token arzı (airdrop, DeFi sezonu) ve ETF gibi kurumsal ürünler — hepsi dominansı etkiler. Dominans düşüşü otomatik olarak her altcoin yükselişi demek değildir."
+      ]
+    },
+    {
+      "heading": "Pratik kullanımı",
+      "paragraphs": [
+        "Dominansı, portföy dağılımınıza karar vermek için kullanın: dominans düşüş trendindeyse altcoin payı artırılabilir, yükseliş trendindeyse Bitcoin payı korunur. Ayrıca stablecoin bakiyesi de göstergeye eklenebilir — sermayenin çıkışta mı birikimde mi olduğunu netleştirir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Dominans düşüşü her zaman altcoin sezonu mu demektir?",
+      "answer": "Hayır — tüm kripto piyasası düşüşte de dominans değişebilir. Altcoin fiyatlarının BTC'ye göre performansı daha anlamlıdır."
+    },
+    {
+      "question": "Dominans verisi nereden alınır?",
+      "answer": "CoinGecko ve TradingView gibi veri sağlayıcılar canlı dominans grafikleri sunar. Kriptonik de ana sayfada BTC market cap yüzdesini gerçek zamanlı göstermektedir."
+    }
+  ]
+}

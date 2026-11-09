@@ -1,0 +1,49 @@
+{
+  "slug": "kaldirac-pozisyon-boyutu",
+  "title": "Kaldıraçlı İşlemde Pozisyon Boyutu: Riskin Matematiği",
+  "description": "Kaldıraçta pozisyon boyutu nasıl belirlenir, yüzde 1 risk kuralı nedir, stop-loss mesafesi ile pozisyon büyüklüğü nasıl hesaplanır ve likidasyon mesafesi nasıl korunur.",
+  "category": "Türev Piyasası",
+  "hero": "/rehber-gorseller/turev.jpg",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Kaldıraç Hesaplayıcı ile Uygula"
+  },
+  "intro": "Kaldıraçta en büyük hata kaç kat kullanayım sorusuna odaklanmaktır. Doğru soru bu işlemde en fazla kaç dolar kaybetmeyi kabul ediyorum sorusudur. Pozisyon boyutu, buna göre hesaplanır.",
+  "sections": [
+    {
+      "heading": "Yüzde 1 risk kuralı",
+      "paragraphs": [
+        "Deneyimli işlem yapanların çoğu, tek bir işlemin toplam sermayenin en fazla yüzde 1'ini riske atılmasını hedefler. Bu, kaldıraç büyüklüğü değil, pozisyon boyutu ile stop mesafesinin hesabının sonucudur."
+      ],
+      "bullets": [
+        "Örnek: 10.000 dolar sermaye, yüzde 1 risk = 100 dolar en fazla zarar",
+        "Stop mesafesi yüzde 2 ise pozisyon büyüklüğü = 100 / 0,02 = 5.000 dolar",
+        "Stop mesafesi yüzde 1 ise pozisyon büyüklüğü = 10.000 dolar — aynı riski taşımak için",
+        "Yani: stop ne kadar yakınsa pozisyon o kadar büyük, o kadar uzaksa o kadar küçük olmalı"
+      ]
+    },
+    {
+      "heading": "Kaldıraç yalnızca bir sonuçtur",
+      "paragraphs": [
+        "Kaldıraç, hesaplanan pozisyon boyutunu karşılamak için gereken teminatın kat sayısıdır. 10x kaldıraçla 10.000 dolar pozisyon derken aslında 1.000 dolar teminat kullanıyorsunuz — risk aynı, yalnızca teminat miktarı değişiyor."
+      ]
+    },
+    {
+      "heading": "Likidasyon mesafesine dikkat",
+      "paragraphs": [
+        "Stop-loss'unuzu likidasyon mesafenizden önce koyun. Likidasyon fiyatına çok yakınsanız stop tetiklenmeden pozisyon kapanabilir — bu, stop'un işlevini tamamen boşa çıkarır. Volatilite yüksekse likidasyon mesafesini genişletmek yerine pozisyon boyutunu küçültmek daha sağlıklı bir stratejidir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Yeni başlayan için en uygun kaldıraç ne kadar?",
+      "answer": "1x-3x arası yeterlidir. Kaldıraç arttıkça tek mumda likidasyon olma ihtimali ciddi şekilde artar — büyük kaldıraç deneyim olmadan zarar verir."
+    },
+    {
+      "question": "Yüzde 1 risk kuralı her işlem için mi geçerli?",
+      "answer": "Genelde evet. Toplam açık pozisyon riskiniz (birkaç işlem birden) toplam sermayenin yüzde 3-5'ini geçmemeli — korelasyonlu işlemler aynı riske sahiptir."
+    }
+  ]
+}

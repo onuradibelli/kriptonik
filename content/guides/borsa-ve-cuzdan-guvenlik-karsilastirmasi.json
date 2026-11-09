@@ -1,0 +1,51 @@
+{
+  "slug": "borsa-ve-cuzdan-guvenlik-karsilastirmasi",
+  "title": "Borsa mı, Cüzdan mı? Güvenlik Karşılaştırması",
+  "description": "Borsada tutmak ve kendi cüzdanınızda tutmak arasındaki risk farkları: custody riski, borsa iflasları, phishing yüzeyi ve hibrit saklama stratejileri.",
+  "category": "Güvenlik",
+  "hero": "/rehber-gorseller/guvenlik.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/kripto-cuzdani/",
+    "label": "Sözlükte: Kripto Cüzdanı"
+  },
+  "intro": "BTC'yi borsada mı, cüzdanda mı tutmalıyım sorusunun cevabı tek kelime değil — risk karşılaştırmasıdır. İki yaklaşım da farklı saldırılara açıktır.",
+  "sections": [
+    {
+      "heading": "Borsada tutmanın riskleri",
+      "paragraphs": [
+        "Varlık üzerindeki kontrol borsaya aittir: iflas (FTX örneği), hesap kapatma, çekim engeli, insider saldırı ve hacking riskleri custodial dünyanın yapısı gereği vardır. Not your keys, not your coins ilkesi buradan gelir."
+      ],
+      "bullets": [
+        "Avantajları: fiat çevirisi kolay, hızlı, müşteri desteği, 2FA ve çekim beyaz listesi altyapısı hazır",
+        "Dezavantajları: iflas riski, çekim ücreti, KYC veri gizliliği, çekim limiti"
+      ]
+    },
+    {
+      "heading": "Kendi cüzdanınızın riskleri",
+      "paragraphs": [
+        "Anahtar sizdeyse borsa riski biter ama cüzdan riski başlar: phishing, cihaz zararlısı, seed kaybı ve yanlış ağ transferi. Ölümcül hata sayısı daha az ama hatayı telafi etme ihtimali de sıfıra yakındır."
+      ],
+      "bullets": [
+        "Avantajları: tam kontrol, borsadan bağımsız, uzun vadeli saklama için ideal",
+        "Dezavantajları: kullanıcı hatası tek noktadan kayba yol açabilir"
+      ]
+    },
+    {
+      "heading": "Hibrit strateji",
+      "paragraphs": [
+        "Pratikte en sağlıklı yaklaşım katmanlıdır: kısa vade işlem için borsa, orta vade için sıcak cüzdan, uzun vade için soğuk cüzdan. Toplam sermayenin yüzde 1-5'inden fazlasını herhangi bir borsada tutmamak yaygın bir kuraldır. Büyük birikimlerde multisig ve çoklu lokasyon yedeği devreye girer."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Hangi borsa daha güvenli?",
+      "answer": "Borsa güvenliği üç şeyden gelir: düzenleme statüsü, rezerv şeffaflığı ve tarihsel geçmiş. Proof of Reserves ve denetim raporu sunan borsalar daha iyi konumdadır ama hiçbir borsa self-custody kadar kontrol vermez."
+    },
+    {
+      "question": "Soğuk cüzdana ne zaman geçmeliyim?",
+      "answer": "Kişisel risk toleransına bağlı: toplam kripto varlığınız 6 aylık yaşam giderinizin üzerine çıkıyorsa soğuk cüzdana geçiş mantıklıdır."
+    }
+  ]
+}

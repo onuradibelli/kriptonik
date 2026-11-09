@@ -55,7 +55,7 @@ export default function GuideHubPage() {
             href={`/rehber/${g.slug}/`}
             className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col gap-2 hover:border-[var(--tab-active-bg)] transition-all"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between p-5 pb-2 flex-1 flex-col items-start">
               <span className="rounded-md bg-[#2962FF]/10 text-[#2962FF] px-2 py-0.5 text-[11px] font-bold">
                 {g.category}
               </span>
@@ -66,7 +66,7 @@ export default function GuideHubPage() {
             <h2 className="text-base font-black text-[var(--foreground)] group-hover:text-[var(--tab-active-bg)] transition-colors leading-snug">
               {g.title}
             </h2>
-            <p className="text-[12px] text-[var(--card-muted)] leading-relaxed line-clamp-3">{g.description}</p>
+            <p className="text-[13px] text-[var(--card-muted)] leading-relaxed line-clamp-3">{g.description}</p>
             <span className="mt-auto pt-2 text-[12px] font-bold text-[var(--tab-active-bg)] flex items-center gap-1">
               Rehberi Oku <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
             </span>

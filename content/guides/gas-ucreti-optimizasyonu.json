@@ -1,0 +1,49 @@
+{
+  "slug": "gas-ucreti-optimizasyonu",
+  "title": "Gas Ücreti Optimizasyonu: Ethereum İşlem Maliyetini Düşürmek",
+  "description": "Ethereum gas ücreti optimizasyonu: zamanlama, priority fee ayarı, batch işlem, Layer 2 ağları ve gas tahmini araçları.",
+  "category": "Teknoloji",
+  "hero": "/rehber-gorseller/blokzincir.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/gas-ucreti/",
+    "label": "Sözlükte: Gas Ücreti"
+  },
+  "intro": "Ethereum'da işlem ücreti, ağ yoğunluğuna göre dakikadan dakikaya değişebilir. Basit birkaç optimizasyonla maliyeti kat kat düşürmek mümkündür.",
+  "sections": [
+    {
+      "heading": "Zamanlama ve priority fee",
+      "paragraphs": [
+        "Ethereum'da baz ücret ağ yoğunluğuna göre otomatik değişir — hafta sonu ve gece saatlerinde genelde düşüktür. İşlem öncelik ücreti (priority fee), sıraya girme hızınızı belirler: çok düşük ayarlarsanız işlem yavaş, çok yüksek ayarlarsanız gereksiz maliyet ödersiniz."
+      ],
+      "bullets": [
+        "Hafta sonu ve Asya saatlerinde işlem — genelde daha ucuz",
+        "Priority fee'yi sıfıra yakın tutun — ister istemez beklersiniz ama maliyet düşer",
+        "NFT mint ve büyük işlemlerden kaçının — bu dönemlerde gas patlar"
+      ]
+    },
+    {
+      "heading": "Layer 2 ağları",
+      "paragraphs": [
+        "Arbitrum, Base, Optimism gibi Layer 2 ağları aynı işlemi Ethereum'dan kat kat ucuza yapar. L2'de işlem ücreti birkaç senttir — aynı güvenlik modelini kullanır.",
+        "Değişiklik: L2'ye geçiş bir kez köprü (bridge) işlemi gerektirir — bu maliyet de vardır. Uzun vadeli kullanım için L2 mantıklıdır; tek seferlik küçük işlem için aynı ağda kalmak daha pratik olabilir."
+      ]
+    },
+    {
+      "heading": "Batch işlem ve multisig optimizasyonu",
+      "paragraphs": [
+        "Birden fazla işlemi tek bir akıllı sözleşme çağrısıyla (multicall) yapmak, gas maliyetini azaltır. Ayrıca gereksiz approve çağrıları yapmamak ve cüzdanınızda uzun zamandır kullanılmayan izinleri iptal etmek de maliyeti düşürür."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Gas ücreti neden zaman zaman patlar?",
+      "answer": "Ağ doluluk oranı aniden arttığında (NFT mint, panik satışı) baz ücret otomatik yükselir — bu EIP-1559'ın tasarımıdır ve ağın sağlığını korur."
+    },
+    {
+      "question": "Layer 2 kullanımı güvenli mi?",
+      "answer": "Genelde evet — ana zincirin güvenliğini miras alır. Ama köprü (bridge) işlemi ekstra risk taşır: resmi köprüleri ve küçük test transferleri kullanın."
+    }
+  ]
+}

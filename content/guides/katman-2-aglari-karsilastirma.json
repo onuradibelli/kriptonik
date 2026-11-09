@@ -1,0 +1,48 @@
+{
+  "slug": "katman-2-aglari-karsilastirma",
+  "title": "Layer 2 Ağları Karşılaştırması: Arbitrum, Base, Optimism, zkSync",
+  "description": "Layer 2 ağları karşılaştırması: Optimistic ve ZK rollup farkları, işlem ücreti, ekosistem boyutu ve köprü riski.",
+  "category": "Teknoloji",
+  "hero": "/rehber-gorseller/blokzincir.jpg",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/sozluk/layer-2/",
+    "label": "Sözlükte: Layer 2"
+  },
+  "intro": "Layer 2 (L2) ağları, Ethereum ana zincirinin güvenliğini miras alarak daha ucuz ve hızlı işlem sunar. Ama her L2 aynı değildir — teknik yaklaşım, ekosistem ve maliyet farklıdır.",
+  "sections": [
+    {
+      "heading": "Optimistic vs ZK rollup",
+      "paragraphs": [
+        "Optimistic rollup (Arbitrum, Optimism, Base): işlemler varsayılan geçerli kabul edilir, itiraz penceresi ~7 gündür. Hızlı ama çıkış bu pencereyi bekler.",
+        "ZK rollup (zkSync, Starknet, Polygon zkEVM): her işlem matematiksel kanıtla doğrulanır — çıkış daha hızlıdır ama teknik karmaşıklık daha yüksektir."
+      ]
+    },
+    {
+      "heading": "Ekosistem ve likidite",
+      "paragraphs": [
+        "Arbitrum: en büyük DeFi ekosistemi — Uniswap, Aave gibi ana protokoller burada yaygın.",
+        "Base: Coinbase tarafından geliştirilen L2 — hızlı büyüme, retail odaklı uygulama sayısı fazla.",
+        "Optimism: ilk büyük Optimistic rollup — Superchain vizyonu ile diğer L2'lere altyapı sağlıyor.",
+        "zkSync, Starknet: ZK yaklaşımı — uzun vadeli ölçeklenme avantajı var, ekosistem daha genç."
+      ]
+    },
+    {
+      "heading": "Köprü riski ve işlem ücreti",
+      "paragraphs": [
+        "L2 kullanımı için varlıklarınızı köprüyle taşımak gerekir — köprüler tarihte en büyük hack hedeflerinden olmuştur. Resmi köprüleri ve küçük test transferlerini kullanın.",
+        "İşlem ücreti: L2'de birkaç sent, Ethereum'da birkaç dolar olabilir. Aradaki fark uzun vadede kat kat birikir — yüksek hacimli işlem yapan kullanıcılar için belirleyici."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Hangi L2 ağ en iyisi?",
+      "answer": "Kullanım amacınıza bağlı: DeFi için Arbitrum, Coinbase ürünleri için Base, düşük işlem maliyeti öncelikliyse ZK tabanlı çözümler. Ekosistem ve likidite aynı zamanda."
+    },
+    {
+      "question": "L2 çıkışı neden 7 gün sürüyor?",
+      "answer": "Optimistic rollup'larda itiraz penceresi ~7 gündür — güvenlik için bu süre öngörülmüştür. ZK rollup'lerde bu süre daha kısa olabilir."
+    }
+  ]
+}

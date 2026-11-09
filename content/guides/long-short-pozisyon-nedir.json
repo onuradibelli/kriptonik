@@ -1,0 +1,48 @@
+{
+  "slug": "long-short-pozisyon-nedir",
+  "title": "Long ve Short Pozisyon Nedir? Mantığı ve Riskleri",
+  "description": "Kripto piyasasında long ve short pozisyon mantığı, açılış-kapanış mekaniği, spot farkları ve her iki tarafın risk profili.",
+  "category": "Türev Piyasası",
+  "hero": "/rehber-gorseller/turev.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/spot-islem/",
+    "label": "Sözlükte: Spot İşlem"
+  },
+  "intro": "Long, varlığın yükseleceğine; short, düşeceğine bahis yapmaktır. Kripto dünyasında ikisi de vadeli işlemlerle (perpetual) gerçekleştirilir ve kaldıraçla birleştirilebilir.",
+  "sections": [
+    {
+      "heading": "Long (yükseliş) pozisyonu",
+      "paragraphs": [
+        "Long pozisyon açmak, vadeli piyasada varlığı satın almaya benzer: fiyat yükseleceğini tahmin edersiniz. Fiyat yükselirse kâr, düşerse zarar. Pozisyon kapanışında spot piyasadan kapanış hesabı yapılır."
+      ]
+    },
+    {
+      "heading": "Short (düşüş) pozisyonu",
+      "paragraphs": [
+        "Short pozisyon, varlığı kiralayıp satıp daha ucuza geri almak mantığına dayanır. Vadeli piyasada bunu kolayca yapabilirsiniz — fiziksel varlığa ihtiyaç yoktur."
+      ],
+      "bullets": [
+        "Short pozisyonda potansiyel zarar teorik olarak sınırsızdır — fiyat sonsuza kadar yükselse bile",
+        "Fonlama oranı pozitifse short pozisyon size ödeme yapar",
+        "Fiyat çok yüksek hissiyatının otomatik olarak karlı olduğu anlamına gelmez"
+      ]
+    },
+    {
+      "heading": "Her iki tarafın ortak riski",
+      "paragraphs": [
+        "Kaldıraçlı long ve short pozisyonda ortak risk likidasyondur: aleyhte fiyat hareketi teminatınızı bitirince pozisyon kapanır. Fonlama oranı her 8 saatte bir ödeme yaptığından uzun süre açık pozisyonda tutmak maliyet yaratır."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Short pozisyon nasıl kapatılır?",
+      "answer": "Açtığınız short kontratını satın alarak (buy to close) kapatırsınız. Borsalar bunu otomatik halleder — pozisyonunuzu ters yönüyle kapatmanız yeterlidir."
+    },
+    {
+      "question": "Kripto piyasasında long ve short arasındaki fark borsadan borsaya değişir mi?",
+      "answer": "Mantık aynıdır ama fonlama oranı, likidasyon eşiği ve komisyonlar borsadan borsaya farklılık gösterebilir. Aynı pozisyonu bir borsada tutmak maliyet açısından daha avantajlı olabilir."
+    }
+  ]
+}

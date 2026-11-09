@@ -1,0 +1,48 @@
+{
+  "slug": "soguk-cuzdan-kurulum-adimlari",
+  "title": "Soğuk Cüzdan Kurulumu: Adım Adım Rehber",
+  "description": "Donanım cüzdanı (Ledger, Trezor) kurulumu: resmi satıcıdan alma, PIN ve seed oluşturma, fiziksel doğrulama ve ilk transfer adımları.",
+  "category": "Cüzdan & Güvenlik",
+  "hero": "/rehber-gorseller/cuzdan.jpg",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/sozluk/soguk-cuzdan/",
+    "label": "Sözlükte: Soğuk Cüzdan"
+  },
+  "intro": "Donanım cüzdanı kurulumu, büyük varlık için son savunma hattıdır. Adımları doğru sırada yapmak, tek bir hata ile tüm varlığı kaybetmemenin tek yoludur.",
+  "sections": [
+    {
+      "heading": "Adım 1-3: Doğru cihazı almak",
+      "paragraphs": [
+        "Donanım cüzdanı alırken en kritik kural: resmi satıcıdan (üreticinin kendi sitesi veya yetkili dağıtıcı) almak. İkinci el cihaz veya uygun fiyatlı ürünler kurcalanmış olabilir ve seed ifadesi saldırganda olabilir."
+      ],
+      "bullets": [
+        "Cihaz plastik bandıyla gelmezse veya test edilmiş görünüyorsa kullanmayın",
+        "Cihazın seri numarası ile üretici sitesinde doğrulama yapın — Ledger ve Trezor bunu destekler",
+        "Cihaz ekranı, sizi kandırmak isteyen sahte yazılımlara karşı savunmanızdır — her işlem cihaz ekranında görüntülenir"
+      ]
+    },
+    {
+      "heading": "Adım 4-6: Kurulum ve yedekleme",
+      "paragraphs": [
+        "Cihazı kendi bilgisayarınızda resmi uygulama ile kurun. PIN kodu ayarlayın ve seed ifadesi 12-24 kelime sırayla ekranda okunur — bunları kalemle kağıda yazın. Yedekleme sonrasında gerçekten geri yüklenebiliyor mu? Küçük bir transferle (örn 0,0001 BTC) deneyin: cihazı sıfırlayın, seed ile geri yükleyin ve varlığın göründüğünü doğrulayın."
+      ]
+    },
+    {
+      "heading": "Adım 7-10: İlk transfer ve günlük kullanım",
+      "paragraphs": [
+        "İlk transferi küçük tutarla yapın — yanlış adres veya ağ seçimi tüm varlığı kaybetmenize yol açabilir. BTC mi, ETH mi, hangi ağ üzerinden — mutlaka cihaz ekranında doğrulayın. Günlük kullanım için sıcak cüzdanınızı soğuk cüzdandan ayırın: sıcak cüzdana sadece harcayabileceğiniz miktarı tutun."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Donanım cüzdanı yine de hacklenebilir mi?",
+      "answer": "Seed ifadesi ele geçirilmediği sürece pratikte hacklenemez. En zayıf nokta: seed ifadesi ve kullanıcının imza atarken okumaması."
+    },
+    {
+      "question": "Birden fazla cüzdan kullanmak mantıklı mı?",
+      "answer": "Evet — kullanım amacına göre ayrılmış cüzdanlar tek noktadan kayıp riskini azaltır. Örnek: günlük harcama sıcak, uzun vadeli birikim soğuk cüzdan."
+    }
+  ]
+}

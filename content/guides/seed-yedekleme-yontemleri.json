@@ -1,0 +1,57 @@
+{
+  "slug": "seed-yedekleme-yontemleri",
+  "title": "Seed İfadesi Yedekleme Yöntemleri: Kağıttan Metale",
+  "description": "Kurtarma ifadesini saklamanın güvenli yolları: kağıt yedek, metal plaka, çelik kapsül, şifreli dijital yedek ve çoklu lokasyon stratejileri.",
+  "category": "Güvenlik",
+  "hero": "/rehber-gorseller/guvenlik.jpg",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/sozluk/seed-phrase-kurtarma-ifadesi/",
+    "label": "Sözlükte: Kurtarma İfadesi"
+  },
+  "intro": "Seed ifadesi kaybolursa varlıklar geri getirilemez, çalınırsa da transfer edilebilir. Bu yüzden yedekleme yöntemi seçimi, cüzdan seçimi kadar önemlidir.",
+  "sections": [
+    {
+      "heading": "Yaygın yöntemler ve zayıf noktaları",
+      "paragraphs": [
+        "Her yöntemin bir saldırı yüzeyi vardır; hedef, el yazmasının okunabilirliğini fiziksel dayanıklılıkla birleştirmektir."
+      ],
+      "bullets": [
+        "Kağıt: kolay ve ücretsiz; su, yangın ve solarma (mürekkep solması) riski taşır",
+        "Metal plaka/çelik kapsül: yangın ve suda dayanıklı; yaklaşık 20-100 dolar maliyet",
+        "Şifreli dijital yedek: parola ile şifrelenmiş dosya (age, Kleopatra) — parola kaybı varlık kaybıdır",
+        "Kesik parça yöntemi: 12 kelimeyi iki ayrı lokasyona bölerek tek başına anlamsız hale getirir"
+      ]
+    },
+    {
+      "heading": "Çoklu lokasyon kuralı",
+      "paragraphs": [
+        "Tek noktada saklanan seed, yangın, hırsızlık veya kayıp gibi tek başarısızlığa açıktır. En az iki farklı fiziksel lokasyon ve bir felaket kurtarma senaryosu önerilir."
+      ],
+      "bullets": [
+        "Her lokasyonda tam yedek olmalı — yarım seed, tam seed kadar tehlikelidir",
+        "Aile planı: erişim + yasal miras düzenlemesi için kurtarma prosedürü belirleyin",
+        "Yedeklerin yanına açık talimat yazmayın — üçüncü bir kişinin anlayamayacağı kadar soyut tutun"
+      ]
+    },
+    {
+      "heading": "Yapılmaması gerekenler",
+      "paragraphs": [
+        "Seed ifadesini ekran görüntüsü olarak almak, bulut notuna yazmak, e-posta ile kendine göndermek, mesaj uygulamasında saklamak ve seed kelime sırasını telefon notunda tutmak — bunların hepsi en sık görülen kayıp senaryolarının kaynağıdır."
+      ],
+      "bullets": [
+        "Seed ifadesi tarayıcıda ve telefonda hiç kalmaz — yalnızca fiziksel ortamda ve cüzdan kurulumunda"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Metal plaka gerçekten gerekli mi?",
+      "answer": "Büyük varlıklar için evet. Yangın senaryosunda kağıt yanar; metal 1000°C'ye kadar dayanıklıdır. Küçük miktarlarda kalın kağıt da yeterli olabilir."
+    },
+    {
+      "question": "Seed ifadesini banka kasasında saklamak mantıklı mı?",
+      "answer": "Tek lokasyon olarak evet, ama tek başına yeterli değil. Aynı seed'in ikinci bir kopyası farklı bir lokasyonda olmalı; banka kasası erişiminiz kesilirse felaket senaryosu oluşur."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "destek-ve-direnc-nedir",
+  "title": "Destek ve Direnç Seviyeleri Nasıl Belirlenir?",
+  "description": "Teknik analizde destek ve direnç seviyeleri nasıl belirlenir: önceki tepeler, hacim bölgeleri, Fibonacci ve psikolojik seviyelerin rolü.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/analiz.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/kripto/bitcoin/",
+    "label": "BTC Canlı Terminal ile Uygula"
+  },
+  "intro": "Destek, fiyatın zor düştüğü seviye; direnç ise zor yükseldiği seviyedir. Doğru belirlenmesi, stop-loss ve take-profit seviyelerini etkileyen temel teknik analiz araçlarıdır.",
+  "sections": [
+    {
+      "heading": "Destek ve direnç nasıl oluşur?",
+      "paragraphs": [
+        "Destek seviyesi, piyasa katılımcılarının alım ilgisini gösterdiği, alıcıların satıcıları bastırdığı fiyat bölgesidir. Direnç ise tam tersine satıcıların baskın olduğu, alıcıların zorlandığı seviyedir. Seviyeler bir kez dokunulduğunda değil, birden fazla kez test edildiğinde ve geri döndüğünde güçlenir."
+      ],
+      "bullets": [
+        "Önceki yüksek ve düşük fiyatlar (swing high/low)",
+        "Hacim yoğunluğu olan bölgeler (çok işlem gören fiyat aralıkları)",
+        "Bollinger bandı ve hareketli ortalamalar gibi teknik göstergelerin geçtiği seviyeler",
+        "50.000 gibi yuvarlak sayılarda psikolojik etkileşim"
+      ]
+    },
+    {
+      "heading": "Destek-direnç dönüşümü",
+      "paragraphs": [
+        "Destek kırıldığında genelde direnç olur; direnç kırıldığında destek olur. Bu dönüşüm, trendin devam edip etmeyeceğini değerlendirmek için en kullanışlı teknik araçtır. Kırılım sonrasında geri test (retest) beklemek, sahte kırılımlardan korunmanın yaygın yoludur."
+      ]
+    },
+    {
+      "heading": "Sık yapılan hatalar",
+      "paragraphs": [
+        "Seviyeleri tam fiyata oturtmak yerine bölge olarak düşünmek daha sağlıklıdır. Ayrıca her seviye her zaman çalışmaz — yüksek hacim ve haberler ile fiyat seviyeleri kolayca delinir. Tek seviye ile işlem kararı vermek, risk yönetimi olmaksızın spekülatif bahistir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Destek seviyesi kaç kez test edilmeli?",
+      "answer": "Birden fazla kez test edilip direnen bölge daha güçlüdür. Ama her test sonrası destek zayıflar — üçüncü veya dördüncü testte kırılma riski artar."
+    },
+    {
+      "question": "Direnç kırıldıktan sonra neden geri test önemli?",
+      "answer": "Kırılımın gerçek olup olmadığını doğrulamak için: fiyat kırılan dirence döner ve oradan yükselirse kırılım sağlamlaşır; dönmüyorsa sahte kırılımdır."
+    }
+  ]
+}

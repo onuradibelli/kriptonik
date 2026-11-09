@@ -1,0 +1,46 @@
+{
+  "slug": "dolar-stabilize-yontemleri",
+  "title": "Dolar Stabilize Yöntemleri: Kripto Portföyünde USD Koruma",
+  "description": "Kripto portföyünde dolar değerini koruma: stablecoin pas tutma, kur koruma, USD peg ve Türkiye'de prim etkisi.",
+  "category": "Kur & Arbitraj",
+  "hero": "/rehber-gorseller/kur.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/kac-tl/",
+    "label": "Kaç TL? Canlı Çevirici"
+  },
+  "intro": "Kripto piyasasında fiyat düşüşlerinden korunmanın en yaygın yolu USDT veya USDC gibi stablecoin'e geçmektir — ama 'stable' olmak her zaman 'dolar değerini korumak' demek değildir.",
+  "sections": [
+    {
+      "heading": "Stablecoin seçimi ve pas etkisi",
+      "paragraphs": [
+        "USDT ve USDC, en likit stablecoinlerdir — ama ikisinin de rezerv riski vardır. USDC düzenli denetim sunar; USDT rezerv şeffaflığı tartışmalıdır ama likiditesi çok yüksektir.",
+        "Türkiye'de ikinci katman vardır: USDT/TRY primi. Siz USDT'yi dolardan değil TL'den alıyorsunuz — prim yüksekse maliyet de yüksektir."
+      ]
+    },
+    {
+      "heading": "Türkiye'de dolar koruma stratejisi",
+      "paragraphs": [
+        "Kripto piyasasında 'dolar korunması' iki katmandır: (1) USD/TRY kur artışı — TL değer kaybından korunma, (2) USDT/TRY primi — yerel piyasa şartlarından etkilenen faktör.",
+        "Strateji: prim düşükken USDT alıp prim yüksekken harcamak, başlı başına bir getiri kalemidir — ama kur riski de taşır."
+      ]
+    },
+    {
+      "heading": "Depeg (sabitliğini kaybetme) riski",
+      "paragraphs": [
+        "Stablecoinler nadiren de olsa sabitliğini kaybedebilir: 2022'de UST/USD çöküşü, 2023'te USDC'nin geçici depeg'i örneklerdir. Depeg riski, rezerv şeffaflığı ve düzenleme statüsüyle ilgilidir.",
+        "Korunma: stablecoin portföyünü tek tip değil çeşitlendirin, rezerv şeffaflığı yüksek olanları tercih edin ve ani depeg durumunda çıkış likiditesini önceden bilin."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "USDT mi USDC mi daha güvenli?",
+      "answer": "İkisinin de avantajı var: USDT daha likit ve yaygın; USDC daha şeffaf ve düzenleme açısından daha güçlü. İkisini de biriktirmek risk dağılımı sağlar."
+    },
+    {
+      "question": "Depeg olduğunda ne yapmalıyım?",
+      "answer": "Önce nedeni doğrulayın — geçici panik mi, yapısal sorun mu? Geçici panik ise bekleyebilirsiniz; yapısal sorunsa erken çıkış daha az zarar getirir."
+    }
+  ]
+}

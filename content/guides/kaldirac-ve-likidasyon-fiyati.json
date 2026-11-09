@@ -45,5 +45,6 @@
       "question": "Likidasyon fiyatı neden hesaplayıcıyla uyuşmuyor?",
       "answer": "Borsalar fonlama ücretleri, bakım teminat katmanları ve teminat bakiyesi değişimlerini de hesaba katar. Hesaplayıcı yaklaşık değer verir; kesin değer borsa panelinizdedir."
     }
-  ]
+  ],
+  "hero": "/rehber-gorseller/blokzincir.jpg"
 }

@@ -55,5 +55,6 @@
       "question": "Donanım cüzdanı gerçekten gerekli mi?",
       "answer": "Küçük miktarlar için şart değildir. Ancak birikim büyüdükçe phishing ve cihaz zararlısı riski, donanım cüzdanının maliyetinden kat kat ağır basar."
     }
-  ]
+  ],
+  "hero": "/rehber-gorseller/guvenlik.jpg"
 }

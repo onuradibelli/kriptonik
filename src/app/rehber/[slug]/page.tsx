@@ -73,7 +73,10 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
           <span>/</span>
           <span className="text-[var(--foreground)] font-semibold">{guide.category}</span>
         </nav>
-        <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight leading-snug">
+        {guide.hero && (
+          <img src={guide.hero} alt={guide.title} className="rounded-2xl w-full object-cover" />
+        )}
+        <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight leading-snug mt-2">
           {guide.title}
         </h1>
         <div className="flex items-center gap-3 text-xs text-[var(--card-muted)]">
@@ -82,7 +85,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         </div>
       </div>
 
-      <p className="text-base text-[var(--foreground)] leading-relaxed font-medium">{guide.intro}</p>
+      <p className="text-[17px] text-[var(--foreground)] leading-relaxed font-medium">{guide.intro}</p>
 
       <article className="space-y-8">
         {guide.sections.map((section) => (
@@ -91,7 +94,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
               {section.heading}
             </h2>
             {section.paragraphs.map((p, i) => (
-              <p key={i} className="text-sm leading-relaxed text-[var(--card-muted)]">{p}</p>
+              <p key={i} className="text-[15px] leading-relaxed text-[var(--card-muted)]">{p}</p>
             ))}
             {section.bullets && (
               <ul className="space-y-2">
@@ -118,7 +121,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
           {guide.faqs.map((f) => (
             <div key={f.question} className="py-3">
               <h3 className="text-sm font-bold text-[var(--foreground)]">{f.question}</h3>
-              <p className="mt-1 text-sm text-[var(--card-muted)] leading-relaxed">{f.answer}</p>
+              <p className="mt-1 text-[15px] text-[var(--card-muted)] leading-relaxed">{f.answer}</p>
             </div>
           ))}
         </div>

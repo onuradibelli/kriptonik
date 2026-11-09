@@ -1,0 +1,53 @@
+{
+  "slug": "sim-swap-saldirisi",
+  "title": "SIM Swap Saldırısı Nedir? SMS 2FA'yı Neden Bırakmalısınız?",
+  "description": "SIM swap (SIM takas) saldırısı nasıl yapılır, kimler hedef olur, SMS tabanlı 2FA neden risklidir ve authenticator/anahtar tabanlı doğrulamaya geçiş adımları.",
+  "category": "Güvenlik",
+  "hero": "/rehber-gorseller/guvenlik.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/iki-adimli-dogrulama-2fa/",
+    "label": "Sözlükte: 2FA"
+  },
+  "intro": "SIM swap, telefon numaranızın saldırganın SIM kartına taşınıp şifre sıfırlama kodlarının ona ulaşmasıyla gerçekleşir. Kripto borsa hesapları için en sessiz ve en yıkıcı saldırı tiplerindendir.",
+  "sections": [
+    {
+      "heading": "Saldırı adım adım nasıl işler?",
+      "paragraphs": [
+        "Saldırgan önce kişisel bilgilerinizi toplar: telefon numarası, TCKN, e-posta, doğum tarihi — veri sızıntılarından veya sosyal medyadan zaten bulunabilir.",
+        "Ardından operatörü arayıp kartımı kaybettim senaryosuyla numaranızı kendisine aktarır. Birkaç dakika içinde numaranız onun telefonundadır.",
+        "Artık SMS 2FA kodları ve şifremi unuttum sıfırlamaları saldırgana ulaşır — borsa hesapları için yıkıcı sonuç doğurur."
+      ],
+      "bullets": [
+        "Operatörde SIM PIN ve arama yetki kısıtlaması ayarlayın",
+        "SMS tabanlı 2FA'yı mümkünse tamamen kapatın — authenticator uygulaması ve donanım anahtarı güvenlidir",
+        "E-posta şifre sıfırlamalarında SMS yedeğini de kapatın"
+      ]
+    },
+    {
+      "heading": "Authenticator ve donanım anahtarına geçiş",
+      "paragraphs": [
+        "Google Authenticator, Authy, 1Password gibi TOTP uygulamaları SMS'ten güvenlidir. En güçlü yol donanım anahtarı (YubiKey) — phishing sitesi bile anahtarı alamaz."
+      ],
+      "bullets": [
+        "Yedek kodlarınızı seed ifadesi gibi fiziksel ortamda saklayın — telefonunuzu kaybetmeniz oturumları kilitleyip düşürmesin."
+      ]
+    },
+    {
+      "heading": "Dolandırıldıysam ne yapmalıyım?",
+      "paragraphs": [
+        "Hemen operatör hattınızdaki değişikliği tersine çevirmesini isteyin, borsa hesaplarınızdan oturum kapatma, şifre değişikliği ve varlık transferi başlatın, ardından CGM veya savcılığa ihbar edin. Hız, hasarı en aza indiren tek faktördür."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Authenticator uygulaması da hacklenebilir mi?",
+      "answer": "Telefonunuz ele geçirilirse evet — bu yüzden cihaz kilidi ve güvenli yedekleme şart. Yine de SIM swap'tan çok daha güvenlidir."
+    },
+    {
+      "question": "Yedek kodlarımı nereye saklamalıyım?",
+      "answer": "Seed ifadesi gibi: fiziksel ortamda, iki ayrı lokasyonda, üçüncü kişinin okuyamayacağı kadar soyut ama sizin erişebileceğiniz kadar anlaşılır."
+    }
+  ]
+}

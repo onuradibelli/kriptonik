@@ -46,5 +46,6 @@
       "question": "On-chain veri nereden bakılır?",
       "answer": "Blok gezginleri (mempool.space gibi) ve zincir analitiği platformları; Kriptonik balina takibi ve OI radarı da zincir üstü/türev verileriyle bağlam sağlar."
     }
-  ]
+  ],
+  "hero": "/rehber-gorseller/analiz.jpg"
 }

@@ -46,5 +46,6 @@
       "question": "Hangi kur \"gerçek\" kurdur?",
       "answer": "Kripto borsalarında işlem gören fiyat USDT/TRY üzerinden oluşur; TCMB göstergesi resmi referanstır. İkisi arasındaki fark prim olarak adlandırılır."
     }
-  ]
+  ],
+  "hero": "/rehber-gorseller/kur.jpg"
 }

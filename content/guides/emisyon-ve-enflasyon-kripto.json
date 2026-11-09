@@ -1,0 +1,48 @@
+{
+  "slug": "emisyon-ve-enflasyon-kripto",
+  "title": "Emisyon ve Enflasyon: Token Arzı Zamanla Nasıl Değişir?",
+  "description": "Token emisyon mekanizmaları: sabit arz, enflasyonist arz, staking ödülleri, blok ödülü ve dolaşımdaki arz etkisi.",
+  "category": "Tokenomics",
+  "hero": "/rehber-gorseller/tokenomics.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/token-kilit-acilimlari/",
+    "label": "Token Kilit Açılım Takvimi"
+  },
+  "intro": "Her kripto varlığın bir arz planı vardır: sabit (Bitcoin gibi 21 milyon) veya enflasyonist (staking ödülü, yıllık emisyon). Bu plan uzun vadeli değeri belirleyen en önemli faktörlerden biridir.",
+  "sections": [
+    {
+      "heading": "Sabit arz vs enflasyonist arz",
+      "paragraphs": [
+        "Bitcoin ve bazı coinler sabit arza sahiptir: 21 milyon adet son limite kadar ve halving ile azalan emisyon. Staking odaklı ağlarda (Ethereum, Cardano) emisyon devam eder — ama işlem ücretleri ve burn mekanizması ile dengelenebilir."
+      ],
+      "bullets": [
+        "Sabit arz: enflasyon yok — ama talep yoksa değer de yükselmez",
+        "Enflasyonist arz: kullanıcı ödüllendirilir ama dağıtım şeffaf değilse seyreltilir",
+        "Deflasyonist: emisyon + burn, dolaşımdaki arz azaltır — ancak ağ kullanımı buna yetmeli"
+      ]
+    },
+    {
+      "heading": "Dolaşımdaki arz vs toplam arz",
+      "paragraphs": [
+        "Dolaşımdaki arz (circulating supply), piyasada aktif olan token sayısıdır. Toplam arz (total supply) kilitli olanları da içerir. FDV, toplam arz ile fiyat çarpımıdır — yüksek FDV/dolaşan arz oranı, gelecekte ciddi arz artışı geleceği anlamına gelir."
+      ]
+    },
+    {
+      "heading": "Emisyon değerlendirmesi",
+      "paragraphs": [
+        "Emisyonu değerlendirirken üç şey bakılır: (1) kime dağıtılıyor (madenci, staking, hazine), (2) emisyonun ne kadarı gerçek kullanıcıya gidiyor, (3) emisyon oranı talep büyümesinden hızlı mı. Üçüncüsü uzun vadeli seyreltmeye yol açar."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Sabit arz her zaman iyi midir?",
+      "answer": "Hayır — talep olmazsa sabit arz değer artırmaz. Kullanıcısız bir ağda sabit arz, talep büyümesinden çok daha az anlamlıdır."
+    },
+    {
+      "question": "Staking ödülleri enflasyon mu sayılıyor?",
+      "answer": "Teknik olarak evet — yeni token dolaşıma girer. Ama ağ güvenliği ve kullanım büyümesi bunu dengeliyorsa net enflasyon negatif olabilir."
+    }
+  ]
+}

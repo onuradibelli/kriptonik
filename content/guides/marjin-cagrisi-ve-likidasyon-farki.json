@@ -1,0 +1,43 @@
+{
+  "slug": "marjin-cagrisi-ve-likidasyon-farki",
+  "title": "Marjin Çağrısı ve Likidasyon: Farkı Nedir?",
+  "description": "Marjin çağrısı (margin call) ile likidasyon arasındaki fark, bakım marjı oranı (MMR) ve teminat ekleme stratejileri.",
+  "category": "Türev Piyasası",
+  "hero": "/rehber-gorseller/turev.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/marjin/",
+    "label": "Sözlükte: Marjin"
+  },
+  "intro": "Marjin çağrısı bir uyarıdır; likidasyon ise pozisyonun kapatılmasıdır. Bu ikisini ayırmak, zararı yönetmek ile kaybı yaşayarak kapanmak arasındaki farkı belirler.",
+  "sections": [
+    {
+      "heading": "Marjin çağrısı: uyarı aşaması",
+      "paragraphs": [
+        "Marjin çağrısı, teminat oranı borsanın belirlediği minimum eşiğe yaklaştığında gönderilen uyarıdır. Pozisyon henüz kapatılmamıştır; teminat ekleme veya pozisyon küçültme seçenekleriniz devam eder. Borsalar bu aşamada e-posta veya SMS bildirimi gönderir — bildirimleri aktif etmemek, likidasyon anında tamamen şaşırtılmanıza neden olur."
+      ]
+    },
+    {
+      "heading": "Likidasyon: kapanış aşaması",
+      "paragraphs": [
+        "Bakım marjı oranı (MMR) aşılırsa pozisyon otomatik kapatılır. Kapatma fiyatı likidasyon fiyatıdır; zamanlama farkıyla stop-loss'un altında olabilir. Likidasyon sonrası teminatınızın bir kısmı kalır (MMR oranı kadar) ama pozisyon büyük zararla kapanmıştır."
+      ]
+    },
+    {
+      "heading": "Teminat ekleme stratejisi",
+      "paragraphs": [
+        "Marjin çağrısı aldığınızda iki seçenek vardır: teminat eklemek (likidasyon mesafesini açar ama riski de artırır) veya pozisyonu küçültmek (zarar kısıtlı kalır). Deneyimli işlem yapanlar arasında yaygın görüş: teminat ekleme zararı ertelemek olarak görülür — pozisyon mantığı bozulduysa eklemek zararı büyütmektir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Marjin çağrısı geldiğinde teminat ekleme mantıklı mı?",
+      "answer": "Pozisyon teziniz hâlâ geçerliyse ve sadece volatilite sarsıntısı yaşıyorsanız mantıklı olabilir. Ama teziniz bozulduysa (örn: trend ters döndü) teminat eklemek zararın büyümesine yol açar."
+    },
+    {
+      "question": "Likidasyon fiyatım neden her borsada farklı?",
+      "answer": "MMR oranı, kaldıraç, teminat türü ve fonlama maliyeti borsadan borsaya değişir. Bu yüzden aynı pozisyon farklı borsalarda farklı fiyatlarda likide olabilir."
+    }
+  ]
+}

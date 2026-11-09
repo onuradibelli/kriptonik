@@ -1,0 +1,49 @@
+{
+  "slug": "on-chain-analiz-nedir",
+  "title": "On-Chain Analiz Nedir? Hangi Veriler Anlamlıdır?",
+  "description": "On-chain (zincir üstü) analiz nedir? Aktif adres, işlem hacmi, borsa akışları, uzun vadeli tutucu davranışı ve whale hareketleri nasıl okunur?",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/analiz.jpg",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/balina-takibi/",
+    "label": "Kriptonik Balina Takibi"
+  },
+  "intro": "On-chain analiz, blok zincirine yazılan her işlemin kamu defterinden okunmasıdır. Kripto piyasasının geleneksel finansta olmayan en büyük avantajıdır — ama yanlış okunması çok kolaydır.",
+  "sections": [
+    {
+      "heading": "Anlamlı metrikler",
+      "paragraphs": [
+        "Tüm zincir üstü verileri aynı değeri taşımaz. İstatistiksel olarak en güçlü olanlar:"
+      ],
+      "bullets": [
+        "Aktif adres sayısı: gerçek kullanıcı aktivitesi göstergesi",
+        "Exchange net akışı: borsaya giriş (satış baskısı olasılığı) ve çıkış (uzun vadeli tutma)",
+        "Uzun vadeli tutucu davranışı: 1 yıl ve üzeri tutan adreslerin dağıtımı — döngü tepe ve dip göstergesi",
+        "MVRV değeri: piyasa değeri ile gerçekleştirilmiş piyasa değeri oranı"
+      ]
+    },
+    {
+      "heading": "Zayıf ve yanıltıcı metrikler",
+      "paragraphs": [
+        "Her zincir üstü verisi anlamlı değildir: işlem sayısı ve hacim kolayca şişirilebilir (aynı para birkaç cüzdan arasında dolaştırılabilir), aktif adres birden fazla kez sayılabilir. Yüksek işlem sayısı gerçek kullanım demek değildir."
+      ]
+    },
+    {
+      "heading": "Pratik okuma çerçevesi",
+      "paragraphs": [
+        "On-chain veriyi tek başına değil, fiyat ve türev verileriyle birlikte okuyun. Tek bir metrik ile kesin sinyal almak yanlıştır; farklı metriklerin aynı yönü göstermesi, olasılığı artırır. Kriptonik balina takibi ve OI radarı, bu verileri gerçek zamanlı sunar — borsa akışı ve uzun vadeli davranış ayrı ayrı işaretlenir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "On-chain analiz geleceği öngörür mü?",
+      "answer": "Hayır — davranış kalıplarını gösterir, gelecek garantisi vermez. Tek metrikle işlem kararı vermek borsada zarar ihtimalini artırır."
+    },
+    {
+      "question": "Balina hareketi her zaman fiyat etkiler mi?",
+      "answer": "Hayır — borsaya transfer OTC işlemi veya güvenlik dağıtımı olabilir. Kümülatif eğilim daha anlamlıdır."
+    }
+  ]
+}

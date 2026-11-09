@@ -1,0 +1,51 @@
+{
+  "slug": "borsalar-arasi-transfer-maliyetleri",
+  "title": "Borsalar Arası Transfer Maliyetleri: Hangi Ağ Ucuz?",
+  "description": "Borsalar arası transfer maliyeti karşılaştırması: ağ ücretleri, çekim süreleri, TRC-20 / ERC-20 / BEP-20 / Solana ağları maliyet farkları.",
+  "category": "Kur & Arbitraj",
+  "hero": "/rehber-gorseller/kur.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/kac-tl/",
+    "label": "Kaç TL? Canlı Çevirici"
+  },
+  "intro": "USDT veya BTC'yi bir borsadan diğerine taşımak, miktarın küçük olması durumunda ciddi bir maliyet kalemidir. Ağ seçimi burada belirleyicidir.",
+  "sections": [
+    {
+      "heading": "Ağ maliyet karşılaştırması (USDT transferi örneği)",
+      "paragraphs": [
+        "Aynı USDT'yi farklı ağlardan taşımak maliyeti kat kat farklı yapar:"
+      ],
+      "bullets": [
+        "TRC-20 (Tron): en yaygın ucuz seçenek — transfer ücreti ~1 USDT",
+        "BEP-20 (BNB Chain): ucuz — BNB gas ücreti birkaç sent",
+        "Solana: en ucuz — işlem ücreti birkaç yüz binde bir dolar",
+        "ERC-20 (Ethereum): en pahalı — birkaç dolar veya yoğunlukta onlarca dolar"
+      ]
+    },
+    {
+      "heading": "Borsa çekim ücretleri eklenmeli",
+      "paragraphs": [
+        "Ağ ücreti yalnızca blok zincir maliyetidir — borsanın kendi çekim ücreti de eklenir. Bazı borsalar TRC-20 USDT çekimi için sabit 1 USDT, bazıları ücretsiz alır. Ağ ücreti + borsa çekim ücreti = toplam transfer maliyeti."
+      ]
+    },
+    {
+      "heading": "Maliyet optimizasyonu stratejileri",
+      "paragraphs": [
+        "Büyük miktarlar için: ağ ücreti orantısal olarak önemsizdir — güvenli ve likit ağları seçin.",
+        "Küçük miktarlar için: en ucuz ağı kullanın — TRC-20 veya Solana tercih edilir.",
+        "Borsalar arasında sık transfer yapıyorsanız: çekim ücreti düşük olan ağları seçin ve birden fazla transfer yapmayın."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Hangi ağ en güvenli?",
+      "answer": "Tüm ana ağlar güvenlidir — fark maliyet ve hızdır. Ethereum en güvenli ve en likit, ama pahalıdır."
+    },
+    {
+      "question": "Yanlış ağ transferi geri alınabilir mi?",
+      "answer": "Hayır — blok zincir işlemi geri alınamaz. Bu yüzden ağ seçimini mutlaka alıcı ile doğrulayın ve küçük test transferi yapın."
+    }
+  ]
+}

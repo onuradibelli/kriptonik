@@ -1,0 +1,48 @@
+{
+  "slug": "token-burn-yakma-nedir",
+  "title": "Token Burn (Yakma) Nedir? Arzı Nasıl Azaltır?",
+  "description": "Token burn (yakma) nedir? Kalıcı arz azaltma mekanizması, deflasyon tokenomics, EIP-1559 eth burn ve topluluk yıkım örnekleri.",
+  "category": "Tokenomics",
+  "hero": "/rehber-gorseller/tokenomics.jpg",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/tokenomics/",
+    "label": "Sözlükte: Tokenomics"
+  },
+  "intro": "Token burn, blok zincirindeki kalıcı kayıt defterinden tokenları kasten çıkarmaktır — geri getirilemez. Bu mekanizma arz azaltma ve değer koruma için kullanılır.",
+  "sections": [
+    {
+      "heading": "Burn nasıl çalışır?",
+      "paragraphs": [
+        "Tokenlar doğrudan geri getirilemeyen bir adrese (burn address — kimseye ait olmayan özel anahtar) gönderilir. Sonuç: dolaşımdaki arz azalır. Ethereum, EIP-1559 ile her işlemde baz ücreti yakar — bu, ETH emisyonuna karşı doğal bir dengedir."
+      ],
+      "bullets": [
+        "Kalıcı: tokenlar bir daha kullanılamaz — blok zincir kayıt defterinde görünür ama harcanamaz",
+        "Şeffaf: her burn işlemi zincirde herkes tarafından doğrulanabilir",
+        "Mantıklı maliyet: projenin gelirinden ödenirse sürdürülebilir; sıfır gelirle burn sürdürülemez"
+      ]
+    },
+    {
+      "heading": "Farklı burn tipleri",
+      "paragraphs": [
+        "İşlem ücreti burn (Ethereum), token satış geliri burn (proje payı), ödül burn (staking), istemci burn (NFT satışı). Her birinin ekonomik mantığı farklıdır — sadece yüzde rakamına bakmak yanıltıcıdır."
+      ]
+    },
+    {
+      "heading": "Burn verilerini nasıl değerlendirmeli?",
+      "paragraphs": [
+        "Yıllık burn miktarı / dolaşan arz oranı en anlamlı metriktr. Yıllık %1 burn, yıllık emisyon %5 olan bir tokenda arz enflasyonunu azaltır ama durdurmaz. Ayrıca burn'ün hangi kaynaktan finanse edildiğine bakmak gerekir — projeksiyonel veya kullanıcıdan zorla alınan tokenlar sürdürülebilir değildir."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Burn bir tokenın değerini artırır mı?",
+      "answer": "Arz azalttığı için teorik olarak fiyat baskısı azaltır. Ama talep aynı yönde artmazsa fiyat yükselemez — burn tek başına değer artırma garantisi değildir."
+    },
+    {
+      "question": "Burn edilen tokenlar geri alınabilir mi?",
+      "answer": "Hayır — burn adresinin özel anahtarı yoktur. Tokenlar blok zincir kalıcılığı gereği bir daha kullanılamaz."
+    }
+  ]
+}
