@@ -9,7 +9,7 @@ import { getLiquidationSummary } from '../lib/liquidationModel';
 import { useMultiExchangeLiquidationStream } from '../lib/useMultiExchangeLiquidationStream';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
 import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
-import { useEtfOverview } from '../../lib/useEtfOverview';
+import { useEtfOverview } from '../lib/useEtfOverview';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
 import AdSlot from '../components/AdSlot';
@@ -351,7 +351,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
           <div className="cockpit-card p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--card-muted)]">Spot ETF Kurumsal Akış</span>
-              {etfFlows.isLive ? (
+              {etfOverview.isLive ? (
                 <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 font-mono text-[10px] font-bold" title="SoSoValue gerçek günlük veri">
                   CANLI · GERÇEK
                 </span>
@@ -362,40 +362,40 @@ export default function HomeClient({ ads }: HomeClientProps) {
               )}
             </div>
             <div className="flex items-baseline justify-between">
-              <div className={`text-2xl font-black font-mono flex items-center gap-1 ${etfFlows.isLive && etfFlows.items[0] ? (etfFlows.items[0].netInflowUsd >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]') : 'text-[#FF3B56]'}`}>
-                {etfFlows.isLive && etfFlows.items[0] ? (
-                  etfFlows.items[0].netInflowUsd >= 0
+              <div className={`text-2xl font-black font-mono flex items-center gap-1 ${etfOverview.isLive && etfOverview.items[0] ? (etfOverview.items[0].netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]') : 'text-[#FF3B56]'}`}>
+                {etfOverview.isLive && etfOverview.items[0] ? (
+                  etfOverview.items[0].netInflow1d >= 0
                     ? <TrendingUp className="h-5 w-5" />
                     : <TrendingDown className="h-5 w-5" />
                 ) : <TrendingDown className="h-5 w-5" />}
-                {etfFlows.isLive && etfFlows.items[0]
-                  ? `${etfFlows.items[0].netInflowUsd >= 0 ? '+' : '-'}$${Math.abs(etfFlows.items[0].netInflowUsd / 1e6).toFixed(1)}M`
+                {etfOverview.isLive && etfOverview.items[0]
+                  ? `${etfOverview.items[0].netInflow1d >= 0 ? '+' : '-'}$${Math.abs(etfOverview.items[0].netInflow1d / 1e6).toFixed(1)}M`
                   : '-$470.6M'}
               </div>
               <div className="text-[11px] font-mono text-[var(--card-muted)] font-bold">
-                {etfFlows.isLive && etfFlows.items[0] ? etfFlows.items[0].date : 'Net Akış'}
+                {etfOverview.isLive && etfOverview.items[0] ? etfOverview.items[0].date : 'Net Akış'}
               </div>
             </div>
             {/* Visual Distribution Bar */}
             <div className="space-y-1">
               <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden flex gap-0.5">
-                {etfFlows.isLive && etfFlows.items.slice(0, 5).map((row) => {
-                  const total = etfFlows.items.slice(0, 5).reduce((s, r) => s + Math.abs(r.netInflowUsd), 0);
-                  const pct = total > 0 ? (Math.abs(row.netInflowUsd) / total) * 100 : 20;
-                  const color = row.netInflowUsd >= 0 ? '#00E699' : '#FF3B56';
-                  return <div key={row.date} style={{ width: `${pct}%`, backgroundColor: color }} className="h-full" title={`${row.date}: ${row.netInflowUsd >= 0 ? '+' : '-'}$${Math.abs(row.netInflowUsd / 1e6).toFixed(1)}M`} />;
+                {etfOverview.isLive && etfOverview.items.slice(0, 5).map((row) => {
+                  const total = etfOverview.items.slice(0, 5).reduce((s, r) => s + Math.abs(r.netInflow1d), 0);
+                  const pct = total > 0 ? (Math.abs(row.netInflow1d) / total) * 100 : 20;
+                  const color = row.netInflow1d >= 0 ? '#00E699' : '#FF3B56';
+                  return <div key={row.date} style={{ width: `${pct}%`, backgroundColor: color }} className="h-full" title={`${row.date}: ${row.netInflow1d >= 0 ? '+' : '-'}$${Math.abs(row.netInflow1d / 1e6).toFixed(1)}M`} />;
                 })}
-                {!etfFlows.isLive && <>
+                {!etfOverview.isLive && <>
                   <div style={{ width: '80%' }} className="bg-[#FF3B56] h-full" title="BTC ETF" />
                   <div style={{ width: '13%' }} className="bg-[#FF8A00] h-full" title="ETH ETF" />
                   <div style={{ width: '7%' }} className="bg-[#00E699] h-full" title="SOL ETF" />
                 </>}
               </div>
               <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)]">
-                {etfFlows.isLive && etfFlows.items.length >= 3 ? etfFlows.items.slice(0, 3).map((row) => (
+                {etfOverview.isLive && etfOverview.items.length >= 3 ? etfOverview.items.slice(0, 3).map((row) => (
                   <span key={row.date}>
-                    {row.date.slice(5)}: <strong className={row.netInflowUsd >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
-                      {row.netInflowUsd >= 0 ? '+' : '-'}${Math.abs(row.netInflowUsd / 1e6).toFixed(1)}M
+                    {row.date.slice(5)}: <strong className={row.netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
+                      {row.netInflow1d >= 0 ? '+' : '-'}${Math.abs(row.netInflow1d / 1e6).toFixed(1)}M
                     </strong>
                   </span>
                 )) : <>
