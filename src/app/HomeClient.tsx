@@ -6,7 +6,7 @@ import { COINS_DATA, LIVE_CURRENCY_RATES } from '../lib/data';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { formatLargeUsd } from '../lib/format';
 import { getLiquidationSummary } from '../lib/liquidationModel';
-import { useBinanceLiquidationStream } from '../lib/useBinanceLiquidationStream';
+import { useMultiExchangeLiquidationStream } from '../lib/useMultiExchangeLiquidationStream';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
 import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
@@ -54,7 +54,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
   // Dynamic liquidation summary derived proportionally from active coin volumes & volatility
   const liqSummary = useMemo(() => getLiquidationSummary(COINS_DATA), []);
   // GERÇEK canlı likidasyon akışı: Binance forceOrder WS (30 dk pencere) + OKX REST (120 sn cache)
-  const liveLiq = useBinanceLiquidationStream(30);
+  const liveLiq = useMultiExchangeLiquidationStream(30);
   const { liquidations: okxLiq, liquidationSource } = useLiveDerivatives();
   const real24 = useRealLiquidation24h();
   // OKX gerçek verisini toparla (sayfa açılışından bu yana / son pencere)
@@ -65,8 +65,8 @@ export default function HomeClient({ ads }: HomeClientProps) {
     }
     return { longUsd, shortUsd, count, hasData: count > 0 };
   }, [okxLiq]);
-  const liveLongUsd = liveLiq.longUsd + okxTotals.longUsd;
-  const liveShortUsd = liveLiq.shortUsd + okxTotals.shortUsd;
+  const liveLongUsd = liveLiq.totalLongUsd + okxTotals.longUsd;
+  const liveShortUsd = liveLiq.totalShortUsd + okxTotals.shortUsd;
   const liveTotal = liveLongUsd + liveShortUsd;
   const liveLongPct = liveTotal > 0 ? (liveLongUsd / liveTotal) * 100 : 50;
 
@@ -345,7 +345,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                 {real24.hasData
                   ? `Kaynak: OKX gerçek tasfiye kayıtları — 19 coin, cron ile 5 dk'da bir biriktirilir`
                   : liveTotal > 0
-                    ? `Kaynak: Binance canlı akışı (${liveLiq.connected ? 'bağlı' : 'yeniden bağlanıyor'}) + OKX (${okxTotals.count} emir)`
+                    ? `Kaynak: Binance + Bybit canlı akışı (${liveLiq.connected ? 'bağlı' : 'yeniden bağlanıyor'}) + OKX (${okxTotals.count} emir)`
                     : liquidationSource === 'okx-live'
                       ? 'OKX canlı verisi bağlanıyor...'
                       : 'Canlı akış açılıyor — geçici olarak model tahmini'}
