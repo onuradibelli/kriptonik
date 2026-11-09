@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 
 interface HeaderProps {
-  announcements?: import('../lib/site-content').AnnouncementItem[];
+  announcements?: { id: number; tag: string; title: string; highlight?: string; date: string; link: string }[];
 }
 
 export default function Header({ announcements = [] }: HeaderProps) {
