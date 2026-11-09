@@ -297,6 +297,59 @@ async function getRealLiquidation24h(env) {
 }
 
 
+
+// ---------- SoSoValue ETF Canlı Veri ----------
+async function handleEtfFlows(env, url) {
+  const symbol = (url.searchParams.get('symbol') || 'BTC').toUpperCase();
+  const country = (url.searchParams.get('country') || 'US').toUpperCase();
+
+  if (!env.SOSO_API_KEY) {
+    return new Response(JSON.stringify({ error: 'SOSO_API_KEY tanımlı değil.' }), { status: 500, headers: JSON_HEADERS });
+  }
+
+  const api_url = `${'https://openapi.sosovalue.com/openapi/v1'}/etfs/summary-history?symbol=${encodeURIComponent(symbol)}&country_code=${encodeURIComponent(country)}&limit=7`;
+
+  try {
+    const res = await fetch(api_url, {
+      headers: {
+        'x-soso-api-key': env.SOSO_API_KEY,
+        'Accept': 'application/json',
+      },
+      signal: AbortSignal.timeout(8000),
+      cf: { cacheTtl: 300, cacheEverything: true },
+    });
+    if (!res.ok) throw new Error(`SoSoValue HTTP ${res.status}`);
+    const json = await res.json();
+
+    if (json.code !== 0) throw new Error(json.message || 'SoSoValue error');
+
+    const data = (json.data || []).map((row) => ({
+      date: row.date,
+      netInflowUsd: parseFloat(row.total_net_inflow) || 0,
+      valueTradedUsd: parseFloat(row.total_value_traded) || 0,
+      netAssetsUsd: parseFloat(row.total_net_assets) || 0,
+      cumNetInflowUsd: parseFloat(row.cum_net_inflow) || 0,
+    }));
+
+    // Toplamlar
+    let totalNet = 0, totalTraded = 0;
+    data.forEach((d) => { totalNet += d.netInflowUsd; totalTraded += d.valueTradedUsd; });
+
+    return new Response(JSON.stringify({
+      source: 'sosovalue-live',
+      symbol,
+      country,
+      updatedAt: new Date().toISOString(),
+      total: { netInflow: Math.round(totalNet), valueTraded: Math.round(totalTraded) },
+      items: data,
+    }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+  } catch (e) {
+    return new Response(JSON.stringify({ error: String(e).slice(0, 120), source: 'unavailable' }), {
+      status: 502, headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' }
+    });
+  }
+}
+
 // ---------- Deploy Durum Takibi (GitHub Actions → D1) ----------
 async function handleDeployDone(request, env, url) {
   const params = new URLSearchParams(url.search);
@@ -349,6 +402,8 @@ export default {
       const data = await getRealLiquidation24h(env);
       return new Response(JSON.stringify(data), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
     }
+
+    if (url.pathname === '/api/etf-flows') return handleEtfFlows(env, url);
 
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });
