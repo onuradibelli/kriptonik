@@ -346,9 +346,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
               </div>
               <div className="text-[10px] font-mono text-[var(--card-muted)]">
                 {real24.hasData
-                  ? `Kaynak: OKX gerçek tasfiye kayıtları — 19 coin, cron ile 5 dk'da bir biriktirilir`
                   : liveTotal > 0
-                    ? `Kaynak: Binance + Bybit canlı akışı (${liveLiq.binance.connected || liveLiq.bybit.connected ? 'bağlı' : 'yeniden bağlanıyor'}) + OKX (${okxTotals.count} emir)`
                     : liquidationSource === 'okx-live'
                       ? 'OKX canlı verisi bağlanıyor...'
                       : 'Canlı akış açılıyor — geçici olarak model tahmini'}
@@ -414,11 +412,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                 </>}
               </div>
             </div>
-            {etfFlows.isLive && (
-              <div className="text-[10px] font-mono text-[var(--card-muted)]">
-                Kaynak: SoSoValue gerçek günlük veri
-              </div>
-            )}
+
           </div>
 
           {/* Card 4: USDT/TRY and USD/TRY Live Spread */}
