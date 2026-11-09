@@ -345,7 +345,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                 {real24.hasData
                   ? `Kaynak: OKX gerçek tasfiye kayıtları — 19 coin, cron ile 5 dk'da bir biriktirilir`
                   : liveTotal > 0
-                    ? `Kaynak: Binance + Bybit canlı akışı (${liveLiq.connected ? 'bağlı' : 'yeniden bağlanıyor'}) + OKX (${okxTotals.count} emir)`
+                    ? `Kaynak: Binance + Bybit canlı akışı (${liveLiq.binance.connected || liveLiq.bybit.connected ? 'bağlı' : 'yeniden bağlanıyor'}) + OKX (${okxTotals.count} emir)`
                     : liquidationSource === 'okx-live'
                       ? 'OKX canlı verisi bağlanıyor...'
                       : 'Canlı akış açılıyor — geçici olarak model tahmini'}
