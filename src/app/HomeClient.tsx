@@ -9,7 +9,7 @@ import { getLiquidationSummary } from '../lib/liquidationModel';
 import { useMultiExchangeLiquidationStream } from '../lib/useMultiExchangeLiquidationStream';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
 import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
-import { useEtfFlows } from '../lib/useEtfFlows';
+import { useEtfOverview } from '../../lib/useEtfOverview';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
 import AdSlot from '../components/AdSlot';
@@ -59,7 +59,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
   const liveLiq = useMultiExchangeLiquidationStream(30);
   const { liquidations: okxLiq, liquidationSource } = useLiveDerivatives();
   const real24 = useRealLiquidation24h();
-  const etfFlows = useEtfFlows('BTC');
+  const etfOverview = useEtfOverview();
   // OKX gerçek verisini toparla (sayfa açılışından bu yana / son pencere)
   const okxTotals = useMemo(() => {
     let longUsd = 0, shortUsd = 0, count = 0;
