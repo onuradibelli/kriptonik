@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "deploy": "wrangler deploy",
     "lint": "eslint src --ext .ts,.tsx --max-warnings=200",
-    "test": "node --test --experimental-strip-types tests/",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
     "logos:webp": "python3 scripts/convert-logos.py"
   },
   "dependencies": {
