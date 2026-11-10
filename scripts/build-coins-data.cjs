@@ -104,11 +104,6 @@ function determineCategory(c) {
       const marketCapRank = idx + 1;
       const category = determineCategory(cg);
 
-      const dominantSide = change24h >= 0 ? 'LONG' : 'SHORT';
-      const longShortRatio = change24h >= 0 ? 1.65 : 0.85;
-      const longPercentage = change24h >= 0 ? 62.5 : 44.0;
-      const shortPercentage = 100 - longPercentage;
-      const totalLiq = Math.round(volume24hUsd * 0.015);
 
       const SAMPLE_TOKEN_UNLOCKS = {
         SUI: {
@@ -231,42 +226,9 @@ function determineCategory(c) {
           },
           {
             question: `${cg.name} Nereden ve Nasıl Alınır?`,
-            answer: `${cg.name} (${sym}) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir.`
+            answer: `${cg.name} (${sym}) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle borsalarda işlem görebilir. Bu ifade yatırım tavsiyesi değildir.`
           }
         ],
-        openInterestUsd: Math.round(volume24hUsd * 0.45),
-        openInterestChange24h: parseFloat((change24h * 0.35).toFixed(2)),
-        longShortRatio,
-        longPercentage,
-        shortPercentage,
-        totalLiquidation24hUsd: totalLiq,
-        longLiquidation24hUsd: Math.round(totalLiq * (longPercentage / 100)),
-        shortLiquidation24hUsd: Math.round(totalLiq * (shortPercentage / 100)),
-        dominantLiquidationLevel: parseFloat((price * (change24h >= 0 ? 0.97 : 1.03)).toFixed(4)),
-        dominantSide,
-        fundingRates: {
-          binance: parseFloat((0.0001 + (change24h > 0 ? 0.00005 : -0.00005)).toFixed(5)),
-          bybit: parseFloat((0.0001 + (change24h > 0 ? 0.00006 : -0.00004)).toFixed(5)),
-          okx: parseFloat((0.0001 + (change24h > 0 ? 0.00004 : -0.00006)).toFixed(5)),
-          predicted: 0.0001,
-          nextFundingTime: '08:00 UTC'
-        },
-        liquidationClusters: [
-          {
-            price: parseFloat((price * 1.05).toFixed(4)),
-            leverage: '25x',
-            volumeUsd: Math.round(totalLiq * 0.35),
-            side: 'SHORT',
-            intensity: 85
-          },
-          {
-            price: parseFloat((price * 0.95).toFixed(4)),
-            leverage: '50x',
-            volumeUsd: Math.round(totalLiq * 0.45),
-            side: 'LONG',
-            intensity: 90
-          }
-        ]
       };
     });
 
