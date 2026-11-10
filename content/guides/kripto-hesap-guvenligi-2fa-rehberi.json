@@ -49,5 +49,8 @@
       "question": "2FA uygulamasını telefonda mı, bilgisayarda mı kullanmalıyım?",
       "answer": "En güvenli seçenek donanım anahtarıdır (YubiKey). Telefonda uygulama, bilgisayarda tarayıcı eklentisi gibi üçüncü taraf çözümlerden daha güçlüdür."
     }
-  ]
+  ],
+  "publishedAt": "2026-03-17",
+  "updatedAt": "2026-03-30",
+  "author": "Kriptonik Araştırma"
 }

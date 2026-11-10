@@ -44,8 +44,10 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
     description: guide.description,
     url: `https://kriptonik.com/rehber/${guide.slug}/`,
     inLanguage: 'tr-TR',
-    author: { '@type': 'Organization', name: 'Kriptonik', url: 'https://kriptonik.com' },
+    author: { '@type': 'Organization', name: guide.author || 'Kriptonik Araştırma', url: 'https://kriptonik.com' },
     publisher: { '@type': 'Organization', name: 'Kriptonik', url: 'https://kriptonik.com' },
+    ...(guide.publishedAt ? { datePublished: guide.publishedAt } : {}),
+    ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}),
   };
 
   const breadcrumbJsonLd = {
@@ -93,6 +95,14 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         <div className="flex items-center gap-3 text-xs text-[var(--card-muted)]">
           <span className="rounded-md bg-[#2962FF]/10 text-[#2962FF] px-2 py-0.5 font-bold">{guide.category}</span>
           <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {guide.readMinutes} dk okuma</span>
+          {guide.publishedAt && (
+            <span className="font-mono">
+              Yayın: {new Date(guide.publishedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {guide.updatedAt && guide.updatedAt !== guide.publishedAt && (
+                <> · Güncelleme: {new Date(guide.updatedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}</>
+              )}
+            </span>
+          )}
         </div>
       </div>
 

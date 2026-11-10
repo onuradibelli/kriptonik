@@ -56,5 +56,8 @@
       "answer": "Küçük miktarlar için şart değildir. Ancak birikim büyüdükçe phishing ve cihaz zararlısı riski, donanım cüzdanının maliyetinden kat kat ağır basar."
     }
   ],
-  "hero": "/rehber-gorseller/guvenlik.jpg"
+  "hero": "/rehber-gorseller/guvenlik.jpg",
+  "publishedAt": "2026-01-25",
+  "updatedAt": "2026-02-04",
+  "author": "Kriptonik Araştırma"
 }

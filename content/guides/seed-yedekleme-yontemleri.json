@@ -53,5 +53,8 @@
       "question": "Seed ifadesini banka kasasında saklamak mantıklı mı?",
       "answer": "Tek lokasyon olarak evet, ama tek başına yeterli değil. Aynı seed'in ikinci bir kopyası farklı bir lokasyonda olmalı; banka kasası erişiminiz kesilirse felaket senaryosu oluşur."
     }
-  ]
+  ],
+  "publishedAt": "2026-06-27",
+  "updatedAt": "2026-07-07",
+  "author": "Kriptonik Araştırma"
 }

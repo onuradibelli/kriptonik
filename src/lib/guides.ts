@@ -18,6 +18,9 @@ export interface Guide {
   intro: string;
   sections: GuideSection[];
   faqs: { question: string; answer: string }[];
+  publishedAt?: string;
+  updatedAt?: string;
+  author?: string;
 }
 
 /**

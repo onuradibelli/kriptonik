@@ -44,5 +44,8 @@
       "question": "Burn edilen tokenlar geri alınabilir mi?",
       "answer": "Hayır — burn adresinin özel anahtarı yoktur. Tokenlar blok zincir kalıcılığı gereği bir daha kullanılamaz."
     }
-  ]
+  ],
+  "publishedAt": "2026-09-20",
+  "updatedAt": "2026-09-26",
+  "author": "Kriptonik Araştırma"
 }

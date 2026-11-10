@@ -97,6 +97,7 @@ export default function Footer() {
             <h4 className="text-xs font-semibold text-[var(--foreground)] uppercase tracking-wider font-mono">Kurumsal & Yasal</h4>
             <ul className="space-y-2 text-xs">
               <li><Link href="/hakkimizda/" className="hover:text-[#2962FF] transition-colors">Hakkımızda</Link></li>
+              <li><Link href="/metodoloji/" className="hover:text-[#2962FF] transition-colors">Veri ve Metodoloji</Link></li>
               <li><Link href="/iletisim/" className="hover:text-[#2962FF] transition-colors">İletişim & Geri Bildirim</Link></li>
               <li><Link href="/kullanim-kosullari/" className="hover:text-[#2962FF] transition-colors">Kullanım Koşulları</Link></li>
               <li><Link href="/gizlilik/" className="hover:text-[#2962FF] transition-colors">Gizlilik & KVKK</Link></li>

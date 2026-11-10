@@ -44,5 +44,8 @@
       "question": "L2 çıkışı neden 7 gün sürüyor?",
       "answer": "Optimistic rollup'larda itiraz penceresi ~7 gündür — güvenlik için bu süre öngörülmüştür. ZK rollup'lerde bu süre daha kısa olabilir."
     }
-  ]
+  ],
+  "publishedAt": "2026-01-08",
+  "updatedAt": "2026-01-17",
+  "author": "Kriptonik Araştırma"
 }

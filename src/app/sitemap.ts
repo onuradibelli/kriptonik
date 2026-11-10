@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'hesaplayici/', priority: 0.8, changeFrequency: 'weekly' },
     { path: 'rehber/', priority: 0.8, changeFrequency: 'weekly' },
     { path: 'sozluk/', priority: 0.85, changeFrequency: 'weekly' },
+    { path: 'metodoloji/', priority: 0.5, changeFrequency: 'monthly' },
     { path: 'bulten/', priority: 0.8, changeFrequency: 'daily' },
     { path: 'hakkimizda/', priority: 0.5, changeFrequency: 'monthly' },
     { path: 'iletisim/', priority: 0.5, changeFrequency: 'monthly' },

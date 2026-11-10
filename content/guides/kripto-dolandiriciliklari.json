@@ -53,5 +53,8 @@
       "answer": "Zincir işlemi geri alınamaz. Öncelik: kalan varlıkları derhal güvenli cüzdana taşıyın (aynı seed’i kullanan tüm adresler risk altındadır), approve izinlerini iptal edin, sonra ihbar sürecini başlatın."
     }
   ],
-  "hero": "/rehber-gorseller/guvenlik.jpg"
+  "hero": "/rehber-gorseller/guvenlik.jpg",
+  "publishedAt": "2026-02-11",
+  "updatedAt": "2026-02-22",
+  "author": "Kriptonik Araştırma"
 }

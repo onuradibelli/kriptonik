@@ -51,5 +51,8 @@
       "answer": "Veriler protokol dağıtım dokümanlarından derlenmiş referans verilerdir; DAO oyları veya vesting değişiklikleriyle güncellenebilir. Sayfada veri türü açıkça etiketlenir."
     }
   ],
-  "hero": "/rehber-gorseller/tokenomics.jpg"
+  "hero": "/rehber-gorseller/tokenomics.jpg",
+  "publishedAt": "2026-10-07",
+  "updatedAt": "2026-10-14",
+  "author": "Kriptonik Araştırma"
 }

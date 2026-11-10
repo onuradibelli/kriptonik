@@ -46,5 +46,8 @@
       "answer": "Borsalar fonlama ücretleri, bakım teminat katmanları ve teminat bakiyesi değişimlerini de hesaba katar. Hesaplayıcı yaklaşık değer verir; kesin değer borsa panelinizdedir."
     }
   ],
-  "hero": "/rehber-gorseller/blokzincir.jpg"
+  "hero": "/rehber-gorseller/blokzincir.jpg",
+  "publishedAt": "2025-12-22",
+  "updatedAt": "2025-12-30",
+  "author": "Kriptonik Araştırma"
 }

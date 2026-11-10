@@ -47,5 +47,8 @@
       "answer": "Kripto borsalarında işlem gören fiyat USDT/TRY üzerinden oluşur; TCMB göstergesi resmi referanstır. İkisi arasındaki fark prim olarak adlandırılır."
     }
   ],
-  "hero": "/rehber-gorseller/kur.jpg"
+  "hero": "/rehber-gorseller/kur.jpg",
+  "publishedAt": "2026-10-24",
+  "updatedAt": "2026-11-01",
+  "author": "Kriptonik Araştırma"
 }

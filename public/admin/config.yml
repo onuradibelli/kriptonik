@@ -95,6 +95,23 @@ collections:
         name: readMinutes
         widget: number
         default: 5
+      - label: "Yayın tarihi"
+        name: publishedAt
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+      - label: "Güncelleme tarihi"
+        name: updatedAt
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+      - label: "Yazar"
+        name: author
+        widget: string
+        required: false
+        default: "Kriptonik Araştırma"
       - label: "Giriş paragrafı"
         name: intro
         widget: text

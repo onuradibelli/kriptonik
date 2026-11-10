@@ -45,5 +45,8 @@
       "question": "Layer 2 kullanımı güvenli mi?",
       "answer": "Genelde evet — ana zincirin güvenliğini miras alır. Ama köprü (bridge) işlemi ekstra risk taşır: resmi köprüleri ve küçük test transferleri kullanın."
     }
-  ]
+  ],
+  "publishedAt": "2025-11-01",
+  "updatedAt": "2025-11-06",
+  "author": "Kriptonik Araştırma"
 }
