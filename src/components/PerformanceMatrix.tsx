@@ -2,6 +2,19 @@
 
 import { usePerformanceData } from '../lib/usePerformanceData';
 
+const PERIODS = [
+  { key: '1h', label: '1 Saat' },
+  { key: '24h', label: '24 Saat' },
+  { key: '7d', label: '7 Gün' },
+  { key: '30d', label: '30 Gün' },
+  { key: '1y', label: '1 Yıl' },
+] as const;
+
+function fmtPct(v: number | null): string {
+  if (v === null || v === undefined) return '—';
+  return `${v >= 0 ? '+' : ''}${v.toFixed(2)}%`;
+}
+
 export function PerformanceMatrix() {
   const perf = usePerformanceData();
 
