@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'fonlama-oranlari/', priority: 0.9, changeFrequency: 'hourly' },
     { path: 'acik-pozisyon/', priority: 0.9, changeFrequency: 'hourly' },
     { path: 'etf/', priority: 0.85, changeFrequency: 'hourly' },
+    { path: 'performans/', priority: 0.9, changeFrequency: 'hourly' },
     { path: 'kac-tl/', priority: 0.85, changeFrequency: 'hourly' },
     { path: 'balina-takibi/', priority: 0.85, changeFrequency: 'hourly' },
     { path: 'token-kilit-acilimlari/', priority: 0.8, changeFrequency: 'daily' },
@@ -32,12 +33,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'cerez-politikasi/', priority: 0.4, changeFrequency: 'monthly' }
   ];
 
-  const sitemapEntries: MetadataRoute.Sitemap = staticRoutes.map((r) => ({
+  const sitemapEntriesSetup: MetadataRoute.Sitemap = [];
+  // Performans coin detay sayfaları
+  const PERF_COINS = ['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'BNB', 'ADA', 'LINK', 'LTC', 'AVAX', 'TRX', 'DOT', 'BCH', 'NEAR', 'APT', 'ARB', 'OP', 'SUI', 'TON', 'SHIB', 'UNI', 'XLM', 'HBAR', 'FIL', 'ATOM', 'ETC', 'INJ', 'SEI', 'RUNE', 'AAVE', 'TIA', 'ICP', 'GRT', 'ALGO', 'VET', 'SAND', 'MANA', 'AXS', 'GALA', 'CRV', 'LDO', 'MKR', 'DYDX', 'WIF', 'JUP', 'STX', 'KAS', 'PEPE', 'ORDI', 'FLOW'];
+  PERF_COINS.forEach((c) => {
+    sitemapEntriesSetup.push({
+      url: `${baseUrl}/performans/${c}/`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.8,
+    });
+  });
+
+  const sitemapEntries: MetadataRoute.Sitemap = [...sitemapEntriesSetup, ...staticRoutes.map((r) => ({
     url: `${baseUrl}/${r.path}`,
     lastModified: now,
     changeFrequency: r.changeFrequency,
     priority: r.priority
-  }));
+  }))];
 
   // 1.5 Guide pages
   GUIDES.forEach((g) => {
