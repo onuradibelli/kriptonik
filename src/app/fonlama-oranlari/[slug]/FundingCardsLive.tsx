@@ -13,7 +13,7 @@ export default function FundingCardsLive({ binanceSymbol }: { binanceSymbol: str
         const res = await fetch(`/api/derivatives?symbols=${encodeURIComponent(binanceSymbol)}`);
         if (!res.ok) return;
         const json = await res.json();
-        const d = json && json.data ? json.data[Object.keys(json.data)[0]] : null;
+        const d = json && json.items ? json.items[String(binanceSymbol).toUpperCase()] : null;
         if (d && active) {
           setRates({
             binance: d.funding?.binance ?? null,
