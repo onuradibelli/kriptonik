@@ -79,7 +79,7 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
   // Matris oluştur: yıl × ay
   const matrix = useMemo(() => {
     if (!data?.monthlyReturns?.length) return { years: [], grid: new Map(), yearlyReturns: [], seasonality: [] };
-    const years = [...new Set(data.monthlyReturns.map((m) => m.year))].sort((a, b) => b.year - a.year || b - a);
+    const years = [...new Set(data.monthlyReturns.map((m) => m.year))].sort((a, b) => b - a);
     const grid = new Map<string, MonthlyReturn>();
     data.monthlyReturns.forEach((m) => grid.set(`${m.year}-${m.month}`, m));
     return { years, grid, yearlyReturns: data.yearlyReturns, seasonality: data.seasonality };
