@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { ExternalLink } from 'lucide-react';
 import { usePerformanceData } from '../lib/usePerformanceData';
 
 const PERIODS = [
