@@ -137,11 +137,11 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
         <table className="w-full text-xs font-mono border-collapse">
           <thead>
             <tr>
-              <th className="p-1 text-left text-[11px] font-bold text-[var(--card-muted)]">Yıl</th>
+              <th scope="col" className="p-1 text-left text-[11px] font-bold text-[var(--card-muted)]">Yıl</th>
               {MONTH_NAMES.map((m) => (
-                <th key={m} className="p-1 text-center text-[11px] font-bold text-[var(--card-muted)]">{m}</th>
+                <th scope="col" key={m} className="p-1 text-center text-[11px] font-bold text-[var(--card-muted)]">{m}</th>
               ))}
-              <th className="p-1 text-center text-[11px] font-bold text-[var(--foreground)]">Yıl</th>
+              <th scope="col" className="p-1 text-center text-[11px] font-bold text-[var(--foreground)]">Yıl</th>
             </tr>
           </thead>
           <tbody>
@@ -190,7 +190,7 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
         <div className="cockpit-card p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-black text-[var(--foreground)] tracking-tight">Aylık Mevsimsellik</h2>
-            <span className="text-[10px] font-mono text-[var(--card-muted)]">Medyan getirisi · Kazanma oranı</span>
+            <span className="text-[11px] font-mono text-[var(--card-muted)]">Medyan getirisi · Kazanma oranı</span>
           </div>
           <div className="flex items-end gap-1 h-32">
             {data.seasonality.map((s) => {
@@ -214,7 +214,7 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
               );
             })}
           </div>
-          <div className="text-[10px] font-mono text-[var(--card-muted)]">
+          <div className="text-[11px] font-mono text-[var(--card-muted)]">
             Her çubuk: o ayın tarihsel medyan getirisi (%). Altındaki sayı: kazanma oranı (%).
           </div>
         </div>

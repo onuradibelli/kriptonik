@@ -232,7 +232,7 @@ export default function DcaCalculator() {
                 <div className="mt-1 text-sm font-bold text-[var(--foreground)]">
                   ${totalInvestedUsd.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">{buys.length} kademe alım</div>
+                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">{buys.length} kademe alım</div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
@@ -240,7 +240,7 @@ export default function DcaCalculator() {
                 <div className="mt-1 text-sm font-bold text-[var(--foreground)]">
                   {totalCoins.toFixed(4)} {selectedCoin.symbol}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Kümülatif pozisyon</div>
+                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">Kümülatif pozisyon</div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
@@ -248,7 +248,7 @@ export default function DcaCalculator() {
                 <div className={`mt-1 text-sm font-black ${netProfit >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                   {netProfit >= 0 ? '+' : ''}${netProfit.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Hedefte toplam kâr</div>
+                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">Hedefte toplam kâr</div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
@@ -256,7 +256,7 @@ export default function DcaCalculator() {
                 <div className={`mt-1 text-sm font-black ${roiPercent >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                   {roiPercent >= 0 ? '+' : ''}{roiPercent.toFixed(2)}%
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Sermaye büyümesi</div>
+                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">Sermaye büyümesi</div>
               </div>
             </div>
 

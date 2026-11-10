@@ -135,7 +135,7 @@ export default function EtfClient() {
               <div className="text-xl sm:text-2xl font-black font-mono text-[var(--foreground)]" style={{ fontVariantNumeric: 'tabular-nums' }}>
                 {hasData ? fmtC(totalNetAssets) : <Skeleton className="h-7 w-20" />}
               </div>
-              <div className="text-[10px] font-mono text-[var(--card-muted)]">{items.length} varlık</div>
+              <div className="text-[11px] font-mono text-[var(--card-muted)]">{items.length} varlık</div>
             </div>
             <div className="cockpit-card p-4 space-y-1.5">
               <div className="text-[11px] font-semibold text-[var(--card-muted)]">Günlük Net Akış</div>
@@ -143,21 +143,21 @@ export default function EtfClient() {
                 {totalNet1d >= 0 ? <ArrowUpRight className="h-4 w-4" /> : <ArrowDownRight className="h-4 w-4" />}
                 {fmtSigned(totalNet1d)}
               </div>
-              <div className="text-[10px] font-mono text-[var(--card-muted)]">son kesinleşen gün</div>
+              <div className="text-[11px] font-mono text-[var(--card-muted)]">son kesinleşen gün</div>
             </div>
             <div className="cockpit-card p-4 space-y-1.5">
               <div className="text-[11px] font-semibold text-[var(--card-muted)]">30 Günlük Net Akış</div>
               <div className={`text-xl sm:text-2xl font-black font-mono ${totalNet30d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
                 {fmtSigned(totalNet30d)}
               </div>
-              <div className="text-[10px] font-mono text-[var(--card-muted)]">toplam trend</div>
+              <div className="text-[11px] font-mono text-[var(--card-muted)]">toplam trend</div>
             </div>
             <div className="cockpit-card p-4 space-y-1.5">
               <div className="text-[11px] font-semibold text-[var(--card-muted)]">Kümülatif Net Giriş</div>
               <div className="text-xl sm:text-2xl font-black font-mono text-[var(--foreground)]" style={{ fontVariantNumeric: 'tabular-nums' }}>
                 {fmtC(cumNetInflow)}
               </div>
-              <div className="text-[10px] font-mono text-[var(--card-muted)]">lansmandan bu yana</div>
+              <div className="text-[11px] font-mono text-[var(--card-muted)]">lansmandan bu yana</div>
             </div>
           </div>
 
@@ -166,13 +166,13 @@ export default function EtfClient() {
             <div className="flex items-center justify-between">
               <h2 className="text-base font-black text-[var(--foreground)] tracking-tight">Günlük Net Akış — Varlık Bazında</h2>
               {hasData && (
-                <span className="rounded-md bg-[#00E699]/10 text-[#00E699] px-2 py-0.5 text-[10px] font-mono font-bold">
+                <span className="rounded-md bg-[#00E699]/10 text-[#00E699] px-2 py-0.5 text-[11px] font-mono font-bold">
                   CANLI · SoSoValue
                 </span>
               )}
             </div>
             <FlowChart items={items} />
-            <p className="text-[10px] text-[var(--card-muted)] leading-relaxed">
+            <p className="text-[11px] text-[var(--card-muted)] leading-relaxed">
               Her çubuk bir varlığın son kesinleşen günkü net giriş (yeşil) veya çıkış (kırmızı) miktarını gösterir. Sıfır çizgisi merkezdir.
             </p>
           </div>
@@ -202,12 +202,12 @@ export default function EtfClient() {
               <table className="w-full text-xs sm:text-sm font-mono">
                 <thead>
                   <tr className="border-b border-[var(--border)]">
-                    <th className="py-3 px-3 text-left font-bold text-[var(--card-muted)] text-[11px]">Varlık</th>
-                    <th className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px]">Net Giriş (1g)</th>
-                    <th className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden sm:table-cell">Net Giriş (30g)</th>
-                    <th className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden md:table-cell">Cum Net Girişi</th>
-                    <th className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px]">Net Varlıklar</th>
-                    <th className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden lg:table-cell">Ticaret Değeri</th>
+                    <th scope="col" className="py-3 px-3 text-left font-bold text-[var(--card-muted)] text-[11px]">Varlık</th>
+                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px]">Net Giriş (1g)</th>
+                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden sm:table-cell">Net Giriş (30g)</th>
+                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden md:table-cell">Cum Net Girişi</th>
+                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px]">Net Varlıklar</th>
+                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden lg:table-cell">Ticaret Değeri</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
@@ -248,7 +248,7 @@ export default function EtfClient() {
           <details className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 group">
             <summary className="text-sm font-bold text-[var(--foreground)] cursor-pointer flex items-center justify-between">
               <span>Nasıl okunur?</span>
-              <span className="text-[10px] text-[var(--card-muted)] font-mono">Veri: SoSoValue</span>
+              <span className="text-[11px] text-[var(--card-muted)] font-mono">Veri: SoSoValue</span>
             </summary>
             <div className="mt-3 space-y-2 text-[13px] leading-relaxed text-[var(--card-muted)]">
               <p><strong className="text-[var(--foreground)]">Net Giriş:</strong> O gün tüm ETF'lerden net {fmtC(Math.abs(totalNet1d))} {totalNet1d >= 0 ? 'giriş' : 'çıkış'} gerçekleşmiştir. Pozitif değer kurumsal alım, negatif değer kurumsal satış anlamına gelir.</p>

@@ -69,7 +69,7 @@ export default function Footer() {
                   >
                     {link.label}
                     {link.highlight === 'hesapla' && (
-                      <span className="ml-1.5 rounded bg-[#2962FF]/15 text-[#00A86B] dark:text-[#00E699] px-1 py-0.5 text-[10px] font-mono">HESAPLA</span>
+                      <span className="ml-1.5 rounded bg-[#2962FF]/15 text-[#00A86B] dark:text-[#00E699] px-1 py-0.5 text-[11px] font-mono">HESAPLA</span>
                     )}
                   </Link>
                 </li>

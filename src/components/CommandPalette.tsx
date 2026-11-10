@@ -349,7 +349,7 @@ export default function CommandPalette() {
                         <span className="truncate text-xs font-bold text-[var(--foreground)]">
                           {item.title}
                         </span>
-                        <span className="shrink-0 rounded bg-[var(--card-subtle)] px-1.5 py-0.2 font-mono text-[10px] font-semibold text-[var(--card-muted)] border border-[var(--border)]">
+                        <span className="shrink-0 rounded bg-[var(--card-subtle)] px-1.5 py-0.2 font-mono text-[11px] font-semibold text-[var(--card-muted)] border border-[var(--border)]">
                           {item.category}
                         </span>
                       </div>

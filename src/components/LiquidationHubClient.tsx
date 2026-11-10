@@ -150,7 +150,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
                             %{shortPct.toFixed(0)} Short · %{(100 - shortPct).toFixed(0)} Long
                           </strong>
                         </div>
-                        <div className="text-[10px] text-[var(--card-muted)]">Kaynak: Binance + Bybit WS + OKX · canlı</div>
+                        <div className="text-[11px] text-[var(--card-muted)]">Kaynak: Binance + Bybit WS + OKX · canlı</div>
                       </>
                     );
                   })()}

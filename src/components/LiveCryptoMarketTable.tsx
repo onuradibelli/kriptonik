@@ -205,32 +205,32 @@ export default function LiveCryptoMarketTable({
         <table className="w-full text-left text-xs font-mono">
           <thead>
             <tr className="border-b border-[var(--border)] bg-[var(--card-subtle)] text-xs text-[var(--card-muted)] select-none">
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('rank')}>
+              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('rank')}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span># Varlık</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('price')}>
+              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('price')}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Canlı Fiyat ($ / ₺)</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('change')}>
+              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('change')}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>24s Değişim</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 hidden lg:table-cell">24s Fiyat Aralığı</th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden md:table-cell" onClick={() => handleSort('liquidation')}>
+              <th scope="col" className="py-3 px-3 hidden lg:table-cell">24s Fiyat Aralığı</th>
+              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden md:table-cell" onClick={() => handleSort('liquidation')}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>24s Likidasyon</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} title={derivsLive ? 'Binance borsa API\u2019sinin gerçek 8s fonlama oranı' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
+              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} title={derivsLive ? 'Binance borsa API\u2019sinin gerçek 8s fonlama oranı' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Fonlama (APR)</span>
                   {derivsLive ? (
@@ -241,7 +241,7 @@ export default function LiveCryptoMarketTable({
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} title={derivsLive ? 'Bybit borsa API\u2019sinin gerçek açık pozisyon verisi' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
+              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} title={derivsLive ? 'Bybit borsa API\u2019sinin gerçek açık pozisyon verisi' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Açık Pozisyon (OI)</span>
                   {derivsLive ? (
@@ -252,8 +252,8 @@ export default function LiveCryptoMarketTable({
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th className="py-3 px-3 hidden sm:table-cell text-center">24s Trend</th>
-              <th className="py-3 px-3 text-right">İşlem</th>
+              <th scope="col" className="py-3 px-3 hidden sm:table-cell text-center">24s Trend</th>
+              <th scope="col" className="py-3 px-3 text-right">İşlem</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
@@ -341,7 +341,7 @@ export default function LiveCryptoMarketTable({
                   {/* 24h Price Range Slider */}
                   <td className="py-3 px-3 hidden lg:table-cell">
                     <div className="space-y-1 w-32">
-                      <div className="flex justify-between text-[10px] font-mono text-[var(--card-muted)]">
+                      <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)]">
                         <span>{formatUsd(low24)}</span>
                         <span>{formatUsd(high24)}</span>
                       </div>

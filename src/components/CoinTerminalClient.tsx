@@ -528,9 +528,9 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                 <h3 className="text-base font-bold text-[var(--foreground)] flex items-center flex-wrap gap-2">
                   {coin.symbol}/USDT Borsalar Arası Fonlama Oranı (Funding Rate) Arbitrajı
                   {liveDeriv?.funding.binance != null || liveDeriv?.funding.bybit != null ? (
-                    <span className="rounded bg-[#00E699]/15 px-1.5 py-0.5 text-[10px] font-black text-[#00E699] border border-[#00E699]/30 tracking-wider">CANLI</span>
+                    <span className="rounded bg-[#00E699]/15 px-1.5 py-0.5 text-[11px] font-black text-[#00E699] border border-[#00E699]/30 tracking-wider">CANLI</span>
                   ) : (
-                    <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-black text-amber-500 border border-amber-400/30 tracking-wider">MODEL</span>
+                    <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-black text-amber-500 border border-amber-400/30 tracking-wider">MODEL</span>
                   )}
                 </h3>
                 <p className="text-xs text-[var(--card-muted)] mt-0.5">
@@ -623,13 +623,13 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
               <table className="w-full text-left font-mono text-xs">
                 <thead>
                   <tr className="border-b border-[var(--border)] text-[var(--card-muted)]">
-                    <th className="pb-3 font-semibold">Borsa</th>
-                    <th className="pb-3 font-semibold">Parite</th>
-                    <th className="pb-3 font-semibold text-right">Fiyat (USD)</th>
-                    <th className="pb-3 font-semibold text-right">Fiyat (TL)</th>
-                    <th className="pb-3 font-semibold text-right">Fark (%)</th>
-                    <th className="pb-3 font-semibold text-right">24s Hacim</th>
-                    <th className="pb-3 font-semibold text-center">İşlem</th>
+                    <th scope="col" className="pb-3 font-semibold">Borsa</th>
+                    <th scope="col" className="pb-3 font-semibold">Parite</th>
+                    <th scope="col" className="pb-3 font-semibold text-right">Fiyat (USD)</th>
+                    <th scope="col" className="pb-3 font-semibold text-right">Fiyat (TL)</th>
+                    <th scope="col" className="pb-3 font-semibold text-right">Fark (%)</th>
+                    <th scope="col" className="pb-3 font-semibold text-right">24s Hacim</th>
+                    <th scope="col" className="pb-3 font-semibold text-center">İşlem</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">

@@ -92,7 +92,7 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
           <span className="flex items-center gap-1.5 rounded-lg bg-[#2962FF]/12 px-2.5 py-1 font-mono font-bold text-[#2962FF] border border-[#2962FF]/25 backdrop-blur-sm">
             <BookOpen className="h-3.5 w-3.5" />
             <span className="hidden sm:inline text-[11px]">PİYASA GÜNDEMİ</span>
-            <span className="sm:hidden text-[10px]">GÜNDEM</span>
+            <span className="sm:hidden text-[11px]">GÜNDEM</span>
           </span>
         </div>
 
@@ -103,7 +103,7 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
             className="group flex items-center gap-2 truncate"
           >
             {/* Tag */}
-            <span className="rounded-md bg-[var(--card)] border border-[var(--border)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--card-muted)] shrink-0 hidden md:inline-block">
+            <span className="rounded-md bg-[var(--card)] border border-[var(--border)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--card-muted)] shrink-0 hidden md:inline-block">
               {currentNews.tag}
             </span>
 

@@ -469,8 +469,8 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
         <table className="w-full text-left text-xs">
           <thead>
             <tr className="border-b border-[var(--border)] bg-[var(--card-subtle)] font-mono text-[12px] text-[var(--card-muted)]">
-              <th className="py-2.5 px-3">Parite / Varlık</th>
-              <th className="py-2.5 px-3">Spot Fiyat</th>
+              <th scope="col" className="py-2.5 px-3">Parite / Varlık</th>
+              <th scope="col" className="py-2.5 px-3">Spot Fiyat</th>
               <th
                 className="py-2.5 px-3 cursor-pointer hover:text-[var(--foreground)]"
                 onClick={() => {
@@ -486,8 +486,8 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
                   <ArrowUpDown className="h-3 w-3" />
                 </div>
               </th>
-              <th className="py-2.5 px-3">Bybit Fonlama</th>
-              <th className="py-2.5 px-3">OKX Fonlama</th>
+              <th scope="col" className="py-2.5 px-3">Bybit Fonlama</th>
+              <th scope="col" className="py-2.5 px-3">OKX Fonlama</th>
               <th
                 className="py-2.5 px-3 cursor-pointer hover:text-[var(--foreground)]"
                 onClick={() => {
@@ -503,8 +503,8 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
                   <ArrowUpDown className="h-3 w-3" />
                 </div>
               </th>
-              <th className="py-2.5 px-3 text-right">Tahmini Yıllık APR</th>
-              <th className="py-2.5 px-3 text-right">Simülasyon</th>
+              <th scope="col" className="py-2.5 px-3 text-right">Tahmini Yıllık APR</th>
+              <th scope="col" className="py-2.5 px-3 text-right">Simülasyon</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)] font-mono bg-[var(--card)]">
@@ -605,7 +605,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
                         {maxSpread !== null ? `%${(maxSpread * 100).toFixed(4)}` : '—'}
                       </span>
                       {isArbitrageHot && (
-                        <span className="flex items-center gap-0.5 rounded bg-[#00E699]/15 text-[#00E699] px-1.5 py-0.2 text-[10px] font-bold">
+                        <span className="flex items-center gap-0.5 rounded bg-[#00E699]/15 text-[#00E699] px-1.5 py-0.2 text-[11px] font-bold">
                           <Zap className="h-2.5 w-2.5" /> FIRSAT
                         </span>
                       )}

@@ -342,7 +342,7 @@ export default function LeverageCalculator() {
                 <div className="mt-1 text-sm font-bold text-[var(--foreground)]">
                   ${notionalSize.toLocaleString('tr-TR')}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">
+                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">
                   {quantity.toFixed(4)} {selectedCoin.symbol}
                 </div>
               </div>
@@ -352,7 +352,7 @@ export default function LeverageCalculator() {
                 <div className="mt-1 text-sm font-bold text-[var(--foreground)]">
                   ${estimatedFee.toFixed(2)}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">Giriş + Çıkış</div>
+                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">Giriş + Çıkış</div>
               </div>
 
               <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3">
@@ -360,7 +360,7 @@ export default function LeverageCalculator() {
                 <div className={`mt-1 text-sm font-bold ${pnl >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                   {pnl >= 0 ? '+' : ''}${pnl.toFixed(2)}
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">
+                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">
                   Net: {netPnl >= 0 ? '+' : ''}${netPnl.toFixed(2)}
                 </div>
               </div>
@@ -370,7 +370,7 @@ export default function LeverageCalculator() {
                 <div className={`mt-1 text-sm font-black ${roePercent >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                   {roePercent >= 0 ? '+' : ''}{roePercent.toFixed(2)}%
                 </div>
-                <div className="text-[10px] text-[var(--card-muted)] mt-0.5">
+                <div className="text-[11px] text-[var(--card-muted)] mt-0.5">
                   Teminat Getirisi
                 </div>
               </div>
@@ -397,11 +397,11 @@ export default function LeverageCalculator() {
           <table className="w-full text-left text-xs font-mono">
             <thead>
               <tr className="border-b border-[var(--border)] text-[var(--card-muted)] text-[11px] uppercase">
-                <th className="py-2.5 px-3">Fiyat Değişimi</th>
-                <th className="py-2.5 px-3">Simüle Fiyat</th>
-                <th className="py-2.5 px-3">Net Kâr / Zarar ($)</th>
-                <th className="py-2.5 px-3">ROE (%)</th>
-                <th className="py-2.5 px-3 text-right">Durum</th>
+                <th scope="col" className="py-2.5 px-3">Fiyat Değişimi</th>
+                <th scope="col" className="py-2.5 px-3">Simüle Fiyat</th>
+                <th scope="col" className="py-2.5 px-3">Net Kâr / Zarar ($)</th>
+                <th scope="col" className="py-2.5 px-3">ROE (%)</th>
+                <th scope="col" className="py-2.5 px-3 text-right">Durum</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]">

@@ -37,13 +37,13 @@ export function PerformanceMatrix() {
     <div className="cockpit-card p-4 space-y-3">
       <div className="flex items-center justify-between">
         <div className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider">Getiri Performansı</div>
-        <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 font-mono text-[10px] font-bold">
+        <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 font-mono text-[11px] font-bold">
           CoinGecko
         </span>
       </div>
 
       {/* Tablo header */}
-      <div className="grid grid-cols-6 gap-1 text-[10px] font-mono text-[var(--card-muted)] text-center border-b border-[var(--border)] pb-1">
+      <div className="grid grid-cols-6 gap-1 text-[11px] font-mono text-[var(--card-muted)] text-center border-b border-[var(--border)] pb-1">
         <span className="text-left">Varlık</span>
         {PERIODS.map((p) => <span key={p.key}>{p.label}</span>)}
       </div>
@@ -66,7 +66,7 @@ export function PerformanceMatrix() {
         ))}
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-mono text-[var(--card-muted)]">
+      <div className="flex items-center justify-between text-[11px] font-mono text-[var(--card-muted)]">
         <span>Kaynak: CoinGecko</span>
         <Link href="/etf/" className="text-[var(--tab-active-bg)] font-bold hover:underline flex items-center gap-0.5">
           ETF Detay <ExternalLink className="h-2.5 w-2.5" />

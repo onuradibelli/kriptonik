@@ -427,7 +427,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
 
                   {/* 2. Coin Name / Symbol (TradingView Screenshot 2: "Bitcoin", "Ethereum", "BNB", "XRP") */}
                   <span className={`font-black tracking-tight leading-none drop-shadow-sm truncate max-w-full px-0.5 ${
-                    isHuge ? 'text-lg sm:text-xl' : isLarge ? 'text-xs sm:text-sm' : isMedium ? 'text-[12px]' : 'text-[10px]'
+                    isHuge ? 'text-lg sm:text-xl' : isLarge ? 'text-xs sm:text-sm' : isMedium ? 'text-[12px]' : 'text-[11px]'
                   }`}>
                     {isHuge || (isLarge && coin.name.length <= 10) ? coin.name : coin.symbol}
                   </span>
@@ -531,7 +531,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
                             <span className="font-black text-[11px] leading-tight truncate max-w-full">
                               {coin.symbol}
                             </span>
-                            <span className="font-mono text-[10px] font-bold leading-tight truncate max-w-full opacity-95">
+                            <span className="font-mono text-[11px] font-bold leading-tight truncate max-w-full opacity-95">
                               {coin.effectiveChange >= 0 ? '+' : ''}{coin.effectiveChange.toFixed(1)}%
                             </span>
                           </div>

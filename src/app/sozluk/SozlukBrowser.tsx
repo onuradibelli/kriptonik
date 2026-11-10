@@ -72,7 +72,7 @@ export default function SozlukBrowser({ categories, terms }: SozlukBrowserProps)
               <span className="text-sm font-black text-[var(--foreground)] group-hover:text-[var(--tab-active-bg)] transition-colors">
                 {t.term}
               </span>
-              <span className="text-[10px] font-mono text-[var(--card-muted)] shrink-0">{t.category}</span>
+              <span className="text-[11px] font-mono text-[var(--card-muted)] shrink-0">{t.category}</span>
             </div>
             <p className="text-[12px] text-[var(--card-muted)] leading-snug line-clamp-2">{t.shortDef}</p>
           </Link>

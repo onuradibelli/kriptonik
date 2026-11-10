@@ -336,7 +336,7 @@ export default function Header({ announcements = [] }: HeaderProps) {
           >
             <Search className="h-3.5 w-3.5 text-[#2962FF]" />
             <span className="text-[12px] font-medium">Varlık veya araç ara...</span>
-            <kbd className="rounded border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--card-muted)]">
+            <kbd className="rounded border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[var(--card-muted)]">
               ⌘K
             </kbd>
           </button>

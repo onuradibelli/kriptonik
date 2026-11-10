@@ -240,11 +240,11 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
         <table className="w-full text-left text-xs">
           <thead>
             <tr className="border-b border-[var(--border)] text-[var(--card-muted)] font-mono text-[12px]">
-              <th className="pb-2.5 font-bold">Zaman</th>
-              <th className="pb-2.5 font-bold">Varlık</th>
-              <th className="pb-2.5 font-bold">Miktar / Değer</th>
-              <th className="pb-2.5 font-bold">Transfer Akışı</th>
-              <th className="pb-2.5 font-bold">İşlem Özeti (Hash)</th>
+              <th scope="col" className="pb-2.5 font-bold">Zaman</th>
+              <th scope="col" className="pb-2.5 font-bold">Varlık</th>
+              <th scope="col" className="pb-2.5 font-bold">Miktar / Değer</th>
+              <th scope="col" className="pb-2.5 font-bold">Transfer Akışı</th>
+              <th scope="col" className="pb-2.5 font-bold">İşlem Özeti (Hash)</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)] font-mono">

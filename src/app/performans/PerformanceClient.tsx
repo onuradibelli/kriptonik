@@ -248,9 +248,9 @@ export default function PerformanceClient() {
           <table className="w-full min-w-[760px] text-sm border-collapse">
             <thead>
               <tr className="border-b border-[var(--border)]">
-                <th className="py-3 pr-3 text-left text-xs font-bold text-[var(--card-muted)] uppercase tracking-wide sticky left-0 bg-[var(--card)]">Varlık</th>
+                <th scope="col" className="py-3 pr-3 text-left text-xs font-bold text-[var(--card-muted)] uppercase tracking-wide sticky left-0 bg-[var(--card)]">Varlık</th>
                 {PERIODS.map((p) => (
-                  <th key={p.key} className={`px-3 py-3 text-right text-xs font-bold uppercase tracking-wide cursor-pointer whitespace-nowrap ${activePeriod === p.key ? 'text-[var(--foreground)] bg-[var(--secondary)] rounded-t-lg' : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'}`}
+                  <th scope="col" key={p.key} className={`px-3 py-3 text-right text-xs font-bold uppercase tracking-wide cursor-pointer whitespace-nowrap ${activePeriod === p.key ? 'text-[var(--foreground)] bg-[var(--secondary)] rounded-t-lg' : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'}`}
                     onClick={() => setActivePeriod(p.key)}>
                     {p.label}
                   </th>

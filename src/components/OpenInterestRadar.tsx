@@ -146,7 +146,7 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
                   </div>
 
                   {/* Kaynak satırı */}
-                  <div className="text-[10px] text-[var(--card-muted)] font-mono">
+                  <div className="text-[11px] text-[var(--card-muted)] font-mono">
                     Kaynak: Binance + Bybit + OKX API · canlı
                   </div>
 
@@ -163,7 +163,7 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
               {/* Footer */}
               <div className="mt-3.5 pt-2.5 border-t border-[var(--border)] flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider text-[var(--card-muted)] font-mono">Kaynak</div>
+                  <div className="text-[11px] uppercase tracking-wider text-[var(--card-muted)] font-mono">Kaynak</div>
                   <div className="text-xs font-sans font-black mt-0.5 text-[#2962FF]">
                     Binance · Bybit · OKX
                   </div>

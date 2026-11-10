@@ -270,7 +270,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                 <div className="h-full w-1/4 bg-[#F2C14E]" />
                 <div className="h-full w-1/4 bg-[#00E699]" />
               </div>
-              <div className="flex justify-between text-[10px] font-mono text-[var(--card-muted)]">
+              <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)]">
                 <span className="text-[#FF3B56] font-bold">▲ Aşırı Korku</span>
                 <span>Nötr</span>
                 <span>Açgözlülük</span>
@@ -339,11 +339,11 @@ export default function HomeClient({ ads }: HomeClientProps) {
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--card-muted)]">Spot ETF Kurumsal Akış</span>
               {etfOverview.isLive ? (
-                <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 font-mono text-[10px] font-bold" title="SoSoValue gerçek günlük veri">
+                <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 font-mono text-[11px] font-bold" title="SoSoValue gerçek günlük veri">
                   CANLI · GERÇEK
                 </span>
               ) : (
-                <span className="rounded bg-amber-400/15 text-amber-500 px-2 py-0.5 font-mono text-[10px] font-bold" title="Elle derlenmiş referans veri">
+                <span className="rounded bg-amber-400/15 text-amber-500 px-2 py-0.5 font-mono text-[11px] font-bold" title="Elle derlenmiş referans veri">
                   REFERANS
                 </span>
               )}

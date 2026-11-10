@@ -24,7 +24,7 @@ export default function CalculatorSuite() {
         >
           <TrendingUp className="h-4 w-4" />
           <span>Kâr / Zarar & Hedef Fiyat (PnL)</span>
-          <span className="rounded bg-white/20 px-1.5 py-0.2 text-[10px] font-mono">POPÜLER</span>
+          <span className="rounded bg-white/20 px-1.5 py-0.2 text-[11px] font-mono">POPÜLER</span>
         </button>
 
         <button

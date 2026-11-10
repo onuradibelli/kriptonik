@@ -30,9 +30,9 @@ export default function KacTlSlugLive({ symbol, tiers }: { symbol: string; tiers
         <table className="w-full text-sm font-mono">
           <thead>
             <tr className="border-b border-[var(--border)] text-[var(--card-muted)] text-xs">
-              <th className="py-2.5 px-3.5 text-left">Miktar ({symbol})</th>
-              <th className="py-2.5 px-3.5 text-left">Türk Lirası (TRY)</th>
-              <th className="py-2.5 px-3.5 text-right">Dolar Değeri (USD)</th>
+              <th scope="col" className="py-2.5 px-3.5 text-left">Miktar ({symbol})</th>
+              <th scope="col" className="py-2.5 px-3.5 text-left">Türk Lirası (TRY)</th>
+              <th scope="col" className="py-2.5 px-3.5 text-right">Dolar Değeri (USD)</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)] bg-[var(--card)]">

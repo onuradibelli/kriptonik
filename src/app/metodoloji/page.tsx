@@ -40,9 +40,9 @@ export default function MetodolojiPage() {
           <table className="w-full text-left text-xs font-mono">
             <thead>
               <tr className="border-b border-[var(--border)] text-[var(--card-muted)]">
-                <th className="py-2 pr-3">Kaynak</th>
-                <th className="py-2 pr-3">Kullanım</th>
-                <th className="py-2">Sıklık</th>
+                <th scope="col" className="py-2 pr-3">Kaynak</th>
+                <th scope="col" className="py-2 pr-3">Kullanım</th>
+                <th scope="col" className="py-2">Sıklık</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
@@ -56,7 +56,7 @@ export default function MetodolojiPage() {
             </tbody>
           </table>
           <p className="mt-2 text-[11px] text-[var(--card-muted)]">
-            Tüm veriler <span className="rounded bg-[#00E699]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#00E699]">GERÇEK</span> borsa
+            Tüm veriler <span className="rounded bg-[#00E699]/10 px-1.5 py-0.5 text-[11px] font-bold text-[#00E699]">GERÇEK</span> borsa
             ve sağlayıcı API&apos;lerinden gelir; formülle üretilmiş değer gerçek gibi gösterilmez.
           </p>
         </div>

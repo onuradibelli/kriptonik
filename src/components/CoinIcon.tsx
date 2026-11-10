@@ -52,7 +52,7 @@ export default function CoinIcon({
   return (
     <img
       src={currentSrc}
-      alt=""
+      alt={name ? `${name} logosu` : `${cleanSymbol} logosu`}
       width={size}
       height={size}
       loading="lazy"

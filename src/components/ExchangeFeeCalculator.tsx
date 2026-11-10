@@ -378,7 +378,7 @@ export default function ExchangeFeeCalculator() {
                         <div className="text-[var(--foreground)] flex items-center gap-1.5">
                           {item.name}
                           {isSelected && (
-                            <span className="text-[10px] bg-[#2962FF] text-white px-1 rounded font-bold">
+                            <span className="text-[11px] bg-[#2962FF] text-white px-1 rounded font-bold">
                               Seçili
                             </span>
                           )}
