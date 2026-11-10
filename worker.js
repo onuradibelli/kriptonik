@@ -505,9 +505,126 @@ async function getDeployStatus(env) {
     return new Response(JSON.stringify({ status: 'bilinmiyor' }), { headers: JSON_HEADERS });
   }
 }
+
+// ---------- Binance + Bybit WS Snapshot (cron içinde 5-10 sn toplanır) ----------
+// Cloudflare Worker cron handler içinde WebSocket bağlantısı açıp kısa süre
+// event toplayabilir. Her 2 dakikada bir Binance + Bybit gerçek likidasyon
+// eventleri D1'e yazılır. Bu, Coinglass'ın 7/24 WS toplama yaklaşımının
+// cron-tabanlı versiyonudur.
+
+function openWsAndCollect(url, subscribeMsg, durationMs) {
+  return new Promise((resolve) => {
+    const events = [];
+    let connected = false;
+    try {
+      const ws = new WebSocket(url);
+      const timer = setTimeout(() => {
+        try { ws.close(); } catch (e) {}
+        resolve(events);
+      }, durationMs);
+      ws.addEventListener('open', () => {
+        connected = true;
+        if (subscribeMsg) ws.send(JSON.stringify(subscribeMsg));
+      });
+      ws.addEventListener('message', (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (Array.isArray(msg)) {
+            for (const item of msg) {
+              if (item.e === 'forceOrder' && item.o) {
+                const qty = parseFloat(item.o.q);
+                const px = parseFloat(item.o.p);
+                if (Number.isFinite(qty) && Number.isFinite(px)) {
+                  events.push({
+                    ts: item.o.T || Date.now(),
+                    symbol: item.o.s,
+                    side: item.o.S === 'SELL' ? 'long' : 'short',
+                    usd: Math.round(qty * px),
+                  });
+                }
+              }
+            }
+          } else if (msg.topic && msg.data) {
+            // Bybit allLiquidation format
+            for (const item of (msg.data || [])) {
+              const sz = parseFloat(item.v);
+              const px = parseFloat(item.p);
+              if (Number.isFinite(sz) && Number.isFinite(px)) {
+                events.push({
+                  ts: item.T || Date.now(),
+                  symbol: item.symbol,
+                  side: item.side === 'Sell' ? 'long' : 'short',
+                  usd: Math.round(sz * px),
+                });
+              }
+            }
+          }
+        } catch { /* parse hatası yoksay */ }
+        ws.addEventListener('close', () => { clearTimeout(timer); resolve(events); });
+      });
+      ws.addEventListener('error', () => {
+        clearTimeout(timer);
+        resolve(events);
+      });
+    } catch {
+      resolve(events);
+    }
+  });
+}
+
+async function collectWsSnapshot(env) {
+  // 1) Binance !forceOrder@arr snapshot (5 sn)
+  const binancePromise = openWsAndCollect(
+    'wss://fstream.binance.com/ws/!forceOrder@arr',
+    null,  // !forceOrder@arr subscribe gerektirmez
+    5000
+  );
+
+  // 2) Bybit allLiquidation snapshot (top 20 sembol, 5 sn)
+  const bybitArgs = ['allLiquidation.' + s for s in CRON_SYMBOLS.slice(0, 20)];
+  const bybitPromise = openWsAndCollect(
+    'wss://stream.bybit.com/v5/public/linear',
+    { op: 'subscribe', args: bybitArgs },
+    5000
+  );
+
+  const [binanceEvents, bybitEvents] = await Promise.all([binancePromise, bybitPromise]);
+  return { binanceEvents, bybitEvents };
+}
+
+async function storeWsSnapshot(env, binanceEvents, bybitEvents) {
+  await ensureSchema(env);
+  const now = Date.now();
+  const statements = [];
+  for (const ev of [...binanceEvents, ...bybitEvents]) {
+    statements.push(
+      env.LIQ_DB.prepare(
+        'INSERT INTO liq_client_events (ts, symbol, side, usd) VALUES (?, ?, ?, ?)'
+      ).bind(ev.ts, ev.symbol, ev.side, ev.usd)
+    );
+  }
+  if (statements.length > 0) {
+    for (let i = 0; i < statements.length; i += 80) {
+      await env.LIQ_DB.batch(statements.slice(i, i + 80));
+    }
+  }
+  return statements.length;
+}
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runCollector(env));
+    // Binance + Bybit WS snapshot topla (her cron çalışmasında)
+    ctx.waitUntil(
+      (async () => {
+        try {
+          const { binanceEvents, bybitEvents } = await collectWsSnapshot(env);
+          const stored = await storeWsSnapshot(env, binanceEvents, bybitEvents);
+          console.log('WS snapshot stored:', stored, 'events');
+        } catch (e) {
+          console.error('WS snapshot error:', String(e).slice(0, 100));
+        }
+      })()
+    );
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
