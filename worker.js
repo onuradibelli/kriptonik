@@ -903,6 +903,23 @@ async function handleKurTr(env) {
 }
 
     if (url.pathname === '/api/kur-tr') return handleKurTr(env, url);
+
+// ---------- CSP ihbar toplama ----------
+async function handleCspReport(request, env) {
+  try {
+    const body = await request.text();
+    if (body.length > 4000) return new Response('ok');
+    const j = JSON.parse(body);
+    const doc = j && j['csp-report'] ? j['csp-report'] : j;
+    const line = `${doc['violated-directive'] || ''} | ${doc['blocked-uri'] || ''} | ${(doc['source-file'] || '').slice(0, 80)}`;
+    await env.LIQ_DB.prepare('INSERT INTO auto_news (tag, title, date, link, auto) VALUES (?, ?, ?, ?, ?)')
+      .bind('CSP', line.slice(0, 300), new Date().toISOString(), '', 1).run();
+    await env.LIQ_DB.prepare("DELETE FROM auto_news WHERE tag = 'CSP' AND id NOT IN (SELECT id FROM auto_news WHERE tag = 'CSP' ORDER BY id DESC LIMIT 50)").run();
+  } catch { /* sessiz */ }
+  return new Response('ok');
+}
+
+    if (url.pathname === '/api/csp-report') return handleCspReport(request, env);
     if (url.pathname === '/api/performance-summary') return handlePerformanceSummary(env, url);
     if (url.pathname === '/api/performance-detail') return handlePerformanceDetail(env, url);
 

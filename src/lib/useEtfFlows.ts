@@ -13,17 +13,19 @@ export interface EtfFlowState {
   isLive: boolean;
   updatedAt: string | null;
 }
-const cache: { data: EtfFlowState | null; fetchedAt: number } = { data: null, fetchedAt: 0 };
+const cache: Map<string, { data: EtfFlowState; fetchedAt: number }> = new Map();
 /** SoSoValue gerçek ETF günlük net akış verisi (BTC/ETH/SOL vb). */
 export function useEtfFlows(symbol = 'BTC', refreshMs = 300000): EtfFlowState {
+  const cached = cache.get(symbol);
   const [state, setState] = useState<EtfFlowState>(
-    cache.data || { items: [], total: { netInflow: 0, valueTraded: 0 }, isLive: false, updatedAt: null }
+    cached?.data || { items: [], total: { netInflow: 0, valueTraded: 0 }, isLive: false, updatedAt: null }
   );
   useEffect(() => {
     let active = true;
     const load = async () => {
-      if (Date.now() - cache.fetchedAt < 60000) return;
-      cache.fetchedAt = Date.now();
+      const c = cache.get(symbol);
+      if (c && Date.now() - c.fetchedAt < 60000) return;
+      if (c) c.fetchedAt = Date.now();
       try {
         const res = await fetch(`/api/etf-flows?symbol=${symbol}&country=US`, { headers: { Accept: 'application/json' } });
         if (!res.ok) return;
@@ -35,9 +37,9 @@ export function useEtfFlows(symbol = 'BTC', refreshMs = 300000): EtfFlowState {
           isLive: json.source === 'sosovalue-live',
           updatedAt: json.updatedAt ?? null,
         };
-        cache.data = data;
+        cache.set(symbol, { data, fetchedAt: Date.now() });
         if (active) setState(data);
-      } catch { /* sessizce model/önceki duruma dön */ }
+      } catch { /* sessiz — '—' gösterilir */ }
     };
     load();
     const timer = setInterval(load, refreshMs);

@@ -83,13 +83,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 2. Dynamic Coin Terminal Pages (High-value indexable assets)
-  COINS_DATA.forEach((coin) => {
-    // /kripto/[slug]/
+  // 2. Dynamic Coin Terminal Pages — yalnızca ilk 40 likit coin (P1-4: ince içerik riski)
+  const INDEXABLE_COINS = COINS_DATA.slice(0, 40);
+  INDEXABLE_COINS.forEach((coin) => {
     sitemapEntries.push({
       url: `${baseUrl}/kripto/${coin.slug}/`,
-      lastModified: now,
-      changeFrequency: 'hourly',
+      changeFrequency: 'daily',
       priority: 0.85
     });
   });

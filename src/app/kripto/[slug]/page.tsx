@@ -19,6 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const ath = coin.athUsd ? `$${coin.athUsd.toLocaleString('tr-TR')}` : 'Tüm zamanların zirvesi';
 
+  const coinRank = COINS_DATA.findIndex((c) => c.id === coin.id);
+  const isIndexable = coinRank >= 0 && coinRank < 40; // P1-4: ilk 40 likit coin
+
   return {
     title: `${coin.symbol} Canlı Fiyatı ve Analizi`,
     description: `${coin.name} (${coin.symbol}) anlık canlı fiyatı, TL karşılığı, ATH (${ath}), 24s likidasyon ısı haritası derinliği, fonlama arbitrajı ve teknik analiz göstergeleri.`,
@@ -36,6 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       `${coin.symbol.toLowerCase()} arzı`,
       `binance tr ${coin.symbol.toLowerCase()}`
     ],
+    robots: isIndexable ? undefined : { index: false, follow: true },
     openGraph: {
       title: `${coin.symbol} Canlı Fiyatı ve Terminali`,
       description: `${coin.name} için anlık fiyat, ₺ çevirici, ATH verileri ve Coinglass standartlarında likidasyon derinlik haritası.`,

@@ -1,12 +1,13 @@
-# Security & Performance Headers for Cloudflare Pages
+# Security & Performance Headers (Cloudflare Workers Assets destekler)
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://s3.tradingview.com https://*.tradingview.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://api.binance.com https://fapi.binance.com wss://stream.binance.com:9443 wss://stream.binance.com wss://fstream.binance.com wss://stream.bybit.com https://api.bybit.com https://api.alternative.me https://open.er-api.com https://mempool.space; font-src 'self' data:; frame-src 'self' https://s.tradingview.com https://*.tradingview.com;
+  frame-ancestors 'self'
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://s3.tradingview.com https://*.tradingview.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://api.binance.com https://fapi.binance.com wss://stream.binance.com:9443 wss://stream.binance.com wss://fstream.binance.com wss://stream.bybit.com https://api.bybit.com https://api.alternative.me https://open.er-api.com https://mempool.space https://api.btcturk.com https://openapi.sosovalue.com; font-src 'self' data:; frame-src 'self' https://s.tradingview.com https://*.tradingview.com; report-uri /api/csp-report; report-to csp-endpoint
 
 # Cache static Next.js assets indefinitely (content-hashed)
 /_next/static/*
