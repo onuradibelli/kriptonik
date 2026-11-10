@@ -8,6 +8,8 @@ interface MonthlyReturn {
   year: number;
   month: number; // 0-11
   ret: number;
+  open?: number;
+  close?: number;
 }
 
 interface YearlyReturn {
@@ -122,10 +124,10 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
           <span>/</span>
           <span className="text-[var(--foreground)] font-semibold">{coinSymbol.toUpperCase()}</span>
         </nav>
-        <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight">
           {coinSymbol.toUpperCase()} Aylık Getiri Isı Haritası
         </h1>
-        <p className="text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
+        <p className="text-base text-[var(--card-muted)] max-w-3xl leading-relaxed">
           Her hücre bir ayın getirisi (%). Yeşil = pozitif, kırmızı = negatif. Renk yoğunluğu = getiri büyüklüğü.
         </p>
       </div>
@@ -145,23 +147,33 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
           <tbody>
             {matrix.years.map((year) => (
               <tr key={year}>
-                <td className="p-1 text-center font-bold text-[var(--foreground)] text-[13px]">{year}</td>
+                <td className="p-1 text-center font-black text-[var(--foreground)] text-sm">{year}</td>
                 {MONTH_NAMES.map((_, month) => {
                   const key = `${year}-${month}`;
                   const cell = matrix.grid.get(key);
                   const ret = cell ? cell.ret : null;
                   return (
-                    <td key={month} className="p-0.5">
-                      <div className={`rounded-md text-center py-2 text-[11px] font-bold ${heatBg(ret)}`}
-                        title={ret !== null ? `${MONTH_NAMES[month]} ${year}: ${formatPct(ret)}` : 'Veri yok'}
-                      >
-                        {ret !== null ? formatPct(ret) : '—'}
+                    <td key={month} className="p-1">
+                      <div className="relative group/cell">
+                        <div className={`rounded-lg text-center py-2.5 text-sm font-bold ${heatBg(ret)}`}>
+                          {ret !== null ? formatPct(ret) : '—'}
+                        </div>
+                        {cell && (
+                          <div className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 -translate-x-1/2 hidden group-hover/cell:block whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--popover)] px-3 py-2 shadow-xl text-left">
+                            <div className="text-xs font-black text-[var(--foreground)]">{MONTH_NAMES[month]} {year}</div>
+                            <div className={`text-sm font-black font-mono ${ret >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>{formatPct(ret)}</div>
+                            <div className="text-[11px] font-mono text-[var(--card-muted)] mt-1 space-y-0.5">
+                              <div>Açılış: ${cell.open ? cell.open.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : '—'}</div>
+                              <div>Kapanış: ${cell.close ? cell.close.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : '—'}</div>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </td>
                   );
                 })}
                 <td className="p-0.5">
-                  <div className={`rounded-md text-center py-2 text-[12px] font-black ${heatBg(yearlyMap.get(year))}`}
+                  <div className={`rounded-lg text-center py-2.5 text-sm font-black ${heatBg(yearlyMap.get(year))}`}
                     title={`${year} toplam: ${formatPct(yearlyMap.get(year))}`}
                   >
                     {yearlyMap.get(year) !== undefined ? formatPct(yearlyMap.get(year)) : '—'}
@@ -188,7 +200,7 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
               const isPos = s.median >= 0;
               return (
                 <div key={s.month} className="flex-1 flex flex-col items-center gap-0.5">
-                  <span className={`text-[9px] font-mono font-bold ${isPos ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
+                  <span className={`text-[11px] font-mono font-bold ${isPos ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
                     {s.median >= 0 ? '+' : ''}{s.median.toFixed(1)}
                   </span>
                   <div className="w-full flex items-end justify-center" style={{ height: '80px' }}>
@@ -196,8 +208,8 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
                       style={{ height: `${barH}px`, minHeight: '3px' }}
                     />
                   </div>
-                  <span className="text-[9px] text-[var(--card-muted)]">{MONTH_NAMES[s.month]}</span>
-                  <span className="text-[9px] font-mono text-[var(--card-muted)]">{s.winRate !== null ? `${s.winRate}%` : '—'}</span>
+                  <span className="text-[11px] text-[var(--card-muted)]">{MONTH_NAMES[s.month]}</span>
+                  <span className="text-[11px] font-mono text-[var(--card-muted)]">{s.winRate !== null ? `${s.winRate}%` : '—'}</span>
                 </div>
               );
             })}
@@ -212,8 +224,8 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {data.yearlyReturns.map((y) => (
           <div key={y.year} className={`rounded-xl p-3 text-center ${y.return >= 0 ? 'bg-[#00E699]/10 border border-[#00E699]/20' : 'bg-[#FF3B56]/10 border border-[#FF3B56]/20'}`}>
-            <div className="text-lg font-black text-[var(--foreground)]">{y.year}</div>
-            <div className={`text-xl font-black font-mono ${y.return >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
+            <div className="text-xl font-black text-[var(--foreground)]">{y.year}</div>
+            <div className={`text-2xl font-black font-mono ${y.return >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
               {formatPct(y.return)}
             </div>
           </div>

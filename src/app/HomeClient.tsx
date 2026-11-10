@@ -25,6 +25,7 @@ import {
   TrendingDown,
   BarChart3,
   Calculator,
+  Activity,
   Share2,
   CheckCircle2,
   ArrowRightLeft
@@ -534,7 +535,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
             Her modül kendi sayfasında canlı veriyle çalışır
           </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {[
             { href: '/fonlama-oranlari/', icon: DollarSign, color: '#00E699', title: 'Fonlama & Açık Pozisyon', desc: 'Borsalar arası fonlama tablosu ve OI radarı' },
             { href: '/market-isi-semasi/', icon: Flame, color: '#F2C14E', title: 'Piyasa Isı Şeması', desc: 'Hacim ağırlıklı tam ekran treemap' },
@@ -542,6 +543,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
             { href: '/balina-takibi/', icon: Compass, color: '#8B5CF6', title: 'Balina & Kilit Açılımı', desc: 'Zincir üstü büyük transferler ve vesting' },
             { href: '/kac-tl/', icon: ArrowRightLeft, color: '#00C087', title: 'Kaç TL & USDT Primi', desc: 'Canlı kur çevirici ve arbitraj primi' },
             { href: '/hesaplayici/', icon: Calculator, color: '#FF8A00', title: 'Hesaplayıcılar', desc: 'Delta-nötr, kaldıraç, DCA ve komisyon' },
+            { href: '/performans/', icon: Activity, color: '#22D3EE', title: 'Getiri Performansı', desc: 'Aylık ısı haritası, yıllık getiri ve mevsimsellik' },
           ].map((mod) => {
             const Icon = mod.icon;
             return (

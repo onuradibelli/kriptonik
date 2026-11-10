@@ -26,7 +26,8 @@ import {
   ArrowRightLeft,
   Sparkles,
   TrendingDown,
-  LayoutGrid
+  LayoutGrid,
+  TrendingUp
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -92,6 +93,13 @@ export default function Header({ announcements = [] }: HeaderProps) {
       title: 'Türev & Likidasyon',
       icon: Flame,
       items: [
+        {
+          label: 'Getiri Performansı',
+          href: '/performans/',
+          desc: 'Aylık ısı haritası, yıllık getiri ve mevsimsellik',
+          icon: TrendingUp,
+          color: 'text-[#00E699]'
+        },
         {
           label: 'Market Isı Şeması (Heatmap)',
           href: '/market-isi-semasi/',

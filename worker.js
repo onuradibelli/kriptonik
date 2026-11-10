@@ -793,7 +793,7 @@ async function handlePerformanceDetail(env, url) {
       const year = new Date(ts).getFullYear();
       const month = new Date(ts).getMonth();
       const ret = open > 0 ? ((close - open) / open) * 100 : 0;
-      return { year, month, ret: Math.round(ret * 100) / 100 };
+      return { year, month, ret: Math.round(ret * 100) / 100, open, close };
     });
 
     const yearMap = new Map();
@@ -838,6 +838,58 @@ async function handlePerformanceDetail(env, url) {
   }
 }
 
+
+// ---------- Performans Özet (FNG + ATH + ETF + Likidasyon) ----------
+async function handlePerformanceSummary(env) {
+  const out = { source: 'live', updatedAt: new Date().toISOString() };
+  const jobs = [];
+
+  jobs.push((async () => {
+    try {
+      const r = await fetch('https://api.alternative.me/fng/?limit=1', { headers: { Accept: 'application/json' } });
+      const j = await r.json();
+      const d = j && j.data && j.data[0];
+      out.fng = d ? { value: parseInt(d.value), label: d.value_classification } : null;
+    } catch { out.fng = null; }
+  })());
+
+  jobs.push((async () => {
+    try {
+      const r = await fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=D&limit=370', { headers: { Accept: 'application/json' } });
+      const j = await r.json();
+      const kl = j && j.result && j.result.list ? j.result.list : [];
+      if (kl.length > 1) {
+        const price = parseFloat(kl[0][4]);
+        const ath = Math.max(...kl.map(k => parseFloat(k[2])));
+        out.btc = { price, ath, athDist: Math.round(((price - ath) / ath) * 10000) / 100 };
+      }
+    } catch { out.btc = null; }
+  })());
+
+  jobs.push((async () => {
+    try {
+      const key = env && env.SOSO_API_KEY;
+      if (!key) { out.etf = null; return; }
+      const r = await fetch('https://openapi.sosovalue.com/openapi/v1/etfs/summary-history?symbol=BTC&country_code=US&limit=2', { headers: { 'x-soso-api-key': key, Accept: 'application/json' } });
+      const j = await r.json();
+      const arr = j && j.data ? j.data : [];
+      if (arr.length > 0) out.etf = { date: arr[0].date, netInflow: arr[0].total_net_inflow };
+    } catch { out.etf = null; }
+  })());
+
+  jobs.push((async () => {
+    try {
+      if (!env || !env.LIQ_DB) { out.liq24h = null; return; }
+      const row = await env.LIQ_DB.prepare('SELECT SUM(long_usd + short_usd) AS total, COUNT(*) AS n FROM liq_ticks WHERE ts > ?').bind(Date.now() - 24 * 3600 * 1000).first();
+      out.liq24h = row && row.total ? { usd: Math.round(row.total), events: row.n } : { usd: 0, events: 0 };
+    } catch { out.liq24h = null; }
+  })());
+
+  await Promise.all(jobs);
+  return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=120' } });
+}
+
+    if (url.pathname === '/api/performance-summary') return handlePerformanceSummary(env, url);
     if (url.pathname === '/api/performance-detail') return handlePerformanceDetail(env, url);
 
     if (url.pathname === '/api/health') {
@@ -961,8 +1013,17 @@ async function handleDerivatives(request, url, ctx) {
   ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
 }async function handlePerformance(env, url) {
-  const symbols = url.searchParams.get('symbols') || 'BTCUSDT,ETHUSDT,SOLUSDT';
-  const symbolList = symbols.split(',').map(s => s.trim().toUpperCase()).slice(0, 20);
+  const DEFAULT_COINS = 'BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,DOGEUSDT,BNBUSDT,ADAUSDT,LINKUSDT,LTCUSDT,AVAXUSDT,TRXUSDT,DOTUSDT,BCHUSDT,NEARUSDT,APTUSDT,ARBUSDT,OPUSDT,SUIUSDT,TONUSDT,SHIB1000USDT,UNIUSDT,XLMUSDT,HBARUSDT,FILUSDT,ATOMUSDT,ETCUSDT,INJUSDT,SEIUSDT,RUNEUSDT,AAVEUSDT,TIAUSDT,ICPUSDT,GRTUSDT,ALGOUSDT,VETUSDT,SANDUSDT,MANAUSDT,AXSUSDT,GALAUSDT,CRVUSDT,LDOUSDT,MKRUSDT,DYDXUSDT,WIFUSDT,JUPUSDT,STXUSDT,KASUSDT,PEPEUSDT,ORDIUSDT,FLOWUSDT';
+  const symbols = url.searchParams.get('symbols') || DEFAULT_COINS;
+  const symbolList = symbols.split(',').map(s => s.trim().toUpperCase()).slice(0, 60);
+
+  // 5 dk in-memory cache (worker isolate)
+  const cacheKey = 'perf:' + symbolList.join(',');
+  if (!globalThis.__perfCache) globalThis.__perfCache = new Map();
+  const cached = globalThis.__perfCache.get(cacheKey);
+  if (cached && Date.now() - cached.t < 5 * 60 * 1000) {
+    return new Response(JSON.stringify(cached.data), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=120' } });
+  }
 
   const results = await Promise.all(
     symbolList.map(async (symbol) => {
@@ -1014,10 +1075,13 @@ async function handleDerivatives(request, url, ctx) {
 
   const items = results.filter(Boolean);
 
-  return new Response(JSON.stringify({
+  const payload = {
     source: 'bybit-klines-live',
     updatedAt: new Date().toISOString(),
     items,
-  }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+  };
+  globalThis.__perfCache.set(cacheKey, { t: Date.now(), data: payload });
+
+  return new Response(JSON.stringify(payload), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=120' } });
 }
 
