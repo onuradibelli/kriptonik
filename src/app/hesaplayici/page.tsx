@@ -1,29 +1,15 @@
+import { buildPageMetadata } from '../../lib/seo';
 import React from 'react';
 import type { Metadata } from 'next';
 import CalculatorSuite from '../../components/CalculatorSuite';
 import Link from 'next/link';
 import { ArrowLeft, HelpCircle } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Kripto Kaldıraç & Komisyon Hesaplama',
-  description:
-    'Binance TR, Bybit TR, BtcTurk, Paribu komisyon kıyaslama, 1x-125x kaldıraç likidasyon fiyatı, DCA ortalama maliyet düşürme ve net kâr (PnL) simülatörü.',
-  keywords: [
-    'kripto kaldıraç hesaplama',
-    'likidasyon fiyatı hesaplayıcı',
-    'binance tr komisyon hesaplama',
-    'bybit tr komisyon oranları',
-    'btcturk komisyon hesaplama',
-    'paribu komisyon oranları',
-    'dca hesaplayıcı',
-    'maliyet düşürme hesaplama',
-    'futures pnl calculator',
-    'kripto kâr hesaplama'
-  ],
-  alternates: {
-    canonical: 'https://kriptonik.com/hesaplayici/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Kripto Hesaplayıcılar — Kaldıraç, Komisyon, DCA | Kriptonik',
+  description: 'Kaldıraç ve tasfiye hesaplayıcı, delta-nötr fonlama arbitraj simülatörü, borsa komisyon karşılaştırma ve DCA planlayıcı — ücretsiz araçlar.',
+  path: '/hesaplayici/',
+});
 
 export default function CalculatorPage() {
   const faqSchema = {

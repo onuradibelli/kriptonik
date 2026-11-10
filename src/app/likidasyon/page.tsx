@@ -1,28 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import LiquidationHubClient from '../../components/LiquidationHubClient';
 import { Flame } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Canlı Kripto Likidasyon Isı Haritası',
-  description:
-    'Binance, Bybit ve OKX vadeli işlemlerinde 10x, 25x, 50x, 100x kaldıraçlı tasfiye havuzları, canlı likidasyon ısı haritası ve short squeeze sinyalleri.',
-  keywords: [
-    'kripto likidasyon haritası',
-    'liquidation heatmap',
-    'coinglass liquidations',
-    'bitcoin likidasyon seviyeleri',
-    'tasfiye haritası',
-    'short squeeze analizi',
-    'long cascade',
-    'binance futures likidasyon'
-  ],
-  alternates: {
-    canonical: 'https://kriptonik.com/likidasyon/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Likidasyon Isı Haritası — Canlı 24 Saatlik Tasfiye Verisi | Kriptonik',
+  description: 'Binance, Bybit ve OKX borsalarının gerçek zamanlı likidasyon akışları. 24 saatlik toplam tasfiye, long/short dağılımı ve coin bazlı ısı haritası — ücretsiz, üyeliksiz.',
+  path: '/likidasyon/',
+});
 
 export default function LiquidationHubPage() {
   const faqJsonLd = {

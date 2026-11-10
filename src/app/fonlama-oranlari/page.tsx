@@ -1,27 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import FundingMatrix from '../../components/FundingMatrix';
 import { DollarSign, ArrowRight } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Canlı Fonlama Oranları & Arbitraj',
-  description: 'Binance, Bybit ve OKX canlı fonlama oranları, geçmiş fonlama verileri, arbitraj spread takibi, delta-nötr getiri fırsatları ve ağırlıklı piyasa ortalaması.',
-  keywords: [
-    'kripto fonlama oranları',
-    'funding rate',
-    'binance funding rate',
-    'bybit fonlama oranı',
-    'fonlama arbitrajı',
-    'delta nötr arbitraj',
-    'funding fee hesaplama',
-    'vadeli fonlama oranları'
-  ],
-  alternates: {
-    canonical: 'https://kriptonik.com/fonlama-oranlari/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Kripto Fonlama Oranları — Binance, Bybit, OKX Canlı Karşılaştırma | Kriptonik',
+  description: '135+ kripto varlığının Binance, Bybit ve OKX vadeli piyasalarındaki canlı fonlama oranları, borsalar arası arbitraj farkları ve yıllıklandırılmış APR karşılaştırması.',
+  path: '/fonlama-oranlari/',
+});
 
 export default function FundingHubPage() {
   const faqJsonLd = {

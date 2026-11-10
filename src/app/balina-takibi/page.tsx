@@ -1,25 +1,15 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { buildPageMetadata } from '../../lib/seo';
 import WhaleTracker from '../../components/WhaleTracker';
 import { ShieldAlert, ArrowRight } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Canlı Balina Takibi ve Transferler',
-  description: 'Milyonlarca dolarlık Bitcoin, Ethereum, Solana ve altcoin balina hareketleri, soğuk cüzdan transferleri, borsa giriş/çıkış akışları ve whale alert sinyalleri.',
-  keywords: [
-    'kripto balina takibi',
-    'whale alert türkçe',
-    'bitcoin balina hareketleri',
-    'büyük cüzdan transferleri',
-    'onchain transfer takibi',
-    'borsa para girişi inflow',
-    'soğuk cüzdan outflow'
-  ],
-  alternates: {
-    canonical: 'https://kriptonik.com/balina-takibi/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Balina Takibi — Bitcoin Mempool Büyük Transferler | Kriptonik',
+  description: 'Bitcoin mempool\'undaki büyük transferler (≥10 BTC) gerçek zamanlı: mempool.space canlı verisiyle işlem hash\'leri, miktarlar ve USD karşılıkları.',
+  path: '/balina-takibi/',
+});
 
 export default function WhaleTrackerPage() {
   const faqJsonLd = {

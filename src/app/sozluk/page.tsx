@@ -1,3 +1,4 @@
+import { buildPageMetadata } from '../../lib/seo';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -6,14 +7,11 @@ import SozlukBrowser from './SozlukBrowser';
 import AdSlot from '../../components/AdSlot';
 import { getAdsConfig } from '../../lib/site-content';
 
-export const metadata: Metadata = {
-  title: 'Kripto Sözlüğü — Türkçe Açıklamalar',
-  description:
-    'Bitcoin, DeFi, likidasyon, OI ve daha fazlası: kripto terimlerinin örnekli Türkçe açıklamaları.',
-  alternates: {
-    canonical: 'https://kriptonik.com/sozluk/'
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Kripto Sözlük — 60+ Terim, Sade Türkçe Açıklamalar | Kriptonik',
+  description: 'Likidasyon, fonlama oranı, açık pozisyon, vesting gibi kripto terimlerinin sade Türkçe açıklamaları — terminal verileriyle bağlantılı sözlük.',
+  path: '/sozluk/',
+});
 
 export default function GlossaryHubPage() {
   const ads = getAdsConfig();

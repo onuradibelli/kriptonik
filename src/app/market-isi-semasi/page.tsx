@@ -1,28 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import MarketHeatmapPageClient from './MarketHeatmapPageClient';
 import { LayoutGrid, Sparkles, TrendingUp, HelpCircle } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Kripto Market Isı Şeması (Heatmap)',
-  description:
-    'Bitcoin, Ethereum ve 60+ kripto paranın canlı 24 saatlik getiri ve hacim ağırlıklı ısı şeması.',
-  keywords: [
-    'kripto market ısı şeması',
-    'crypto heatmap türkçe',
-    'kripto para ısı haritası',
-    'bitcoin heatmap',
-    'canlı kripto treemap',
-    'altcoin getiri haritası',
-    'coinglass stocks heatmap',
-    'kripto piyasa haritası'
-  ],
-  alternates: {
-    canonical: 'https://kriptonik.com/market-isi-semasi/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Piyasa Isı Şeması — Hacim Ağırlıklı Kripto Heatmap | Kriptonik',
+  description: '135+ kripto varlığın 24 saatlik getiri ve hacim ağırlıklı tam ekran ısı şeması (treemap) — canlı Binance verisiyle.',
+  path: '/market-isi-semasi/',
+});
 
 export default function MarketHeatmapPage() {
   const faqJsonLd = {

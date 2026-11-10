@@ -1,14 +1,13 @@
 import React from 'react';
 import { Metadata } from 'next';
+import { buildPageMetadata } from '../../lib/seo';
 import BulletinClient from './BulletinClient';
 
-export const metadata: Metadata = {
-  title: 'Günlük Kripto Piyasa Bülteni',
-  description: 'Günlük kripto türev tasfiyeleri, kurumsal spot ETF akışları, borsa fonlama oranları ve zincir üstü piyasa nabzı bülteni.',
-  alternates: {
-    canonical: 'https://kriptonik.com/bulten/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Kripto Piyasa Bülteni — Günlük Canlı Özet | Kriptonik',
+  description: 'Her gün canlı API verileriyle hazırlanan kripto piyasa özeti: fiyatlar, ETF akışları, likidasyon ve duyarlılık endeksi.',
+  path: '/bulten/',
+});
 
 export default function BulletinPage() {
   return <BulletinClient />;

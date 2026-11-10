@@ -1,30 +1,17 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { buildPageMetadata } from '../../lib/seo';
 import { getKacTlItems } from '../../lib/data';
 import { KacTlLivePrices, KacTlLiveChange } from '../../components/KacTlLive';
 import KacTlConverter from '../../components/KacTlConverter';
 import { Calculator, ArrowRight, HelpCircle, TrendingUp, DollarSign } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Kaç TL? Canlı Dolar ve Kripto Çevirici',
-  description: '1 Dolar kaç TL? 1 USDT Tether kaç TL? 1 Bitcoin kaç TL? TCMB, serbest piyasa ve Binance TR canlı kurlarıyla anında Türk Lirası hesaplama ve dönüştürücü aracı.',
-  keywords: [
-    '1 dolar kaç tl',
-    'dolar kaç tl',
-    '1 usdt kaç tl',
-    'tether kaç tl',
-    '1 btc kaç tl',
-    'bitcoin kaç tl',
-    '1 eth kaç tl',
-    'ethereum kaç tl',
-    'kripto kaç tl',
-    'canlı döviz kuru tl'
-  ],
-  alternates: {
-    canonical: 'https://kriptonik.com/kac-tl/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Kripto Kaç TL? — Canlı USD/TRY ve USDT/TRY Çevirici | Kriptonik',
+  description: 'Bitcoin, Ethereum, Solana ve 10+ kripto varlığın Türk Lirası karşılığı — BtcTürk canlı USDT/TRY kuru ve kripto dolar primi ile anlık çevirici.',
+  path: '/kac-tl/',
+});
 
 export default function KacTlHubPage() {
   const items = getKacTlItems();

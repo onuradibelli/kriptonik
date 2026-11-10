@@ -1,25 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import TokenUnlockCalendar from '../../components/TokenUnlockCalendar';
 import { Calendar, ArrowRight } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Token Kilit Açılım Takvimi',
-  description: 'Önümüzdeki 30 gün içinde kilitli arzı serbest kalacak tokenlar, satış baskısı risk skorları, dolaşım oranları ve yatırımcı/ekip payları takvimi.',
-  keywords: [
-    'token kilit açılımı',
-    'token unlock takvimi',
-    'cliff unlock nedir',
-    'tokenomik kilit açılışı',
-    'kripto kilitli arz',
-    'satış baskısı riski'
-  ],
-  alternates: {
-    canonical: 'https://kriptonik.com/token-kilit-acilimlari/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Token Kilit Açılımları (Unlocks) Takvimi | Kriptonik',
+  description: 'Kripto projelerinin token kilit açılım (vesting/unlock) takvimi, açılan arz miktarı ve satış baskısı risk analizi.',
+  path: '/token-kilit-acilimlari/',
+});
 
 export default function TokenUnlockHubPage() {
   const faqJsonLd = {

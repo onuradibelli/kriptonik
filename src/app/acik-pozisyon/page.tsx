@@ -1,27 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import OpenInterestRadar from '../../components/OpenInterestRadar';
 import { Compass, TrendingUp } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Kripto Açık Pozisyon (OI) Radarı',
-  description: 'Vadeli piyasalardaki açık kontrat büyüklüğü, 24 saatlik para giriş/çıkışları, long/short rasyoları, kurumsal para akışı ve trend kırılım anormallik analizi.',
-  keywords: [
-    'açık pozisyon kripto',
-    'open interest nedir',
-    'kripto oi analizi',
-    'vadeli işlem açık pozisyon',
-    'bitcoin open interest',
-    'trend gücü radarı',
-    'long short rasyosu',
-    'coinglass open interest'
-  ],
-  alternates: {
-    canonical: 'https://kriptonik.com/acik-pozisyon/'
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Açık Pozisyon (Open Interest) Radarı — Canlı Türev Verisi | Kriptonik',
+  description: 'Kripto varlıklarının vadeli piyasalardaki açık pozisyon (OI) büyüklükleri ve fonlama oranları — Binance, Bybit ve OKX gerçek zamanlı API verisiyle.',
+  path: '/acik-pozisyon/',
+});
 
 export default function OpenInterestHubPage() {
   const faqJsonLd = {

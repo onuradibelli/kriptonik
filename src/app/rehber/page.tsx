@@ -1,17 +1,15 @@
+import { buildPageMetadata } from '../../lib/seo';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { GUIDES } from '../../lib/guides';
 import { BookOpen, Clock, ArrowRight } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Kripto Rehberleri — Fonlama, Likidasyon, OI ve Daha Fazlası',
-  description:
-    'Fonlama oranı, likidasyon ısı haritası, açık pozisyon (OI), kaldıraç riski, USDT/TRY primi ve token unlock kavramlarını örneklerle anlatan sade Türkçe rehberler.',
-  alternates: {
-    canonical: 'https://kriptonik.com/rehber/'
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Kripto Rehberleri — Likidasyon, Fonlama, Risk ve Güvenlik | Kriptonik',
+  description: 'Kripto türev piyasaları, likidasyon mekanizması, fonlama oranları, cüzdan güvenliği ve vergi konularında sade, gerçek verilerle desteklenmiş Türkçe rehberler.',
+  path: '/rehber/',
+});
 
 export default function GuideHubPage() {
   const itemListJsonLd = {
