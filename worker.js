@@ -752,8 +752,8 @@ export default {
     if (url.pathname === '/api/liquidation-report') return handleLiquidationReport(request, env, url);
 
     if (url.pathname === '/api/announcements-live') {
-      const news = await getAutoNews(env);
-      return new Response(JSON.stringify({ items: news, source: 'auto-generated' }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+      const news = await generateAutoNews(env);
+      return new Response(JSON.stringify({ items: news, source: 'auto-generated-live' }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
     }
 
     if (url.pathname === '/api/health') {
