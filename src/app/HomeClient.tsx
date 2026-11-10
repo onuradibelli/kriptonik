@@ -398,7 +398,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
               <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)]">
                 {etfOverview.isLive && etfOverview.items.length >= 3 ? etfOverview.items.slice(0, 3).map((row) => (
                   <span key={row.date}>
-                    {row.date.slice(5)}: <strong className={row.netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
+                    {new Date(row.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })}: <strong className={row.netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
                       {row.netInflow1d >= 0 ? '+' : '-'}${Math.abs(row.netInflow1d / 1e6).toFixed(1)}M
                     </strong>
                   </span>

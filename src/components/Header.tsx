@@ -209,7 +209,7 @@ export default function Header({ announcements = [] }: HeaderProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-xl transition-colors">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-2xl shadow-[0_1px_12px_rgba(0,0,0,0.15)] transition-all">
       {/* Skip to Main Content Link for A11y */}
       <a
         href="#main-content"
@@ -218,7 +218,8 @@ export default function Header({ announcements = [] }: HeaderProps) {
         Ana İçeriğe Atla
       </a>
       {/* MAIN NAVIGATION BAR (Sade, Ferah, Kompakt Dropdown Destekli) */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 py-3" ref={dropdownRef}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 py-3" ref={dropdownRef}
+      onMouseLeave={() => setActiveDropdown(null)}>
         <div className="flex items-center gap-6 lg:gap-10">
           {/* Brand Logo & Emblem */}
           <Link href="/" className="flex items-center gap-3 group">
@@ -262,6 +263,7 @@ export default function Header({ announcements = [] }: HeaderProps) {
               return (
                 <div key={group.id} className="relative">
                   <button
+                    onMouseEnter={() => setActiveDropdown(group.id)}
                     onClick={() => setActiveDropdown(isOpen ? null : group.id)}
                     className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
                       isGroupActive || isOpen

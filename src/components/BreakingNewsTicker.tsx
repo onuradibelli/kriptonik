@@ -21,6 +21,7 @@ export default function BreakingNewsTicker({ items: news = [] }: BreakingNewsTic
   if (news.length === 0) return null;
   
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [typedText, setTypedText] = useState('');
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -47,12 +48,12 @@ export default function BreakingNewsTicker({ items: news = [] }: BreakingNewsTic
         </div>
 
         {/* Center Headline */}
-        <div className="flex-1 min-w-0 overflow-hidden">
+        <div className="flex-1 min-w-0 overflow-hidden border-y border-[#2962FF]/25 bg-gradient-to-r from-[#2962FF]/8 via-transparent to-[#00E699]/8">
           <Link
             href={currentNews.link}
             className="group flex items-center gap-2 truncate text-[var(--foreground)] hover:text-[#2962FF] transition-colors"
           >
-            <span className="truncate font-medium">{currentNews.title}</span>
+            <span className="truncate font-medium">{typedText}<span className="animate-pulse text-[#2962FF] font-black">▎</span></span>
             {currentNews.highlight && (
               <span className="hidden lg:inline text-[var(--card-muted)] font-mono text-[12px] truncate">
                 — {currentNews.highlight}

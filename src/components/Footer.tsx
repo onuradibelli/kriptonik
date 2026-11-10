@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import { COINS_DATA } from '../lib/data';
 import { getFooterLinks, getSiteSettings } from '../lib/site-content';
-import { formatUsd } from '../lib/format';
 import { Cpu, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
@@ -86,7 +85,7 @@ export default function Footer() {
                 <li key={coin.id}>
                   <Link href={`/kripto/${coin.slug}/`} className="hover:text-[#2962FF] transition-colors flex items-center justify-between">
                     <span>{coin.name} ({coin.symbol})</span>
-                    <span className="font-mono text-[11px] text-[var(--card-muted)]">{formatUsd(coin.price)}</span>
+                    
                   </Link>
                 </li>
               ))}

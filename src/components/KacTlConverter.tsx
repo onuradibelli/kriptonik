@@ -1,11 +1,32 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { LIVE_CURRENCY_RATES, getKacTlItems } from '../lib/data';
 import { Calculator, ArrowRightLeft, DollarSign, Building, TrendingUp } from 'lucide-react';
 
+/** Canlı USD/TRY kuru — open.er-api.com'dan çekilir (ücretsiz) */
+function useLiveUsdTry(): number {
+  const [rate, setRate] = useState<number>(0);
+  useEffect(() => {
+    let active = true;
+    const load = async () => {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        const json = await res.json();
+        const tryRate = json?.rates?.TRY;
+        if (tryRate && active) setRate(tryRate);
+      } catch { /* sessizce statik kal */ }
+    };
+    load();
+    const timer = setInterval(load, 120000);
+    return () => { active = false; clearInterval(timer); };
+  }, []);
+  return rate;
+}
+
 export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { initialSlug?: string }) {
+  const liveUsdTry = useLiveUsdTry();
   const items = getKacTlItems();
   const currentItem = items.find((it) => it.slug === initialSlug) || items[0];
 
@@ -35,7 +56,7 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
         </div>
 
         <div className="text-right text-[12px] font-mono text-[var(--card-muted)]">
-          <span>Canlı USD/TRY: <strong className="text-[var(--foreground)]">{LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)} ₺</strong></span>
+          <span>Canlı USD/TRY: <strong className="text-[var(--foreground)]">{(liveUsdTry || LIVE_CURRENCY_RATES.USD_TRY).toFixed(2)} ₺</strong></span>
           <span className="mx-2">•</span>
           <span>USDT/TRY: <strong className="text-[#00C087]">{LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)} ₺</strong></span>
         </div>
