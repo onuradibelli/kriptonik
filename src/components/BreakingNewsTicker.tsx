@@ -72,7 +72,7 @@ export default function BreakingNewsTicker({ items: news = [] }: BreakingNewsTic
             className="group flex items-center gap-2 truncate text-[var(--foreground)] hover:text-[#2962FF] transition-colors"
           >
             <span className="truncate font-medium">{typedText}<span className="animate-pulse text-[#2962FF] font-black">▎</span></span>
-            {currentNews.highlight && (
+            {typedText === (currentNews.title || '') && currentNews.highlight && (
               <span className="hidden lg:inline text-[var(--card-muted)] font-mono text-[12px] truncate">
                 — {currentNews.highlight}
               </span>
