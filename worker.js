@@ -208,6 +208,9 @@ async function ensureSchema(env) {
         'CREATE TABLE IF NOT EXISTS liq_ticks (ts INTEGER NOT NULL, symbol TEXT NOT NULL, long_usd INTEGER, short_usd INTEGER, count INTEGER)'
       ).run();
       await env.LIQ_DB.prepare(
+        'CREATE INDEX IF NOT EXISTS idx_liq_ticks_ts_symbol ON liq_ticks (ts, symbol)'
+      ).run();
+      await env.LIQ_DB.prepare(
         'CREATE TABLE IF NOT EXISTS liq_state (symbol TEXT PRIMARY KEY, last_ts INTEGER)'
       ).run();
       await env.LIQ_DB.prepare(
@@ -319,12 +322,14 @@ async function storeAutoNews(env) {
   const news = await generateAutoNews(env);
   if (news.length === 0) return;
   await ensureSchema(env);
-  await env.LIQ_DB.prepare('DELETE FROM auto_news WHERE auto = 1').run();
-  for (const n of news) {
-    await env.LIQ_DB.prepare(
+  // Rapor (kod kalitesi): DELETE + döngü INSERT atomik değil — tek batch ile yap
+  const stmts = [
+    env.LIQ_DB.prepare('DELETE FROM auto_news WHERE auto = 1'),
+    ...news.map((n) => env.LIQ_DB.prepare(
       'INSERT INTO auto_news (tag, title, date, link, auto) VALUES (?, ?, ?, ?, 1)'
-    ).bind(n.tag, n.title, n.date, n.link).run();
-  }
+    ).bind(n.tag, n.title, n.date, n.link)),
+  ];
+  await env.LIQ_DB.batch(stmts);
 }
 
 async function getAutoNews(env) {

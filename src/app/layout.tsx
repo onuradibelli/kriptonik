@@ -75,6 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const announcements = getAnnouncements();
+  const siteSettings = getSiteSettings();
   const { client: adsClient } = getAdsConfig();
   const websiteJsonLd = {
     '@context': 'https://schema.org',
@@ -98,7 +99,12 @@ export default function RootLayout({
         logo: {
           '@type': 'ImageObject',
           url: 'https://kriptonik.com/icon-512.png'
-        }
+        },
+        ...(siteSettings.twitterUrl || siteSettings.xUrl || siteSettings.telegramUrl
+          ? {
+              sameAs: [siteSettings.twitterUrl, siteSettings.xUrl, siteSettings.telegramUrl].filter(Boolean)
+            }
+          : {})
       },
       {
         '@type': 'WebApplication',
