@@ -16,17 +16,17 @@ export interface CoinData {
   circulatingSupply: number;
   totalSupply: number;
   maxSupply: number | null;
-  openInterestUsd: number;
-  openInterestChange24h: number;
-  longShortRatio: number;
-  longPercentage: number;
-  shortPercentage: number;
-  totalLiquidation24hUsd: number;
-  longLiquidation24hUsd: number;
-  shortLiquidation24hUsd: number;
-  dominantLiquidationLevel: number;
-  dominantSide: 'LONG' | 'SHORT';
-  fundingRates: {
+  openInterestUsd?: number;
+  openInterestChange24h?: number;
+  longShortRatio?: number;
+  longPercentage?: number;
+  shortPercentage?: number;
+  totalLiquidation24hUsd?: number;
+  longLiquidation24hUsd?: number;
+  shortLiquidation24hUsd?: number;
+  dominantLiquidationLevel?: number;
+  dominantSide?: 'LONG' | 'SHORT';
+  fundingRates?: {
     binance: number;
     bybit: number;
     okx: number;
@@ -58,7 +58,7 @@ export interface CoinData {
     targetAudience: string;
     riskScore: number;
   };
-  liquidationClusters: Array<{
+  liquidationClusters?: Array<{
     price: number;
     leverage: string;
     volumeUsd: number;

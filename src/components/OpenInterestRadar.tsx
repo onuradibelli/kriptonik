@@ -4,53 +4,21 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
+import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import { Compass, TrendingUp, TrendingDown, AlertCircle, Search, ArrowUpRight, Flame, Layers } from 'lucide-react';
 
 interface OpenInterestRadarProps {
 }
 
 export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
-  const [signalFilter, setSignalFilter] = useState<'ALL' | 'BULL' | 'BEAR' | 'SQUEEZE'>('ALL');
+  const { data: liveDerivs } = useLiveDerivatives(120000);
   const [searchTerm, setSearchTerm] = useState('');
   const [viewLimit, setViewLimit] = useState<number>(9);
 
-  const getSignalData = (coin: CoinData) => {
-    const isOiUp = coin.openInterestChange24h >= 0;
-    const isPriceUp = coin.change24h >= 0;
-
-    if (isOiUp && isPriceUp) {
-      return {
-        type: 'BULL',
-        label: 'Güçlü Boğa Trendi (Taze Para Girişi)',
-        sublabel: 'Yükseliş türev fonlamasıyla destekleniyor',
-        color: 'text-[#00E699]',
-        badge: 'bg-[#00E699]/15 text-[#00E699] border-[#00E699]/30'
-      };
-    } else if (isOiUp && !isPriceUp) {
-      return {
-        type: 'BEAR',
-        label: 'Agresif Short Baskısı (Kırılım Riski)',
-        sublabel: 'Fiyat düşerken vadeli kontratlar artıyor',
-        color: 'text-[#FF3B56]',
-        badge: 'bg-[#FF3B56]/15 text-[#FF3B56] border-[#FF3B56]/30'
-      };
-    } else if (!isOiUp && isPriceUp) {
-      return {
-        type: 'SQUEEZE',
-        label: 'Short Squeeze / Zayıflayan Momentum',
-        sublabel: 'Açık pozisyon kapanırken fiyat yükseliyor',
-        color: 'text-[#FF8A00]',
-        badge: 'bg-[#FF8A00]/15 text-[#FF8A00] border-[#FF8A00]/30'
-      };
-    } else {
-      return {
-        type: 'BEAR',
-        label: 'Long Tasfiyesi / Pozisyon Boşaltma',
-        sublabel: 'Kaldıraçlı longlar stop oluyor ve likide ediliyor',
-        color: 'text-[#FF3B56]',
-        badge: 'bg-[#FF3B56]/15 text-[#FF3B56] border-[#FF3B56]/30'
-      };
-    }
+  // Canlı veriye göre sinyal: OI yoksa '—' göster
+  const getLiveO = (coin: CoinData) => {
+    const l = liveDerivs[normalizePair(coin.binanceSymbol)];
+    return { oi: l?.openInterestUsd ?? null, funding: l?.funding.binance ?? null };
   };
 
   const filteredCoins = COINS_DATA.filter((coin) => {
@@ -58,16 +26,15 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
       coin.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       coin.symbol.toLowerCase().includes(searchTerm.toLowerCase());
     if (!matchesSearch) return false;
-
-    if (signalFilter === 'ALL') return true;
-    const sig = getSignalData(coin);
-    return sig.type === signalFilter;
+    const l = getLiveO(coin);
+    if (l.oi === null) return false; // canlı OI verisi olmayan varlık gösterilmez
+    return true;
   });
 
   const displayedCoins = filteredCoins.slice(0, viewLimit);
 
   // Total Open Interest across all COINS_DATA
-  const totalOiSum = COINS_DATA.reduce((acc, c) => acc + c.openInterestUsd, 0);
+  const totalOiSum = filteredCoins.reduce((acc, c) => acc + (getLiveO(c).oi || 0), 0);
 
   return (
     <div className="panel-card p-5 sm:p-6 space-y-5">
@@ -101,31 +68,9 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
         </div>
       </div>
 
-      {/* 2. Controls: Filter Chips & Search */}
+      {/* 2. Controls: Search */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--background)] p-1 font-mono text-xs overflow-x-auto no-scrollbar">
-          {[
-            { id: 'ALL', label: `TÜMÜ (${filteredCoins.length})` },
-            { id: 'BULL', label: '🟢 BOĞA GİRİŞİ' },
-            { id: 'BEAR', label: '🔴 SHORT BASKISI' },
-            { id: 'SQUEEZE', label: '⚡ SQUEEZE' }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => {
-                setSignalFilter(tab.id as any);
-                setViewLimit(9);
-              }}
-              className={`rounded-lg px-2.5 py-1 font-bold transition-all cursor-pointer whitespace-nowrap ${
-                signalFilter === tab.id
-                  ? 'bg-[#2962FF] text-white shadow-xs'
-                  : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        <div />
 
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--card-muted)]" />
@@ -142,13 +87,14 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
       {/* 3. Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
         {displayedCoins.map((coin) => {
-          const isOiUp = coin.openInterestChange24h >= 0;
+          const live = getLiveO(coin);
+          const oi = live.oi;
+          const funding = live.funding;
           const isPriceUp = coin.change24h >= 0;
-          const sig = getSignalData(coin);
 
           // OI / Market Cap Ratio % (Kaldıraç Doygunluk Oranı)
-          const oiRatioPercent = coin.marketCapUsd > 0 ? (coin.openInterestUsd / coin.marketCapUsd) * 100 : 0;
-          const isLeverageHeavy = oiRatioPercent > 3.0;
+          const oiRatioPercent = oi !== null && coin.marketCapUsd > 0 ? (oi / coin.marketCapUsd) * 100 : null;
+          const isLeverageHeavy = (oiRatioPercent ?? 0) > 3.0;
 
           return (
             <div
@@ -186,28 +132,22 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
                   <div className="flex justify-between items-center">
                     <span className="text-[var(--card-muted)]">Toplam Açık Pozisyon (OI):</span>
                     <strong className="text-sm font-black text-[var(--foreground)]">
-                      ${(coin.openInterestUsd / 1_000_000_000).toFixed(2)}B USD
+                      {oi !== null ? `$${(oi / 1_000_000_000).toFixed(2)}B USD` : '—'}
                     </strong>
                   </div>
 
                   <div className="flex justify-between items-center">
-                    <span className="text-[var(--card-muted)]">24s OI Değişimi:</span>
-                    <span className={`font-bold flex items-center gap-1 ${isOiUp ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
-                      {isOiUp ? <TrendingUp className="h-3.5 w-3.5" /> : <TrendingDown className="h-3.5 w-3.5" />}
-                      {isOiUp ? '+' : ''}{coin.openInterestChange24h.toFixed(2)}%
+                    <span className="text-[var(--card-muted)]">Fonlama Oranı (Binance):</span>
+                    <span className={`font-bold flex items-center gap-1 ${funding === null ? 'text-[var(--card-muted)]' : funding >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
+                      {funding !== null ? (
+                        <>{funding >= 0 ? '+' : ''}{(funding * 100).toFixed(4)}%</>
+                      ) : '—'}
                     </span>
                   </div>
 
-                  {/* Dual Long / Short Bar */}
-                  <div className="space-y-1 pt-1">
-                    <div className="flex justify-between text-[12px]">
-                      <span className="text-[#00E699] font-bold">%{coin.longPercentage.toFixed(1)} Long</span>
-                      <span className="text-[#FF3B56] font-bold">%{coin.shortPercentage.toFixed(1)} Short</span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
-                      <div style={{ width: `${coin.longPercentage}%` }} className="bg-[#00E699] h-full" />
-                      <div style={{ width: `${coin.shortPercentage}%` }} className="bg-[#FF3B56] h-full" />
-                    </div>
+                  {/* Kaynak satırı */}
+                  <div className="text-[10px] text-[var(--card-muted)] font-mono">
+                    Kaynak: Binance + Bybit + OKX API · canlı
                   </div>
 
                   {/* OI / Market Cap Ratio */}
@@ -220,12 +160,12 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
                 </div>
               </div>
 
-              {/* Footer Signal Badge & Link */}
+              {/* Footer */}
               <div className="mt-3.5 pt-2.5 border-t border-[var(--border)] flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider text-[var(--card-muted)] font-mono">Algoritmik Trend Sinyali</div>
-                  <div className={`text-xs font-sans font-black mt-0.5 ${sig.color}`}>
-                    {sig.label}
+                  <div className="text-[10px] uppercase tracking-wider text-[var(--card-muted)] font-mono">Kaynak</div>
+                  <div className="text-xs font-sans font-black mt-0.5 text-[#2962FF]">
+                    Binance · Bybit · OKX
                   </div>
                 </div>
                 <Link

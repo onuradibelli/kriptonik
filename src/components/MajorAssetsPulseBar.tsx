@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
@@ -14,6 +15,7 @@ interface MajorAssetsPulseBarProps {
 }
 
 export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProps) {
+  const { data: liveDerivs } = useLiveDerivatives(60000);
   const usdtRate = LIVE_CURRENCY_RATES.USDT_TRY;
   const majorSymbols = ['BTC', 'ETH', 'SOL', 'BNB'];
 
@@ -143,9 +145,11 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
               {/* Bottom Quick KPI Pills */}
               <div className="mt-3.5 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
                 <div className="text-[var(--card-muted)]">
-                  Fonlama: <strong className={coin.fundingRates.binance >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
-                    {(coin.fundingRates.binance * 100).toFixed(3)}%
-                  </strong>
+                  {(() => {
+                    const fr = liveDerivs[normalizePair(coin.binanceSymbol)]?.funding.binance;
+                    if (fr === null || fr === undefined) return <><span>Fonlama: </span><strong className="text-[var(--card-muted)]">—</strong></>;
+                    return <><span>Fonlama: </span><strong className={fr >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>{(fr * 100).toFixed(3)}%</strong></>;
+                  })()}
                 </div>
                 <div className="flex items-center gap-1 text-[#2962FF] font-bold group-hover:underline">
                   <span>Terminal</span>

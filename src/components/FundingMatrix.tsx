@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
 import { LIVE_CURRENCY_RATES } from '../lib/data';
@@ -24,6 +25,7 @@ interface FundingMatrixProps {
 }
 
 export default function FundingMatrix({ }: FundingMatrixProps) {
+  const { data: liveDerivsAll } = useLiveDerivatives(45000);
   const [searchTerm, setSearchTerm] = useState('');
   const [sortKey, setSortKey] = useState<'binance' | 'volume' | 'spread'>('spread');
   const [sortDesc, setSortDesc] = useState(true);
@@ -124,21 +126,25 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
 
   // Merge live API funding rates into COINS_DATA
   const enrichedCoins = React.useMemo(() => {
+    // Sadece canlı API verisi — statik/sentetik fonlama YOK (P0-4)
     return COINS_DATA.map((c) => {
-      const liveB = liveRates[c.binanceSymbol]?.binance;
-      const liveBy = liveRates[c.binanceSymbol]?.bybit;
+      const liveAll = liveDerivsAll[normalizePair(c.binanceSymbol)];
+      const liveB = liveRates[c.binanceSymbol]?.binance ?? liveAll?.funding.binance ?? null;
+      const liveBy = liveRates[c.binanceSymbol]?.bybit ?? liveAll?.funding.bybit ?? null;
+      const liveOkx = liveAll?.funding.okx ?? null;
       return {
         ...c,
         fundingRates: {
-          ...c.fundingRates,
-          binance: liveB !== undefined ? liveB : c.fundingRates.binance,
-          bybit: liveBy !== undefined ? liveBy : c.fundingRates.bybit,
+          binance: liveB,
+          bybit: liveBy,
+          okx: liveOkx,
         }
       };
     });
   }, [COINS_DATA, liveRates]);
 
   const arbitrageOpps = [...enrichedCoins]
+    .filter((c) => c.fundingRates.binance !== null && c.fundingRates.bybit !== null)
     .map((c) => {
       const spread = Math.abs(c.fundingRates.binance - c.fundingRates.bybit);
       const apr = spread * 3 * 365 * 100;
@@ -159,6 +165,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
       const apr = Math.abs(c.fundingRates.binance - c.fundingRates.bybit) * 3 * 365 * 100;
       return apr >= 1.0;
     }
+    if (c.fundingRates.binance === null) return filterMode === 'ALL';
     if (filterMode === 'POSITIVE') return c.fundingRates.binance > 0;
     if (filterMode === 'NEGATIVE') return c.fundingRates.binance < 0;
 
@@ -170,14 +177,14 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
     let valB = 0;
 
     if (sortKey === 'binance') {
-      valA = a.fundingRates.binance;
-      valB = b.fundingRates.binance;
+      valA = a.fundingRates.binance ?? -Infinity;
+      valB = b.fundingRates.binance ?? -Infinity;
     } else if (sortKey === 'volume') {
       valA = a.volume24hUsd;
       valB = b.volume24hUsd;
     } else if (sortKey === 'spread') {
-      valA = Math.abs(a.fundingRates.binance - a.fundingRates.bybit);
-      valB = Math.abs(b.fundingRates.binance - b.fundingRates.bybit);
+      valA = (a.fundingRates.binance !== null && a.fundingRates.bybit !== null) ? Math.abs(a.fundingRates.binance - a.fundingRates.bybit) : -Infinity;
+      valB = (b.fundingRates.binance !== null && b.fundingRates.bybit !== null) ? Math.abs(b.fundingRates.binance - b.fundingRates.bybit) : -Infinity;
     }
 
     return sortDesc ? valB - valA : valA - valB;
@@ -185,10 +192,12 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
 
   // Selected Arbitrage Asset for the Interactive Calculator
   const activeCalcCoin = enrichedCoins.find((c) => c.symbol === selectedArbSymbol) || arbitrageOpps[0]?.coin || enrichedCoins[0];
-  const activeSpread = Math.abs(activeCalcCoin.fundingRates.binance - activeCalcCoin.fundingRates.bybit);
+  const activeSpread = (activeCalcCoin.fundingRates.binance !== null && activeCalcCoin.fundingRates.bybit !== null)
+    ? Math.abs(activeCalcCoin.fundingRates.binance - activeCalcCoin.fundingRates.bybit)
+    : 0;
   const activeApr = activeSpread * 3 * 365 * 100;
-  const longExchange = activeCalcCoin.fundingRates.binance < activeCalcCoin.fundingRates.bybit ? 'Binance' : 'Bybit';
-  const shortExchange = activeCalcCoin.fundingRates.binance < activeCalcCoin.fundingRates.bybit ? 'Bybit' : 'Binance';
+  const longExchange = (activeCalcCoin.fundingRates.binance ?? 0) < (activeCalcCoin.fundingRates.bybit ?? 0) ? 'Binance' : 'Bybit';
+  const shortExchange = (activeCalcCoin.fundingRates.binance ?? 0) < (activeCalcCoin.fundingRates.bybit ?? 0) ? 'Bybit' : 'Binance';
 
   // Calculator Return Computations
   const halfCapital = arbCapital / 2; // Split 50% Long, 50% Short for delta-neutral hedge
@@ -499,19 +508,21 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
           </thead>
           <tbody className="divide-y divide-[var(--border)] font-mono bg-[var(--card)]">
             {(searchTerm || filterMode !== 'ALL' ? sortedCoins : sortedCoins.slice(0, visibleCount)).map((coin) => {
-              const binanceRate = coin.fundingRates.binance;
-              const bybitRate = coin.fundingRates.bybit;
-              const okxRate = coin.fundingRates.okx;
+              const binanceRate: number | null = coin.fundingRates.binance;
+              const bybitRate: number | null = coin.fundingRates.bybit;
+              const okxRate: number | null = coin.fundingRates.okx;
 
-              const maxSpread = Math.max(
+              const validRates = [binanceRate, bybitRate, okxRate].filter((r): r is number => r !== null);
+              const hasAllRates = validRates.length === 3;
+              const maxSpread = hasAllRates ? Math.max(
                 Math.abs(binanceRate - bybitRate),
                 Math.abs(binanceRate - okxRate),
                 Math.abs(bybitRate - okxRate)
-              );
+              ) : null;
 
               // Annualized APR = spread * 3 * 365
-              const annualizedApr = maxSpread * 3 * 365 * 100;
-              const isArbitrageHot = annualizedApr > 15;
+              const annualizedApr = (maxSpread ?? 0) * 3 * 365 * 100;
+              const isArbitrageHot = maxSpread !== null && annualizedApr > 15;
               const isSelected = selectedArbSymbol === coin.symbol;
 
               return (
@@ -543,42 +554,54 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
 
                   {/* Binance */}
                   <td className="py-3 px-3">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded font-bold ${
-                        binanceRate >= 0 ? 'badge-bull' : 'badge-bear'
-                      }`}
-                    >
-                      {binanceRate >= 0 ? '+' : ''}{(binanceRate * 100).toFixed(4)}%
-                    </span>
+                    {binanceRate === null ? (
+                      <span className="text-[var(--card-muted)]">—</span>
+                    ) : (
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded font-bold ${
+                          binanceRate >= 0 ? 'badge-bull' : 'badge-bear'
+                        }`}
+                      >
+                        {binanceRate >= 0 ? '+' : ''}{(binanceRate * 100).toFixed(4)}%
+                      </span>
+                    )}
                   </td>
 
                   {/* Bybit */}
                   <td className="py-3 px-3">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded font-bold ${
-                        bybitRate >= 0 ? 'badge-bull' : 'badge-bear'
-                      }`}
-                    >
-                      {bybitRate >= 0 ? '+' : ''}{(bybitRate * 100).toFixed(4)}%
-                    </span>
+                    {bybitRate === null ? (
+                      <span className="text-[var(--card-muted)]">—</span>
+                    ) : (
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded font-bold ${
+                          bybitRate >= 0 ? 'badge-bull' : 'badge-bear'
+                        }`}
+                      >
+                        {bybitRate >= 0 ? '+' : ''}{(bybitRate * 100).toFixed(4)}%
+                      </span>
+                    )}
                   </td>
 
                   {/* OKX */}
                   <td className="py-3 px-3">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded font-bold ${
-                        okxRate >= 0 ? 'badge-bull' : 'badge-bear'
-                      }`}
-                    >
-                      {okxRate >= 0 ? '+' : ''}{(okxRate * 100).toFixed(4)}%
-                    </span>
+                    {okxRate === null ? (
+                      <span className="text-[var(--card-muted)]">—</span>
+                    ) : (
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded font-bold ${
+                          okxRate >= 0 ? 'badge-bull' : 'badge-bear'
+                        }`}
+                      >
+                        {okxRate >= 0 ? '+' : ''}{(okxRate * 100).toFixed(4)}%
+                      </span>
+                    )}
                   </td>
 
                   {/* Spread */}
                   <td className="py-3 px-3">
                     <div className="flex items-center gap-1.5">
                       <span className="font-bold text-[var(--foreground)]">
-                        %{(maxSpread * 100).toFixed(4)}
+                        {maxSpread !== null ? `%${(maxSpread * 100).toFixed(4)}` : '—'}
                       </span>
                       {isArbitrageHot && (
                         <span className="flex items-center gap-0.5 rounded bg-[#00E699]/15 text-[#00E699] px-1.5 py-0.2 text-[10px] font-bold">
@@ -591,7 +614,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
                   {/* Annualized APR */}
                   <td className="py-3 px-3 text-right">
                     <span className={`font-bold ${isArbitrageHot ? 'text-[#00E699]' : 'text-[var(--card-muted)]'}`}>
-                      %{annualizedApr.toFixed(1)} APR
+                      {maxSpread !== null ? `%${annualizedApr.toFixed(1)} APR` : '—'}
                     </span>
                   </td>
 

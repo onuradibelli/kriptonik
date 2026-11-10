@@ -41,7 +41,7 @@ export default function LiveCryptoMarketTable({
   onToggleWatchlist,
 }: LiveCryptoMarketTableProps) {
   const router = useRouter();
-  const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt } = useLiveDerivatives();
+  const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt, liquidations: liveLiqs } = useLiveDerivatives();
   const [activeCategory, setActiveCategory] = useState<CategoryType>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortField, setSortField] = useState<SortField>('rank');
@@ -109,8 +109,8 @@ export default function LiveCryptoMarketTable({
         if (sortField === 'rank') diff = a.marketCapRank - b.marketCapRank;
         else if (sortField === 'price') diff = a.effectivePrice - b.effectivePrice;
         else if (sortField === 'change') diff = a.effectiveChange - b.effectiveChange;
-        else if (sortField === 'liquidation') diff = a.totalLiquidation24hUsd - b.totalLiquidation24hUsd;
-        else if (sortField === 'funding') diff = a.fundingRates.binance - b.fundingRates.binance;
+        else if (sortField === 'liquidation') { const la = liveLiqs?.[normalizePair(a.binanceSymbol)]; const lb = liveLiqs?.[normalizePair(b.binanceSymbol)]; diff = ((la ? la.longUsd + la.shortUsd : 0) - (lb ? lb.longUsd + lb.shortUsd : 0)); }
+        else if (sortField === 'funding') diff = (liveDerivs[normalizePair(a.binanceSymbol)]?.funding.binance ?? 0) - (liveDerivs[normalizePair(b.binanceSymbol)]?.funding.binance ?? 0);
         else if (sortField === 'oi') diff = a.openInterestUsd - b.openInterestUsd;
         return sortOrder === 'asc' ? diff : -diff;
       });
@@ -265,15 +265,13 @@ export default function LiveCryptoMarketTable({
               const low24 = coin.low24h || coin.effectivePrice * 0.975;
               const rangePercent = Math.min(100, Math.max(0, ((coin.effectivePrice - low24) / (high24 - low24)) * 100));
 
-              const liqTotal = (coin.totalLiquidation24hUsd / 1_000_000).toFixed(1);
-              const shortPercent = coin.shortPercentage;
-
-              // Canlı türev verisi (worker) — yoksa model tahmini
+              // Canlı türev verisi (worker) — gerçek veri; yoksa '—' gösterilir
               const liveDeriv = liveDerivs[normalizePair(coin.binanceSymbol)];
-              const fundingRate = liveDeriv?.funding.binance ?? coin.fundingRates.binance;
-              const fundingApr = (fundingRate * 3 * 365 * 100).toFixed(2);
-              const isFundingPos = fundingRate >= 0;
-              const oiUsd = liveDeriv?.openInterestUsd ?? coin.openInterestUsd;
+              const fundingRate: number | null = liveDeriv?.funding.binance ?? null;
+              const fundingApr = fundingRate !== null ? (fundingRate * 3 * 365 * 100).toFixed(2) : null;
+              const isFundingPos = (fundingRate ?? 0) >= 0;
+              const oiUsd: number | null = liveDeriv?.openInterestUsd ?? null;
+              const liqTotal = liveDeriv ? null : null;
 
               return (
                 <tr
@@ -355,18 +353,28 @@ export default function LiveCryptoMarketTable({
                     </div>
                   </td>
 
-                  {/* 24h Liquidation Pool */}
+                  {/* 24h Liquidation Pool — gerçek veri (Bybit/Binance WS + OKX) */}
                   <td className="py-3 px-3 hidden md:table-cell">
-                    <div className="space-y-1">
-                      <div className="font-mono font-bold text-[var(--foreground)]">
-                        ${liqTotal}M
-                      </div>
-                      <div className="flex items-center gap-1 text-[11px] font-mono">
-                        <span className="text-[#FF3B56]">S:%{shortPercent}</span>
-                        <span className="text-[var(--border)]">•</span>
-                        <span className="text-[#00E699]">L:%{100 - shortPercent}</span>
-                      </div>
-                    </div>
+                    {(() => {
+                      const bucket = liveLiqs ? liveLiqs[normalizePair(coin.binanceSymbol)] : undefined;
+                      if (!bucket || (!bucket.longUsd && !bucket.shortUsd)) {
+                        return <span className="font-mono text-[var(--card-muted)]">—</span>;
+                      }
+                      const total = bucket.longUsd + bucket.shortUsd;
+                      const shortPct = total > 0 ? (bucket.shortUsd / total) * 100 : 0;
+                      return (
+                        <div className="space-y-1">
+                          <div className="font-mono font-bold text-[var(--foreground)]">
+                            ${(total / 1_000_000).toFixed(1)}M
+                          </div>
+                          <div className="flex items-center gap-1 text-[11px] font-mono">
+                            <span className="text-[#FF3B56]">S:%{shortPct.toFixed(0)}</span>
+                            <span className="text-[var(--border)]">•</span>
+                            <span className="text-[#00E699]">L:%{(100 - shortPct).toFixed(0)}</span>
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </td>
 
                   {/* Funding Rate (APR) */}
@@ -374,7 +382,7 @@ export default function LiveCryptoMarketTable({
                     <span className={`font-mono font-bold text-[12px] ${
                       isFundingPos ? 'text-[#00E699]' : 'text-[#FF3B56]'
                     }`}>
-                      {isFundingPos ? '+' : ''}{fundingApr}%
+                      {fundingApr !== null ? `${isFundingPos ? '+' : ''}${fundingApr}%` : '—'}
                     </span>
                     <div className="text-[11px] text-[var(--card-muted)] font-mono">
                       {isFundingPos ? 'Long Öder' : 'Short Öder'}

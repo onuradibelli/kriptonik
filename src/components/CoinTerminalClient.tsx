@@ -556,10 +556,10 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                   )}
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{((liveDeriv?.funding.binance ?? coin.fundingRates.binance) * 100).toFixed(4)}
+                  %{((liveDeriv?.funding.binance ?? coin.fundingRates?.binance) * 100).toFixed(4)}
                 </div>
                 <div className="text-[12px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{((liveDeriv?.funding.binance ?? coin.fundingRates.binance) * 3 * 365 * 100).toFixed(2)}
+                  Yıllık APR: %{((liveDeriv?.funding.binance ?? coin.fundingRates?.binance) * 3 * 365 * 100).toFixed(2)}
                 </div>
               </div>
 
@@ -573,10 +573,10 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                   )}
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{((liveDeriv?.funding.bybit ?? coin.fundingRates.bybit) * 100).toFixed(4)}
+                  %{((liveDeriv?.funding.bybit ?? coin.fundingRates?.bybit) * 100).toFixed(4)}
                 </div>
                 <div className="text-[12px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{((liveDeriv?.funding.bybit ?? coin.fundingRates.bybit) * 3 * 365 * 100).toFixed(2)}
+                  Yıllık APR: %{((liveDeriv?.funding.bybit ?? coin.fundingRates?.bybit) * 3 * 365 * 100).toFixed(2)}
                 </div>
               </div>
 
@@ -590,10 +590,10 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                   )}
                 </div>
                 <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{((liveDeriv?.funding.okx ?? coin.fundingRates.okx) * 100).toFixed(4)}
+                  %{((liveDeriv?.funding.okx ?? coin.fundingRates?.okx) * 100).toFixed(4)}
                 </div>
                 <div className="text-[12px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{((liveDeriv?.funding.okx ?? coin.fundingRates.okx) * 3 * 365 * 100).toFixed(2)}
+                  Yıllık APR: %{((liveDeriv?.funding.okx ?? coin.fundingRates?.okx) * 3 * 365 * 100).toFixed(2)}
                 </div>
               </div>
             </div>

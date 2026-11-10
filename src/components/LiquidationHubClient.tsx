@@ -6,11 +6,17 @@ import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
 import LiquidationHeatmap from './LiquidationHeatmap';
 import { Flame, ArrowRight, Search, Layers, HelpCircle, ArrowUpRight } from 'lucide-react';
+import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 
 interface LiquidationHubClientProps {
 }
 
 export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
+  const { liquidations: liveLiqs } = useLiveDerivatives(120000);
+  const getLiqTotal = (c: CoinData) => {
+    const b = liveLiqs ? liveLiqs[normalizePair(c.binanceSymbol)] : undefined;
+    return b ? b.longUsd + b.shortUsd : null;
+  };
   const [selectedSlug, setSelectedSlug] = useState('bitcoin');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState<number>(24);
@@ -44,7 +50,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
               }`}
             >
               <span>{c.symbol}</span>
-              <span className="text-[11px] opacity-80">${(c.totalLiquidation24hUsd / 1_000_000).toFixed(0)}M</span>
+              {(() => { const t = getLiqTotal(c); return <span className="text-[11px] opacity-80">{t !== null ? `$${(t / 1_000_000).toFixed(0)}M` : "—"}</span>; })()}
             </button>
           ))}
         </div>
@@ -120,20 +126,34 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
                 </div>
 
                 <div className="mt-3 space-y-1.5 text-xs font-mono">
-                  <div className="flex justify-between text-[var(--card-muted)]">
-                    <span>24s Toplam Tasfiye:</span>
-                    <strong className="text-[var(--foreground)]">${(coin.totalLiquidation24hUsd / 1_000_000).toFixed(1)}M</strong>
-                  </div>
-                  <div className="flex justify-between text-[var(--card-muted)]">
-                    <span>Dominant Seviye:</span>
-                    <strong className="text-[#2962FF]">${coin.dominantLiquidationLevel > 10 ? coin.dominantLiquidationLevel.toLocaleString('tr-TR') : coin.dominantLiquidationLevel}</strong>
-                  </div>
-                  <div className="flex justify-between text-[var(--card-muted)]">
-                    <span>Tasfiye Yönü:</span>
-                    <strong className={coin.dominantSide === 'SHORT' ? 'text-[#FF3B56]' : 'text-[#00E699]'}>
-                      %{coin.shortPercentage} Short
-                    </strong>
-                  </div>
+                  {(() => {
+                    const b = liveLiqs ? liveLiqs[normalizePair(coin.binanceSymbol)] : undefined;
+                    if (!b || (!b.longUsd && !b.shortUsd)) {
+                      return (
+                        <div className="flex justify-between text-[var(--card-muted)]">
+                          <span>24s Toplam Tasfiye:</span>
+                          <strong>—</strong>
+                        </div>
+                      );
+                    }
+                    const total = b.longUsd + b.shortUsd;
+                    const shortPct = total > 0 ? (b.shortUsd / total) * 100 : 0;
+                    return (
+                      <>
+                        <div className="flex justify-between text-[var(--card-muted)]">
+                          <span>24s Toplam Tasfiye:</span>
+                          <strong className="text-[var(--foreground)]">${(total / 1_000_000).toFixed(1)}M</strong>
+                        </div>
+                        <div className="flex justify-between text-[var(--card-muted)]">
+                          <span>Tasfiye Yönü:</span>
+                          <strong className={shortPct >= 50 ? 'text-[#FF3B56]' : 'text-[#00E699]'}>
+                            %{shortPct.toFixed(0)} Short · %{(100 - shortPct).toFixed(0)} Long
+                          </strong>
+                        </div>
+                        <div className="text-[10px] text-[var(--card-muted)]">Kaynak: Binance + Bybit WS + OKX · canlı</div>
+                      </>
+                    );
+                  })()}
                 </div>
               </div>
 

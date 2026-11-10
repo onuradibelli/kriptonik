@@ -52,39 +52,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Bitcoin Nereden ve Nasıl Alınır?",
         "answer": "Bitcoin (BTC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 440727238,
-    "openInterestChange24h": -0.12,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 14690908,
-    "longLiquidation24hUsd": 6464000,
-    "shortLiquidation24hUsd": 8226908,
-    "dominantLiquidationLevel": 78255.6508,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 79775.178,
-        "leverage": "25x",
-        "volumeUsd": 5141818,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 72177.542,
-        "leverage": "50x",
-        "volumeUsd": 6610909,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -137,39 +104,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Ethereum Nereden ve Nasıl Alınır?",
         "answer": "Ethereum (ETH) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 137617252,
-    "openInterestChange24h": 0.07,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 4587242,
-    "longLiquidation24hUsd": 2867026,
-    "shortLiquidation24hUsd": 1720216,
-    "dominantLiquidationLevel": 2178.1738,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 2357.817,
-        "leverage": "25x",
-        "volumeUsd": 1605535,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 2133.263,
-        "leverage": "50x",
-        "volumeUsd": 2064259,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -221,39 +155,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "BNB Nereden ve Nasıl Alınır?",
         "answer": "BNB (BNB) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 19899958,
-    "openInterestChange24h": -0.05,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 663332,
-    "longLiquidation24hUsd": 291866,
-    "shortLiquidation24hUsd": 371466,
-    "dominantLiquidationLevel": 715.4792,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 729.372,
-        "leverage": "25x",
-        "volumeUsd": 232166,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 659.908,
-        "leverage": "50x",
-        "volumeUsd": 298499,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -304,39 +205,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "XRP Nereden ve Nasıl Alınır?",
         "answer": "XRP (XRP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 54428224,
-    "openInterestChange24h": -0.84,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 1814274,
-    "longLiquidation24hUsd": 798281,
-    "shortLiquidation24hUsd": 1015993,
-    "dominantLiquidationLevel": 1.2057,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.2291,
-        "leverage": "25x",
-        "volumeUsd": 634996,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.1121,
-        "leverage": "50x",
-        "volumeUsd": 816423,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -383,39 +251,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "USDC Nereden ve Nasıl Alınır?",
         "answer": "USDC (USDC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 493355864,
-    "openInterestChange24h": -0.01,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 16445195,
-    "longLiquidation24hUsd": 7235886,
-    "shortLiquidation24hUsd": 9209309,
-    "dominantLiquidationLevel": 1.031,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.0511,
-        "leverage": "25x",
-        "volumeUsd": 5755818,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.951,
-        "leverage": "50x",
-        "volumeUsd": 7400338,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -469,39 +304,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Solana Nereden ve Nasıl Alınır?",
         "answer": "Solana (SOL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 50117286,
-    "openInterestChange24h": -0.12,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 1670576,
-    "longLiquidation24hUsd": 735053,
-    "shortLiquidation24hUsd": 935523,
-    "dominantLiquidationLevel": 92.5764,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 94.374,
-        "leverage": "25x",
-        "volumeUsd": 584702,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 85.386,
-        "leverage": "50x",
-        "volumeUsd": 751759,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -548,39 +350,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "TRON Nereden ve Nasıl Alınır?",
         "answer": "TRON (TRX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 8082833,
-    "openInterestChange24h": 0.13,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 269428,
-    "longLiquidation24hUsd": 168393,
-    "shortLiquidation24hUsd": 101036,
-    "dominantLiquidationLevel": 0.3101,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.3357,
-        "leverage": "25x",
-        "volumeUsd": 94300,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.3037,
-        "leverage": "50x",
-        "volumeUsd": 121243,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -629,39 +398,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Zcash Nereden ve Nasıl Alınır?",
         "answer": "Zcash (ZEC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 102520228,
-    "openInterestChange24h": 0.17,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 3417341,
-    "longLiquidation24hUsd": 2135838,
-    "shortLiquidation24hUsd": 1281503,
-    "dominantLiquidationLevel": 1255.2576,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1358.784,
-        "leverage": "25x",
-        "volumeUsd": 1196069,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1229.376,
-        "leverage": "50x",
-        "volumeUsd": 1537803,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -708,39 +444,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Hyperliquid Nereden ve Nasıl Alınır?",
         "answer": "Hyperliquid (HYPE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 14634016,
-    "openInterestChange24h": 0.1,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 487801,
-    "longLiquidation24hUsd": 304876,
-    "shortLiquidation24hUsd": 182925,
-    "dominantLiquidationLevel": 76.0286,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 82.299,
-        "leverage": "25x",
-        "volumeUsd": 170730,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 74.461,
-        "leverage": "50x",
-        "volumeUsd": 219510,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -789,39 +492,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Monero Nereden ve Nasıl Alınır?",
         "answer": "Monero (XMR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 258606,
-    "openInterestChange24h": 1.67,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 8620,
-    "longLiquidation24hUsd": 5388,
-    "shortLiquidation24hUsd": 3233,
-    "dominantLiquidationLevel": 115.139,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 124.635,
-        "leverage": "25x",
-        "volumeUsd": 3017,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 112.765,
-        "leverage": "50x",
-        "volumeUsd": 3879,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -845,7 +515,7 @@ export const COINS_DATA: CoinData[] = [
     "athUsd": 0.731578,
     "athChangePercent": -90.18841,
     "athDate": "2021-05-07",
-    "atlUsd": 0.0000869,
+    "atlUsd": 8.69e-05,
     "atlChangePercent": 82496.51016,
     "atlDate": "2015-05-05",
     "fdvUsd": 11244273645,
@@ -871,39 +541,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Dogecoin Nereden ve Nasıl Alınır?",
         "answer": "Dogecoin (DOGE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 8000558,
-    "openInterestChange24h": -0.22,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 266685,
-    "longLiquidation24hUsd": 117341,
-    "shortLiquidation24hUsd": 149344,
-    "dominantLiquidationLevel": 0.0741,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0755,
-        "leverage": "25x",
-        "volumeUsd": 93340,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0683,
-        "leverage": "50x",
-        "volumeUsd": 120008,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -951,39 +588,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "USDS Nereden ve Nasıl Alınır?",
         "answer": "USDS (USDS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 92690,
-    "openInterestChange24h": 0,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 3090,
-    "longLiquidation24hUsd": 1360,
-    "shortLiquidation24hUsd": 1730,
-    "dominantLiquidationLevel": 1.0311,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.0512,
-        "leverage": "25x",
-        "volumeUsd": 1082,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.951,
-        "leverage": "50x",
-        "volumeUsd": 1391,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -1036,39 +640,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Chainlink Nereden ve Nasıl Alınır?",
         "answer": "Chainlink (LINK) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 5515840,
-    "openInterestChange24h": -0.1,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 183861,
-    "longLiquidation24hUsd": 80899,
-    "shortLiquidation24hUsd": 102962,
-    "dominantLiquidationLevel": 11.1384,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 11.3547,
-        "leverage": "25x",
-        "volumeUsd": 64351,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 10.2733,
-        "leverage": "50x",
-        "volumeUsd": 82737,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -1119,39 +690,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Cardano Nereden ve Nasıl Alınır?",
         "answer": "Cardano (ADA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 4552154,
-    "openInterestChange24h": -0.51,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 151738,
-    "longLiquidation24hUsd": 66765,
-    "shortLiquidation24hUsd": 84973,
-    "dominantLiquidationLevel": 0.1884,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.192,
-        "leverage": "25x",
-        "volumeUsd": 53108,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1738,
-        "leverage": "50x",
-        "volumeUsd": 68282,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -1198,39 +736,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Stellar Nereden ve Nasıl Alınır?",
         "answer": "Stellar (XLM) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 2532092,
-    "openInterestChange24h": -0.39,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 84403,
-    "longLiquidation24hUsd": 37137,
-    "shortLiquidation24hUsd": 47266,
-    "dominantLiquidationLevel": 0.1574,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1604,
-        "leverage": "25x",
-        "volumeUsd": 29541,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1452,
-        "leverage": "50x",
-        "volumeUsd": 37981,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -1279,39 +784,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Bitcoin Cash Nereden ve Nasıl Alınır?",
         "answer": "Bitcoin Cash (BCH) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 2623097,
-    "openInterestChange24h": -1.33,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 87437,
-    "longLiquidation24hUsd": 38472,
-    "shortLiquidation24hUsd": 48965,
-    "dominantLiquidationLevel": 265.122,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 270.27,
-        "leverage": "25x",
-        "volumeUsd": 30603,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 244.53,
-        "leverage": "50x",
-        "volumeUsd": 39347,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -1358,39 +830,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "NEAR Protocol Nereden ve Nasıl Alınır?",
         "answer": "NEAR Protocol (NEAR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 22315452,
-    "openInterestChange24h": -0.51,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 743848,
-    "longLiquidation24hUsd": 327293,
-    "shortLiquidation24hUsd": 416555,
-    "dominantLiquidationLevel": 3.7997,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 3.8735,
-        "leverage": "25x",
-        "volumeUsd": 260347,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 3.5046,
-        "leverage": "50x",
-        "volumeUsd": 334732,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -1439,39 +878,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Ethena USDe Nereden ve Nasıl Alınır?",
         "answer": "Ethena USDe (USDE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 863052,
-    "openInterestChange24h": 0,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 28768,
-    "longLiquidation24hUsd": 17980,
-    "shortLiquidation24hUsd": 10788,
-    "dominantLiquidationLevel": 0.9704,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.0504,
-        "leverage": "25x",
-        "volumeUsd": 10069,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.9504,
-        "leverage": "50x",
-        "volumeUsd": 12946,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -1518,39 +924,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Dai Nereden ve Nasıl Alınır?",
         "answer": "Dai (DAI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 0,
-    "openInterestChange24h": 0,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 0,
-    "longLiquidation24hUsd": 0,
-    "shortLiquidation24hUsd": 0,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 0,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 0,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -1599,39 +972,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Uniswap Nereden ve Nasıl Alınır?",
         "answer": "Uniswap (UNI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 10392268,
-    "openInterestChange24h": 0.02,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 346409,
-    "longLiquidation24hUsd": 216506,
-    "shortLiquidation24hUsd": 129903,
-    "dominantLiquidationLevel": 6.7939,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 7.3542,
-        "leverage": "25x",
-        "volumeUsd": 121243,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 6.6538,
-        "leverage": "50x",
-        "volumeUsd": 155884,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -1679,39 +1019,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Litecoin Nereden ve Nasıl Alınır?",
         "answer": "Litecoin (LTC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 3823942,
-    "openInterestChange24h": -0.53,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 127465,
-    "longLiquidation24hUsd": 56085,
-    "shortLiquidation24hUsd": 71380,
-    "dominantLiquidationLevel": 53.7248,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 54.768,
-        "leverage": "25x",
-        "volumeUsd": 44613,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 49.552,
-        "leverage": "50x",
-        "volumeUsd": 57359,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -1758,39 +1065,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Canton Nereden ve Nasıl Alınır?",
         "answer": "Canton (CC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 6780943,
-    "openInterestChange24h": -1.15,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 226031,
-    "longLiquidation24hUsd": 99454,
-    "shortLiquidation24hUsd": 126577,
-    "dominantLiquidationLevel": 0.0974,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0993,
-        "leverage": "25x",
-        "volumeUsd": 79111,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0898,
-        "leverage": "50x",
-        "volumeUsd": 101714,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -1852,39 +1126,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Avalanche Nereden ve Nasıl Alınır?",
         "answer": "Avalanche (AVAX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 3502353,
-    "openInterestChange24h": -0.35,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 116745,
-    "longLiquidation24hUsd": 51368,
-    "shortLiquidation24hUsd": 65377,
-    "dominantLiquidationLevel": 8.5284,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 8.694,
-        "leverage": "25x",
-        "volumeUsd": 40861,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 7.866,
-        "leverage": "50x",
-        "volumeUsd": 52535,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -1944,39 +1185,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Sui Nereden ve Nasıl Alınır?",
         "answer": "Sui (SUI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 8487282,
-    "openInterestChange24h": -0.18,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 282909,
-    "longLiquidation24hUsd": 124480,
-    "shortLiquidation24hUsd": 158429,
-    "dominantLiquidationLevel": 0.8865,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.9037,
-        "leverage": "25x",
-        "volumeUsd": 99018,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.8177,
-        "leverage": "50x",
-        "volumeUsd": 127309,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -2023,39 +1231,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "USD1 Nereden ve Nasıl Alınır?",
         "answer": "USD1 (USD1) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 102528689,
-    "openInterestChange24h": -0.01,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 3417623,
-    "longLiquidation24hUsd": 1503754,
-    "shortLiquidation24hUsd": 1913869,
-    "dominantLiquidationLevel": 1.029,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.049,
-        "leverage": "25x",
-        "volumeUsd": 1196168,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.949,
-        "leverage": "50x",
-        "volumeUsd": 1537930,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -2104,39 +1279,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Tether Gold Nereden ve Nasıl Alınır?",
         "answer": "Tether Gold (XAUT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 7562919,
-    "openInterestChange24h": 0.07,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 252097,
-    "longLiquidation24hUsd": 157561,
-    "shortLiquidation24hUsd": 94536,
-    "dominantLiquidationLevel": 3940.7511,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 4265.7615,
-        "leverage": "25x",
-        "volumeUsd": 88234,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 3859.4985,
-        "leverage": "50x",
-        "volumeUsd": 113444,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -2183,39 +1325,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Gram (prev. Toncoin) Nereden ve Nasıl Alınır?",
         "answer": "Gram (prev. Toncoin) (GRAM) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1665537,
-    "openInterestChange24h": 0.03,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 55518,
-    "longLiquidation24hUsd": 34699,
-    "shortLiquidation24hUsd": 20819,
-    "dominantLiquidationLevel": 1.066,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.154,
-        "leverage": "25x",
-        "volumeUsd": 19431,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.044,
-        "leverage": "50x",
-        "volumeUsd": 24983,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -2264,39 +1373,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Hedera Nereden ve Nasıl Alınır?",
         "answer": "Hedera (HBAR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 2393694,
-    "openInterestChange24h": -0.46,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 79790,
-    "longLiquidation24hUsd": 35108,
-    "shortLiquidation24hUsd": 44682,
-    "dominantLiquidationLevel": 0.0697,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0711,
-        "leverage": "25x",
-        "volumeUsd": 27927,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0643,
-        "leverage": "50x",
-        "volumeUsd": 35906,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -2343,39 +1419,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Quant Nereden ve Nasıl Alınır?",
         "answer": "Quant (QNT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 5199400,
-    "openInterestChange24h": 1.41,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 173313,
-    "longLiquidation24hUsd": 108321,
-    "shortLiquidation24hUsd": 64992,
-    "dominantLiquidationLevel": 191.2064,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 206.976,
-        "leverage": "25x",
-        "volumeUsd": 60660,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 187.264,
-        "leverage": "50x",
-        "volumeUsd": 77991,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -2424,39 +1467,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "PayPal USD Nereden ve Nasıl Alınır?",
         "answer": "PayPal USD (PYUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 38566499,
-    "openInterestChange24h": 0.01,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 1285550,
-    "longLiquidation24hUsd": 803469,
-    "shortLiquidation24hUsd": 482081,
-    "dominantLiquidationLevel": 0.97,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.05,
-        "leverage": "25x",
-        "volumeUsd": 449943,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.95,
-        "leverage": "50x",
-        "volumeUsd": 578498,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -2504,39 +1514,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Ripple USD Nereden ve Nasıl Alınır?",
         "answer": "Ripple USD (RLUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 23958210,
-    "openInterestChange24h": -0.01,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 798607,
-    "longLiquidation24hUsd": 351387,
-    "shortLiquidation24hUsd": 447220,
-    "dominantLiquidationLevel": 1.0311,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.0512,
-        "leverage": "25x",
-        "volumeUsd": 279512,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.951,
-        "leverage": "50x",
-        "volumeUsd": 359373,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -2547,17 +1524,17 @@ export const COINS_DATA: CoinData[] = [
     "binanceSymbol": "SHIBUSDT",
     "coingeckoId": "shiba-inu",
     "imageUrl": "https://coin-images.coingecko.com/coins/images/11939/large/shiba.png?1696511800",
-    "price": 0.00000449,
+    "price": 4.49e-06,
     "change24h": -2.603,
-    "high24h": 0.00000462,
-    "low24h": 0.00000448,
+    "high24h": 4.62e-06,
+    "low24h": 4.48e-06,
     "volume24hUsd": 1237059.75981086,
     "marketCapUsd": 2642496723,
     "marketCapRank": 32,
     "circulatingSupply": 589238178603488,
     "totalSupply": 589495714214776.5,
     "maxSupply": null,
-    "athUsd": 0.00008616,
+    "athUsd": 8.616e-05,
     "athChangePercent": -94.79569,
     "athDate": "2021-10-27",
     "atlUsd": 5.6366e-11,
@@ -2583,39 +1560,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Shiba Inu Nereden ve Nasıl Alınır?",
         "answer": "Shiba Inu (SHIB) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 556677,
-    "openInterestChange24h": -0.91,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 18556,
-    "longLiquidation24hUsd": 8165,
-    "shortLiquidation24hUsd": 10391,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 6495,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 8350,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -2664,39 +1608,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Bittensor Nereden ve Nasıl Alınır?",
         "answer": "Bittensor (TAO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 3348275,
-    "openInterestChange24h": 0.03,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 111609,
-    "longLiquidation24hUsd": 69756,
-    "shortLiquidation24hUsd": 41853,
-    "dominantLiquidationLevel": 217.765,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 235.725,
-        "leverage": "25x",
-        "volumeUsd": 39063,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 213.275,
-        "leverage": "50x",
-        "volumeUsd": 50224,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -2743,39 +1654,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Ondo US Dollar Yield Nereden ve Nasıl Alınır?",
         "answer": "Ondo US Dollar Yield (USDY) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1306846,
-    "openInterestChange24h": 0.03,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 43562,
-    "longLiquidation24hUsd": 27226,
-    "shortLiquidation24hUsd": 16336,
-    "dominantLiquidationLevel": 1.1155,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.2075,
-        "leverage": "25x",
-        "volumeUsd": 15247,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.0925,
-        "leverage": "50x",
-        "volumeUsd": 19603,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -2824,39 +1702,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Ethena Nereden ve Nasıl Alınır?",
         "answer": "Ethena (ENA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 7509022,
-    "openInterestChange24h": -0.66,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 250301,
-    "longLiquidation24hUsd": 110132,
-    "shortLiquidation24hUsd": 140169,
-    "dominantLiquidationLevel": 0.1666,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1698,
-        "leverage": "25x",
-        "volumeUsd": 87605,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1536,
-        "leverage": "50x",
-        "volumeUsd": 112635,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -2867,20 +1712,20 @@ export const COINS_DATA: CoinData[] = [
     "binanceSymbol": "PEPEUSDT",
     "coingeckoId": "pepe",
     "imageUrl": "https://coin-images.coingecko.com/coins/images/29850/large/pepe-token.jpeg?1696528776",
-    "price": 0.00000492,
+    "price": 4.92e-06,
     "change24h": -2.381,
-    "high24h": 0.0000052,
-    "low24h": 0.00000488,
+    "high24h": 5.2e-06,
+    "low24h": 4.88e-06,
     "volume24hUsd": 41975347.66821604,
     "marketCapUsd": 2063459762,
     "marketCapRank": 36,
     "circulatingSupply": 420690000000000,
     "totalSupply": 420690000000000,
     "maxSupply": 420690000000000,
-    "athUsd": 0.00002803,
+    "athUsd": 2.803e-05,
     "athChangePercent": -82.5001,
     "athDate": "2024-12-09",
-    "atlUsd": 5.5142e-8,
+    "atlUsd": 5.5142e-08,
     "atlChangePercent": 8794.97781,
     "atlDate": "2023-04-17",
     "fdvUsd": 2063459762,
@@ -2903,39 +1748,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Pepe Nereden ve Nasıl Alınır?",
         "answer": "Pepe (PEPE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 18888906,
-    "openInterestChange24h": -0.83,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 629630,
-    "longLiquidation24hUsd": 277037,
-    "shortLiquidation24hUsd": 352593,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 220371,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 283334,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -2984,39 +1796,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Aave Nereden ve Nasıl Alınır?",
         "answer": "Aave (AAVE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 5201644,
-    "openInterestChange24h": 0.81,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 173388,
-    "longLiquidation24hUsd": 108368,
-    "shortLiquidation24hUsd": 65021,
-    "dominantLiquidationLevel": 127.6132,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 138.138,
-        "leverage": "25x",
-        "volumeUsd": 60686,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 124.982,
-        "leverage": "50x",
-        "volumeUsd": 78025,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -3063,39 +1842,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "PAX Gold Nereden ve Nasıl Alınır?",
         "answer": "PAX Gold (PAXG) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 5085519,
-    "openInterestChange24h": 0.04,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 169517,
-    "longLiquidation24hUsd": 105948,
-    "shortLiquidation24hUsd": 63569,
-    "dominantLiquidationLevel": 3942.9724,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 4268.166,
-        "leverage": "25x",
-        "volumeUsd": 59331,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 3861.674,
-        "leverage": "50x",
-        "volumeUsd": 76283,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -3144,39 +1890,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Ondo Nereden ve Nasıl Alınır?",
         "answer": "Ondo (ONDO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 2289337,
-    "openInterestChange24h": -0.92,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 76311,
-    "longLiquidation24hUsd": 33577,
-    "shortLiquidation24hUsd": 42734,
-    "dominantLiquidationLevel": 0.3774,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.3847,
-        "leverage": "25x",
-        "volumeUsd": 26709,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.3481,
-        "leverage": "50x",
-        "volumeUsd": 34340,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -3223,39 +1936,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Pump.fun Nereden ve Nasıl Alınır?",
         "answer": "Pump.fun (PUMP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 4326101,
-    "openInterestChange24h": -0.88,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 144203,
-    "longLiquidation24hUsd": 63449,
-    "shortLiquidation24hUsd": 80754,
-    "dominantLiquidationLevel": 0.004,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0041,
-        "leverage": "25x",
-        "volumeUsd": 50471,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0037,
-        "leverage": "50x",
-        "volumeUsd": 64891,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -3304,39 +1984,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Aster Nereden ve Nasıl Alınır?",
         "answer": "Aster (ASTER) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1904460,
-    "openInterestChange24h": -0.37,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 63482,
-    "longLiquidation24hUsd": 27932,
-    "shortLiquidation24hUsd": 35550,
-    "dominantLiquidationLevel": 0.6984,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.712,
-        "leverage": "25x",
-        "volumeUsd": 22219,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.6442,
-        "leverage": "50x",
-        "volumeUsd": 28567,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -3383,39 +2030,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "United Stables Nereden ve Nasıl Alınır?",
         "answer": "United Stables (U) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 21010124,
-    "openInterestChange24h": -0.01,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 700337,
-    "longLiquidation24hUsd": 308148,
-    "shortLiquidation24hUsd": 392189,
-    "dominantLiquidationLevel": 1.0302,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.0502,
-        "leverage": "25x",
-        "volumeUsd": 245118,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.9502,
-        "leverage": "50x",
-        "volumeUsd": 315152,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -3464,39 +2078,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Polkadot Nereden ve Nasıl Alınır?",
         "answer": "Polkadot (DOT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1063752,
-    "openInterestChange24h": -0.79,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 35458,
-    "longLiquidation24hUsd": 15602,
-    "shortLiquidation24hUsd": 19856,
-    "dominantLiquidationLevel": 0.9311,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.9492,
-        "leverage": "25x",
-        "volumeUsd": 12410,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.8588,
-        "leverage": "50x",
-        "volumeUsd": 15956,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -3543,39 +2124,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Sky Nereden ve Nasıl Alınır?",
         "answer": "Sky (SKY) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 466288,
-    "openInterestChange24h": -1.26,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 15543,
-    "longLiquidation24hUsd": 6839,
-    "shortLiquidation24hUsd": 8704,
-    "dominantLiquidationLevel": 0.066,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0672,
-        "leverage": "25x",
-        "volumeUsd": 5440,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0608,
-        "leverage": "50x",
-        "volumeUsd": 6994,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -3624,39 +2172,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Mantle Nereden ve Nasıl Alınır?",
         "answer": "Mantle (MNT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 7955931,
-    "openInterestChange24h": 0.53,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 265198,
-    "longLiquidation24hUsd": 165749,
-    "shortLiquidation24hUsd": 99449,
-    "dominantLiquidationLevel": 0.4394,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.4756,
-        "leverage": "25x",
-        "volumeUsd": 92819,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.4303,
-        "leverage": "50x",
-        "volumeUsd": 119339,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -3703,39 +2218,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Morpho Nereden ve Nasıl Alınır?",
         "answer": "Morpho (MORPHO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 490553,
-    "openInterestChange24h": 0.55,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 16352,
-    "longLiquidation24hUsd": 10220,
-    "shortLiquidation24hUsd": 6132,
-    "dominantLiquidationLevel": 2.0661,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 2.2365,
-        "leverage": "25x",
-        "volumeUsd": 5723,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 2.0235,
-        "leverage": "50x",
-        "volumeUsd": 7358,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -3784,39 +2266,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "World Liberty Financial Nereden ve Nasıl Alınır?",
         "answer": "World Liberty Financial (WLFI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1486539,
-    "openInterestChange24h": -0.67,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 49551,
-    "longLiquidation24hUsd": 21802,
-    "shortLiquidation24hUsd": 27749,
-    "dominantLiquidationLevel": 0.0477,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0486,
-        "leverage": "25x",
-        "volumeUsd": 17343,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.044,
-        "leverage": "50x",
-        "volumeUsd": 22298,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -3827,20 +2276,20 @@ export const COINS_DATA: CoinData[] = [
     "binanceSymbol": "HTXUSDT",
     "coingeckoId": "htx-dao",
     "imageUrl": "https://coin-images.coingecko.com/coins/images/35491/large/Frame_1321318576.png?1708908626",
-    "price": 0.00000155,
+    "price": 1.55e-06,
     "change24h": -0.3289,
-    "high24h": 0.00000156,
-    "low24h": 0.00000155,
+    "high24h": 1.56e-06,
+    "low24h": 1.55e-06,
     "volume24hUsd": 12791345,
     "marketCapUsd": 1376030530,
     "marketCapRank": 48,
     "circulatingSupply": 888846370538197,
     "totalSupply": 888846370538197,
     "maxSupply": 999990000000000,
-    "athUsd": 0.00000375,
+    "athUsd": 3.75e-06,
     "athChangePercent": -58.72529,
     "athDate": "2024-12-03",
-    "atlUsd": 8.00816e-7,
+    "atlUsd": 8.00816e-07,
     "atlChangePercent": 93.35521,
     "atlDate": "2024-08-05",
     "fdvUsd": 1376030530,
@@ -3863,39 +2312,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "HTX DAO Nereden ve Nasıl Alınır?",
         "answer": "HTX DAO (HTX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 5756105,
-    "openInterestChange24h": -0.12,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 191870,
-    "longLiquidation24hUsd": 84423,
-    "shortLiquidation24hUsd": 107447,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 67155,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 86342,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -3944,39 +2360,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Internet Computer Nereden ve Nasıl Alınır?",
         "answer": "Internet Computer (ICP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 798128,
-    "openInterestChange24h": -0.46,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 26604,
-    "longLiquidation24hUsd": 11706,
-    "shortLiquidation24hUsd": 14898,
-    "dominantLiquidationLevel": 2.4885,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 2.5368,
-        "leverage": "25x",
-        "volumeUsd": 9311,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 2.2952,
-        "leverage": "50x",
-        "volumeUsd": 11972,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -4023,39 +2406,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "BFUSD Nereden ve Nasıl Alınır?",
         "answer": "BFUSD (BFUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1564023,
-    "openInterestChange24h": 0.01,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 52134,
-    "longLiquidation24hUsd": 32584,
-    "shortLiquidation24hUsd": 19550,
-    "dominantLiquidationLevel": 0.97,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.05,
-        "leverage": "25x",
-        "volumeUsd": 18247,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.95,
-        "leverage": "50x",
-        "volumeUsd": 23460,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -4104,39 +2454,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Worldcoin Nereden ve Nasıl Alınır?",
         "answer": "Worldcoin (WLD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 6570635,
-    "openInterestChange24h": -0.84,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 219021,
-    "longLiquidation24hUsd": 96369,
-    "shortLiquidation24hUsd": 122652,
-    "dominantLiquidationLevel": 0.3469,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.3536,
-        "leverage": "25x",
-        "volumeUsd": 76657,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.32,
-        "leverage": "50x",
-        "volumeUsd": 98559,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -4183,39 +2500,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "JUST Nereden ve Nasıl Alınır?",
         "answer": "JUST (JST) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 749310,
-    "openInterestChange24h": 0.18,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 24977,
-    "longLiquidation24hUsd": 15611,
-    "shortLiquidation24hUsd": 9366,
-    "dominantLiquidationLevel": 0.1383,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1498,
-        "leverage": "25x",
-        "volumeUsd": 8742,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1355,
-        "leverage": "50x",
-        "volumeUsd": 11240,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -4273,39 +2557,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Arbitrum Nereden ve Nasıl Alınır?",
         "answer": "Arbitrum (ARB) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 3291925,
-    "openInterestChange24h": -0.6,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 109731,
-    "longLiquidation24hUsd": 48282,
-    "shortLiquidation24hUsd": 61449,
-    "dominantLiquidationLevel": 0.1708,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1741,
-        "leverage": "25x",
-        "volumeUsd": 38406,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1575,
-        "leverage": "50x",
-        "volumeUsd": 49379,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -4352,39 +2603,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Ethereum Classic Nereden ve Nasıl Alınır?",
         "answer": "Ethereum Classic (ETC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 503159,
-    "openInterestChange24h": -0.64,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 16772,
-    "longLiquidation24hUsd": 7380,
-    "shortLiquidation24hUsd": 9392,
-    "dominantLiquidationLevel": 7.1585,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 7.2975,
-        "leverage": "25x",
-        "volumeUsd": 5870,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 6.6025,
-        "leverage": "50x",
-        "volumeUsd": 7547,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -4433,39 +2651,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Venice Token Nereden ve Nasıl Alınır?",
         "answer": "Venice Token (VVV) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 8842936,
-    "openInterestChange24h": -0.63,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 294765,
-    "longLiquidation24hUsd": 129697,
-    "shortLiquidation24hUsd": 165068,
-    "dominantLiquidationLevel": 21.218,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 21.63,
-        "leverage": "25x",
-        "volumeUsd": 103168,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 19.57,
-        "leverage": "50x",
-        "volumeUsd": 132644,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -4512,39 +2697,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "KuCoin Nereden ve Nasıl Alınır?",
         "answer": "KuCoin (KCS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1714775,
-    "openInterestChange24h": -0.46,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 57159,
-    "longLiquidation24hUsd": 25150,
-    "shortLiquidation24hUsd": 32009,
-    "dominantLiquidationLevel": 7.3027,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 7.4445,
-        "leverage": "25x",
-        "volumeUsd": 20006,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 6.7355,
-        "leverage": "50x",
-        "volumeUsd": 25722,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -4593,39 +2745,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "POL (ex-MATIC) Nereden ve Nasıl Alınır?",
         "answer": "POL (ex-MATIC) (POL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1563563,
-    "openInterestChange24h": -1.17,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 52119,
-    "longLiquidation24hUsd": 22932,
-    "shortLiquidation24hUsd": 29187,
-    "dominantLiquidationLevel": 0.0938,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0956,
-        "leverage": "25x",
-        "volumeUsd": 18242,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0865,
-        "leverage": "50x",
-        "volumeUsd": 23454,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -4672,39 +2791,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Algorand Nereden ve Nasıl Alınır?",
         "answer": "Algorand (ALGO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 486524,
-    "openInterestChange24h": 0.11,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 16217,
-    "longLiquidation24hUsd": 10136,
-    "shortLiquidation24hUsd": 6081,
-    "dominantLiquidationLevel": 0.0909,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0984,
-        "leverage": "25x",
-        "volumeUsd": 5676,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.089,
-        "leverage": "50x",
-        "volumeUsd": 7298,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -4753,39 +2839,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Render Nereden ve Nasıl Alınır?",
         "answer": "Render (RENDER) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 818799,
-    "openInterestChange24h": 0.25,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 27293,
-    "longLiquidation24hUsd": 17058,
-    "shortLiquidation24hUsd": 10235,
-    "dominantLiquidationLevel": 1.5142,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.6391,
-        "leverage": "25x",
-        "volumeUsd": 9553,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.4829,
-        "leverage": "50x",
-        "volumeUsd": 12282,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -4832,39 +2885,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Kaspa Nereden ve Nasıl Alınır?",
         "answer": "Kaspa (KAS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 2734850,
-    "openInterestChange24h": -0.8,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 91162,
-    "longLiquidation24hUsd": 40111,
-    "shortLiquidation24hUsd": 51051,
-    "dominantLiquidationLevel": 0.0305,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0311,
-        "leverage": "25x",
-        "volumeUsd": 31907,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0281,
-        "leverage": "50x",
-        "volumeUsd": 41023,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -4913,39 +2933,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Injective Nereden ve Nasıl Alınır?",
         "answer": "Injective (INJ) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 5558297,
-    "openInterestChange24h": -0.06,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 185277,
-    "longLiquidation24hUsd": 81522,
-    "shortLiquidation24hUsd": 103755,
-    "dominantLiquidationLevel": 8.4089,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 8.5722,
-        "leverage": "25x",
-        "volumeUsd": 64847,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 7.7558,
-        "leverage": "50x",
-        "volumeUsd": 83375,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -4992,39 +2979,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Lighter Nereden ve Nasıl Alınır?",
         "answer": "Lighter (LIT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 359845,
-    "openInterestChange24h": 1.83,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 11995,
-    "longLiquidation24hUsd": 7497,
-    "shortLiquidation24hUsd": 4498,
-    "dominantLiquidationLevel": 0.7207,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.7802,
-        "leverage": "25x",
-        "volumeUsd": 4198,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.7058,
-        "leverage": "50x",
-        "volumeUsd": 5398,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -5073,39 +3027,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Jupiter Nereden ve Nasıl Alınır?",
         "answer": "Jupiter (JUP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 373795,
-    "openInterestChange24h": -1.06,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 12460,
-    "longLiquidation24hUsd": 5482,
-    "shortLiquidation24hUsd": 6978,
-    "dominantLiquidationLevel": 0.2477,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.2525,
-        "leverage": "25x",
-        "volumeUsd": 4361,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.2285,
-        "leverage": "50x",
-        "volumeUsd": 5607,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -5152,39 +3073,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Cosmos Hub Nereden ve Nasıl Alınır?",
         "answer": "Cosmos Hub (ATOM) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 557975,
-    "openInterestChange24h": -0.6,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 18599,
-    "longLiquidation24hUsd": 8184,
-    "shortLiquidation24hUsd": 10415,
-    "dominantLiquidationLevel": 1.4265,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.4543,
-        "leverage": "25x",
-        "volumeUsd": 6510,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.3157,
-        "leverage": "50x",
-        "volumeUsd": 8370,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -5233,39 +3121,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "NEXO Nereden ve Nasıl Alınır?",
         "answer": "NEXO (NEXO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 218209,
-    "openInterestChange24h": 0.33,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 7274,
-    "longLiquidation24hUsd": 4546,
-    "shortLiquidation24hUsd": 2728,
-    "dominantLiquidationLevel": 0.7168,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.776,
-        "leverage": "25x",
-        "volumeUsd": 2546,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.702,
-        "leverage": "50x",
-        "volumeUsd": 3273,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -5312,39 +3167,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Filecoin Nereden ve Nasıl Alınır?",
         "answer": "Filecoin (FIL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1473868,
-    "openInterestChange24h": -0.07,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 49129,
-    "longLiquidation24hUsd": 21617,
-    "shortLiquidation24hUsd": 27512,
-    "dominantLiquidationLevel": 0.8245,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.8405,
-        "leverage": "25x",
-        "volumeUsd": 17195,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.7605,
-        "leverage": "50x",
-        "volumeUsd": 22108,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -5393,39 +3215,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Midnight Nereden ve Nasıl Alınır?",
         "answer": "Midnight (NIGHT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 531348,
-    "openInterestChange24h": 0.59,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 17712,
-    "longLiquidation24hUsd": 11070,
-    "shortLiquidation24hUsd": 6642,
-    "dominantLiquidationLevel": 0.039,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0423,
-        "leverage": "25x",
-        "volumeUsd": 6199,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0382,
-        "leverage": "50x",
-        "volumeUsd": 7970,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -5472,39 +3261,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Stacks Nereden ve Nasıl Alınır?",
         "answer": "Stacks (STX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 509881,
-    "openInterestChange24h": 1.23,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 16996,
-    "longLiquidation24hUsd": 10623,
-    "shortLiquidation24hUsd": 6374,
-    "dominantLiquidationLevel": 0.3345,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.362,
-        "leverage": "25x",
-        "volumeUsd": 5949,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.3276,
-        "leverage": "50x",
-        "volumeUsd": 7648,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -5553,39 +3309,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "LayerZero Nereden ve Nasıl Alınır?",
         "answer": "LayerZero (ZRO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1583809,
-    "openInterestChange24h": -0.13,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 52794,
-    "longLiquidation24hUsd": 23229,
-    "shortLiquidation24hUsd": 29565,
-    "dominantLiquidationLevel": 1.6707,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.7031,
-        "leverage": "25x",
-        "volumeUsd": 18478,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.5409,
-        "leverage": "50x",
-        "volumeUsd": 23757,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -5632,39 +3355,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "PancakeSwap Nereden ve Nasıl Alınır?",
         "answer": "PancakeSwap (CAKE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 389507,
-    "openInterestChange24h": -0.4,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 12984,
-    "longLiquidation24hUsd": 5713,
-    "shortLiquidation24hUsd": 7271,
-    "dominantLiquidationLevel": 1.9673,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 2.0055,
-        "leverage": "25x",
-        "volumeUsd": 4544,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.8145,
-        "leverage": "50x",
-        "volumeUsd": 5843,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -5713,39 +3403,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "XDC Network Nereden ve Nasıl Alınır?",
         "answer": "XDC Network (XDC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 3642239,
-    "openInterestChange24h": -0.66,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 121408,
-    "longLiquidation24hUsd": 53420,
-    "shortLiquidation24hUsd": 67988,
-    "dominantLiquidationLevel": 0.0321,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0327,
-        "leverage": "25x",
-        "volumeUsd": 42493,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0296,
-        "leverage": "50x",
-        "volumeUsd": 54634,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -5793,39 +3450,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Dash Nereden ve Nasıl Alınır?",
         "answer": "Dash (DASH) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1656816,
-    "openInterestChange24h": 0.98,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 55227,
-    "longLiquidation24hUsd": 34517,
-    "shortLiquidation24hUsd": 20710,
-    "dominantLiquidationLevel": 45.4057,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 49.1505,
-        "leverage": "25x",
-        "volumeUsd": 19329,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 44.4695,
-        "leverage": "50x",
-        "volumeUsd": 24852,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -5872,39 +3496,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Ether.fi Nereden ve Nasıl Alınır?",
         "answer": "Ether.fi (ETHFI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 941311,
-    "openInterestChange24h": 0.37,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 31377,
-    "longLiquidation24hUsd": 19611,
-    "shortLiquidation24hUsd": 11766,
-    "dominantLiquidationLevel": 0.5669,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.6136,
-        "leverage": "25x",
-        "volumeUsd": 10982,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.5552,
-        "leverage": "50x",
-        "volumeUsd": 14120,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -5962,39 +3553,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Aptos Nereden ve Nasıl Alınır?",
         "answer": "Aptos (APT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1011156,
-    "openInterestChange24h": -0.44,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 33705,
-    "longLiquidation24hUsd": 14830,
-    "shortLiquidation24hUsd": 18875,
-    "dominantLiquidationLevel": 0.6215,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.6336,
-        "leverage": "25x",
-        "volumeUsd": 11797,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.5732,
-        "leverage": "50x",
-        "volumeUsd": 15167,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -6041,39 +3599,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Pyth Network Nereden ve Nasıl Alınır?",
         "answer": "Pyth Network (PYTH) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1237577,
-    "openInterestChange24h": -0.2,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 41253,
-    "longLiquidation24hUsd": 18151,
-    "shortLiquidation24hUsd": 23102,
-    "dominantLiquidationLevel": 0.0668,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0681,
-        "leverage": "25x",
-        "volumeUsd": 14439,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0616,
-        "leverage": "50x",
-        "volumeUsd": 18564,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -6122,39 +3647,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "币安人生 (BinanceLife) Nereden ve Nasıl Alınır?",
         "answer": "币安人生 (BinanceLife) (币安人生) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 814051,
-    "openInterestChange24h": 0.81,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 27135,
-    "longLiquidation24hUsd": 16959,
-    "shortLiquidation24hUsd": 10176,
-    "dominantLiquidationLevel": 0.4915,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.532,
-        "leverage": "25x",
-        "volumeUsd": 9497,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.4814,
-        "leverage": "50x",
-        "volumeUsd": 12211,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -6201,39 +3693,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Flare Nereden ve Nasıl Alınır?",
         "answer": "Flare (FLR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1060410,
-    "openInterestChange24h": -0.11,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 35347,
-    "longLiquidation24hUsd": 15553,
-    "shortLiquidation24hUsd": 19794,
-    "dominantLiquidationLevel": 0.0059,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.006,
-        "leverage": "25x",
-        "volumeUsd": 12371,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0055,
-        "leverage": "50x",
-        "volumeUsd": 15906,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -6282,39 +3741,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "TrueUSD Nereden ve Nasıl Alınır?",
         "answer": "TrueUSD (TUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 20051,
-    "openInterestChange24h": -0.01,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 668,
-    "longLiquidation24hUsd": 294,
-    "shortLiquidation24hUsd": 374,
-    "dominantLiquidationLevel": 1.0297,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.0497,
-        "leverage": "25x",
-        "volumeUsd": 234,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.9497,
-        "leverage": "50x",
-        "volumeUsd": 301,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -6361,39 +3787,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Raydium Nereden ve Nasıl Alınır?",
         "answer": "Raydium (RAY) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1564248,
-    "openInterestChange24h": -0.33,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 52142,
-    "longLiquidation24hUsd": 22942,
-    "shortLiquidation24hUsd": 29200,
-    "dominantLiquidationLevel": 1.8075,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.8426,
-        "leverage": "25x",
-        "volumeUsd": 18250,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.6672,
-        "leverage": "50x",
-        "volumeUsd": 23464,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -6442,39 +3835,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "​​Stable Nereden ve Nasıl Alınır?",
         "answer": "​​Stable (STABLE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 3482637,
-    "openInterestChange24h": 0.46,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 116088,
-    "longLiquidation24hUsd": 72555,
-    "shortLiquidation24hUsd": 43533,
-    "dominantLiquidationLevel": 0.0253,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0273,
-        "leverage": "25x",
-        "volumeUsd": 40631,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0247,
-        "leverage": "50x",
-        "volumeUsd": 52240,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -6521,39 +3881,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "VeChain Nereden ve Nasıl Alınır?",
         "answer": "VeChain (VET) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 195798,
-    "openInterestChange24h": -1.02,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 6527,
-    "longLiquidation24hUsd": 2872,
-    "shortLiquidation24hUsd": 3655,
-    "dominantLiquidationLevel": 0.0055,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0056,
-        "leverage": "25x",
-        "volumeUsd": 2284,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0051,
-        "leverage": "50x",
-        "volumeUsd": 2937,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -6611,39 +3938,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Celestia Nereden ve Nasıl Alınır?",
         "answer": "Celestia (TIA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1334952,
-    "openInterestChange24h": 1.43,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 44498,
-    "longLiquidation24hUsd": 27811,
-    "shortLiquidation24hUsd": 16687,
-    "dominantLiquidationLevel": 0.4286,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.464,
-        "leverage": "25x",
-        "volumeUsd": 15574,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.4198,
-        "leverage": "50x",
-        "volumeUsd": 20024,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -6690,39 +3984,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Curve DAO Nereden ve Nasıl Alınır?",
         "answer": "Curve DAO (CRV) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 756229,
-    "openInterestChange24h": 0.62,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 25208,
-    "longLiquidation24hUsd": 15755,
-    "shortLiquidation24hUsd": 9453,
-    "dominantLiquidationLevel": 0.2561,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.2772,
-        "leverage": "25x",
-        "volumeUsd": 8823,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.2508,
-        "leverage": "50x",
-        "volumeUsd": 11344,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -6771,39 +4032,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Pudgy Penguins Nereden ve Nasıl Alınır?",
         "answer": "Pudgy Penguins (PENGU) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1422499,
-    "openInterestChange24h": -0.98,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 47417,
-    "longLiquidation24hUsd": 20863,
-    "shortLiquidation24hUsd": 26554,
-    "dominantLiquidationLevel": 0.0067,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0068,
-        "leverage": "25x",
-        "volumeUsd": 16596,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0062,
-        "leverage": "50x",
-        "volumeUsd": 21338,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -6850,39 +4078,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Pieverse Nereden ve Nasıl Alınır?",
         "answer": "Pieverse (PIEVERSE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 6634452,
-    "openInterestChange24h": -0.13,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 221148,
-    "longLiquidation24hUsd": 97305,
-    "shortLiquidation24hUsd": 123843,
-    "dominantLiquidationLevel": 1.4317,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.4595,
-        "leverage": "25x",
-        "volumeUsd": 77402,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.3205,
-        "leverage": "50x",
-        "volumeUsd": 99517,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -6931,39 +4126,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Virtuals Protocol Nereden ve Nasıl Alınır?",
         "answer": "Virtuals Protocol (VIRTUAL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 528328,
-    "openInterestChange24h": -0.61,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 17611,
-    "longLiquidation24hUsd": 7749,
-    "shortLiquidation24hUsd": 9862,
-    "dominantLiquidationLevel": 0.5832,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.5945,
-        "leverage": "25x",
-        "volumeUsd": 6164,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.5379,
-        "leverage": "50x",
-        "volumeUsd": 7925,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -7011,39 +4173,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Grass Nereden ve Nasıl Alınır?",
         "answer": "Grass (GRASS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 7708459,
-    "openInterestChange24h": 0.4,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 256949,
-    "longLiquidation24hUsd": 160593,
-    "shortLiquidation24hUsd": 96356,
-    "dominantLiquidationLevel": 0.4847,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.5246,
-        "leverage": "25x",
-        "volumeUsd": 89932,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.4747,
-        "leverage": "50x",
-        "volumeUsd": 115627,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -7064,10 +4193,10 @@ export const COINS_DATA: CoinData[] = [
     "circulatingSupply": 965416274329945.1,
     "totalSupply": 990000000000000,
     "maxSupply": 990000000000000,
-    "athUsd": 0.00000343,
+    "athUsd": 3.43e-06,
     "athChangePercent": -89.64885,
     "athDate": "2022-01-20",
-    "atlUsd": 2.55018e-7,
+    "atlUsd": 2.55018e-07,
     "atlChangePercent": 39.27745,
     "atlDate": "2026-08-15",
     "fdvUsd": 351941928,
@@ -7090,39 +4219,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "BitTorrent Nereden ve Nasıl Alınır?",
         "answer": "BitTorrent (BTT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 0,
-    "openInterestChange24h": 0,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 0,
-    "longLiquidation24hUsd": 0,
-    "shortLiquidation24hUsd": 0,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 0,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 0,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -7171,39 +4267,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "SPX6900 Nereden ve Nasıl Alınır?",
         "answer": "SPX6900 (SPX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 2198209,
-    "openInterestChange24h": 0.14,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 73274,
-    "longLiquidation24hUsd": 45796,
-    "shortLiquidation24hUsd": 27478,
-    "dominantLiquidationLevel": 0.35,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.3789,
-        "leverage": "25x",
-        "volumeUsd": 25646,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.3428,
-        "leverage": "50x",
-        "volumeUsd": 32973,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -7250,39 +4313,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Artificial Superintelligence Alliance Nereden ve Nasıl Alınır?",
         "answer": "Artificial Superintelligence Alliance (FET) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 2422305,
-    "openInterestChange24h": -1.03,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 80744,
-    "longLiquidation24hUsd": 35527,
-    "shortLiquidation24hUsd": 45217,
-    "dominantLiquidationLevel": 0.1495,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1524,
-        "leverage": "25x",
-        "volumeUsd": 28260,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1378,
-        "leverage": "50x",
-        "volumeUsd": 36335,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -7331,39 +4361,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Official Trump Nereden ve Nasıl Alınır?",
         "answer": "Official Trump (TRUMP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 4471542,
-    "openInterestChange24h": -0.95,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 149051,
-    "longLiquidation24hUsd": 65582,
-    "shortLiquidation24hUsd": 83469,
-    "dominantLiquidationLevel": 1.2185,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.2422,
-        "leverage": "25x",
-        "volumeUsd": 52168,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.1239,
-        "leverage": "50x",
-        "volumeUsd": 67073,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -7410,39 +4407,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Starknet Nereden ve Nasıl Alınır?",
         "answer": "Starknet (STRK) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1302183,
-    "openInterestChange24h": 0.81,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 43406,
-    "longLiquidation24hUsd": 27129,
-    "shortLiquidation24hUsd": 16277,
-    "dominantLiquidationLevel": 0.0402,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0435,
-        "leverage": "25x",
-        "volumeUsd": 15192,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0394,
-        "leverage": "50x",
-        "volumeUsd": 19533,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -7491,39 +4455,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Sei Nereden ve Nasıl Alınır?",
         "answer": "Sei (SEI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 806281,
-    "openInterestChange24h": -0.46,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 26876,
-    "longLiquidation24hUsd": 11825,
-    "shortLiquidation24hUsd": 15051,
-    "dominantLiquidationLevel": 0.0471,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.048,
-        "leverage": "25x",
-        "volumeUsd": 9407,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0434,
-        "leverage": "50x",
-        "volumeUsd": 12094,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -7570,39 +4501,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Falcon Finance Nereden ve Nasıl Alınır?",
         "answer": "Falcon Finance (FF) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 111741,
-    "openInterestChange24h": -0.48,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 3725,
-    "longLiquidation24hUsd": 1639,
-    "shortLiquidation24hUsd": 2086,
-    "dominantLiquidationLevel": 0.089,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0907,
-        "leverage": "25x",
-        "volumeUsd": 1304,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0821,
-        "leverage": "50x",
-        "volumeUsd": 1676,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -7651,39 +4549,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Gnosis Nereden ve Nasıl Alınır?",
         "answer": "Gnosis (GNO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 14623,
-    "openInterestChange24h": -0.56,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 487,
-    "longLiquidation24hUsd": 214,
-    "shortLiquidation24hUsd": 273,
-    "dominantLiquidationLevel": 116.4209,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 118.6815,
-        "leverage": "25x",
-        "volumeUsd": 170,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 107.3785,
-        "leverage": "50x",
-        "volumeUsd": 219,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -7730,39 +4595,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Sun Token Nereden ve Nasıl Alınır?",
         "answer": "Sun Token (SUN) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 90768,
-    "openInterestChange24h": -0.27,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 3026,
-    "longLiquidation24hUsd": 1331,
-    "shortLiquidation24hUsd": 1695,
-    "dominantLiquidationLevel": 0.0159,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0162,
-        "leverage": "25x",
-        "volumeUsd": 1059,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0147,
-        "leverage": "50x",
-        "volumeUsd": 1362,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -7811,39 +4643,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Tezos Nereden ve Nasıl Alınır?",
         "answer": "Tezos (XTZ) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 730717,
-    "openInterestChange24h": 0.72,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 24357,
-    "longLiquidation24hUsd": 15223,
-    "shortLiquidation24hUsd": 9134,
-    "dominantLiquidationLevel": 0.2518,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.2726,
-        "leverage": "25x",
-        "volumeUsd": 8525,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.2466,
-        "leverage": "50x",
-        "volumeUsd": 10961,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -7890,39 +4689,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Pendle Nereden ve Nasıl Alınır?",
         "answer": "Pendle (PENDLE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 405338,
-    "openInterestChange24h": -0.71,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 13511,
-    "longLiquidation24hUsd": 5945,
-    "shortLiquidation24hUsd": 7566,
-    "dominantLiquidationLevel": 1.6841,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.7167,
-        "leverage": "25x",
-        "volumeUsd": 4729,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.5533,
-        "leverage": "50x",
-        "volumeUsd": 6080,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -7971,39 +4737,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "First Digital USD Nereden ve Nasıl Alınır?",
         "answer": "First Digital USD (FDUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 3339141,
-    "openInterestChange24h": -0.02,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 111305,
-    "longLiquidation24hUsd": 48974,
-    "shortLiquidation24hUsd": 62331,
-    "dominantLiquidationLevel": 1.0276,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.0476,
-        "leverage": "25x",
-        "volumeUsd": 38957,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.9478,
-        "leverage": "50x",
-        "volumeUsd": 50087,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -8050,39 +4783,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Plasma Nereden ve Nasıl Alınır?",
         "answer": "Plasma (XPL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1946600,
-    "openInterestChange24h": 0.02,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 64887,
-    "longLiquidation24hUsd": 40554,
-    "shortLiquidation24hUsd": 24333,
-    "dominantLiquidationLevel": 0.0559,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0606,
-        "leverage": "25x",
-        "volumeUsd": 22710,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0548,
-        "leverage": "50x",
-        "volumeUsd": 29199,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -8131,39 +4831,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Lido DAO Nereden ve Nasıl Alınır?",
         "answer": "Lido DAO (LDO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 657292,
-    "openInterestChange24h": -1.1,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 21910,
-    "longLiquidation24hUsd": 9640,
-    "shortLiquidation24hUsd": 12270,
-    "dominantLiquidationLevel": 0.3328,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.3393,
-        "leverage": "25x",
-        "volumeUsd": 7668,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.3069,
-        "leverage": "50x",
-        "volumeUsd": 9860,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -8211,39 +4878,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Kite Nereden ve Nasıl Alınır?",
         "answer": "Kite (KITE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 239029,
-    "openInterestChange24h": -1.29,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 7968,
-    "longLiquidation24hUsd": 3506,
-    "shortLiquidation24hUsd": 4462,
-    "dominantLiquidationLevel": 0.1129,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1151,
-        "leverage": "25x",
-        "volumeUsd": 2789,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1041,
-        "leverage": "50x",
-        "volumeUsd": 3586,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -8254,20 +4888,20 @@ export const COINS_DATA: CoinData[] = [
     "binanceSymbol": "BONKUSDT",
     "coingeckoId": "bonk",
     "imageUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
-    "price": 0.0000028,
+    "price": 2.8e-06,
     "change24h": -4.11,
-    "high24h": 0.00000296,
-    "low24h": 0.00000279,
+    "high24h": 2.96e-06,
+    "low24h": 2.79e-06,
     "volume24hUsd": 1309936.2832822,
     "marketCapUsd": 245642562,
     "marketCapRank": 103,
     "circulatingSupply": 87994301565171.83,
     "totalSupply": 87994301565171.84,
     "maxSupply": 87995282867000.55,
-    "athUsd": 0.00005825,
+    "athUsd": 5.825e-05,
     "athChangePercent": -95.19993,
     "athDate": "2024-11-19",
-    "atlUsd": 8.6142e-8,
+    "atlUsd": 8.6142e-08,
     "atlChangePercent": 3145.84481,
     "atlDate": "2022-12-29",
     "fdvUsd": 245642562,
@@ -8290,39 +4924,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Bonk Nereden ve Nasıl Alınır?",
         "answer": "Bonk (BONK) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 589471,
-    "openInterestChange24h": -1.44,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 19649,
-    "longLiquidation24hUsd": 8646,
-    "shortLiquidation24hUsd": 11003,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 6877,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 8842,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -8380,39 +4981,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Optimism Nereden ve Nasıl Alınır?",
         "answer": "Optimism (OP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 537984,
-    "openInterestChange24h": -0.96,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 17933,
-    "longLiquidation24hUsd": 7891,
-    "shortLiquidation24hUsd": 10042,
-    "dominantLiquidationLevel": 0.1061,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1081,
-        "leverage": "25x",
-        "volumeUsd": 6277,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0978,
-        "leverage": "50x",
-        "volumeUsd": 8070,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -8460,39 +5028,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Decred Nereden ve Nasıl Alınır?",
         "answer": "Decred (DCR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 30938,
-    "openInterestChange24h": 0.28,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 1031,
-    "longLiquidation24hUsd": 644,
-    "shortLiquidation24hUsd": 387,
-    "dominantLiquidationLevel": 12.4354,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 13.461,
-        "leverage": "25x",
-        "volumeUsd": 361,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 12.179,
-        "leverage": "50x",
-        "volumeUsd": 464,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -8503,10 +5038,10 @@ export const COINS_DATA: CoinData[] = [
     "binanceSymbol": "LUNCUSDT",
     "coingeckoId": "terra-luna",
     "imageUrl": "https://coin-images.coingecko.com/coins/images/8284/large/01_LunaClassic_color.png?1696508486",
-    "price": 0.00004058,
+    "price": 4.058e-05,
     "change24h": -2.075,
-    "high24h": 0.00004174,
-    "low24h": 0.00004051,
+    "high24h": 4.174e-05,
+    "low24h": 4.051e-05,
     "volume24hUsd": 923067.80414758,
     "marketCapUsd": 223681850,
     "marketCapRank": 106,
@@ -8516,7 +5051,7 @@ export const COINS_DATA: CoinData[] = [
     "athUsd": 119.18,
     "athChangePercent": -99.99997,
     "athDate": "2022-04-05",
-    "atlUsd": 9.99967e-7,
+    "atlUsd": 9.99967e-07,
     "atlChangePercent": 3954.94472,
     "atlDate": "2022-05-12",
     "fdvUsd": 261225448,
@@ -8539,39 +5074,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Terra Luna Classic Nereden ve Nasıl Alınır?",
         "answer": "Terra Luna Classic (LUNC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 415381,
-    "openInterestChange24h": -0.73,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 13846,
-    "longLiquidation24hUsd": 6092,
-    "shortLiquidation24hUsd": 7754,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 4846,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 6231,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -8620,39 +5122,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Conflux Nereden ve Nasıl Alınır?",
         "answer": "Conflux (CFX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 244328,
-    "openInterestChange24h": -1,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 8144,
-    "longLiquidation24hUsd": 3583,
-    "shortLiquidation24hUsd": 4561,
-    "dominantLiquidationLevel": 0.0438,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0446,
-        "leverage": "25x",
-        "volumeUsd": 2850,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0404,
-        "leverage": "50x",
-        "volumeUsd": 3665,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -8699,39 +5168,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Legacy Frax Dollar Nereden ve Nasıl Alınır?",
         "answer": "Legacy Frax Dollar (FRAX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 22327,
-    "openInterestChange24h": -0.56,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 744,
-    "longLiquidation24hUsd": 327,
-    "shortLiquidation24hUsd": 417,
-    "dominantLiquidationLevel": 0.2488,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.2537,
-        "leverage": "25x",
-        "volumeUsd": 260,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.2295,
-        "leverage": "50x",
-        "volumeUsd": 335,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -8780,39 +5216,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Kaia Nereden ve Nasıl Alınır?",
         "answer": "Kaia (KAIA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 151415,
-    "openInterestChange24h": -1.04,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 5047,
-    "longLiquidation24hUsd": 2221,
-    "shortLiquidation24hUsd": 2826,
-    "dominantLiquidationLevel": 0.0335,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0341,
-        "leverage": "25x",
-        "volumeUsd": 1766,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0309,
-        "leverage": "50x",
-        "volumeUsd": 2271,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -8859,39 +5262,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "The Graph Nereden ve Nasıl Alınır?",
         "answer": "The Graph (GRT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 116098,
-    "openInterestChange24h": -1.18,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 3870,
-    "longLiquidation24hUsd": 1703,
-    "shortLiquidation24hUsd": 2167,
-    "dominantLiquidationLevel": 0.0195,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0199,
-        "leverage": "25x",
-        "volumeUsd": 1355,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.018,
-        "leverage": "50x",
-        "volumeUsd": 1742,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -8940,39 +5310,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "SpaceX (bStocks Tokenized Stock) Nereden ve Nasıl Alınır?",
         "answer": "SpaceX (bStocks Tokenized Stock) (SPCXB) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 15946035,
-    "openInterestChange24h": 1.54,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 531535,
-    "longLiquidation24hUsd": 332209,
-    "shortLiquidation24hUsd": 199326,
-    "dominantLiquidationLevel": 130.9597,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 141.7605,
-        "leverage": "25x",
-        "volumeUsd": 186037,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 128.2595,
-        "leverage": "50x",
-        "volumeUsd": 239191,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -9020,39 +5357,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Arweave Nereden ve Nasıl Alınır?",
         "answer": "Arweave (AR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 418823,
-    "openInterestChange24h": 0.16,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 13961,
-    "longLiquidation24hUsd": 8726,
-    "shortLiquidation24hUsd": 5235,
-    "dominantLiquidationLevel": 3.0526,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 3.3043,
-        "leverage": "25x",
-        "volumeUsd": 4886,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 2.9896,
-        "leverage": "50x",
-        "volumeUsd": 6282,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -9063,10 +5367,10 @@ export const COINS_DATA: CoinData[] = [
     "binanceSymbol": "FLOKIUSDT",
     "coingeckoId": "floki",
     "imageUrl": "https://coin-images.coingecko.com/coins/images/16746/large/PNG_image.png?1696516318",
-    "price": 0.00002138,
+    "price": 2.138e-05,
     "change24h": -2.241,
-    "high24h": 0.00002214,
-    "low24h": 0.00002134,
+    "high24h": 2.214e-05,
+    "low24h": 2.134e-05,
     "volume24hUsd": 575018.68649098,
     "marketCapUsd": 205718808,
     "marketCapRank": 113,
@@ -9076,7 +5380,7 @@ export const COINS_DATA: CoinData[] = [
     "athUsd": 0.00034495,
     "athChangePercent": -93.81271,
     "athDate": "2024-06-04",
-    "atlUsd": 8.428e-8,
+    "atlUsd": 8.428e-08,
     "atlChangePercent": 25224.00988,
     "atlDate": "2021-07-05",
     "fdvUsd": 205718808,
@@ -9099,39 +5403,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "FLOKI Nereden ve Nasıl Alınır?",
         "answer": "FLOKI (FLOKI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 258758,
-    "openInterestChange24h": -0.78,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 8625,
-    "longLiquidation24hUsd": 3795,
-    "shortLiquidation24hUsd": 4830,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 3019,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 3881,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -9180,39 +5451,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Kamino Nereden ve Nasıl Alınır?",
         "answer": "Kamino (KMNO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 136784,
-    "openInterestChange24h": -0.19,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 4559,
-    "longLiquidation24hUsd": 2006,
-    "shortLiquidation24hUsd": 2553,
-    "dominantLiquidationLevel": 0.0351,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0358,
-        "leverage": "25x",
-        "volumeUsd": 1596,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0324,
-        "leverage": "50x",
-        "volumeUsd": 2052,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -9223,20 +5461,20 @@ export const COINS_DATA: CoinData[] = [
     "binanceSymbol": "NFTUSDT",
     "coingeckoId": "apenft",
     "imageUrl": "https://coin-images.coingecko.com/coins/images/15687/large/AINFT.png?1761099340",
-    "price": 2.02964e-7,
+    "price": 2.02964e-07,
     "change24h": -10.29551,
-    "high24h": 2.28014e-7,
-    "low24h": 2.01707e-7,
+    "high24h": 2.28014e-07,
+    "low24h": 2.01707e-07,
     "volume24hUsd": 8410717,
     "marketCapUsd": 200955266,
     "marketCapRank": 115,
     "circulatingSupply": 990105592982874.8,
     "totalSupply": 990105592982874.8,
     "maxSupply": 999990000000000,
-    "athUsd": 0.00000753,
+    "athUsd": 7.53e-06,
     "athChangePercent": -97.30461,
     "athDate": "2021-09-04",
-    "atlUsd": 2.01707e-7,
+    "atlUsd": 2.01707e-07,
     "atlChangePercent": 0.62303,
     "atlDate": "2026-11-07",
     "fdvUsd": 200955266,
@@ -9259,39 +5497,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "AINFT Nereden ve Nasıl Alınır?",
         "answer": "AINFT (NFT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 3784823,
-    "openInterestChange24h": -3.6,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 126161,
-    "longLiquidation24hUsd": 55511,
-    "shortLiquidation24hUsd": 70650,
-    "dominantLiquidationLevel": 0,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0,
-        "leverage": "25x",
-        "volumeUsd": 44156,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0,
-        "leverage": "50x",
-        "volumeUsd": 56772,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -9340,39 +5545,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Compound Nereden ve Nasıl Alınır?",
         "answer": "Compound (COMP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 177521,
-    "openInterestChange24h": 0.14,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 5917,
-    "longLiquidation24hUsd": 3698,
-    "shortLiquidation24hUsd": 2219,
-    "dominantLiquidationLevel": 19.5164,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 21.126,
-        "leverage": "25x",
-        "volumeUsd": 2071,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 19.114,
-        "leverage": "50x",
-        "volumeUsd": 2663,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -9419,39 +5591,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Beam Nereden ve Nasıl Alınır?",
         "answer": "Beam (BEAM) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 332663,
-    "openInterestChange24h": 1.11,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 11089,
-    "longLiquidation24hUsd": 6931,
-    "shortLiquidation24hUsd": 4158,
-    "dominantLiquidationLevel": 0.0632,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0685,
-        "leverage": "25x",
-        "volumeUsd": 3881,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0619,
-        "leverage": "50x",
-        "volumeUsd": 4990,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -9500,39 +5639,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Monad Nereden ve Nasıl Alınır?",
         "answer": "Monad (MON) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 3561588,
-    "openInterestChange24h": -1.4,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 118720,
-    "longLiquidation24hUsd": 52237,
-    "shortLiquidation24hUsd": 66483,
-    "dominantLiquidationLevel": 0.0171,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0174,
-        "leverage": "25x",
-        "volumeUsd": 41552,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0158,
-        "leverage": "50x",
-        "volumeUsd": 53424,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -9579,39 +5685,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "THORChain Nereden ve Nasıl Alınır?",
         "answer": "THORChain (RUNE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 373077,
-    "openInterestChange24h": -0.47,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 12436,
-    "longLiquidation24hUsd": 5472,
-    "shortLiquidation24hUsd": 6964,
-    "dominantLiquidationLevel": 0.6046,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.6163,
-        "leverage": "25x",
-        "volumeUsd": 4353,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.5576,
-        "leverage": "50x",
-        "volumeUsd": 5596,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -9660,39 +5733,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Ethereum Name Service Nereden ve Nasıl Alınır?",
         "answer": "Ethereum Name Service (ENS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 262706,
-    "openInterestChange24h": -0.75,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 8757,
-    "longLiquidation24hUsd": 3853,
-    "shortLiquidation24hUsd": 4904,
-    "dominantLiquidationLevel": 4.7071,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 4.7985,
-        "leverage": "25x",
-        "volumeUsd": 3065,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 4.3415,
-        "leverage": "50x",
-        "volumeUsd": 3941,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -9739,39 +5779,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Fluid Nereden ve Nasıl Alınır?",
         "answer": "Fluid (FLUID) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 1299416,
-    "openInterestChange24h": -1.18,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 43314,
-    "longLiquidation24hUsd": 19058,
-    "shortLiquidation24hUsd": 24256,
-    "dominantLiquidationLevel": 2.3484,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 2.394,
-        "leverage": "25x",
-        "volumeUsd": 15160,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 2.166,
-        "leverage": "50x",
-        "volumeUsd": 19491,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -9820,39 +5827,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Basic Attention Nereden ve Nasıl Alınır?",
         "answer": "Basic Attention (BAT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 310335,
-    "openInterestChange24h": -2.23,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 10344,
-    "longLiquidation24hUsd": 4551,
-    "shortLiquidation24hUsd": 5793,
-    "dominantLiquidationLevel": 0.1272,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1297,
-        "leverage": "25x",
-        "volumeUsd": 3620,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1173,
-        "leverage": "50x",
-        "volumeUsd": 4655,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -9876,7 +5850,7 @@ export const COINS_DATA: CoinData[] = [
     "athUsd": 2.32,
     "athChangePercent": -74.20792,
     "athDate": "2024-12-07",
-    "atlUsd": 0.00001861,
+    "atlUsd": 1.861e-05,
     "atlChangePercent": 3211008.22905,
     "atlDate": "2023-10-16",
     "fdvUsd": 1199515528,
@@ -9899,39 +5873,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Aerodrome Finance Nereden ve Nasıl Alınır?",
         "answer": "Aerodrome Finance (AERO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 870102,
-    "openInterestChange24h": -0.01,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 29003,
-    "longLiquidation24hUsd": 12761,
-    "shortLiquidation24hUsd": 16242,
-    "dominantLiquidationLevel": 0.617,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.629,
-        "leverage": "25x",
-        "volumeUsd": 10151,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.569,
-        "leverage": "50x",
-        "volumeUsd": 13051,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -9980,39 +5921,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Jito Nereden ve Nasıl Alınır?",
         "answer": "Jito (JTO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 398731,
-    "openInterestChange24h": -0.13,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 13291,
-    "longLiquidation24hUsd": 5848,
-    "shortLiquidation24hUsd": 7443,
-    "dominantLiquidationLevel": 0.3479,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.3547,
-        "leverage": "25x",
-        "volumeUsd": 4652,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.3209,
-        "leverage": "50x",
-        "volumeUsd": 5981,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -10059,39 +5967,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "JasmyCoin Nereden ve Nasıl Alınır?",
         "answer": "JasmyCoin (JASMY) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 62751,
-    "openInterestChange24h": -0.38,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 2092,
-    "longLiquidation24hUsd": 920,
-    "shortLiquidation24hUsd": 1172,
-    "dominantLiquidationLevel": 0.0038,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0038,
-        "leverage": "25x",
-        "volumeUsd": 732,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0035,
-        "leverage": "50x",
-        "volumeUsd": 941,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -10140,39 +6015,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "USAT Nereden ve Nasıl Alınır?",
         "answer": "USAT (USAT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 1895180,
-    "openInterestChange24h": 0.02,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 63173,
-    "longLiquidation24hUsd": 39483,
-    "shortLiquidation24hUsd": 23690,
-    "dominantLiquidationLevel": 0.9684,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.0483,
-        "leverage": "25x",
-        "volumeUsd": 22111,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.9485,
-        "leverage": "50x",
-        "volumeUsd": 28428,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -10219,39 +6061,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Zama Nereden ve Nasıl Alınır?",
         "answer": "Zama (ZAMA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 862625,
-    "openInterestChange24h": -0.93,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 28754,
-    "longLiquidation24hUsd": 12652,
-    "shortLiquidation24hUsd": 16102,
-    "dominantLiquidationLevel": 0.0712,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0726,
-        "leverage": "25x",
-        "volumeUsd": 10064,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0657,
-        "leverage": "50x",
-        "volumeUsd": 12939,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -10300,39 +6109,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "EigenCloud (prev. EigenLayer) Nereden ve Nasıl Alınır?",
         "answer": "EigenCloud (prev. EigenLayer) (EIGEN) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 297032,
-    "openInterestChange24h": -1.14,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 9901,
-    "longLiquidation24hUsd": 4356,
-    "shortLiquidation24hUsd": 5545,
-    "dominantLiquidationLevel": 0.1741,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1775,
-        "leverage": "25x",
-        "volumeUsd": 3465,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1605,
-        "leverage": "50x",
-        "volumeUsd": 4455,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -10379,39 +6155,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "IOTA Nereden ve Nasıl Alınır?",
         "answer": "IOTA (IOTA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 127003,
-    "openInterestChange24h": -2.01,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 4233,
-    "longLiquidation24hUsd": 1863,
-    "shortLiquidation24hUsd": 2370,
-    "dominantLiquidationLevel": 0.0373,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.038,
-        "leverage": "25x",
-        "volumeUsd": 1482,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0344,
-        "leverage": "50x",
-        "volumeUsd": 1905,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -10460,39 +6203,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Convex Finance Nereden ve Nasıl Alınır?",
         "answer": "Convex Finance (CVX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 166479,
-    "openInterestChange24h": -1.23,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 5549,
-    "longLiquidation24hUsd": 2442,
-    "shortLiquidation24hUsd": 3107,
-    "dominantLiquidationLevel": 1.8592,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 1.8953,
-        "leverage": "25x",
-        "volumeUsd": 1942,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 1.7147,
-        "leverage": "50x",
-        "volumeUsd": 2497,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -10539,39 +6249,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Trust Wallet Nereden ve Nasıl Alınır?",
         "answer": "Trust Wallet (TWT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 98615,
-    "openInterestChange24h": 0.13,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 3287,
-    "longLiquidation24hUsd": 2054,
-    "shortLiquidation24hUsd": 1233,
-    "dominantLiquidationLevel": 0.3878,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.4198,
-        "leverage": "25x",
-        "volumeUsd": 1150,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.3798,
-        "leverage": "50x",
-        "volumeUsd": 1479,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -10620,39 +6297,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "Meteora Nereden ve Nasıl Alınır?",
         "answer": "Meteora (MET) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 787371,
-    "openInterestChange24h": 2.54,
-    "longShortRatio": 1.65,
-    "longPercentage": 62.5,
-    "shortPercentage": 37.5,
-    "totalLiquidation24hUsd": 26246,
-    "longLiquidation24hUsd": 16404,
-    "shortLiquidation24hUsd": 9842,
-    "dominantLiquidationLevel": 0.2853,
-    "dominantSide": "LONG",
-    "fundingRates": {
-      "binance": 0.00015,
-      "bybit": 0.00016,
-      "okx": 0.00014,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.3088,
-        "leverage": "25x",
-        "volumeUsd": 9186,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.2794,
-        "leverage": "50x",
-        "volumeUsd": 11811,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -10699,39 +6343,6 @@ export const COINS_DATA: CoinData[] = [
       {
         "question": "Maple Finance Nereden ve Nasıl Alınır?",
         "answer": "Maple Finance (SYRUP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
-      }
-    ],
-    "openInterestUsd": 354305,
-    "openInterestChange24h": -0.34,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 11810,
-    "longLiquidation24hUsd": 5196,
-    "shortLiquidation24hUsd": 6614,
-    "dominantLiquidationLevel": 0.145,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1478,
-        "leverage": "25x",
-        "volumeUsd": 4134,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1338,
-        "leverage": "50x",
-        "volumeUsd": 5315,
-        "side": "LONG",
-        "intensity": 90
       }
     ]
   },
@@ -10780,39 +6391,6 @@ export const COINS_DATA: CoinData[] = [
         "question": "dogwifhat Nereden ve Nasıl Alınır?",
         "answer": "dogwifhat (WIF) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 589161,
-    "openInterestChange24h": -1.38,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 19639,
-    "longLiquidation24hUsd": 8641,
-    "shortLiquidation24hUsd": 10998,
-    "dominantLiquidationLevel": 0.1652,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.1684,
-        "leverage": "25x",
-        "volumeUsd": 6874,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.1524,
-        "leverage": "50x",
-        "volumeUsd": 8838,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   },
   {
@@ -10860,42 +6438,10 @@ export const COINS_DATA: CoinData[] = [
         "question": "Sonic Nereden ve Nasıl Alınır?",
         "answer": "Sonic (S) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
       }
-    ],
-    "openInterestUsd": 435466,
-    "openInterestChange24h": -0.86,
-    "longShortRatio": 0.85,
-    "longPercentage": 44,
-    "shortPercentage": 56,
-    "totalLiquidation24hUsd": 14516,
-    "longLiquidation24hUsd": 6387,
-    "shortLiquidation24hUsd": 8129,
-    "dominantLiquidationLevel": 0.0397,
-    "dominantSide": "SHORT",
-    "fundingRates": {
-      "binance": 0.00005,
-      "bybit": 0.00006,
-      "okx": 0.00004,
-      "predicted": 0.0001,
-      "nextFundingTime": "08:00 UTC"
-    },
-    "liquidationClusters": [
-      {
-        "price": 0.0405,
-        "leverage": "25x",
-        "volumeUsd": 5081,
-        "side": "SHORT",
-        "intensity": 85
-      },
-      {
-        "price": 0.0367,
-        "leverage": "50x",
-        "volumeUsd": 6532,
-        "side": "LONG",
-        "intensity": 90
-      }
     ]
   }
 ];
+
 
 // 2. VERIFIED REAL FEAR & GREED INDEX (Alternative.me API Live Sync)
 export const FEAR_AND_GREED: FearAndGreedData = {
@@ -11089,11 +6635,11 @@ export function getCoinBySlug(slug: string): CoinData | undefined {
 }
 
 export function getLiquidationCoins(): CoinData[] {
-  return [...COINS_DATA].sort((a, b) => b.totalLiquidation24hUsd - a.totalLiquidation24hUsd);
+  return [...COINS_DATA].sort((a, b) => (b.volume24hUsd || 0) - (a.volume24hUsd || 0));
 }
 
 export function getFundingCoins(): CoinData[] {
-  return [...COINS_DATA].sort((a, b) => Math.abs(b.fundingRates.binance) - Math.abs(a.fundingRates.binance));
+  return [...COINS_DATA].sort((a, b) => (b.volume24hUsd || 0) - (a.volume24hUsd || 0));
 }
 
 export function getTokenUnlockCoins(): CoinData[] {
@@ -11270,53 +6816,43 @@ export function getKacTlItems(): KacTlItem[] {
 
 // Programmatic Natural Turkish Content Generator (SEO Booster)
 export function generateProgrammaticAnalysis(coin: CoinData, type: 'likidasyon' | 'fonlama' | 'unlock' | 'oi') {
-  const formattedVol = (coin.totalLiquidation24hUsd / 1_000_000).toFixed(1);
-  const formattedLong = (coin.longLiquidation24hUsd / 1_000_000).toFixed(1);
-  const formattedShort = (coin.shortLiquidation24hUsd / 1_000_000).toFixed(1);
-  const formattedOi = (coin.openInterestUsd / 1_000_000_000).toFixed(2);
-
   if (type === 'likidasyon') {
     return {
       title: `${coin.name} (${coin.symbol}) Canlı Likidasyon Isı Haritası ve Tasfiye Analizi`,
       paragraphs: [
-        `Son 24 saatlik türev piyasa hareketleri incelendiğinde, ${coin.name} (${coin.symbol}) paritesinde toplam $${formattedVol} milyon değerinde kaldıraçlı pozisyon tasfiye edildi. Bu tasfiyelerin $${formattedLong} milyonluk kısmı (%${(100 - coin.shortPercentage).toFixed(1)}) long (yükseliş) yönlü işlemlerden oluşurken, $${formattedShort} milyonluk kısmı ise açığa satış (short) yapan trader'ların pozisyonlarının kapatılmasıyla gerçekleşti.`,
-        `Likidasyon ısı haritası ve emir defteri derinliği derinlemesine incelendiğinde, en yoğun tasfiye havuzunun $${coin.dominantLiquidationLevel.toLocaleString('tr-TR')} seviyesinde kümelendiği görülmektedir. Fiyatın bu kritik bariyeri aşması halinde, 50x ve 100x kaldıraçlı pozisyonların zincirleme tasfiye tetiklenmesiyle kısa vadeli sert bir fiyat sıkışması (squeeze) yaşanması muhtemeldir.`,
-        `Kriptonik On-Chain Sinyal Motoru, anlık Long/Short oranının ${coin.longShortRatio.toFixed(2)} seviyesinde olduğunu tespit etmiştir. Piyasada ${coin.dominantSide === 'SHORT' ? 'short pozisyonların likidasyon baskısı' : 'long pozisyonların yoğunluğu'} ağır basmakta olup, trader'ların stop-loss ve teminat yönetimi yaparken bu seviyeleri dikkate alması tavsiye edilir.`
+        `${coin.name} (${coin.symbol}) paritesindeki kaldıraçlı pozisyon tasfiyeleri (likidasyon), Binance, Bybit ve OKX borsalarının gerçek zamanlı veri akışlarından izlenir. Aşağıdaki ısı haritası ve tablo, son 24 saatin tasfiye verilerini borsa bazında gösterir.`,
+        `Likidasyon, kaldıraçlı pozisyonun teminatının bakım marjının altına düşmesi durumunda borsa tarafından zorla kapatılmasıdır. Long tasfiyeleri fiyat düşüşlerinde, short tasfiyeleri ise yükselişlerde yoğunlaşır. Kümelenmiş tasfiye bölgeleri, piyasada kısa vadeli volatilite artışının görüldüğü fiyat bölgelerine işaret edebilir.`,
+        `Bu sayfadaki veriler gerçek borsa akışlarından gelir; model tahmini kullanılmaz. Veriler yalnızca bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.`
       ],
       faqs: [
         {
-          q: `${coin.name} (${coin.symbol}) en yoğun likidasyon seviyesi nerede?`,
-          a: `Mevcut verilere göre en yüksek likidasyon kümelenmesi $${coin.dominantLiquidationLevel.toLocaleString('tr-TR')} fiyat bandındadır. Bu seviye kırıldığında zincirleme tasfiye riski yüksektir.`
-        },
-        {
           q: `Son 24 saatte ${coin.name} için ne kadar tasfiye gerçekleşti?`,
-          a: `Toplam $${formattedVol} milyon tasfiye gerçekleşti ($${formattedLong} milyon Long, $${formattedShort} milyon Short).`
+          a: `Güncel 24 saatlik tasfiye toplamı sayfadaki canlı tabloda borsa bazında (Binance, Bybit, OKX) gösterilir. Veriler gerçek zamanlı veri akışlarından derlenir.`
         },
         {
           q: `Likidasyon ısı haritası nasıl yorumlanır?`,
-          a: `Parlak renkli kümelenmeler, yüksek kaldıraçlı pozisyonların zorunlu tasfiye noktalarını gösterir. Fiyat piyasa yapıcılar tarafından genelde bu likidite havuzlarını süpürme eğilimi taşır.`
+          a: `Yoğun kümelenmeler, yüksek kaldıraçlı pozisyonların toplandığı fiyat bölgelerini gösterir. Bu bölgeler fiyatın hızlandığı alanlar olabilir ancak kesin bir yön tahmini sağlamaz.`
         }
       ]
     };
   }
 
   if (type === 'fonlama') {
-    const isPositive = coin.fundingRates.binance >= 0;
     return {
-      title: `${coin.name} (${coin.symbol}) Canlı Fonlama Oranları ve Arbitraj Fırsatları`,
+      title: `${coin.name} (${coin.symbol}) Canlı Fonlama Oranları ve Borsa Karşılaştırması`,
       paragraphs: [
-        `${coin.name} paritesi için borsalar arası fonlama oranları (funding rate) incelendiğinde; Binance üzerinde %${(coin.fundingRates.binance * 100).toFixed(4)}, Bybit üzerinde %${(coin.fundingRates.bybit * 100).toFixed(4)} ve OKX üzerinde %${(coin.fundingRates.okx * 100).toFixed(4)} seviyesinde işlem görmektedir.`,
-        `Mevcut fonlama oranının ${isPositive ? 'pozitif olması, vadeli piyasada long yönlü yatırımcıların short açanlara prim ödediğini ve boğa iştahının devam ettiğini' : 'negatif olması, short pozisyon açanların long açanlara prim ödediğini ve piyasada ayı baskısının hakim olduğunu'} göstermektedir. Bir sonraki fonlama periyodunda tahmini oranın %${(coin.fundingRates.predicted * 100).toFixed(4)} seviyesinde gerçekleşmesi beklenmektedir.`,
-        `Borsalar arasındaki fonlama farkları incelendiğinde, düşük riskli delta-nötr fonlama arbitrajı stratejisi uygulayan fonlar için yıllık bazda (APR) kayda değer getiri pencereleri bulunmaktadır.`
+        `${coin.name} (${coin.symbol}) paritesinin fonlama oranı (funding rate), Binance, Bybit ve OKX vadeli piyasalarında canlı olarak takip edilir. Aşağıdaki tabloda borsalar arası güncel oranlar ve yıllıklandırılmış (APR) karşılıkları gösterilir.`,
+        `Fonlama oranı, vadeli sözleşme fiyatının spot fiyatla uyumlu kalmasını sağlayan periyodik ödemelerdir. Oran pozitifken long pozisyonlar short pozisyonlara ödeme yapar; negatifken tersi geçerlidir. Borsalar arası anlamlı farklar, delta-nötr pozisyon kuran yatırımcılar için arbitraj penceresi yaratabilir; ancak işlem maliyetleri ve fonlama periyodu değişkenliği hesaba katılmalıdır.`,
+        `Veriler gerçek borsa API'lerinden alınır. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.`
       ],
       faqs: [
         {
           q: `${coin.name} güncel fonlama oranı nedir?`,
-          a: `Binance vadeli işlemlerinde fonlama oranı %${(coin.fundingRates.binance * 100).toFixed(4)} seviyesindedir.`
+          a: `Güncel fonlama oranı sayfadaki canlı tabloda borsa bazında gösterilir; veriler Binance, Bybit ve OKX API'lerinden gerçek zamanlı çekilir.`
         },
         {
           q: `Pozitif fonlama oranı ne anlama gelir?`,
-          a: `Uzun (Long) pozisyon tutanlar kısa (Short) pozisyon tutanlara periyodik ödeme yapar; bu durum piyasada yukarı yönlü talebin baskın olduğunu gösterir.`
+          a: `Long (uzun) pozisyon sahipleri short (kısa) pozisyon sahiplerine periyodik ödeme yapar; bu durum genellikle yukarı yönlü talebin baskın olduğuna işaret eder.`
         }
       ]
     };
@@ -11363,13 +6899,14 @@ export function generateProgrammaticAnalysis(coin: CoinData, type: 'likidasyon' 
   return {
     title: `${coin.name} (${coin.symbol}) Açık Pozisyon (Open Interest) ve Likidite Raporu`,
     paragraphs: [
-      `${coin.name} paritesinde vadeli işlem piyasalarındaki toplam Açık Pozisyon (Open Interest - OI) büyüklüğü $${formattedOi} milyar dolara ulaşmıştır. Son 24 saatte açık pozisyon miktarında %${coin.openInterestChange24h.toFixed(2)} oranında bir değişim gözlenmiştir.`,
-      `Fiyat ${coin.change24h >= 0 ? 'yükselirken' : 'düşerken'} Açık Pozisyonun ${coin.openInterestChange24h >= 0 ? 'artması, piyasaya taze sermaye girişinin olduğunu ve mevcut trendin güç kazandığını' : 'azalması, traderların kâr alarak pozisyon kapattığını ve trend momentumunun zayıfladığını'} işaret etmektedir.`
+      `${coin.name} paritesindeki açık pozisyon (Open Interest - OI) verisi, Binance, Bybit ve OKX vadeli piyasalarından canlı olarak izlenir. Aşağıdaki panelde güncel OI büyüklüğü ve 24 saatlik değişimi gösterilir.`,
+      `Açık pozisyonda artış genellikle piyasaya taze sermaye girişine, azalış ise pozisyon kapatmalara işaret eder. Fiyat hareketiyle birlikte yorumlandığında trendin gücü hakkında fikir verebilir; ancak tek başına yön tahmini aracı değildir.`,
+      `Veriler gerçek borsa API'lerinden alınır. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.`
     ],
     faqs: [
       {
         q: `${coin.name} Açık Pozisyon (OI) ne kadar?`,
-        a: `Tüm majör borsalarda toplam $${formattedOi} milyar değerinde açık türev kontratı bulunmaktadır.`
+        a: `Güncel açık pozisyon büyüklüğü sayfadaki canlı panelde borsa bazında gösterilir; veriler majör borsa API'lerinden gerçek zamanlı çekilir.`
       }
     ]
   };

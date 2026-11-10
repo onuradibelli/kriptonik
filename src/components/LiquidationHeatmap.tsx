@@ -482,63 +482,15 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
           </div>
         </div>
       ) : (
-        /* SECONDARY: PRICE LEVEL DEPTH CLUSTERS LADDER VIEW */
-        <div className="panel-card p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-            <div>
-              <h4 className="text-sm font-bold text-[var(--foreground)]">
-                {coin.name} ({coin.symbol}) Fiyat Seviyesi Tasfiye Havuzları
-              </h4>
-              <p className="text-xs text-[var(--card-muted)] mt-0.5">
-                Borsalardaki kaldıraçlı pozisyonların yoğunlaştığı kritik fiyat eşikleri
-              </p>
-            </div>
-            <div className="font-mono text-xs text-[var(--foreground)] font-bold">
-              Spot: ${coin.price.toLocaleString('tr-TR')}
-            </div>
-          </div>
-
-          <div className="space-y-2 font-mono text-xs">
-            {coin.liquidationClusters.map((cluster, i) => {
-              const isShort = cluster.side === 'SHORT';
-              const diffPct = ((cluster.price - coin.price) / coin.price) * 100;
-
-              return (
-                <div
-                  key={i}
-                  className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`rounded px-2 py-0.5 text-[11px] font-bold ${
-                        isShort ? 'bg-[#FF3B56]/15 text-[#FF3B56]' : 'bg-[#00E699]/15 text-[#00E699]'
-                      }`}
-                    >
-                      {cluster.leverage} {cluster.side}
-                    </span>
-                    <span className="font-bold text-[var(--foreground)]">
-                      ${cluster.price > 10 ? cluster.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : cluster.price.toFixed(4)}
-                    </span>
-                    <span className="text-[11px] text-[var(--card-muted)]">
-                      ({diffPct >= 0 ? '+' : ''}{diffPct.toFixed(2)}%)
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className="font-black text-[var(--foreground)]">
-                      {formatLargeUsd(cluster.volumeUsd)}
-                    </span>
-                    <div className="h-2 w-20 rounded-full bg-[var(--border)] overflow-hidden hidden sm:block">
-                      <div
-                        style={{ width: `${cluster.intensity * 100}%` }}
-                        className={`h-full ${isShort ? 'bg-[#FF3B56]' : 'bg-[#00E699]'}`}
-                      />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        <div className="panel-card p-5 space-y-3">
+          <h4 className="text-sm font-bold text-[var(--foreground)]">
+            {coin.name} ({coin.symbol}) Likidasyon Veri Kaynağı
+          </h4>
+          <p className="text-xs text-[var(--card-muted)] leading-relaxed">
+            Bu sayfadaki likidasyon verileri Binance, Bybit ve OKX borsalarının gerçek zamanlı WebSocket
+            akışlarından ve OKX REST verisinden derlenir. Model tahmini veya formülle üretilmiş kümeler
+            gösterilmez; veri yoksa boş gösterilir.
+          </p>
         </div>
       )}
     </div>
