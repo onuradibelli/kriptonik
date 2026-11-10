@@ -222,17 +222,20 @@ async function generateAutoNews(env) {
   let fng = null;
   let bybit = null;
   try {
-    // 1) BTC/ETH/SOL fiyat hareketleri (Binance)
-    prices = await Promise.all([
-      fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=BTCUSDT').catch(() => null),
-      fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=ETHUSDT').catch(() => null),
-      fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=SOLUSDT').catch(() => null),
-    ]);
+    // 1) BTC/ETH/SOL fiyat hareketleri (Bybit — Worker'dan erişilebilir)
+    const bybitTickers = await fetchJson('https://api.bybit.com/v5/market/tickers?category=linear').catch(() => null);
+    const tickers = (bybitTickers?.result?.list || []);
+    const findTicker = (sym) => tickers.find((t) => t.symbol === sym) || null;
+    prices = [
+      findTicker('BTCUSDT'),
+      findTicker('ETHUSDT'),
+      findTicker('SOLUSDT'),
+    ];
     const assets = ['BTC', 'ETH', 'SOL'];
     const slugs = ['/kripto/bitcoin/', '/kripto/ethereum/', '/kripto/solana/'];
     prices.forEach((p, i) => {
       if (!p) return;
-      const chg = parseFloat(p.priceChangePercent);
+      const chg = parseFloat(p.price24hChanged);
       const px = parseFloat(p.lastPrice);
       const dir = chg >= 0 ? 'yükseliş' : 'düşüş';
       news.push({
