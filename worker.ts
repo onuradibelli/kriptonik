@@ -1,6 +1,30 @@
 /**
- * Kriptonik Canlı Türev Veri Worker
- * ----------------------------------
+ * Kriptonik Canlı Türev Veri Worker — TypeScript
+ * ----------------------------------------------
+ * (P3 sonrası kod kalitesi: env + D1 tipleri tanımlı; iş mantığı birebir korundu)
+ */
+import type { D1Database, Fetcher, ExportedHandler } from '@cloudflare/workers-types';
+
+export interface Env {
+  LIQ_DB: D1Database;
+  ASSETS: Fetcher;
+  CMS_GITHUB_SECRET?: string;
+  SOSO_API_KEY?: string;
+}
+
+interface ScheduledEvent {
+  cron: string;
+  scheduledTime: number;
+}
+
+interface ExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
+  passThroughOnException(): void;
+}
+
+export type KriptonikWorker = ExportedHandler<Env>;
+
+/*
  * /api/derivatives?symbols=BTCUSDT,ETHUSDT  (opsiyonel; yoksa Bybit top-150)
  *
  * Gerçek veri kaynakları (sunucu tarafında çekilir, CORS/engel sorunları yok):
@@ -113,13 +137,13 @@ const JSON_HEADERS = {
 };
 
 async function fetchJson(url) {
-  const res = await fetch(url, {
+  const res = await (fetch as unknown as (u: string, o?: RequestInit & { cf?: Record<string, unknown> }) => Promise<Response>)(url, {
     headers: { Accept: 'application/json' },
     signal: AbortSignal.timeout(8000),
     cf: { cacheTtl: 60, cacheEverything: true },
   });
   if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
-  return res.json();
+  return (res.json() as unknown as Promise<any>);
 }
 
 function toNum(v) {
@@ -229,7 +253,9 @@ async function ensureSchema(env) {
 
 
 // ---------- Otomatik Haber Üretimi (gerçek piyasa verilerinden) ----------
-async function generateAutoNews(env) {
+interface AutoNewsItem { tag: string; title: string; date: string; link: string; }
+interface AutoNewsResult { debug: { btcFetch: boolean; ethFetch: boolean; solFetch: boolean; fngFetch: boolean; bybitFetch: boolean; newsCount: number }; items: AutoNewsItem[]; }
+async function generateAutoNews(env): Promise<AutoNewsResult> {
   const news = [];
   const now = Date.now();
   let prices = [null, null, null];
@@ -315,11 +341,13 @@ async function generateAutoNews(env) {
     bybitFetch: !!bybit,
     newsCount: news.length,
   };
-  return { debug, items: news.slice(0, 5) };
+  return { debug, items: news.slice(0, 5) } as AutoNewsResult;
 }
 
 async function storeAutoNews(env) {
-  const news = await generateAutoNews(env);
+  // DÜZELTME (TS dönüşümü yakaladı): generateAutoNews { debug, items } döndürüyor — orijinal kodda
+  // news.length undefined olduğu için her cron'da TypeError atılıyordu.
+  const news: AutoNewsItem[] = (await generateAutoNews(env)).items;
   if (news.length === 0) return;
   await ensureSchema(env);
   // Rapor (kod kalitesi): DELETE + döngü INSERT atomik değil — tek batch ile yap
@@ -377,7 +405,7 @@ async function runCollector(env) {
         (data?.data || []).forEach((row) => {
           (row.details || []).forEach((det) => {
             const ts = parseFloat(det.ts);
-            if (ts <= (lastTsMap.get(symbol) || 0)) return; // zaten işlendi
+            if (ts <= ((lastTsMap.get(symbol) as number) || 0)) return; // zaten işlendi
             const sz = parseFloat(det.sz);
             const px = parseFloat(det.bkPx);
             if (!Number.isFinite(sz) || !Number.isFinite(px)) return;
@@ -477,7 +505,7 @@ async function handleEtfFlows(env, url) {
       },
       signal: AbortSignal.timeout(8000),
       cf: { cacheTtl: 300, cacheEverything: true },
-    });
+    } as RequestInit & { cf: Record<string, unknown> });
     if (!res.ok) throw new Error(`SoSoValue HTTP ${res.status}`);
     const json = await res.json();
 
@@ -528,7 +556,7 @@ async function handleEtfOverview(env) {
           `${'https://openapi.sosovalue.com/openapi/v1'}/etfs/summary-history?symbol=${symbol}&country_code=US&limit=30`,
           { headers: { 'x-soso-api-key': env.SOSO_API_KEY, Accept: 'application/json' },
             signal: AbortSignal.timeout(10000),
-            cf: { cacheTtl: 300, cacheEverything: true } }
+            cf: { cacheTtl: 300, cacheEverything: true } } as RequestInit & { cf: Record<string, unknown> }
         );
         if (!res.ok) return { symbol, items: [] };
         const json = await res.json();
@@ -832,8 +860,8 @@ async function handlePerformanceDetail(env, url) {
 
 
 // ---------- Performans Özet (FNG + ATH + ETF + Likidasyon) ----------
-async function handlePerformanceSummary(env) {
-  const out = { source: 'live', updatedAt: new Date().toISOString() };
+async function handlePerformanceSummary(env, url?) {
+  const out: Record<string, unknown> = { source: 'live', updatedAt: new Date().toISOString() };
   const jobs = [];
 
   jobs.push((async () => {
@@ -883,8 +911,8 @@ async function handlePerformanceSummary(env) {
 
 
 // ---------- Türkiye Kurları (BtcTürk gerçek + er-api USD/TRY) ----------
-async function handleKurTr(env) {
-  const out = { source: 'btcturk+er-api', updatedAt: new Date().toISOString() };
+async function handleKurTr(env, url?) {
+  const out: Record<string, unknown> = { source: 'btcturk+er-api', updatedAt: new Date().toISOString() };
   const jobs = [];
   const fetchTicker = async (pair) => {
     try {
@@ -912,61 +940,16 @@ async function handleKurTr(env) {
   })());
   await Promise.all(jobs);
   // USDT primi: USDT/TRY ile USD/TRY farkı
-  if (out.usdtTry && out.usdTry) {
-    out.usdtPremiumPct = Math.round(((out.usdtTry - out.usdTry) / out.usdTry) * 10000) / 100;
+  const usdtTryVal = out.usdtTry as number | undefined;
+  const usdTryVal = out.usdTry as number | undefined;
+  if (usdtTryVal && usdTryVal) {
+    out.usdtPremiumPct = Math.round(((usdtTryVal - usdTryVal) / usdTryVal) * 10000) / 100;
   }
   return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' } });
 }
 
     if (url.pathname === '/api/kur-tr') return handleKurTr(env, url);
     if (url.pathname === '/api/tr-makas') return handleTrMakas(env);
-
-// ---------- P3-1: TR borsa makası (BtcTürk gerçek TRY fiyatı vs Binance global × USDT/TRY) ----------
-const TR_MAKAS_PAIRS = [
-  { binance: 'BTCUSDT', btcturk: 'BTCTRY', symbol: 'BTC', name: 'Bitcoin' },
-  { binance: 'ETHUSDT', btcturk: 'ETHTRY', symbol: 'ETH', name: 'Ethereum' },
-  { binance: 'SOLUSDT', btcturk: 'SOLTRY', symbol: 'SOL', name: 'Solana' },
-  { binance: 'XRPUSDT', btcturk: 'XRPTRY', symbol: 'XRP', name: 'Ripple' },
-  { binance: 'DOGEUSDT', btcturk: 'DOGETRY', symbol: 'DOGE', name: 'Dogecoin' },
-];
-
-async function handleTrMakas(env) {
-  const out = { source: 'btcturk+binance', updatedAt: new Date().toISOString(), items: [] };
-  try {
-    const usdtRes = await fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: { Accept: 'application/json' } });
-    const usdtJson = await usdtRes.json();
-    const usdtLast = usdtJson?.data?.[0]?.last;
-    if (!usdtLast) throw new Error('USDT/TRY yok');
-    out.usdtTry = Math.round(usdtLast * 100) / 100;
-
-    const items = await Promise.all(TR_MAKAS_PAIRS.map(async (p) => {
-      const [bin, tr] = await Promise.all([
-        (async () => {
-          try {
-            const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${p.binance}`, { headers: { Accept: 'application/json' } });
-            const j = await r.json();
-            return j?.price ? parseFloat(j.price) : null;
-          } catch { return null; }
-        })(),
-        (async () => {
-          try {
-            const r = await fetch(`https://api.btcturk.com/api/v2/ticker?pairSymbol=${p.btcturk}`, { headers: { Accept: 'application/json' } });
-            const j = await r.json();
-            return j?.data?.[0]?.last || null;
-          } catch { return null; }
-        })(),
-      ]);
-      if (!bin || !tr) return { symbol: p.symbol, name: p.name, binanceUsd: bin, btcturkTry: tr, impliedTry: null, spreadPct: null };
-      const impliedTry = bin * usdtLast;
-      const spreadPct = impliedTry > 0 ? Math.round(((tr - impliedTry) / impliedTry) * 10000) / 100 : null;
-      return { symbol: p.symbol, name: p.name, binanceUsd: bin, btcturkTry: tr, impliedTry: Math.round(impliedTry), spreadPct };
-    }));
-    out.items = items;
-  } catch (e) {
-    out.error = 'Veri alınamadı';
-  }
-  return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' } });
-}
 
 // ---------- CSP ihbar toplama ----------
 async function handleCspReport(request, env) {
@@ -997,7 +980,7 @@ async function handleCspReport(request, env) {
 };
 
 async function handleDerivatives(request, url, ctx) {
-  const cache = caches.default;
+  const cache = (caches as unknown as { default: Cache }).default;
   const cacheKey = new Request(url.toString(), { method: 'GET' });
 
   const cached = await cache.match(cacheKey);
@@ -1015,8 +998,8 @@ async function handleDerivatives(request, url, ctx) {
   const bybitList =
     bybitRes.status === 'fulfilled' && bybitRes.value?.result?.list ? bybitRes.value.result.list : [];
 
-  const binanceMap = new Map(binanceList.map((i) => [i.symbol, i]));
-  const bybitMap = new Map(bybitList.map((i) => [i.symbol, i]));
+  const binanceMap = new Map(binanceList.map((i: any) => [i.symbol, i]));
+  const bybitMap = new Map(bybitList.map((i: any) => [i.symbol, i]));
 
   // Hedef sembol kümesi: istek varsa o, yoksa Bybit turnover'a göre top-150
   let target;
@@ -1049,8 +1032,8 @@ async function handleDerivatives(request, url, ctx) {
   // 3) Birleştir
   const items = {};
   for (const symbol of target) {
-    const b = binanceMap.get(symbol);
-    const by = bybitMap.get(symbol);
+    const b = binanceMap.get(symbol) as any | undefined;
+    const by = bybitMap.get(symbol) as any | undefined;
     if (!b && !by) continue;
 
     const funding = {
@@ -1180,3 +1163,49 @@ async function handleDerivatives(request, url, ctx) {
   return new Response(JSON.stringify(payload), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=120' } });
 }
 
+// ---------- P3-1: TR borsa makası (BtcTürk gerçek TRY fiyatı vs Binance global × USDT/TRY) ----------
+const TR_MAKAS_PAIRS = [
+  { binance: 'BTCUSDT', btcturk: 'BTCTRY', symbol: 'BTC', name: 'Bitcoin' },
+  { binance: 'ETHUSDT', btcturk: 'ETHTRY', symbol: 'ETH', name: 'Ethereum' },
+  { binance: 'SOLUSDT', btcturk: 'SOLTRY', symbol: 'SOL', name: 'Solana' },
+  { binance: 'XRPUSDT', btcturk: 'XRPTRY', symbol: 'XRP', name: 'Ripple' },
+  { binance: 'DOGEUSDT', btcturk: 'DOGETRY', symbol: 'DOGE', name: 'Dogecoin' },
+];
+
+async function handleTrMakas(env) {
+  const out: Record<string, unknown> = { source: 'btcturk+binance', updatedAt: new Date().toISOString(), items: [] };
+  try {
+    const usdtRes = await fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: { Accept: 'application/json' } });
+    const usdtJson = await usdtRes.json();
+    const usdtLast = usdtJson?.data?.[0]?.last;
+    if (!usdtLast) throw new Error('USDT/TRY yok');
+    out.usdtTry = Math.round(usdtLast * 100) / 100;
+
+    const items = await Promise.all(TR_MAKAS_PAIRS.map(async (p) => {
+      const [bin, tr] = await Promise.all([
+        (async () => {
+          try {
+            const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${p.binance}`, { headers: { Accept: 'application/json' } });
+            const j = await r.json();
+            return j?.price ? parseFloat(j.price) : null;
+          } catch { return null; }
+        })(),
+        (async () => {
+          try {
+            const r = await fetch(`https://api.btcturk.com/api/v2/ticker?pairSymbol=${p.btcturk}`, { headers: { Accept: 'application/json' } });
+            const j = await r.json();
+            return j?.data?.[0]?.last || null;
+          } catch { return null; }
+        })(),
+      ]);
+      if (!bin || !tr) return { symbol: p.symbol, name: p.name, binanceUsd: bin, btcturkTry: tr, impliedTry: null, spreadPct: null };
+      const impliedTry = bin * usdtLast;
+      const spreadPct = impliedTry > 0 ? Math.round(((tr - impliedTry) / impliedTry) * 10000) / 100 : null;
+      return { symbol: p.symbol, name: p.name, binanceUsd: bin, btcturkTry: tr, impliedTry: Math.round(impliedTry), spreadPct };
+    }));
+    out.items = items;
+  } catch (e) {
+    out.error = 'Veri alınamadı: ' + String(e).slice(0, 120);
+  }
+  return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' } });
+}

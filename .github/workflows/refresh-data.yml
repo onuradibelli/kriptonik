@@ -1,9 +1,10 @@
-name: Weekly Data Refresh
+name: Daily Data Refresh
 
 on:
   schedule:
-    # Every Monday 04:00 UTC (07:00 TRT)
-    - cron: '0 4 * * 1'
+    # Rapor: snapshot fiyat/24s değişim alanları hâlâ statik ilk boyama için kullanılıyor —
+    # bayatlık penceresini küçültmek için günlük çalışır (07:00 TRT)
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,7 +31,7 @@ jobs:
           npm install --no-audit --no-fund
           npm run typecheck
 
-      - name: Commit refreshed data if changed
+      - name: Commit refreshed data if changed (günlük)
         run: |
           if [[ -n "$(git status --porcelain src/lib/data.ts)" ]]; then
             git config user.name "github-actions[bot]"
