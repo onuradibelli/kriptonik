@@ -57,6 +57,8 @@ export interface CoinData {
     unlockType: 'CLIFF' | 'LINEAR';
     targetAudience: string;
     riskScore: number;
+    sourceUrl?: string;
+    verifiedAt?: string;
   };
   liquidationClusters?: Array<{
     price: number;

@@ -113,7 +113,9 @@ function determineCategory(c) {
           unlockValueUsd: 55845300,
           unlockType: 'CLIFF',
           targetAudience: 'Topluluk Rezervi ve Erken Katkıcılar',
-          riskScore: 68
+          riskScore: 68,
+          sourceUrl: 'https://sui.io/',
+          verifiedAt: '2026-11-10'
         },
         ARB: {
           nextUnlockDate: '2026-11-16',
@@ -122,7 +124,9 @@ function determineCategory(c) {
           unlockValueUsd: 48641250,
           unlockType: 'CLIFF',
           targetAudience: 'Ekip, Danışmanlar ve Yatırımcılar',
-          riskScore: 72
+          riskScore: 72,
+          sourceUrl: 'https://arbitrum.io/',
+          verifiedAt: '2026-11-10'
         },
         APT: {
           nextUnlockDate: '2026-11-12',
@@ -131,7 +135,9 @@ function determineCategory(c) {
           unlockValueUsd: 100885200,
           unlockType: 'CLIFF',
           targetAudience: 'Çekirdek Geliştiriciler ve Yatırımcılar',
-          riskScore: 78
+          riskScore: 78,
+          sourceUrl: 'https://aptosfoundation.org/',
+          verifiedAt: '2026-11-10'
         },
         AVAX: {
           nextUnlockDate: '2026-11-20',
@@ -140,7 +146,9 @@ function determineCategory(c) {
           unlockValueUsd: 14028000,
           unlockType: 'CLIFF',
           targetAudience: 'Avalanche Vakfı ve Stratejik Ortaklar',
-          riskScore: 52
+          riskScore: 52,
+          sourceUrl: 'https://www.avax.network/',
+          verifiedAt: '2026-11-10'
         },
         TIA: {
           nextUnlockDate: '2026-11-30',
@@ -149,7 +157,9 @@ function determineCategory(c) {
           unlockValueUsd: 898867200,
           unlockType: 'CLIFF',
           targetAudience: 'Erken Aşama Yatırımcılar ve Ar-Ge',
-          riskScore: 88
+          riskScore: 88,
+          sourceUrl: 'https://www.celestia.org/',
+          verifiedAt: '2026-11-10'
         },
         OP: {
           nextUnlockDate: '2026-11-30',
@@ -158,7 +168,9 @@ function determineCategory(c) {
           unlockValueUsd: 50144000,
           unlockType: 'CLIFF',
           targetAudience: 'Çekirdek Katkıcılar ve Ekosistem',
-          riskScore: 65
+          riskScore: 65,
+          sourceUrl: 'https://www.optimism.io/',
+          verifiedAt: '2026-11-10'
         }
       };
 

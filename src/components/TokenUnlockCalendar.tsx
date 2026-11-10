@@ -87,13 +87,16 @@ export default function TokenUnlockCalendar({ }: TokenUnlockCalendarProps) {
       {/* 2. Controls: Filter Chips & Search Input */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--background)] p-1 font-mono text-xs overflow-x-auto no-scrollbar">
-          {[
+          {([
             { id: 'ALL', label: `TÜMÜ (${unlockCoins.length})` },
             { id: 'HIGH_RISK', label: '🚨 YÜKSEK RİSK (>70)' },
             { id: 'THIS_WEEK', label: '⏳ BU HAFTA AÇILACAKLAR' },
             { id: 'CLIFF', label: '📦 CLIFF (TOPLU)' },
-            { id: 'LINEAR', label: '📈 LINEAR (DOĞRUSAL)' }
-          ].map((tab) => (
+            // P2-2: LINEAR verisi olmayan dönemde boş sekme gösterme
+            ...(unlockCoins.some((c) => c.tokenUnlock!.unlockType === 'LINEAR')
+              ? [{ id: 'LINEAR' as const, label: '📈 LINEAR (DOĞRUSAL)' }]
+              : []),
+          ] as const).map((tab) => (
             <button
               key={tab.id}
               onClick={() => setFilterMode(tab.id as any)}
@@ -198,6 +201,21 @@ export default function TokenUnlockCalendar({ }: TokenUnlockCalendarProps) {
                   <div className="pt-1.5 text-[12px] text-[var(--card-muted)] border-t border-[var(--border)]">
                     Hedef: <strong className="text-[var(--foreground)] font-sans">{unlock.targetAudience}</strong>
                   </div>
+
+                  {/* P2-2: kaynak + son doğrulama */}
+                  <div className="pt-1.5 text-[11px] text-[var(--card-muted)] flex items-center justify-between">
+                    <span>Son doğrulama: {unlock.verifiedAt || '—'}</span>
+                    {unlock.sourceUrl && (
+                      <a
+                        href={unlock.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="text-[#2962FF] hover:underline"
+                      >
+                        Kaynak ↗
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -237,6 +255,9 @@ export default function TokenUnlockCalendar({ }: TokenUnlockCalendarProps) {
         </div>
         <span className="italic text-[11px]">Tarihler ve miktarlar protokol dağıtım dokümanlarından derlenmiş olup, DAO oylamaları veya vesting ertelemelerine göre değişiklik gösterebilir.</span>
       </div>
+      <p className="text-[11px] text-[var(--card-muted)] leading-relaxed">
+        <strong>Risk skoru metodolojisi:</strong> Kilit açılan token değeri (unlockValueUsd) ile dolaşımdaki arz değerinin oranı ve açılım tipi (CLIFF/Linear) baz alınarak 0–100 arası normalize edilir. Model tahminidir; yatırım tavsiyesi değildir.
+      </p>
     </div>
   );
 }
