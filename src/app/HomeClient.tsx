@@ -9,7 +9,6 @@ import { getLiquidationSummary } from '../lib/liquidationModel';
 import { useMultiExchangeLiquidationStream } from '../lib/useMultiExchangeLiquidationStream';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
 import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
-import { PerformanceMatrix } from '../components/PerformanceMatrix';
 import { useEtfOverview } from '../lib/useEtfOverview';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
@@ -413,11 +412,6 @@ export default function HomeClient({ ads }: HomeClientProps) {
 
           </div>
 
-
-          {/* Card 3.5: Getiri Performansı (CoinGecko) */}
-          <div className="lg:col-span-2">
-            <PerformanceMatrix />
-          </div>
 
           {/* Card 4:
           {/* Card 4: USDT/TRY and USD/TRY Live Spread */}

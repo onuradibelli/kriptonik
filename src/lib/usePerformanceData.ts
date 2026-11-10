@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { TrendingUp, TrendingDown, ExternalLink } from 'lucide-react';
 
 interface PerformanceItem {
-  symbol: string;
+  id: string;
+      symbol: string;
   name: string;
   price: number;
   returns: {
