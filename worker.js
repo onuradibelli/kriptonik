@@ -205,6 +205,9 @@ async function ensureSchema(env) {
   await env.LIQ_DB.prepare(
     'CREATE TABLE IF NOT EXISTS liq_state (symbol TEXT PRIMARY KEY, last_ts INTEGER)'
   ).run();
+  await env.LIQ_DB.prepare(
+    'CREATE TABLE IF NOT EXISTS liq_client_events (ts INTEGER NOT NULL, symbol TEXT NOT NULL, side TEXT NOT NULL, usd INTEGER)'
+  ).run();
 }
 
 async function runCollector(env) {
@@ -280,19 +283,38 @@ async function runCollector(env) {
 async function getRealLiquidation24h(env) {
   await ensureSchema(env);
   const since = Date.now() - 24 * 3600_000;
+  // OKX cron verisi
   const rows = await env.LIQ_DB.prepare(
     'SELECT symbol, SUM(long_usd) AS long_usd, SUM(short_usd) AS short_usd, SUM(count) AS count FROM liq_ticks WHERE ts >= ? GROUP BY symbol'
   ).bind(since).all();
+  // Crowdsourced Binance verisi (tarayıcılardan gelen)
+  const clientRows = await env.LIQ_DB.prepare(
+    "SELECT symbol, SUM(CASE WHEN side = 'long' THEN usd ELSE 0 END) AS long_usd, SUM(CASE WHEN side = 'short' THEN usd ELSE 0 END) AS short_usd, COUNT(*) AS count FROM liq_client_events WHERE ts >= ? GROUP BY symbol"
+  ).bind(since).all();
   const symbols = {};
-  let totalLong = 0;
-  let totalShort = 0;
-  let totalCount = 0;
   (rows.results || []).forEach((r) => {
-    symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0 };
+    symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0, source: 'okx' };
     totalLong += r.long_usd || 0;
     totalShort += r.short_usd || 0;
     totalCount += r.count || 0;
   });
+  (clientRows.results || []).forEach((r) => {
+    if (symbols[r.symbol]) {
+      symbols[r.symbol].longUsd += r.long_usd || 0;
+      symbols[r.symbol].shortUsd += r.short_usd || 0;
+      symbols[r.symbol].count += r.count || 0;
+      symbols[r.symbol].source = 'okx+binance';
+    } else {
+      symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0, source: 'binance-crowd' };
+    }
+    totalLong += r.long_usd || 0;
+    totalShort += r.short_usd || 0;
+    totalCount += r.count || 0;
+  });
+  const symbolsOnly = symbols;
+  let totalLong = 0;
+  let totalShort = 0;
+  let totalCount = 0;
   return {
     updatedAt: new Date().toISOString(),
     source: 'okx-real-24h',
@@ -419,6 +441,38 @@ async function handleEtfOverview(env) {
   }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
 }
 
+
+// ---------- Crowdsourced Liquidation Data (tarayıcıdan gelen Binance WS verisi) ----------
+async function handleLiquidationReport(request, env, url) {
+  try {
+    const body = await request.json();
+    if (!body.events || !Array.isArray(body.events) || body.events.length === 0) {
+      return new Response(JSON.stringify({ ok: false, error: 'no events' }), { status: 400, headers: JSON_HEADERS });
+    }
+    await ensureSchema(env);
+    const now = Date.now();
+    const statements = [];
+    // Her event için: (ts, symbol, side, usd) → D1'e yaz
+    for (const ev of body.events.slice(0, 200)) {
+      if (!ev.symbol || !ev.side || !ev.usd || !ev.ts) continue;
+      statements.push(
+        env.LIQ_DB.prepare(
+          'INSERT INTO liq_client_events (ts, symbol, side, usd) VALUES (?, ?, ?, ?)'
+        ).bind(ev.ts, ev.symbol, ev.side, Math.round(ev.usd))
+      );
+    }
+    if (statements.length > 0) {
+      // batch'e böl (D1 limit)
+      for (let i = 0; i < statements.length; i += 80) {
+        await env.LIQ_DB.batch(statements.slice(i, i + 80));
+      }
+    }
+    return new Response(JSON.stringify({ ok: true, received: statements.length }), { headers: JSON_HEADERS });
+  } catch (e) {
+    return new Response(JSON.stringify({ ok: false, error: String(e).slice(0, 100) }), { status: 500, headers: JSON_HEADERS });
+  }
+}
+
 // ---------- Deploy Durum Takibi (GitHub Actions → D1) ----------
 async function handleDeployDone(request, env, url) {
   const params = new URLSearchParams(url.search);
@@ -474,6 +528,8 @@ export default {
 
     if (url.pathname === '/api/etf-flows') return handleEtfFlows(env, url);
     if (url.pathname === '/api/etf-overview') return handleEtfOverview(env);
+
+    if (url.pathname === '/api/liquidation-report') return handleLiquidationReport(request, env, url);
 
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });
