@@ -892,4 +892,53 @@ async function handleDerivatives(request, url, ctx) {
   const response = new Response(JSON.stringify(payload), { headers: JSON_HEADERS });
   ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
+}async function handlePerformance(env, url) {
+  const symbols = url.searchParams.get('symbols') || 'bitcoin,ethereum,solana';
+  const ids = symbols.split(',').map(s => s.trim().toLowerCase()).join(',');
+  const cgUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&price_change_percentage=1h,24h,7d,14d,30d,60d,200d,1y&per_page=50`;
+
+  try {
+    const res = await fetch(cgUrl, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
+    const data = await res.json();
+    const arr = Array.isArray(data) ? data : [];
+
+    const items = arr.map((c) => ({
+      id: c.id || '',
+      symbol: (c.symbol || '').toUpperCase(),
+      name: c.name || '',
+      price: Number(c.current_price) || 0,
+      marketCap: Number(c.market_cap) || 0,
+      marketCapRank: Number(c.market_cap_rank) || 0,
+      totalVolume: Number(c.total_volume) || 0,
+      returns: {
+        h1: Number(c.price_change_percentage_1h_in_currency) || null,
+        h24: Number(c.price_change_percentage_24h_in_currency) || null,
+        d7: Number(c.price_change_percentage_7d_in_currency) || null,
+        d14: Number(c.price_change_percentage_14d_in_currency) || null,
+        d30: Number(c.price_change_percentage_30d_in_currency) || null,
+        d60: Number(c.price_change_percentage_60d_in_currency) || null,
+        d200: Number(c.price_change_percentage_200d_in_currency) || null,
+        y1: Number(c.price_change_percentage_1y_in_currency) || null,
+      },
+      ath: Number(c.ath) || 0,
+      athChangePct: Number(c.ath_change_percentage) || 0,
+      athDate: typeof c.ath_date === 'string' ? c.ath_date.slice(0, 10) : '',
+      atl: Number(c.atl) || 0,
+      atlChangePct: Number(c.atl_change_percentage) || 0,
+    }));
+
+    return new Response(JSON.stringify({
+      source: 'coingecko-live',
+      updatedAt: new Date().toISOString(),
+      items,
+    }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+  } catch (e) {
+    return new Response(JSON.stringify({ error: String(e?.message || e).slice(0, 200), source: 'unavailable' }), {
+      status: 502,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
 }
