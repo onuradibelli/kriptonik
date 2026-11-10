@@ -25,7 +25,7 @@ export default function SozlukBrowser({ categories, terms }: SozlukBrowserProps)
         t.shortDef.toLowerCase().includes(q)
       );
     }).sort((a, b) => a.term.localeCompare(b.term, 'tr'));
-  }, [query, activeCategory]);
+  }, [query, activeCategory, terms]);
 
   return (
     <div className="space-y-4">

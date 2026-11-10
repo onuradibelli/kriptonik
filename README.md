@@ -2,35 +2,56 @@
 
 > Sıfır Gürültü, Maksimum Sinyal — Canlı Kripto Para Veri, Likidasyon Isı Haritası ve On-Chain Türev Analiz Terminali.
 
-## Özellikler
+## Mimari
 
-- **Canlı Kripto Piyasası & Isı Şeması (Crypto Heatmap)**: TradingView & Finviz modelinde squarified treemap görselleştirmesi.
-- **Canlı Tasfiye Isı Haritası (Liquidation Heatmap)**: Vadeli işlemler kaldıraçlı tasfiye havuzları ve borsa dağılımları.
-- **Borsalar Arası Fonlama Oranları (Funding Rate)**: Binance ve Bybit spot/vadeli fonlama oranları ve arbitraj sinyalleri.
-- **Spot ETF Takibi**: Bitcoin, Ethereum ve Solana spot ETF kurumsal net akışları (IBIT, FBTC vb.).
-- **Canlı Dolar & USDT / TRY Çevirici**: TCMB ve serbest piyasa kurlarıyla USDT arbitraj primi takibi.
-- **Zincir Üstü Mempool Radarı**: Doğrulanmış büyük Bitcoin transferleri (mempool.space).
-- **SEO & Performans**: %100 statik export, optimize bundle, dinamik sitemap (`/sitemap.xml`) ve 301 yönlendirme haritası.
-
-## Geliştirme
-
-```bash
-# Bağımlılıkları yükle
-npm install
-
-# TypeScript tip kontrolü
-npm run typecheck
-
-# Yerel geliştirme sunucusu
-npm run dev
-
-# Üretim derlemesi (Static Export)
-npm run build
+```
+GitHub main → GitHub Actions → npm run build (Next.js static export → dist/)
+                            → npx wrangler deploy (Cloudflare Worker + Assets + D1)
+Kullanıcı → kriptonik.com → Worker (API proxy'leri, D1) + statik HTML (Cloudflare edge)
 ```
 
-## Dağıtım
+- **Ön yüz**: Next.js 15 App Router, `output: 'export'` (statik HTML), Tailwind, React 19.
+- **API katmanı**: `worker.js` — tek Worker dosyası; borsa API proxy'leri, D1 şeması ve cron işleri.
+- **Veri**: canlı fiyat/fonlama/likidasyon tarayıcıda borsa WebSocket + Worker API'lerinden; D1 OKX likidasyon geçmişi ve CMS içerik tutar.
+- **İçerik yönetimi**: `/admin` paneli → GitHub OAuth (worker) → `content/` klasörüne commit.
 
-Platform Cloudflare Pages üzerinde statik HTML olarak barındırılmaktadır. Her `main` dalı commit'inde GitHub Actions üzerinden otomatik derlenir ve yayınlanır.
+## Komutlar
+
+```bash
+npm install          # Bağımlılıklar
+npm run dev          # Yerel geliştirme sunucusu
+npm run typecheck    # TypeScript tip kontrolü
+npm run lint         # ESLint (flat config)
+npm test             # Birim testleri (node --test, format vb.)
+npm run build        # Üretim derlemesi (static export → dist/)
+npx wrangler dev     # Worker + D1 ile yerel tam yığın (npm start yerine önerilir)
+npm run deploy       # wrangler deploy (manuel; normal akış GitHub Actions)
+```
+
+> `npm start` (`npx serve dist`) statik çıktıyı sunar ama Worker davranışını (API proxy, D1) sunmaz — yerel geliştirmede `npx wrangler dev` kullanın.
+
+## API uçları (Worker)
+
+- `/api/derivatives` — Binance + Bybit + OKX gerçek fonlama ve açık pozisyon
+- `/api/likidasyon-durumu` — OKX gerçek 24s likidasyon (D1)
+- `/api/etf-flows`, `/api/etf-overview` — SoSoValue ETF akışları
+- `/api/kur-tr` — BtcTürk USDT/TRY + prim
+- `/api/performance`, `/api/performance-detail` — Bybit klines tabanlı getiri
+- `/api/csp-report` — CSP ihlal raporları
+- `/api/deploy-done` — deploy durumu (Bearer auth zorunlu)
+- `/api/cms/*` — CMS OAuth + içerik
+
+## Secret'lar (Cloudflare Secrets — repoya KOYULMAZ)
+
+`CMS_GITHUB_SECRET`, `SOSO_API_KEY`, `CF_API_TOKEN`, `CF_ZONE_ID`, `CLOUDFLARE_ACCOUNT_ID`, `GA_MEASUREMENT_ID`, `ADS_CLIENT`.
+
+## İçerik
+
+`content/` klasörü: rehberler, sözlük, duyurular, footer bağlantıları, site ayarları, reklam yapılandırması. `/admin` paneli ile düzenlenir; doğrudan JSON dosyası olarak da düzenlenebilir.
+
+## Veri doğruluk politikası
+
+Sitede formülle üretilmiş sahte veri **gösterilmez**; veri kaynağı erişilemezse arayüz "—" ve "Veri alınamadı" durumu gösterir. Model tabanlı tahminler her yerde "Model tahmini" rozetiyle işaretlenir (bkz. `/metodoloji`).
 
 ## Lisans
 

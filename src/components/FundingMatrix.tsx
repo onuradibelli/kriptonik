@@ -142,7 +142,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
         }
       };
     });
-  }, [COINS_DATA, liveRates]);
+  }, [liveDerivsAll, liveRates]);
 
   const arbitrageOpps = [...enrichedCoins]
     .filter((c) => c.fundingRates.binance !== null && c.fundingRates.bybit !== null)

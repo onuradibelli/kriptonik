@@ -188,7 +188,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
             {item.name} fiyatı, küresel USD fiyatı (Binance canlı) ile BtcTürk USDT/TRY kurunun çarpımıyla gerçek zamanlı hesaplanır ve yukarıdaki panelde gösterilir. Statik fiyat kullanılmaz.
           </p>
           <p>
-            Kripto borsalarındaki TL fiyatları ile banka kurları arasındaki fark (prim/makas), transfer maliyetlerini etkileyen başlıca unsurdur. USDT/TRY ile USD/TRY arasındaki güncel primi <a href="/kac-tl/" className="text-[#2962FF] hover:underline">Kaç TL sayfasında</a> izleyebilirsiniz. Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.
+            Kripto borsalarındaki TL fiyatları ile banka kurları arasındaki fark (prim/makas), transfer maliyetlerini etkileyen başlıca unsurdur. USDT/TRY ile USD/TRY arasındaki güncel primi <Link href="/kac-tl/" className="text-[#2962FF] hover:underline">Kaç TL sayfasında</Link> izleyebilirsiniz. Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.
           </p>
         </div>
       </section>

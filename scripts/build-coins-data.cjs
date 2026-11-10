@@ -264,6 +264,27 @@ export const COINS_DATA: CoinData[] = ${JSON.stringify(coinsDataArray, null, 2)}
 `;
 
     fs.writeFileSync(dataFilePath, newCoinsDataCode + restOfFile, 'utf8');
+
+    // Rapor "ÇIKARILACAKLAR": public/_redirects elle bakım yerine build'den otomatik üret.
+    // Sembol→slug eşleşmesi COINS_DATA'dan türetilir; ASCII olmayan semboller slug'a pinyin/
+    // düşürülür (ör. 币安人生 → bianrensheng) — kaynak sembol olarak da slug kullanılır.
+    const REDIRECT_PATHS = ['kripto', 'likidasyon', 'fonlama-oranlari', 'acik-pozisyon'];
+    const asciiSafe = (s) => /^[a-z0-9-]+$/.test(s);
+    const seen = new Set();
+    const redirectLines = [`# 301 Permanent Redirects for Cloudflare Pages — OTOMATİK ÜRETİLİR (scripts/build-coins-data.cjs). Elle düzenlemeyin.`];
+    for (const coin of coinsDataArray) {
+      const source = asciiSafe(coin.symbol.toLowerCase()) ? coin.symbol.toLowerCase() : coin.slug;
+      for (const p of REDIRECT_PATHS) {
+        const key = `${p}/${source}/`;
+        if (source !== coin.slug && !seen.has(key)) {
+          seen.add(key);
+          redirectLines.push(`/${key} /${p}/${coin.slug}/ 301`);
+        }
+      }
+    }
+    fs.writeFileSync(path.join(__dirname, '..', 'public', '_redirects'), redirectLines.join('\n') + '\n', 'utf8');
+    console.log('Generated public/_redirects with', redirectLines.length - 1, 'redirects');
+
     console.log('Successfully updated src/lib/data.ts with', coinsDataArray.length, 'rich coins with official logos!');
   } catch (err) {
     console.error('Error in build-coins-data:', err);

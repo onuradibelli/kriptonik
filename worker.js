@@ -198,19 +198,30 @@ const CRON_SYMBOLS = [
   'GMXUSDT', 'SNXUSDT', 'COMPUSDT', 'MKRUSDT', 'LDOUSDT', 'DYDXUSDT',
 ];
 
+// Rapor (kod kalitesi): ensureSchema her istekte 4 CREATE çalışır — izolat başına bir kez çalışacak şekilde
+// promise ile önbelleğe alınır. Kalıcı migration için `wrangler d1 migrations` önerilir.
+let schemaPromise = null;
 async function ensureSchema(env) {
-  await env.LIQ_DB.prepare(
-    'CREATE TABLE IF NOT EXISTS liq_ticks (ts INTEGER NOT NULL, symbol TEXT NOT NULL, long_usd INTEGER, short_usd INTEGER, count INTEGER)'
-  ).run();
-  await env.LIQ_DB.prepare(
-    'CREATE TABLE IF NOT EXISTS liq_state (symbol TEXT PRIMARY KEY, last_ts INTEGER)'
-  ).run();
-  await env.LIQ_DB.prepare(
-    'CREATE TABLE IF NOT EXISTS liq_client_events (ts INTEGER NOT NULL, symbol TEXT NOT NULL, side TEXT NOT NULL, usd INTEGER)'
-  ).run();
-  await env.LIQ_DB.prepare(
-    'CREATE TABLE IF NOT EXISTS auto_news (id INTEGER PRIMARY KEY AUTOINCREMENT, tag TEXT, title TEXT, date TEXT, link TEXT, auto INTEGER DEFAULT 1)'
-  ).run();
+  if (!schemaPromise) {
+    schemaPromise = (async () => {
+      await env.LIQ_DB.prepare(
+        'CREATE TABLE IF NOT EXISTS liq_ticks (ts INTEGER NOT NULL, symbol TEXT NOT NULL, long_usd INTEGER, short_usd INTEGER, count INTEGER)'
+      ).run();
+      await env.LIQ_DB.prepare(
+        'CREATE TABLE IF NOT EXISTS liq_state (symbol TEXT PRIMARY KEY, last_ts INTEGER)'
+      ).run();
+      await env.LIQ_DB.prepare(
+        'CREATE TABLE IF NOT EXISTS liq_client_events (ts INTEGER NOT NULL, symbol TEXT NOT NULL, side TEXT NOT NULL, usd INTEGER)'
+      ).run();
+      await env.LIQ_DB.prepare(
+        'CREATE TABLE IF NOT EXISTS auto_news (id INTEGER PRIMARY KEY AUTOINCREMENT, tag TEXT, title TEXT, date TEXT, link TEXT, auto INTEGER DEFAULT 1)'
+      ).run();
+    })().catch((err) => {
+      schemaPromise = null;
+      throw err;
+    });
+  }
+  return schemaPromise;
 }
 
 

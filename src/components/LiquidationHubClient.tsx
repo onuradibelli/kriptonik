@@ -28,7 +28,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
     if (!searchQuery.trim()) return COINS_DATA;
     const q = searchQuery.toLowerCase().trim();
     return COINS_DATA.filter((c) => c.name.toLowerCase().includes(q) || c.symbol.toLowerCase().includes(q));
-  }, [COINS_DATA, searchQuery]);
+  }, [searchQuery]);
 
   // Featured top COINS_DATA for quick tabs
   const prioritySlugs = ['bitcoin', 'ethereum', 'solana', 'binancecoin', 'ripple', 'dogecoin', 'sui', 'near', 'pepe', 'bittensor', 'avalanche-2', 'chainlink'];

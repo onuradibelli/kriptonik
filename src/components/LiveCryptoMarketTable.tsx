@@ -118,7 +118,7 @@ export default function LiveCryptoMarketTable({
     }
 
     return result;
-  }, [COINS_DATA, tickers, searchQuery, activeCategory, sortField, sortOrder, watchlist]);
+  }, [tickers, searchQuery, activeCategory, sortField, sortOrder, watchlist, liveDerivs, liveLiqs]);
 
   const totalPages = pageSize === -1 ? 1 : Math.ceil(filteredCoins.length / pageSize);
   const displayedCoins = useMemo(() => {

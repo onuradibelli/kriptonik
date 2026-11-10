@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useTickers } from '../context/TickerContext';
 import { formatUsd, formatLargeUsd } from '../lib/format';
 import { ShieldAlert, ArrowRight, Volume2, VolumeX, Copy, Check, ExternalLink, Activity } from 'lucide-react';
@@ -32,7 +32,7 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
   const [liveList, setLiveList] = useState<DynamicWhaleTx[]>([]);
 
   // Audio synthesizer for large transaction ping
-  const playAlert = () => {
+  const playAlert = useCallback(() => {
     if (!soundEnabled) return;
     try {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
@@ -52,7 +52,7 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
     } catch {
       // Audio safe
     }
-  };
+  }, [soundEnabled]);
 
   // Real on-chain Bitcoin mempool transaction fetcher
   useEffect(() => {
@@ -122,7 +122,7 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
       clearInterval(interval);
       clearInterval(ageTimer);
     };
-  }, [soundEnabled, btcPrice]);
+  }, [playAlert, btcPrice, soundEnabled]);
 
   const handleCopyHash = (hash: string) => {
     if (navigator?.clipboard) {

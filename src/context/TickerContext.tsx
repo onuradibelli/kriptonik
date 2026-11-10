@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback, ReactNode } from 'react';
 import { TRACKED_BINANCE_SYMBOLS } from '../lib/symbols';
 
 export interface LiveTicker {
@@ -36,11 +36,12 @@ export function TickerProvider({ children }: { children: ReactNode }) {
   const wsRef = useRef<WebSocket | null>(null);
   const pollTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isTabVisibleRef = useRef<boolean>(true);
+  const isWsActiveRef = useRef<boolean>(false);
 
   // Fallback REST fetch: ONLY runs if WebSocket is disconnected AND tab is visible.
   // Requests only the tracked symbols (2 chunked calls) instead of the full 2MB+ market dump.
-  const fetchRestTickers = async () => {
-    if (!isTabVisibleRef.current || isWsActive) return;
+  const fetchRestTickers = useCallback(async () => {
+    if (!isTabVisibleRef.current || isWsActiveRef.current) return;
 
     const requestSymbols = [...TRACKED_BINANCE_SYMBOLS.map((s) => `${s}USDT`), 'USDTTRY'];
     const chunks: string[][] = [];
@@ -112,7 +113,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
     } catch {
       // Network hiccup - ignore
     }
-  };
+  }, []);
 
   useEffect(() => {
     // 1. Initial REST fetch for instant paint
@@ -128,6 +129,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
           wsRef.current = null;
         }
         setIsWsActive(false);
+          isWsActiveRef.current = false;
       } else {
         // Tab reopened, reconnect
         connectWebSocket();
@@ -149,6 +151,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
 
         ws.onopen = () => {
           setIsWsActive(true);
+          isWsActiveRef.current = true;
           setIsConnected(true);
         };
 
@@ -199,10 +202,12 @@ export function TickerProvider({ children }: { children: ReactNode }) {
 
         ws.onerror = () => {
           setIsWsActive(false);
+          isWsActiveRef.current = false;
         };
 
         ws.onclose = () => {
           setIsWsActive(false);
+          isWsActiveRef.current = false;
           // Auto reconnect after 5s if tab is still visible
           if (isTabVisibleRef.current) {
             setTimeout(connectWebSocket, 5000);
@@ -210,6 +215,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
         };
       } catch {
         setIsWsActive(false);
+          isWsActiveRef.current = false;
       }
     };
 
@@ -217,7 +223,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
 
     // 4. Fallback polling only when WS is inactive
     pollTimerRef.current = setInterval(() => {
-      if (!isWsActive && isTabVisibleRef.current) {
+      if (!isWsActiveRef.current && isTabVisibleRef.current) {
         fetchRestTickers();
       }
     }, 12000);
@@ -231,7 +237,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
         clearInterval(pollTimerRef.current);
       }
     };
-  }, []);
+  }, [fetchRestTickers]);
 
   const getTicker = (symbol: string): LiveTicker | undefined => {
     return tickers[symbol] || tickers[`${symbol}USDT`];

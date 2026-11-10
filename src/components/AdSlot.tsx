@@ -36,7 +36,7 @@ export default function AdSlot({ adClient, slotId, minHeight = 120, label = 'Rek
     } catch {
       // AdSense script henüz yüklenmediyse sessizce geç
     }
-  }, [slotId]);
+  }, [adClient, slotId]);
 
   if (!adClient || !slotId) return null;
 

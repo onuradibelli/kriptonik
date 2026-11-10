@@ -179,7 +179,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
     }
 
     return list;
-  }, [COINS_DATA, tickers, filterGroup, categoryFilter]);
+  }, [tickers, filterGroup, categoryFilter]);
 
   // Compute global treemap nodes (when Sector is OFF)
   const globalNodes = useMemo(() => {
