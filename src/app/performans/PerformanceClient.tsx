@@ -38,7 +38,7 @@ function fmtSigned(v: number | null | undefined): string {
 }
 
 export default function PerformanceClient() {
-  const { items, isLive } = usePerformanceData('bitcoin,ethereum,solana,ripple,cardano,chainlink,avalanche,polkadot,litecoin,bitcoin-cash,tron,dogecoin,shiba-inu,uniswap,stellar,near,the-graph,internet-computer,hedera-hashgraph,filecoin');
+  const { items, isLive } = usePerformanceData('BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ADAUSDT,LINKUSDT,AVAXUSDT,DOTUSDT,LTCUSDT,BCHUSDT,TRXUSDT,DOGEUSDT,SHIB1000USDT,UNIUSDT,XLMUSDT,NEARUSDT,GRTUSDT,ICPUSDT,HBARUSDT,FILUSDT');
   const [activePeriod, setActivePeriod] = useState<PeriodKey>('30d');
 
   // Toplamlar
@@ -90,7 +90,7 @@ export default function PerformanceClient() {
         </div>
         <p className="text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
           Kripto varlıklarının 1 saat, 24 saat, 7 gün, 14 gün, 30 gün, 60 gün, 200 gün ve 1 yıllık
-          getiri performansları — CoinGecko gerçek verisiyle.
+          getiri performansları — Bybit gerçek klines verisiyle.
         </p>
       </div>
 
@@ -206,7 +206,7 @@ export default function PerformanceClient() {
         <p className="font-bold text-[var(--foreground)] flex items-center gap-2">
           <Activity className="h-4 w-4 text-[#00E699]" /> Veri Kaynağı
         </p>
-        <p>Getiri verileri CoinGecko API'sinden gerçek zamanlı olarak alınmaktadır. Tüm dönemler USD bazında hesaplanır.</p>
+        <p>Getiri verileri Bybit API'sinden gerçek zamanlı olarak alınmaktadır. Tüm dönemler USD bazında hesaplanır.</p>
         <p className="text-[11px] italic">Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</p>
       </div>
 
