@@ -1165,15 +1165,15 @@ async function handleDerivatives(request, url, ctx) {
 
 // ---------- P3-1: TR borsa makası (BtcTürk gerçek TRY fiyatı vs Binance global × USDT/TRY) ----------
 const TR_MAKAS_PAIRS = [
-  { binance: 'BTCUSDT', btcturk: 'BTCTRY', symbol: 'BTC', name: 'Bitcoin' },
-  { binance: 'ETHUSDT', btcturk: 'ETHTRY', symbol: 'ETH', name: 'Ethereum' },
-  { binance: 'SOLUSDT', btcturk: 'SOLTRY', symbol: 'SOL', name: 'Solana' },
-  { binance: 'XRPUSDT', btcturk: 'XRPTRY', symbol: 'XRP', name: 'Ripple' },
-  { binance: 'DOGEUSDT', btcturk: 'DOGETRY', symbol: 'DOGE', name: 'Dogecoin' },
+  { global: 'BTCUSDT', btcturk: 'BTCTRY', symbol: 'BTC', name: 'Bitcoin' },
+  { global: 'ETHUSDT', btcturk: 'ETHTRY', symbol: 'ETH', name: 'Ethereum' },
+  { global: 'SOLUSDT', btcturk: 'SOLTRY', symbol: 'SOL', name: 'Solana' },
+  { global: 'XRPUSDT', btcturk: 'XRPTRY', symbol: 'XRP', name: 'Ripple' },
+  { global: 'DOGEUSDT', btcturk: 'DOGETRY', symbol: 'DOGE', name: 'Dogecoin' },
 ];
 
 async function handleTrMakas(env) {
-  const out: Record<string, unknown> = { source: 'btcturk+binance', updatedAt: new Date().toISOString(), items: [] };
+  const out: Record<string, unknown> = { source: 'btcturk+bybit', updatedAt: new Date().toISOString(), items: [] };
   try {
     const usdtRes = await fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: { Accept: 'application/json' } });
     const usdtJson = await usdtRes.json();
@@ -1185,9 +1185,10 @@ async function handleTrMakas(env) {
       const [bin, tr] = await Promise.all([
         (async () => {
           try {
-            const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${p.binance}`, { headers: { Accept: 'application/json' } });
+            const r = await fetch(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${p.global}`, { headers: { Accept: 'application/json' } });
             const j = await r.json();
-            return j?.price ? parseFloat(j.price) : null;
+            const last = j?.result?.list?.[0]?.lastPrice;
+            return last ? parseFloat(last) : null;
           } catch { return null; }
         })(),
         (async () => {
@@ -1198,12 +1199,13 @@ async function handleTrMakas(env) {
           } catch { return null; }
         })(),
       ]);
-      if (!bin || !tr) return { symbol: p.symbol, name: p.name, binanceUsd: bin, btcturkTry: tr, impliedTry: null, spreadPct: null };
+      if (!bin || !tr) return { symbol: p.symbol, name: p.name, globalUsd: bin, btcturkTry: tr, impliedTry: null, spreadPct: null };
       const impliedTry = bin * usdtLast;
       const spreadPct = impliedTry > 0 ? Math.round(((tr - impliedTry) / impliedTry) * 10000) / 100 : null;
-      return { symbol: p.symbol, name: p.name, binanceUsd: bin, btcturkTry: tr, impliedTry: Math.round(impliedTry), spreadPct };
+      return { symbol: p.symbol, name: p.name, globalUsd: bin, btcturkTry: tr, impliedTry: Math.round(impliedTry), spreadPct };
     }));
     out.items = items;
+    out.globalSource = 'bybit';
   } catch (e) {
     out.error = 'Veri alınamadı: ' + String(e).slice(0, 120);
   }

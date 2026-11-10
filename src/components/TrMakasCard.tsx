@@ -12,7 +12,7 @@ import CoinIcon from './CoinIcon';
 interface MakasItem {
   symbol: string;
   name: string;
-  binanceUsd: number | null;
+  globalUsd: number | null;
   btcturkTry: number | null;
   impliedTry: number | null;
   spreadPct: number | null;
@@ -100,7 +100,7 @@ export function TrMakasCard() {
               <tr className="text-[var(--card-muted)] text-left">
                 <th scope="col" className="py-2 pr-3 font-semibold">Varlık</th>
                 <th scope="col" className="py-2 pr-3 font-semibold text-right">BtcTürk TRY</th>
-                <th scope="col" className="py-2 pr-3 font-semibold text-right">Global USD</th>
+                <th scope="col" className="py-2 pr-3 font-semibold text-right">Global (Bybit) USD</th>
                 <th scope="col" className="py-2 pr-3 font-semibold text-right">Global × USDT/TRY</th>
                 <th scope="col" className="py-2 font-semibold text-right">Makas</th>
               </tr>
@@ -115,7 +115,7 @@ export function TrMakasCard() {
                     </span>
                   </td>
                   <td className="py-2.5 pr-3 text-right">{fmtTry(i.btcturkTry)}</td>
-                  <td className="py-2.5 pr-3 text-right">{fmtUsd(i.binanceUsd)}</td>
+                  <td className="py-2.5 pr-3 text-right">{fmtUsd(i.globalUsd)}</td>
                   <td className="py-2.5 pr-3 text-right">{fmtTry(i.impliedTry)}</td>
                   <td className="py-2.5 text-right">
                     {i.spreadPct === null ? (
@@ -142,7 +142,7 @@ export function TrMakasCard() {
       <div className="flex items-start gap-1.5 text-[11px] text-[var(--card-muted)]">
         <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
         <span>
-          Kaynak: BtcTürk + Binance · Son güncelleme: {state.updatedAt ? new Date(state.updatedAt).toLocaleTimeString('tr-TR') : '—'} ·
+          Kaynak: BtcTürk + Bybit · Son güncelleme: {state.updatedAt ? new Date(state.updatedAt).toLocaleTimeString('tr-TR') : '—'} ·
           Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Makas borsa derinliği ve transfer maliyetlerini içerir.
         </span>
       </div>
