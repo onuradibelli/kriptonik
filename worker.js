@@ -488,7 +488,7 @@ async function handleEtfFlows(env, url) {
       items: data,
     }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
   } catch (e) {
-    return new Response(JSON.stringify({ error: String(e).slice(0, 120), source: 'unavailable' }), {
+    return new Response(JSON.stringify({ error: String(e?.message || e).slice(0, 200), source: 'unavailable', stack: String(e?.stack || '').slice(0, 200) }), {
       status: 502, headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' }
     });
   }
