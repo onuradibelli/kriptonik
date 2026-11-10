@@ -893,52 +893,62 @@ async function handleDerivatives(request, url, ctx) {
   ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
 }async function handlePerformance(env, url) {
-  const symbols = url.searchParams.get('symbols') || 'bitcoin,ethereum,solana';
-  const ids = symbols.split(',').map(s => s.trim().toLowerCase()).join(',');
-  const cgUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&price_change_percentage=1h,24h,7d,14d,30d,60d,200d,1y&per_page=50`;
+  const symbols = url.searchParams.get('symbols') || 'BTCUSDT,ETHUSDT,SOLUSDT';
+  const symbolList = symbols.split(',').map(s => s.trim().toUpperCase()).slice(0, 20);
 
-  try {
-    const res = await fetch(cgUrl, {
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
-    const data = await res.json();
-    const arr = Array.isArray(data) ? data : [];
+  const results = await Promise.all(
+    symbolList.map(async (symbol) => {
+      try {
+        // Bybit klines: D interval, 370 gün (1 yıl +)
+        const res = await fetch(
+          `https://api.bybit.com/v5/market/kline?category=linear&symbol=${encodeURIComponent(symbol)}&interval=D&limit=370`,
+          { headers: { Accept: 'application/json' } }
+        );
+        if (!res.ok) return null;
+        const json = await res.json();
+        const klines = json?.result?.list || [];
+        if (klines.length < 2) return null;
 
-    const items = arr.map((c) => ({
-      id: c.id || '',
-      symbol: (c.symbol || '').toUpperCase(),
-      name: c.name || '',
-      price: Number(c.current_price) || 0,
-      marketCap: Number(c.market_cap) || 0,
-      marketCapRank: Number(c.market_cap_rank) || 0,
-      totalVolume: Number(c.total_volume) || 0,
-      returns: {
-        h1: Number(c.price_change_percentage_1h_in_currency) || null,
-        h24: Number(c.price_change_percentage_24h_in_currency) || null,
-        d7: Number(c.price_change_percentage_7d_in_currency) || null,
-        d14: Number(c.price_change_percentage_14d_in_currency) || null,
-        d30: Number(c.price_change_percentage_30d_in_currency) || null,
-        d60: Number(c.price_change_percentage_60d_in_currency) || null,
-        d200: Number(c.price_change_percentage_200d_in_currency) || null,
-        y1: Number(c.price_change_percentage_1y_in_currency) || null,
-      },
-      ath: Number(c.ath) || 0,
-      athChangePct: Number(c.ath_change_percentage) || 0,
-      athDate: typeof c.ath_date === 'string' ? c.ath_date.slice(0, 10) : '',
-      atl: Number(c.atl) || 0,
-      atlChangePct: Number(c.atl_change_percentage) || 0,
-    }));
+        // klines: [{start, open, high, low, close, volume, turnover}] — en yeni önce
+        const closes = klines.map((k) => parseFloat(k[4])).filter(Number.isFinite).reverse();
+        if (closes.length < 2) return null;
 
-    return new Response(JSON.stringify({
-      source: 'coingecko-live',
-      updatedAt: new Date().toISOString(),
-      items,
-    }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
-  } catch (e) {
-    return new Response(JSON.stringify({ error: String(e?.message || e).slice(0, 200), source: 'unavailable' }), {
-      status: 502,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-    });
-  }
+        const latest = closes[closes.length - 1];
+        const calcReturn = (daysBack) => {
+          const idx = closes.length - 1 - daysBack;
+          if (idx < 0 || !closes[idx]) return null;
+          return ((latest - closes[idx]) / closes[idx]) * 100;
+        };
+
+        return {
+          symbol: symbol.replace('USDT', ''),
+          name: symbol.replace('USDT', ''),
+          price: latest,
+          returns: {
+            h24: calcReturn(1),
+            d7: calcReturn(7),
+            d14: calcReturn(14),
+            d30: calcReturn(30),
+            d60: calcReturn(60),
+            d90: calcReturn(90),
+            d180: calcReturn(180),
+            y1: calcReturn(365),
+          },
+          high370: Math.max(...closes),
+          low370: Math.min(...closes),
+        };
+      } catch {
+        return null;
+      }
+    })
+  );
+
+  const items = results.filter(Boolean);
+
+  return new Response(JSON.stringify({
+    source: 'bybit-klines-live',
+    updatedAt: new Date().toISOString(),
+    items,
+  }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
 }
+
