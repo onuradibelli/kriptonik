@@ -221,9 +221,9 @@ async function generateAutoNews(env) {
   try {
     // 1) BTC/ETH/SOL fiyat hareketleri (Binance)
     const prices = await Promise.all([
-      fetchJson('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').catch(() => null),
-      fetchJson('https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT').catch(() => null),
-      fetchJson('https://api.binance.com/api/v3/ticker/24hr?symbol=SOLUSDT').catch(() => null),
+      fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=BTCUSDT').catch(() => null),
+      fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=ETHUSDT').catch(() => null),
+      fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=SOLUSDT').catch(() => null),
     ]);
     const assets = ['BTC', 'ETH', 'SOL'];
     const slugs = ['/kripto/bitcoin/', '/kripto/ethereum/', '/kripto/solana/'];
