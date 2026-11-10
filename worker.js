@@ -185,7 +185,7 @@ async function collectOkxLiquidations(symbols) {
 }
 
 // ---------- Gerçek 24s Likidasyon Toplayıcı (Cron + D1) ----------
-// Her 5 dakikada OKX'in gerçek tasfiye kayıtlarını çeker; pencere tekrarlarını
+// Her 2 dakikada OKX'in gerçek tasfiye kayıtlarını çeker (wrangler.json crons: */2); pencere tekrarlarını
 // dedupe ederek D1'e yazar. /api/likidasyon-durumu 24 saatlik gerçek toplamı döner.
 const CRON_SYMBOLS = [
   'BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPUSDT', 'DOGEUSDT', 'BNBUSDT', 'ADAUSDT',

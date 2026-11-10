@@ -150,7 +150,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
   const topLiquidatedCoin = realCryptoTiles[0] || { name: 'Bitcoin', symbol: 'BTC', volumeUsd: 0 };
 
   const handleCopySummary = () => {
-    const text = `🔥 KRİPTONİK LİKİDASYON ISI HARİTASI (${timeframe.toUpperCase()})\r\n` +
+    const text = `🔥 KRİPTONİK LİKİDASYON ISI HARİTASI (${timeframe.toLocaleUpperCase('tr-TR')})\r\n` +
       `Model: 24s Hacim & Volatilite Ağırlıklı Türev Analiz Modeli\r\n` +
       `Toplam Modellenen Tasfiye: ${formatLargeUsd(totalLiqUsd)}\r\n` +
       `🟢 Uzun (Long): ${formatLargeUsd(totalLongUsd)} (%${overallLongPct.toFixed(1)})\r\n` +
@@ -379,7 +379,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 Toplam Tasfiye Modeli
               </h3>
               <span className="text-xs font-mono text-[var(--card-muted)] font-bold">
-                {timeframe.toUpperCase()}
+                {timeframe.toLocaleUpperCase('tr-TR')}
               </span>
             </div>
 

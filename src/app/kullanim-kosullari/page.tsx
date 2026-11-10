@@ -34,7 +34,7 @@ export default function TermsOfUsePage() {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-[var(--foreground)]">1. Hizmetin Niteliği ve Kapsamı</h2>
           <p>
-            Kriptonik (kriptonik.com), kripto para piyasalarına ait halka açık piyasa verilerini, türev göstergelerini ve zincir üstü (on-chain) istatistikleri görselleştiren bağımsız bir analiz ve teşhis arayüzüdür.
+            Kriptonik (kriptonik.com), kripto para piyasalarına ait halka açık piyasa verilerini, türev göstergelerini ve zincir üstü (on-chain) istatistikleri görselleştiren bağımsız bir analiz ve bilgilendirme arayüzüdür.
           </p>
           <p>
             Platform üzerinde yer alan hiçbir veri, grafik, oran veya gösterge <strong>yatırım tavsiyesi, portföy yöneticiliği veya alım-satım yönlendirmesi niteliği taşımamaktadır</strong>.

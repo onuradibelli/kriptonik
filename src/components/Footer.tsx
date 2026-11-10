@@ -110,7 +110,7 @@ export default function Footer() {
         {/* Bottom Disclaimer & Legal */}
         <div className="mt-12 border-t border-[var(--border)] pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[12px]">
           <p>
-            © 2026 Kriptonik.com. Tüm hakları saklıdır. Sunulan veriler ve göstergeler yatırım tavsiyesi niteliğinde olmayıp eğitim ve teşhis amaçlıdır.
+            © 2026 Kriptonik.com. Tüm hakları saklıdır. Sunulan veriler ve göstergeler yatırım tavsiyesi niteliğinde olmayıp eğitim ve bilgilendirme amaçlıdır.
           </p>
           <div className="flex flex-wrap items-center gap-3 text-[var(--card-muted)]">
             <Link href="/kullanim-kosullari/" className="hover:text-[var(--foreground)] transition-colors">Kullanım Koşulları</Link>

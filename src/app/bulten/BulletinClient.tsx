@@ -259,7 +259,7 @@ export default function BulletinClient() {
             </h1>
           </div>
           <p className="mt-1 text-xs sm:text-sm text-[var(--card-muted)]">
-            Algoritmik teşhisler, türev tasfiyeleri, kurumsal ETF akışları ve döviz arbitrajı üzerine günlük analizler ({todayDate}).
+            Algoritmik bilgilendirmeler, türev tasfiyeleri, kurumsal ETF akışları ve döviz arbitrajı üzerine günlük analizler ({todayDate}).
           </p>
         </div>
 

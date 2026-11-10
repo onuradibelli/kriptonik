@@ -285,7 +285,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
           </h2>
           <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#00E699]/15 px-2.5 py-0.5 text-xs font-mono font-bold text-[#00A86B] dark:text-[#00E699] border border-[#00E699]/30">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00E699] animate-pulse" />
-            CANLI PIYASA AKIŞI
+            CANLI PİYASA AKIŞI
           </span>
         </div>
 
