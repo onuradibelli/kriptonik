@@ -581,7 +581,7 @@ async function collectWsSnapshot(env) {
   );
 
   // 2) Bybit allLiquidation snapshot (top 20 sembol, 5 sn)
-  const bybitArgs = CRON_SYMBOLS.slice(0, 20).map((s) => \`allLiquidation.\${s}\`);
+  const bybitArgs = CRON_SYMBOLS.slice(0, 20).map((s) => 'allLiquidation.' + s);
   const bybitPromise = openWsAndCollect(
     'wss://stream.bybit.com/v5/public/linear',
     { op: 'subscribe', args: bybitArgs },
