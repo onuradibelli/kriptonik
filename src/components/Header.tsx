@@ -94,13 +94,6 @@ export default function Header({ announcements = [] }: HeaderProps) {
       icon: Flame,
       items: [
         {
-          label: 'Getiri Performansı',
-          href: '/performans/',
-          desc: 'Aylık ısı haritası, yıllık getiri ve mevsimsellik',
-          icon: TrendingUp,
-          color: 'text-[#00E699]'
-        },
-        {
           label: 'Market Isı Şeması (Heatmap)',
           href: '/market-isi-semasi/',
           desc: 'Kripto varlıkların 24 saatlik getiri ve hacim ısı haritası',
@@ -135,6 +128,13 @@ export default function Header({ announcements = [] }: HeaderProps) {
       title: 'Kurumsal & On-Chain',
       icon: BarChart3,
       items: [
+        {
+          label: 'Getiri Performansı',
+          href: '/performans/',
+          desc: 'Aylık ısı haritası, yıllık getiri ve mevsimsellik',
+          icon: TrendingUp,
+          color: 'text-[#00E699]'
+        },
         {
           label: 'Spot ETF Akışları',
           href: '/etf/',
@@ -191,13 +191,6 @@ export default function Header({ announcements = [] }: HeaderProps) {
       title: 'Kaynaklar',
       icon: BookOpen,
       items: [
-        {
-          label: 'Getiri Performansı',
-          href: '/performans/',
-          desc: 'Çoklu dönem getiri analizi ve ısı haritası',
-          icon: BookOpen,
-          color: 'text-[#22D3EE]'
-        },
         {
           label: 'Kripto Rehberleri',
           href: '/rehber/',
