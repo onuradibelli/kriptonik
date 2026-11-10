@@ -770,6 +770,8 @@ export default {
       return new Response(JSON.stringify({ items: result.items, debug: result.debug, source: 'auto-generated-live' }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
     }
 
+    if (url.pathname === '/api/performance') return handlePerformance(env, url);
+
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });
     }
