@@ -14,10 +14,6 @@
 			"/api/*"
 		]
 	},
-	"vars": {
-		"CMS_GITHUB_SECRET": "7d486bb1722d241333c56361b8e2c9e81634119f",
-		"SOSO_API_KEY": "SOSO-7f687ad63429492bb9ed26a71c4b440c"
-	},
 	"d1_databases": [
 		{
 			"binding": "LIQ_DB",
