@@ -8,14 +8,15 @@ backend:
 site_url: https://kriptonik.com
 display_url: https://kriptonik.com
 locale: tr
-logo_url: /icon.svg
+logo_url: /favicon.svg
 
 media_folder: public/images/uploads
 public_path: /images/uploads
 
 collections:
+  # ==================== İÇERİK ====================
   - name: glossary
-    label: Kripto Sözlüğü
+    label: "📖 Kripto Sözlüğü"
     label_singular: Sözlük Terimi
     folder: content/glossary
     format: json
@@ -40,19 +41,19 @@ collections:
         widget: select
         options:
           - Temeller
-          - Cüzdan & Güvenlik
+          - "Cüzdan & Güvenlik"
           - Teknoloji
           - "Piyasa & İşlem"
-          - Topluluk & Kültür
-      - label: "Kısa tanım (meta description)"
+          - "Topluluk & Kültür"
+      - label: "Kısa tanım (meta)"
         name: shortDef
         widget: text
         hint: "1-2 cümle — arama sonucunda görünür"
-      - label: "Detaylı açıklama paragrafları"
+      - label: "Detaylı açıklama"
         name: body
         widget: list
-        hint: "Her satır bir paragraf" 
-      - label: "Örnek (opsiyonel)"
+        hint: "Her satır bir paragraf"
+      - label: "Örnek"
         name: example
         widget: text
         required: false
@@ -60,10 +61,10 @@ collections:
         name: related
         widget: list
         required: false
-        hint: "Örn: bitcoin, likidasyon" 
+        hint: "Örn: bitcoin, likidasyon"
 
   - name: guides
-    label: Rehber Makaleleri
+    label: "📝 Rehber Makaleleri"
     label_singular: Rehber Makalesi
     folder: content/guides
     format: json
@@ -79,11 +80,11 @@ collections:
       - label: Başlık
         name: title
         widget: string
-      - label: "Hero görsel (opsiyonel)"
+      - label: "Hero görsel"
         name: hero
         widget: string
         required: false
-        hint: "/rehber-gorseller/ altındaki bir görsel veya boş bırakın"
+        default: "/rehber-gorseller/blokzincir.jpg"
       - label: "Açıklama (meta)"
         name: description
         widget: text
@@ -93,6 +94,7 @@ collections:
       - label: "Okuma süresi (dk)"
         name: readMinutes
         widget: number
+        default: 5
       - label: "Giriş paragrafı"
         name: intro
         widget: text
@@ -106,13 +108,13 @@ collections:
           - label: Paragraflar
             name: paragraphs
             widget: list
-            hint: "Her satır bir paragraf" 
-          - label: "Madde listesi (opsiyonel)"
+            hint: "Her satır bir paragraf"
+          - label: "Madde listesi"
             name: bullets
             widget: list
             required: false
-            hint: "Her satır bir madde" 
-      - label: "İlgili araç bağlantısı"
+            hint: "Her satır bir madde"
+      - label: "İlgili araç"
         name: relatedTool
         widget: object
         fields:
@@ -133,48 +135,25 @@ collections:
             name: answer
             widget: text
 
-  - name: settings
-    label: Site Ayarları
-    file: content/site-settings.json
-    format: json
-    editor:
-      preview: false
-    fields:
-      - label: "İletişim e-postası"
-        name: contactEmail
-        widget: string
-      - label: "Yanıt süresi notu"
-        name: responseNote
-        widget: text
-      - label: "X (Twitter) URL — boşsa görünmez"
-        name: xUrl
-        widget: string
-        required: false
-      - label: "Telegram URL — boşsa görünmez"
-        name: telegramUrl
-        widget: string
-        required: false
-
+  # ==================== HABER ŞERİDİ ====================
   - name: announcements
-    label: Haber Şeridi
+    label: "📰 Haber Şeridi"
     label_singular: Duyuru
     folder: content/announcements
     format: json
     create: true
     slug: "{{slug}}"
     sortable_fields: [id, tag, title]
+    editor:
+      preview: false
     fields:
-      - label: Etiket (rozet)
+      - label: "Etiket (rozet)"
         name: tag
         widget: string
         hint: "örn: SPOT ETF AKIŞLARI"
       - label: Başlık
         name: title
         widget: text
-      - label: "Alt bilgi (highlight)"
-        name: highlight
-        widget: text
-        required: false
       - label: Tarih etiketi
         name: date
         widget: string
@@ -187,8 +166,59 @@ collections:
         name: id
         widget: number
 
-  - name: footer_links
-    label: Footer Bağlantıları
+  # ==================== AYARLAR ====================
+  - name: settings
+    label: "⚙️ Site Ayarları"
+    files:
+      - name: contact_settings
+        label: "İletişim & Sosyal Medya"
+        file: content/site-settings.json
+        format: json
+        fields:
+          - label: "İletişim e-postası"
+            name: contactEmail
+            widget: string
+          - label: "Yanıt süresi notu"
+            name: responseNote
+            widget: text
+          - label: "X (Twitter) URL"
+            name: xUrl
+            widget: string
+            required: false
+          - label: "Telegram URL"
+            name: telegramUrl
+            widget: string
+            required: false
+
+  # ==================== REKLAM ====================
+  - name: ads
+    label: "💰 Reklam Ayarları"
+    files:
+      - name: ads_config
+        label: "AdSense Konfigürasyonu"
+        file: content/ads.json
+        format: json
+        fields:
+          - label: "AdSense Client ID (boşsa kapalı)"
+            name: client
+            widget: string
+            hint: "örn: ca-pub-1234567890123456"
+          - label: "Slot: Ana sayfa orta"
+            name: homeMid
+            widget: string
+            required: false
+          - label: "Slot: Rehber makale içi"
+            name: guideInContent
+            widget: string
+            required: false
+          - label: "Slot: Sözlük altı"
+            name: glossaryBottom
+            widget: string
+            required: false
+
+  # ==================== FOOTER ====================
+  - name: footer
+    label: "🔗 Footer Bağlantıları"
     label_singular: Footer Bağlantısı
     folder: content/footer-links
     format: json
@@ -209,27 +239,3 @@ collections:
         widget: select
         required: false
         options: ["", "green", "hesapla"]
-
-  - name: ads
-    label: Reklam Ayarları
-    file: content/ads.json
-    format: json
-    editor:
-      preview: false
-    fields:
-      - label: "AdSense Client ID (boşsa reklamlar kapalı)"
-        name: client
-        widget: string
-        hint: "örn: ca-pub-1234567890123456"
-      - label: "Slot: Ana sayfa orta"
-        name: homeMid
-        widget: string
-        required: false
-      - label: "Slot: Rehber makale içi"
-        name: guideInContent
-        widget: string
-        required: false
-      - label: "Slot: Sözlük altı"
-        name: glossaryBottom
-        widget: string
-        required: false
