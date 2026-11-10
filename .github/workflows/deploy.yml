@@ -50,13 +50,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          STATUS_KEY: ${{ secrets.CMS_GITHUB_SECRET }}
         run: |
-          OUTPUT=$(npx wrangler@latest deploy 2>&1) || true
+          OUTPUT=$(npx wrangler@latest deploy 2>&1) || FAIL=1
           echo "$OUTPUT" | tail -25
-          if ! echo "$OUTPUT" | grep -q "Deployed"; then
-            ERR=$(echo "$OUTPUT" | tail -8 | base64 -w0)
-            curl -s -X POST "https://kriptonik.com/api/deploy-done?key=$STATUS_KEY&status=failure&message=$ERR" > /dev/null || true
+          if [ -n "$FAIL" ] || ! echo "$OUTPUT" | grep -q "Deployed"; then
+            echo "Deploy başarısız"
             exit 1
           fi
       - name: Purge cache
@@ -70,21 +68,24 @@ jobs:
             -H "Content-Type: application/json" \
             --data '{"purge_everything":true}' | head -c 200
           echo " → purge tamam"
-      - name: Durumu siteye bildir (başarı)
+      - name: Deploy durumunu D1'e yaz (başarı)
         if: success()
         run: |
-          curl -s -X POST "https://kriptonik.com/api/deploy-done?key=${{ secrets.CMS_GITHUB_SECRET }}&status=success&message=deploy-ok" > /dev/null || true
-      - name: Durumu siteye bildir (hata)
+          curl -s -X POST "https://kriptonik.com/api/deploy-done?status=success&message=deploy-ok" \
+            -H "Authorization: Bearer ${{ secrets.CMS_GITHUB_SECRET }}" > /dev/null || true
+      - name: Deploy durumunu D1'e yaz (hata)
         if: failure()
         run: |
-          curl -s -X POST "https://kriptonik.com/api/deploy-done?key=${{ secrets.CMS_GITHUB_SECRET }}&status=failure&message=deploy-failed" > /dev/null || true
+          curl -s -X POST "https://kriptonik.com/api/deploy-done?status=failure&message=deploy-failed" \
+            -H "Authorization: Bearer ${{ secrets.CMS_GITHUB_SECRET }}" > /dev/null || true
 
   deploy-failure-notify:
     needs: validate
     if: failure()
     runs-on: ubuntu-latest
     steps:
-      - name: Durumu siteye bildir (CI hatası)
+      - name: Deploy durumunu D1'e yaz (CI hatası)
         continue-on-error: true
         run: |
-          curl -s -X POST "https://kriptonik.com/api/deploy-done?key=${{ secrets.CMS_GITHUB_SECRET }}&status=failure&message=ci-failed" > /dev/null || true
+          curl -s -X POST "https://kriptonik.com/api/deploy-done?status=failure&message=ci-failed" \
+            -H "Authorization: Bearer ${{ secrets.CMS_GITHUB_SECRET }}" > /dev/null || true

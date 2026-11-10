@@ -159,29 +159,11 @@ export function useMultiExchangeLiquidationStream(windowMinutes = 30): MultiExch
 
     const pruneTimer = setInterval(recalc, 60_000);
 
-    // Crowdsourced reporting: toplanan likidasyon eventlerini sunucuya gönder
-    // (D1'e yazılır → /api/likidasyon-durumu 24s gerçek toplam için kullanılır)
-    const reportTimer = setInterval(async () => {
-      const events = eventsRef.current.filter((e) => e.ts > Date.now() - 5 * 60_000);
-      if (events.length === 0) return;
-      const batch = events.map((e) => ({
-        ts: e.ts, symbol: e.exchange === 'binance' ? 'BINANCE' : 'BYBIT', side: e.side, usd: Math.round(e.usd),
-      }));
-      try {
-        await fetch('/api/liquidation-report', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ events: batch }),
-        });
-      } catch { /* sessizce geç */ }
-    }, 120_000);
-
     return () => {
       disposed = true;
       if (binanceReconnect) clearTimeout(binanceReconnect);
       if (bybitReconnect) clearTimeout(bybitReconnect);
       clearInterval(pruneTimer);
-      clearInterval(reportTimer);
       try { binanceWsRef.current?.close(); } catch { /* yoksay */ }
       try { bybitWsRef.current?.close(); } catch { /* yoksay */ }
     };

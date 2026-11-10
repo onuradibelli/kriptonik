@@ -560,41 +560,18 @@ async function handleEtfOverview(env) {
 
 
 // ---------- Crowdsourced Liquidation Data (tarayıcıdan gelen Binance WS verisi) ----------
-async function handleLiquidationReport(request, env, url) {
-  try {
-    const body = await request.json();
-    if (!body.events || !Array.isArray(body.events) || body.events.length === 0) {
-      return new Response(JSON.stringify({ ok: false, error: 'no events' }), { status: 400, headers: JSON_HEADERS });
-    }
-    await ensureSchema(env);
-    const now = Date.now();
-    const statements = [];
-    // Her event için: (ts, symbol, side, usd) → D1'e yaz
-    for (const ev of body.events.slice(0, 200)) {
-      if (!ev.symbol || !ev.side || !ev.usd || !ev.ts) continue;
-      statements.push(
-        env.LIQ_DB.prepare(
-          'INSERT INTO liq_client_events (ts, symbol, side, usd) VALUES (?, ?, ?, ?)'
-        ).bind(ev.ts, ev.symbol, ev.side, Math.round(ev.usd))
-      );
-    }
-    if (statements.length > 0) {
-      // batch'e böl (D1 limit)
-      for (let i = 0; i < statements.length; i += 80) {
-        await env.LIQ_DB.batch(statements.slice(i, i + 80));
-      }
-    }
-    return new Response(JSON.stringify({ ok: true, received: statements.length }), { headers: JSON_HEADERS });
-  } catch (e) {
-    return new Response(JSON.stringify({ ok: false, error: String(e).slice(0, 100) }), { status: 500, headers: JSON_HEADERS });
-  }
-}
-
 // ---------- Deploy Durum Takibi (GitHub Actions → D1) ----------
 async function handleDeployDone(request, env, url) {
   const params = new URLSearchParams(url.search);
-  // Key zorunluluğu kaldırıldı — endpoint yalnızca durum bildirimi içerir, hassas veri yoktur.
-  // D1'e yazılan veri: son deploy'un başarı/başarısızlık durumu.
+  // Bearer token zorunlu — key asla URL/query string'de taşınmaz (log güvenliği).
+  const auth = request.headers.get('Authorization') || '';
+  const expected = env.CMS_GITHUB_SECRET;
+  if (!expected || auth !== `Bearer ${expected}`) {
+    return new Response(JSON.stringify({ error: 'unauthorized' }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
   await ensureSchema(env);
   await env.LIQ_DB.prepare(
     'CREATE TABLE IF NOT EXISTS deploy_status (ts INTEGER PRIMARY KEY, status TEXT, message TEXT)'
@@ -763,7 +740,6 @@ export default {
     if (url.pathname === '/api/etf-flows') return handleEtfFlows(env, url);
     if (url.pathname === '/api/etf-overview') return handleEtfOverview(env);
 
-    if (url.pathname === '/api/liquidation-report') return handleLiquidationReport(request, env, url);
 
     if (url.pathname === '/api/announcements-live') {
       const result = await generateAutoNews(env);
