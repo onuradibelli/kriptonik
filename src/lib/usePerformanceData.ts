@@ -57,7 +57,7 @@ export function usePerformanceData(symbols = 'BTCUSDT,ETHUSDT,SOLUSDT', refreshM
         if (!res.ok) return;
         const json = await res.json();
         if (json.items && Array.isArray(json.items)) {
-          const data: PerfState = { items: json.items, isLive: json.source === 'coingecko-live' };
+          const data: PerfState = { items: json.items, isLive: json.source === 'bybit-klines-live' };
           cache.data = data;
           if (active) setState(data);
         }

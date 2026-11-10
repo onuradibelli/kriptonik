@@ -6,7 +6,6 @@ import { TrendingUp, TrendingDown, ArrowUpRight, ArrowDownRight, RefreshCw, Exte
 import { usePerformanceData } from '../../lib/usePerformanceData';
 
 const PERIODS = [
-  { key: '1h', label: '1 Saat' },
   { key: '24h', label: '24 Saat' },
   { key: '7d', label: '7 Gün' },
   { key: '14d', label: '14 Gün' },
