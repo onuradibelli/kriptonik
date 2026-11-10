@@ -30,6 +30,24 @@ export default function BreakingNewsTicker({ items: news = [] }: BreakingNewsTic
     return () => clearInterval(timer);
   }, [news.length]);
 
+  // Typewriter effect — başlık harf harf yazılır
+  useEffect(() => {
+    const current = news[currentIndex];
+    if (!current) { setTypedText(''); return; }
+    const target = current.title || '';
+    setTypedText('');
+    let i = 0;
+    const typeTimer = setInterval(() => {
+      if (i < target.length) {
+        setTypedText(target.slice(0, i + 1));
+        i++;
+      } else {
+        clearInterval(typeTimer);
+      }
+    }, 25);
+    return () => clearInterval(typeTimer);
+  }, [currentIndex, news]);
+
   const currentNews = news[currentIndex];
 
   return (
