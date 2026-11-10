@@ -772,6 +772,8 @@ export default {
 
     if (url.pathname === '/api/performance') return handlePerformance(env, url);
 
+    if (url.pathname === '/api/performance-detail') return handlePerformanceDetail(env, url);
+
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });
     }
