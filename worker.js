@@ -218,9 +218,12 @@ async function ensureSchema(env) {
 async function generateAutoNews(env) {
   const news = [];
   const now = Date.now();
+  let prices = [null, null, null];
+  let fng = null;
+  let bybit = null;
   try {
     // 1) BTC/ETH/SOL fiyat hareketleri (Binance)
-    const prices = await Promise.all([
+    prices = await Promise.all([
       fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=BTCUSDT').catch(() => null),
       fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=ETHUSDT').catch(() => null),
       fetchJson('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=SOLUSDT').catch(() => null),
@@ -241,7 +244,7 @@ async function generateAutoNews(env) {
     });
 
     // 2) Korku & Açgözlülük
-    const fng = await fetchJson('https://api.alternative.me/fng/?limit=1').catch(() => null);
+    fng = await fetchJson('https://api.alternative.me/fng/?limit=1').catch(() => null);
     if (fng && fng.data && fng.data[0]) {
       const val = parseInt(fng.data[0].value);
       const label = fng.data[0].value_classification;
@@ -254,7 +257,7 @@ async function generateAutoNews(env) {
     }
 
     // 3) Bybit OI + fonlama
-    const bybit = await fetchJson('https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT').catch(() => null);
+    bybit = await fetchJson('https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT').catch(() => null);
     if (bybit && bybit.result && bybit.result.list && bybit.result.list[0]) {
       const t = bybit.result.list[0];
       const oi = parseFloat(t.openInterest) || 0;
