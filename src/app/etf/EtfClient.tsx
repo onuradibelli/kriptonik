@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import DataFreshness from '../../components/DataFreshness';
 import { TrendingUp, TrendingDown, ExternalLink, RefreshCw, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { useEtfOverview } from '../../lib/useEtfOverview';
 import { EtfOverviewItem } from '../../lib/useEtfOverview';
@@ -107,6 +108,9 @@ export default function EtfClient() {
             className="rounded-lg border border-[var(--border)] p-1.5 text-[var(--card-muted)] hover:text-[var(--foreground)] transition-colors" title="Yenile">
             <RefreshCw className="h-3.5 w-3.5" />
           </button>
+        </div>
+        <div className="flex justify-end">
+          <DataFreshness updatedAt={updatedAt} isLive={isLive} label="SoSoValue" staleAfterMs={26 * 60 * 60 * 1000} />
         </div>
         {updatedAt && (
           <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--card-muted)]">

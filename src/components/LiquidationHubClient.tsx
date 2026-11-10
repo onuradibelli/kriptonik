@@ -7,12 +7,13 @@ import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import LiquidationHeatmap from './LiquidationHeatmap';
 import { Flame, ArrowRight, Search, Layers, HelpCircle, ArrowUpRight } from 'lucide-react';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
+import DataFreshness from './DataFreshness';
 
 interface LiquidationHubClientProps {
 }
 
 export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
-  const { liquidations: liveLiqs } = useLiveDerivatives(120000);
+  const { liquidations: liveLiqs, updatedAt: derivUpdatedAt, isLive: derivIsLive } = useLiveDerivatives(120000);
   const getLiqTotal = (c: CoinData) => {
     const b = liveLiqs ? liveLiqs[normalizePair(c.binanceSymbol)] : undefined;
     return b ? b.longUsd + b.shortUsd : null;
@@ -35,6 +36,9 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
 
   return (
     <div className="space-y-8">
+      <div className="flex justify-end">
+        <DataFreshness updatedAt={derivUpdatedAt} isLive={derivIsLive} label="Binance+Bybit+OKX" />
+      </div>
       {/* Search & Quick Chips Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Quick Priority Chips */}
