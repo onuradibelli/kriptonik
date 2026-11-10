@@ -56,7 +56,16 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-[var(--foreground)]">4. İletişim</h2>
+          <h2 className="text-base font-bold text-[var(--foreground)]">4. Analitik Çerezler (Google Analytics 4)</h2>
+          <p>
+            Site kullanım istatistiklerini ölçmek için Google Analytics 4 (mülk kimliği: G-DG4W6G7JKK) kullanılır. Bu ölçüm
+            <strong> yalnızca çerez onay banner'ından &quot;Kabul Et&quot; seçeneğini seçtiğinizde</strong> devreye girer; reddettiğinizde hiçbir
+            ölçüm çerezi yüklenmez. GA4 IP adreslerini anonimleştirerek (<code>anonymize_ip</code>) işler; toplanan veriler Google
+            altyapısında saklanır ve saklama süresi Google Analytics varsayılan ayarlarına tabidir. Onayınızı dilediğiniz zaman
+            çerez ayarlarınızı tarayıcıdan temizleyerek geri alabilirsiniz.
+          </p>
+
+          <h2 className="text-base font-bold text-[var(--foreground)]">5. İletişim</h2>
           <p>
             Gizlilik haklarınızla veya veri işleme süreçleriyle ilgili sorularınız için <Link href="/iletisim/" className="text-[#2962FF] underline">İletişim sayfamız</Link> üzerinden bize ulaşabilirsiniz.
           </p>
