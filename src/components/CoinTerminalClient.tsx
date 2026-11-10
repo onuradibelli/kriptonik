@@ -614,7 +614,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                   {coin.symbol} Canlı Borsa Tahta Fiyatları & Arbitraj Makası
                 </h3>
                 <p className="text-xs text-[var(--card-muted)] mt-0.5">
-                  Yerli ve küresel lisanslı kripto para borsalarında anlık alış/satış derinliği
+                  Türkiye'deki ve küresel kripto borsalarında anlık alış/satış derinliği
                 </p>
               </div>
             </div>

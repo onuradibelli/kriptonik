@@ -19,5 +19,5 @@ jobs:
             --assert.assertions.performance=0.7 \
             --assert.assertions.accessibility=0.8 \
             --assert.assertions.best-practices=0.7 \
-            --assert.assertions.seo=0.8 \
-            || echo "Lighthouse skorları threshold altında — gözden geçirin"
+            --assert.assertions.seo=0.8
+          # Rapor P1: başarısızlık yutulmasın — threshold altı skor işi gerçekten düşürsün

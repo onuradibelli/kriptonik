@@ -24,6 +24,10 @@ jobs:
       - run: npm ci || npm install
       - name: TypeScript Typecheck
         run: npm run typecheck
+      - name: ESLint
+        run: npm run lint
+      - name: Unit Tests
+        run: npm test
       - name: Production Build
         run: npm run build
 
@@ -46,17 +50,11 @@ jobs:
       - run: npm ci || npm install
       - name: Build
         run: npm run build
-      - name: Deploy (wrangler)
+      - name: Deploy (wrangler — package.json sürümüyle sabit)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          OUTPUT=$(npx wrangler@latest deploy 2>&1) || FAIL=1
-          echo "$OUTPUT" | tail -25
-          if [ -n "$FAIL" ] || ! echo "$OUTPUT" | grep -q "Deployed"; then
-            echo "Deploy başarısız"
-            exit 1
-          fi
+        run: npx --no-install wrangler deploy  # exit code'a güvenilir; grep kırılganlığı kaldırıldı (rapor: CI/CD)
       - name: Purge cache
         if: success()
         env:

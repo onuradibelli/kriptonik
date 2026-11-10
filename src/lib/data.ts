@@ -50,7 +50,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Bitcoin Nereden ve Nasıl Alınır?",
-        "answer": "Bitcoin (BTC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Bitcoin (BTC) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -102,7 +102,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ethereum Nereden ve Nasıl Alınır?",
-        "answer": "Ethereum (ETH) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ethereum (ETH) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -153,7 +153,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "BNB Nereden ve Nasıl Alınır?",
-        "answer": "BNB (BNB) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "BNB (BNB) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -203,7 +203,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "XRP Nereden ve Nasıl Alınır?",
-        "answer": "XRP (XRP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "XRP (XRP) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -250,7 +250,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "USDC Nereden ve Nasıl Alınır?",
-        "answer": "USDC (USDC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "USDC (USDC) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -302,7 +302,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Solana Nereden ve Nasıl Alınır?",
-        "answer": "Solana (SOL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Solana (SOL) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -349,7 +349,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "TRON Nereden ve Nasıl Alınır?",
-        "answer": "TRON (TRX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "TRON (TRX) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -396,7 +396,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Zcash Nereden ve Nasıl Alınır?",
-        "answer": "Zcash (ZEC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Zcash (ZEC) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -443,7 +443,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Hyperliquid Nereden ve Nasıl Alınır?",
-        "answer": "Hyperliquid (HYPE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Hyperliquid (HYPE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -490,7 +490,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Monero Nereden ve Nasıl Alınır?",
-        "answer": "Monero (XMR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Monero (XMR) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -540,7 +540,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Dogecoin Nereden ve Nasıl Alınır?",
-        "answer": "Dogecoin (DOGE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Dogecoin (DOGE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -587,7 +587,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "USDS Nereden ve Nasıl Alınır?",
-        "answer": "USDS (USDS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "USDS (USDS) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -638,7 +638,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Chainlink Nereden ve Nasıl Alınır?",
-        "answer": "Chainlink (LINK) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Chainlink (LINK) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -688,7 +688,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Cardano Nereden ve Nasıl Alınır?",
-        "answer": "Cardano (ADA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Cardano (ADA) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -735,7 +735,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Stellar Nereden ve Nasıl Alınır?",
-        "answer": "Stellar (XLM) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Stellar (XLM) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -782,7 +782,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Bitcoin Cash Nereden ve Nasıl Alınır?",
-        "answer": "Bitcoin Cash (BCH) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Bitcoin Cash (BCH) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -829,7 +829,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "NEAR Protocol Nereden ve Nasıl Alınır?",
-        "answer": "NEAR Protocol (NEAR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "NEAR Protocol (NEAR) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -876,7 +876,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ethena USDe Nereden ve Nasıl Alınır?",
-        "answer": "Ethena USDe (USDE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ethena USDe (USDE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -923,7 +923,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Dai Nereden ve Nasıl Alınır?",
-        "answer": "Dai (DAI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Dai (DAI) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -970,7 +970,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Uniswap Nereden ve Nasıl Alınır?",
-        "answer": "Uniswap (UNI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Uniswap (UNI) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1017,7 +1017,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Litecoin Nereden ve Nasıl Alınır?",
-        "answer": "Litecoin (LTC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Litecoin (LTC) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1064,7 +1064,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Canton Nereden ve Nasıl Alınır?",
-        "answer": "Canton (CC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Canton (CC) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1124,7 +1124,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Avalanche Nereden ve Nasıl Alınır?",
-        "answer": "Avalanche (AVAX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Avalanche (AVAX) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1183,7 +1183,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Sui Nereden ve Nasıl Alınır?",
-        "answer": "Sui (SUI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Sui (SUI) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1230,7 +1230,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "USD1 Nereden ve Nasıl Alınır?",
-        "answer": "USD1 (USD1) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "USD1 (USD1) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1277,7 +1277,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Tether Gold Nereden ve Nasıl Alınır?",
-        "answer": "Tether Gold (XAUT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Tether Gold (XAUT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1324,7 +1324,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Gram (prev. Toncoin) Nereden ve Nasıl Alınır?",
-        "answer": "Gram (prev. Toncoin) (GRAM) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Gram (prev. Toncoin) (GRAM) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1371,7 +1371,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Hedera Nereden ve Nasıl Alınır?",
-        "answer": "Hedera (HBAR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Hedera (HBAR) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1418,7 +1418,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Quant Nereden ve Nasıl Alınır?",
-        "answer": "Quant (QNT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Quant (QNT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1465,7 +1465,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "PayPal USD Nereden ve Nasıl Alınır?",
-        "answer": "PayPal USD (PYUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "PayPal USD (PYUSD) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1512,7 +1512,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ripple USD Nereden ve Nasıl Alınır?",
-        "answer": "Ripple USD (RLUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ripple USD (RLUSD) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1559,7 +1559,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Shiba Inu Nereden ve Nasıl Alınır?",
-        "answer": "Shiba Inu (SHIB) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Shiba Inu (SHIB) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1606,7 +1606,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Bittensor Nereden ve Nasıl Alınır?",
-        "answer": "Bittensor (TAO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Bittensor (TAO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1653,7 +1653,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ondo US Dollar Yield Nereden ve Nasıl Alınır?",
-        "answer": "Ondo US Dollar Yield (USDY) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ondo US Dollar Yield (USDY) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1700,7 +1700,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ethena Nereden ve Nasıl Alınır?",
-        "answer": "Ethena (ENA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ethena (ENA) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1747,7 +1747,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Pepe Nereden ve Nasıl Alınır?",
-        "answer": "Pepe (PEPE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Pepe (PEPE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1794,7 +1794,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Aave Nereden ve Nasıl Alınır?",
-        "answer": "Aave (AAVE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Aave (AAVE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1841,7 +1841,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "PAX Gold Nereden ve Nasıl Alınır?",
-        "answer": "PAX Gold (PAXG) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "PAX Gold (PAXG) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1888,7 +1888,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ondo Nereden ve Nasıl Alınır?",
-        "answer": "Ondo (ONDO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ondo (ONDO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1935,7 +1935,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Pump.fun Nereden ve Nasıl Alınır?",
-        "answer": "Pump.fun (PUMP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Pump.fun (PUMP) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -1982,7 +1982,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Aster Nereden ve Nasıl Alınır?",
-        "answer": "Aster (ASTER) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Aster (ASTER) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2029,7 +2029,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "United Stables Nereden ve Nasıl Alınır?",
-        "answer": "United Stables (U) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "United Stables (U) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2076,7 +2076,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Polkadot Nereden ve Nasıl Alınır?",
-        "answer": "Polkadot (DOT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Polkadot (DOT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2123,7 +2123,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Sky Nereden ve Nasıl Alınır?",
-        "answer": "Sky (SKY) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Sky (SKY) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2170,7 +2170,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Mantle Nereden ve Nasıl Alınır?",
-        "answer": "Mantle (MNT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Mantle (MNT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2217,7 +2217,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Morpho Nereden ve Nasıl Alınır?",
-        "answer": "Morpho (MORPHO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Morpho (MORPHO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2264,7 +2264,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "World Liberty Financial Nereden ve Nasıl Alınır?",
-        "answer": "World Liberty Financial (WLFI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "World Liberty Financial (WLFI) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2311,7 +2311,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "HTX DAO Nereden ve Nasıl Alınır?",
-        "answer": "HTX DAO (HTX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "HTX DAO (HTX) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2358,7 +2358,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Internet Computer Nereden ve Nasıl Alınır?",
-        "answer": "Internet Computer (ICP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Internet Computer (ICP) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2405,7 +2405,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "BFUSD Nereden ve Nasıl Alınır?",
-        "answer": "BFUSD (BFUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "BFUSD (BFUSD) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2452,7 +2452,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Worldcoin Nereden ve Nasıl Alınır?",
-        "answer": "Worldcoin (WLD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Worldcoin (WLD) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2499,7 +2499,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "JUST Nereden ve Nasıl Alınır?",
-        "answer": "JUST (JST) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "JUST (JST) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2555,7 +2555,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Arbitrum Nereden ve Nasıl Alınır?",
-        "answer": "Arbitrum (ARB) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Arbitrum (ARB) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2602,7 +2602,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ethereum Classic Nereden ve Nasıl Alınır?",
-        "answer": "Ethereum Classic (ETC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ethereum Classic (ETC) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2649,7 +2649,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Venice Token Nereden ve Nasıl Alınır?",
-        "answer": "Venice Token (VVV) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Venice Token (VVV) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2696,7 +2696,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "KuCoin Nereden ve Nasıl Alınır?",
-        "answer": "KuCoin (KCS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "KuCoin (KCS) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2743,7 +2743,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "POL (ex-MATIC) Nereden ve Nasıl Alınır?",
-        "answer": "POL (ex-MATIC) (POL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "POL (ex-MATIC) (POL) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2790,7 +2790,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Algorand Nereden ve Nasıl Alınır?",
-        "answer": "Algorand (ALGO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Algorand (ALGO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2837,7 +2837,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Render Nereden ve Nasıl Alınır?",
-        "answer": "Render (RENDER) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Render (RENDER) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2884,7 +2884,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Kaspa Nereden ve Nasıl Alınır?",
-        "answer": "Kaspa (KAS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Kaspa (KAS) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2931,7 +2931,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Injective Nereden ve Nasıl Alınır?",
-        "answer": "Injective (INJ) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Injective (INJ) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -2978,7 +2978,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Lighter Nereden ve Nasıl Alınır?",
-        "answer": "Lighter (LIT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Lighter (LIT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3025,7 +3025,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Jupiter Nereden ve Nasıl Alınır?",
-        "answer": "Jupiter (JUP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Jupiter (JUP) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3072,7 +3072,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Cosmos Hub Nereden ve Nasıl Alınır?",
-        "answer": "Cosmos Hub (ATOM) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Cosmos Hub (ATOM) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3119,7 +3119,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "NEXO Nereden ve Nasıl Alınır?",
-        "answer": "NEXO (NEXO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "NEXO (NEXO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3166,7 +3166,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Filecoin Nereden ve Nasıl Alınır?",
-        "answer": "Filecoin (FIL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Filecoin (FIL) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3213,7 +3213,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Midnight Nereden ve Nasıl Alınır?",
-        "answer": "Midnight (NIGHT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Midnight (NIGHT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3260,7 +3260,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Stacks Nereden ve Nasıl Alınır?",
-        "answer": "Stacks (STX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Stacks (STX) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3307,7 +3307,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "LayerZero Nereden ve Nasıl Alınır?",
-        "answer": "LayerZero (ZRO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "LayerZero (ZRO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3354,7 +3354,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "PancakeSwap Nereden ve Nasıl Alınır?",
-        "answer": "PancakeSwap (CAKE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "PancakeSwap (CAKE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3401,7 +3401,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "XDC Network Nereden ve Nasıl Alınır?",
-        "answer": "XDC Network (XDC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "XDC Network (XDC) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3448,7 +3448,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Dash Nereden ve Nasıl Alınır?",
-        "answer": "Dash (DASH) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Dash (DASH) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3495,7 +3495,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ether.fi Nereden ve Nasıl Alınır?",
-        "answer": "Ether.fi (ETHFI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ether.fi (ETHFI) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3551,7 +3551,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Aptos Nereden ve Nasıl Alınır?",
-        "answer": "Aptos (APT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Aptos (APT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3598,7 +3598,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Pyth Network Nereden ve Nasıl Alınır?",
-        "answer": "Pyth Network (PYTH) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Pyth Network (PYTH) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3645,7 +3645,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "币安人生 (BinanceLife) Nereden ve Nasıl Alınır?",
-        "answer": "币安人生 (BinanceLife) (币安人生) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "币安人生 (BinanceLife) (币安人生) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3692,7 +3692,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Flare Nereden ve Nasıl Alınır?",
-        "answer": "Flare (FLR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Flare (FLR) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3739,7 +3739,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "TrueUSD Nereden ve Nasıl Alınır?",
-        "answer": "TrueUSD (TUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "TrueUSD (TUSD) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3786,7 +3786,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Raydium Nereden ve Nasıl Alınır?",
-        "answer": "Raydium (RAY) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Raydium (RAY) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3833,7 +3833,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "​​Stable Nereden ve Nasıl Alınır?",
-        "answer": "​​Stable (STABLE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "​​Stable (STABLE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3880,7 +3880,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "VeChain Nereden ve Nasıl Alınır?",
-        "answer": "VeChain (VET) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "VeChain (VET) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3936,7 +3936,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Celestia Nereden ve Nasıl Alınır?",
-        "answer": "Celestia (TIA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Celestia (TIA) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -3983,7 +3983,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Curve DAO Nereden ve Nasıl Alınır?",
-        "answer": "Curve DAO (CRV) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Curve DAO (CRV) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4030,7 +4030,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Pudgy Penguins Nereden ve Nasıl Alınır?",
-        "answer": "Pudgy Penguins (PENGU) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Pudgy Penguins (PENGU) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4077,7 +4077,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Pieverse Nereden ve Nasıl Alınır?",
-        "answer": "Pieverse (PIEVERSE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Pieverse (PIEVERSE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4124,7 +4124,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Virtuals Protocol Nereden ve Nasıl Alınır?",
-        "answer": "Virtuals Protocol (VIRTUAL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Virtuals Protocol (VIRTUAL) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4171,7 +4171,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Grass Nereden ve Nasıl Alınır?",
-        "answer": "Grass (GRASS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Grass (GRASS) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4218,7 +4218,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "BitTorrent Nereden ve Nasıl Alınır?",
-        "answer": "BitTorrent (BTT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "BitTorrent (BTT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4265,7 +4265,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "SPX6900 Nereden ve Nasıl Alınır?",
-        "answer": "SPX6900 (SPX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "SPX6900 (SPX) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4312,7 +4312,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Artificial Superintelligence Alliance Nereden ve Nasıl Alınır?",
-        "answer": "Artificial Superintelligence Alliance (FET) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Artificial Superintelligence Alliance (FET) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4359,7 +4359,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Official Trump Nereden ve Nasıl Alınır?",
-        "answer": "Official Trump (TRUMP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Official Trump (TRUMP) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4406,7 +4406,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Starknet Nereden ve Nasıl Alınır?",
-        "answer": "Starknet (STRK) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Starknet (STRK) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4453,7 +4453,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Sei Nereden ve Nasıl Alınır?",
-        "answer": "Sei (SEI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Sei (SEI) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4500,7 +4500,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Falcon Finance Nereden ve Nasıl Alınır?",
-        "answer": "Falcon Finance (FF) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Falcon Finance (FF) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4547,7 +4547,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Gnosis Nereden ve Nasıl Alınır?",
-        "answer": "Gnosis (GNO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Gnosis (GNO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4594,7 +4594,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Sun Token Nereden ve Nasıl Alınır?",
-        "answer": "Sun Token (SUN) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Sun Token (SUN) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4641,7 +4641,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Tezos Nereden ve Nasıl Alınır?",
-        "answer": "Tezos (XTZ) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Tezos (XTZ) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4688,7 +4688,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Pendle Nereden ve Nasıl Alınır?",
-        "answer": "Pendle (PENDLE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Pendle (PENDLE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4735,7 +4735,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "First Digital USD Nereden ve Nasıl Alınır?",
-        "answer": "First Digital USD (FDUSD) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "First Digital USD (FDUSD) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4782,7 +4782,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Plasma Nereden ve Nasıl Alınır?",
-        "answer": "Plasma (XPL) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Plasma (XPL) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4829,7 +4829,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Lido DAO Nereden ve Nasıl Alınır?",
-        "answer": "Lido DAO (LDO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Lido DAO (LDO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4876,7 +4876,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Kite Nereden ve Nasıl Alınır?",
-        "answer": "Kite (KITE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Kite (KITE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4923,7 +4923,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Bonk Nereden ve Nasıl Alınır?",
-        "answer": "Bonk (BONK) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Bonk (BONK) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -4979,7 +4979,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Optimism Nereden ve Nasıl Alınır?",
-        "answer": "Optimism (OP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Optimism (OP) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5026,7 +5026,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Decred Nereden ve Nasıl Alınır?",
-        "answer": "Decred (DCR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Decred (DCR) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5073,7 +5073,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Terra Luna Classic Nereden ve Nasıl Alınır?",
-        "answer": "Terra Luna Classic (LUNC) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Terra Luna Classic (LUNC) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5120,7 +5120,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Conflux Nereden ve Nasıl Alınır?",
-        "answer": "Conflux (CFX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Conflux (CFX) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5167,7 +5167,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Legacy Frax Dollar Nereden ve Nasıl Alınır?",
-        "answer": "Legacy Frax Dollar (FRAX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Legacy Frax Dollar (FRAX) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5214,7 +5214,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Kaia Nereden ve Nasıl Alınır?",
-        "answer": "Kaia (KAIA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Kaia (KAIA) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5261,7 +5261,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "The Graph Nereden ve Nasıl Alınır?",
-        "answer": "The Graph (GRT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "The Graph (GRT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5308,7 +5308,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "SpaceX (bStocks Tokenized Stock) Nereden ve Nasıl Alınır?",
-        "answer": "SpaceX (bStocks Tokenized Stock) (SPCXB) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "SpaceX (bStocks Tokenized Stock) (SPCXB) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5355,7 +5355,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Arweave Nereden ve Nasıl Alınır?",
-        "answer": "Arweave (AR) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Arweave (AR) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5402,7 +5402,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "FLOKI Nereden ve Nasıl Alınır?",
-        "answer": "FLOKI (FLOKI) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "FLOKI (FLOKI) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5449,7 +5449,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Kamino Nereden ve Nasıl Alınır?",
-        "answer": "Kamino (KMNO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Kamino (KMNO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5496,7 +5496,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "AINFT Nereden ve Nasıl Alınır?",
-        "answer": "AINFT (NFT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "AINFT (NFT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5543,7 +5543,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Compound Nereden ve Nasıl Alınır?",
-        "answer": "Compound (COMP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Compound (COMP) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5590,7 +5590,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Beam Nereden ve Nasıl Alınır?",
-        "answer": "Beam (BEAM) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Beam (BEAM) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5637,7 +5637,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Monad Nereden ve Nasıl Alınır?",
-        "answer": "Monad (MON) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Monad (MON) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5684,7 +5684,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "THORChain Nereden ve Nasıl Alınır?",
-        "answer": "THORChain (RUNE) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "THORChain (RUNE) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5731,7 +5731,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Ethereum Name Service Nereden ve Nasıl Alınır?",
-        "answer": "Ethereum Name Service (ENS) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Ethereum Name Service (ENS) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5778,7 +5778,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Fluid Nereden ve Nasıl Alınır?",
-        "answer": "Fluid (FLUID) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Fluid (FLUID) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5825,7 +5825,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Basic Attention Nereden ve Nasıl Alınır?",
-        "answer": "Basic Attention (BAT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Basic Attention (BAT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5872,7 +5872,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Aerodrome Finance Nereden ve Nasıl Alınır?",
-        "answer": "Aerodrome Finance (AERO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Aerodrome Finance (AERO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5919,7 +5919,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Jito Nereden ve Nasıl Alınır?",
-        "answer": "Jito (JTO) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Jito (JTO) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -5966,7 +5966,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "JasmyCoin Nereden ve Nasıl Alınır?",
-        "answer": "JasmyCoin (JASMY) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "JasmyCoin (JASMY) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6013,7 +6013,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "USAT Nereden ve Nasıl Alınır?",
-        "answer": "USAT (USAT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "USAT (USAT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6060,7 +6060,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Zama Nereden ve Nasıl Alınır?",
-        "answer": "Zama (ZAMA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Zama (ZAMA) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6107,7 +6107,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "EigenCloud (prev. EigenLayer) Nereden ve Nasıl Alınır?",
-        "answer": "EigenCloud (prev. EigenLayer) (EIGEN) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "EigenCloud (prev. EigenLayer) (EIGEN) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6154,7 +6154,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "IOTA Nereden ve Nasıl Alınır?",
-        "answer": "IOTA (IOTA) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "IOTA (IOTA) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6201,7 +6201,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Convex Finance Nereden ve Nasıl Alınır?",
-        "answer": "Convex Finance (CVX) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Convex Finance (CVX) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6248,7 +6248,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Trust Wallet Nereden ve Nasıl Alınır?",
-        "answer": "Trust Wallet (TWT) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Trust Wallet (TWT) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6295,7 +6295,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Meteora Nereden ve Nasıl Alınır?",
-        "answer": "Meteora (MET) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Meteora (MET) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6342,7 +6342,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Maple Finance Nereden ve Nasıl Alınır?",
-        "answer": "Maple Finance (SYRUP) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Maple Finance (SYRUP) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6389,7 +6389,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "dogwifhat Nereden ve Nasıl Alınır?",
-        "answer": "dogwifhat (WIF) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "dogwifhat (WIF) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   },
@@ -6436,7 +6436,7 @@ export const COINS_DATA: CoinData[] = [
       },
       {
         "question": "Sonic Nereden ve Nasıl Alınır?",
-        "answer": "Sonic (S) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle güvenle alınıp satılabilir."
+        "answer": "Sonic (S) Türkiye'deki ve küresel kripto borsalarında Türk Lirası veya USDT paritesi üzerinden işlem görebilir. Bu içerik bilgilendirme amaçlıdır; yatırım tavsiyesi değildir."
       }
     ]
   }

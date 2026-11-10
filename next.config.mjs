@@ -7,7 +7,8 @@ const nextConfig = {
   },
   trailingSlash: true,
   eslint: {
-    ignoreDuringBuilds: true,
+    // Rapor P1-6: ESLint yapılandırması eklendi — artık build'de çalışsın (0 hata hedefi korunur)
+    ignoreDuringBuilds: false,
   },
 };
 

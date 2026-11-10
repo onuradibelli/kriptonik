@@ -367,7 +367,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
                 <div className="h-2 w-28 rounded-full bg-gradient-to-r from-[#00C087] via-[#00C087]/50 to-[#F6465D]/50" />
                 <span className="font-bold text-[var(--foreground)]">Kısa ağırlıklı</span>
               </div>
-              <span className="text-[12px]">Gerçek Kripto Varlıklar ({realCryptoTiles.length})</span>
+              <span className="text-[12px]">Model Tahmini · Kripto Varlıklar ({realCryptoTiles.length})</span>
             </div>
           </div>
 

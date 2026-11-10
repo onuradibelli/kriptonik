@@ -33,7 +33,7 @@ async function handleCmsAuth(env) {
   const params = new URLSearchParams({
     client_id: CMS_CLIENT_ID,
     redirect_uri: 'https://kriptonik.com/api/cms/callback',
-    scope: 'repo',
+    scope: 'public_repo',
     state,
   });
   return new Response(null, {

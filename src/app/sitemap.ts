@@ -2,22 +2,23 @@ import { MetadataRoute } from 'next';
 import { COINS_DATA, getKacTlItems } from '../lib/data';
 import { GUIDES } from '../lib/guides';
 import { GLOSSARY } from '../lib/glossary';
+import { PERF_COINS } from '../lib/perf-coins';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://kriptonik.com';
-  const now = new Date();
 
   // 1. Static Hub & Legal Pages
+  // Canlı veri sayfalarında lastModified verilmez (P1-3: Google sahte 'now' tarihini yok sayar).
   const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
     { path: '', priority: 1.0, changeFrequency: 'hourly' },
     { path: 'market-isi-semasi/', priority: 0.95, changeFrequency: 'hourly' },
     { path: 'likidasyon/', priority: 0.95, changeFrequency: 'hourly' },
     { path: 'fonlama-oranlari/', priority: 0.9, changeFrequency: 'hourly' },
     { path: 'acik-pozisyon/', priority: 0.9, changeFrequency: 'hourly' },
-    { path: 'etf/', priority: 0.85, changeFrequency: 'hourly' },
-    { path: 'performans/', priority: 0.9, changeFrequency: 'hourly' },
+    { path: 'etf/', priority: 0.85, changeFrequency: 'daily' },
+    { path: 'performans/', priority: 0.9, changeFrequency: 'daily' },
     { path: 'kac-tl/', priority: 0.85, changeFrequency: 'hourly' },
     { path: 'balina-takibi/', priority: 0.85, changeFrequency: 'hourly' },
     { path: 'token-kilit-acilimlari/', priority: 0.8, changeFrequency: 'daily' },
@@ -34,57 +35,57 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'cerez-politikasi/', priority: 0.4, changeFrequency: 'monthly' }
   ];
 
-  const sitemapEntriesSetup: MetadataRoute.Sitemap = [];
-  // Performans coin detay sayfaları
-  const PERF_COINS = ['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'BNB', 'ADA', 'LINK', 'LTC', 'AVAX', 'TRX', 'DOT', 'BCH', 'NEAR', 'APT', 'ARB', 'OP', 'SUI', 'TON', 'SHIB', 'UNI', 'XLM', 'HBAR', 'FIL', 'ATOM', 'ETC', 'INJ', 'SEI', 'RUNE', 'AAVE', 'TIA', 'ICP', 'GRT', 'ALGO', 'VET', 'SAND', 'MANA', 'AXS', 'GALA', 'CRV', 'LDO', 'MKR', 'DYDX', 'WIF', 'JUP', 'STX', 'KAS', 'PEPE', 'ORDI', 'FLOW'];
+  const sitemapEntries: MetadataRoute.Sitemap = [];
+
+  // Performans coin detay sayfaları (tek kaynak: lib/perf-coins.ts)
   PERF_COINS.forEach((c) => {
-    sitemapEntriesSetup.push({
+    sitemapEntries.push({
       url: `${baseUrl}/performans/${c}/`,
-      lastModified: now,
       changeFrequency: 'daily',
-      priority: 0.8,
+      priority: 0.8
     });
   });
 
-  const sitemapEntries: MetadataRoute.Sitemap = [...sitemapEntriesSetup, ...staticRoutes.map((r) => ({
-    url: `${baseUrl}/${r.path}`,
-    lastModified: now,
-    changeFrequency: r.changeFrequency,
-    priority: r.priority
-  }))];
+  staticRoutes.forEach((r) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${r.path}`,
+      changeFrequency: r.changeFrequency,
+      priority: r.priority
+    });
+  });
 
-  // 1.5 Guide pages
+  // 1.5 Guide pages — gerçek updatedAt (P2-4'te içerik alanına eklendi)
   GUIDES.forEach((g) => {
     sitemapEntries.push({
       url: `${baseUrl}/rehber/${g.slug}/`,
-      lastModified: now,
+      ...(g.updatedAt ? { lastModified: new Date(g.updatedAt) } : {}),
       changeFrequency: 'monthly',
       priority: 0.7
     });
   });
 
-  // 1.6 Glossary term pages (yüksek index potansiyeli)
+  // 1.6 Glossary term pages
   GLOSSARY.forEach((t) => {
     sitemapEntries.push({
       url: `${baseUrl}/sozluk/${t.slug}/`,
-      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7
     });
   });
 
-  // 1.7 Token unlock detail pages (SAMPLE_TOKEN_UNLOCKS slugları)
-  const UNLOCK_SLUGS = ['celestia', 'aptos', 'arbitrum', 'sui'];
-  UNLOCK_SLUGS.forEach((slug) => {
-    sitemapEntries.push({
-      url: `${baseUrl}/token-kilit-acilimlari/${slug}/`,
-      lastModified: now,
-      changeFrequency: 'weekly' as import('next').MetadataRoute.Sitemap[number]['changeFrequency'],
-      priority: 0.7
+  // 1.7 Token unlock detail pages — sabit liste yerine veriden üret (P1-3)
+  COINS_DATA
+    .filter((coin) => coin.tokenUnlock !== undefined)
+    .forEach((coin) => {
+      sitemapEntries.push({
+        url: `${baseUrl}/token-kilit-acilimlari/${coin.slug}/`,
+        changeFrequency: 'weekly',
+        priority: 0.7
+      });
     });
-  });
 
   // 2. Dynamic Coin Terminal Pages — yalnızca ilk 40 likit coin (P1-4: ince içerik riski)
+  // Coin detay sayfaları canlı fiyat gösterir; statik lastModified verilmez.
   const INDEXABLE_COINS = COINS_DATA.slice(0, 40);
   INDEXABLE_COINS.forEach((coin) => {
     sitemapEntries.push({
@@ -94,13 +95,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 3. Dynamic Kaç TL Pages
+  // 3. Dynamic Kaç TL Pages — fiyatlar istemcide canlı çekilir; lastModified yok.
   const kacTlItems = getKacTlItems();
   kacTlItems.forEach((item) => {
     sitemapEntries.push({
       url: `${baseUrl}/kac-tl/${item.slug}/`,
-      lastModified: now,
-      changeFrequency: 'hourly',
+      changeFrequency: 'daily',
       priority: 0.8
     });
   });

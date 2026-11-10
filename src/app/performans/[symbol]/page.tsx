@@ -1,11 +1,10 @@
 import React from 'react';
 import { Metadata } from 'next';
 import CoinPerformanceClient from './CoinPerformanceClient';
-
-const COINS = ['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'BNB', 'ADA', 'LINK', 'LTC', 'AVAX', 'TRX', 'DOT', 'BCH', 'NEAR', 'APT', 'ARB', 'OP', 'SUI', 'TON', 'SHIB', 'UNI', 'XLM', 'HBAR', 'FIL', 'ATOM', 'ETC', 'INJ', 'SEI', 'RUNE', 'AAVE', 'TIA', 'ICP', 'GRT', 'ALGO', 'VET', 'SAND', 'MANA', 'AXS', 'GALA', 'CRV', 'LDO', 'MKR', 'DYDX', 'WIF', 'JUP', 'STX', 'KAS', 'PEPE', 'ORDI', 'FLOW'];
+import { PERF_COINS } from '../../../lib/perf-coins';
 
 export function generateStaticParams() {
-  return COINS.map((s) => ({ symbol: s }));
+  return PERF_COINS.map((s) => ({ symbol: s }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ symbol: string }> }): Promise<Metadata> {

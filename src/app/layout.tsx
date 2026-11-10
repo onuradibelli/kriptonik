@@ -120,6 +120,7 @@ export default function RootLayout({
         <link rel="preload" href="/fonts/schibsted-400.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/schibsted-700.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="manifest" href="/manifest.json" />
+        <link rel="alternate" type="application/rss+xml" title="Kriptonik Bülten (RSS)" href="/rss.xml" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
