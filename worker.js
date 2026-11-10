@@ -235,7 +235,7 @@ async function generateAutoNews(env) {
     const slugs = ['/kripto/bitcoin/', '/kripto/ethereum/', '/kripto/solana/'];
     prices.forEach((p, i) => {
       if (!p) return;
-      const chg = parseFloat(p.price24hChanged);
+      const chg = parseFloat(p.price24hPcnt) * 100;
       const px = parseFloat(p.lastPrice);
       const dir = chg >= 0 ? 'yükseliş' : 'düşüş';
       news.push({
