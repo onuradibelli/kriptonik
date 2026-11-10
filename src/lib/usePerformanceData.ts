@@ -44,7 +44,7 @@ function fmtPct(v: number | null): string {
 }
 
 /** CoinGecko çoklu dönem getiri performansı — ücretsiz API. */
-export function usePerformanceData(symbols = 'bitcoin,ethereum,solana', refreshMs = 300000): PerfState {
+export function usePerformanceData(symbols = 'BTCUSDT,ETHUSDT,SOLUSDT', refreshMs = 300000): PerfState {
   const [state, setState] = useState<PerfState>(cache.data || { items: [], isLive: false });
 
   useEffect(() => {
