@@ -772,6 +772,72 @@ export default {
 
     if (url.pathname === '/api/performance') return handlePerformance(env, url);
 
+
+// ---------- Coin Detay Performans (aylık ısı haritası) ----------
+async function handlePerformanceDetail(env, url) {
+  const symbol = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
+  try {
+    const res = await fetch(
+      `https://api.bybit.com/v5/market/kline?category=linear&symbol=${encodeURIComponent(symbol)}&interval=M&limit=200`,
+      { headers: { Accept: 'application/json' } }
+    );
+    if (!res.ok) throw new Error(`Bybit HTTP ${res.status}`);
+    const json = await res.json();
+    const klines = json && json.result && json.result.list ? json.result.list : [];
+    if (klines.length < 2) throw new Error('klines yetersiz');
+
+    const monthlyReturns = klines.map((k) => {
+      const ts = parseInt(k[0]);
+      const open = parseFloat(k[1]);
+      const close = parseFloat(k[4]);
+      const year = new Date(ts).getFullYear();
+      const month = new Date(ts).getMonth();
+      const ret = open > 0 ? ((close - open) / open) * 100 : 0;
+      return { year, month, ret: Math.round(ret * 100) / 100 };
+    });
+
+    const yearMap = new Map();
+    monthlyReturns.forEach((m) => {
+      if (!yearMap.has(m.year)) yearMap.set(m.year, []);
+      yearMap.get(m.year).push(m.ret);
+    });
+    const yearlyReturns = Array.from(yearMap.entries()).map(function (e) {
+      const cumulative = e[1].reduce(function (acc, r) { return acc * (1 + r / 100); }, 1);
+      return { year: e[0], return: Math.round((cumulative - 1) * 10000) / 100 };
+    }).sort(function (a, b) { return b.year - a.year; });
+
+    const seasonality = Array.from({ length: 12 }, function (_, month) {
+      const monthRet = monthlyReturns.filter(function (m) { return m.month === month; }).map(function (m) { return m.ret; });
+      if (monthRet.length === 0) return { month: month, median: null, avg: null, winRate: null, count: 0 };
+      const sorted = monthRet.slice().sort(function (a, b) { return a - b; });
+      const mid = Math.floor(sorted.length / 2);
+      const median = sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+      const avg = monthRet.reduce(function (s, r) { return s + r; }, 0) / monthRet.length;
+      const wins = monthRet.filter(function (r) { return r > 0; }).length;
+      return {
+        month: month,
+        median: Math.round(median * 100) / 100,
+        avg: Math.round(avg * 100) / 100,
+        winRate: Math.round((wins / monthRet.length) * 100),
+        count: monthRet.length,
+      };
+    });
+
+    return new Response(JSON.stringify({
+      source: 'bybit-klines-live',
+      symbol: symbol,
+      updatedAt: new Date().toISOString(),
+      monthlyReturns: monthlyReturns.reverse(),
+      yearlyReturns: yearlyReturns,
+      seasonality: seasonality,
+    }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+  } catch (e) {
+    return new Response(JSON.stringify({ error: String(e && e.message ? e.message : e).slice(0, 200), source: 'unavailable' }), {
+      status: 502, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
+}
+
     if (url.pathname === '/api/performance-detail') return handlePerformanceDetail(env, url);
 
     if (url.pathname === '/api/health') {

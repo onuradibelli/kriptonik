@@ -121,7 +121,7 @@ export default function PerformanceClient() {
             const val = item.returns[activePeriod as keyof typeof item.returns];
             return (
               <div key={item.symbol} className="flex items-center justify-between bg-[#00E699]/5 rounded-xl px-3 py-2 border border-[#00E699]/15">
-                <Link href={`/kripto/${item.id}/`} className="flex items-center gap-2 font-bold text-[var(--foreground)] hover:text-[var(--tab-active-bg)] transition-colors text-sm">
+                <Link href={`/performans/${item.symbol}/`} className="flex items-center gap-2 font-bold text-[var(--foreground)] hover:text-[var(--tab-active-bg)] transition-colors text-sm">
                   {item.name} <span className="text-[11px] text-[var(--card-muted)]">{item.symbol}</span>
                 </Link>
                 <span className="font-mono font-bold text-[#00E699] flex items-center gap-1" style={{ fontVariantNumeric: 'tabular-nums' }}>
@@ -140,7 +140,7 @@ export default function PerformanceClient() {
             const val = item.returns[activePeriod as keyof typeof item.returns];
             return (
               <div key={item.symbol} className="flex items-center justify-between bg-[#FF3B56]/5 rounded-xl px-3 py-2 border border-[#FF3B56]/15">
-                <Link href={`/kripto/${item.id}/`} className="flex items-center gap-2 font-bold text-[var(--foreground)] hover:text-[var(--tab-active-bg)] transition-colors text-sm">
+                <Link href={`/performans/${item.symbol}/`} className="flex items-center gap-2 font-bold text-[var(--foreground)] hover:text-[var(--tab-active-bg)] transition-colors text-sm">
                   {item.name} <span className="text-[11px] text-[var(--card-muted)]">{item.symbol}</span>
                 </Link>
                 <span className="font-mono font-bold text-[#FF3B56] flex items-center gap-1" style={{ fontVariantNumeric: 'tabular-nums' }}>
