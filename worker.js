@@ -287,7 +287,15 @@ async function generateAutoNews(env) {
       }
     } catch (e) { /* D1 hatası */ }
   } catch (e) { /* genel hata */ }
-  return news.slice(0, 5);
+  const debug = {
+    btcFetch: !!prices[0],
+    ethFetch: !!prices[1],
+    solFetch: !!prices[2],
+    fngFetch: !!fng,
+    bybitFetch: !!bybit,
+    newsCount: news.length,
+  };
+  return { debug, items: news.slice(0, 5) };
 }
 
 async function storeAutoNews(env) {
@@ -752,8 +760,8 @@ export default {
     if (url.pathname === '/api/liquidation-report') return handleLiquidationReport(request, env, url);
 
     if (url.pathname === '/api/announcements-live') {
-      const news = await generateAutoNews(env);
-      return new Response(JSON.stringify({ items: news, source: 'auto-generated-live' }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+      const result = await generateAutoNews(env);
+      return new Response(JSON.stringify({ items: result.items, debug: result.debug, source: 'auto-generated-live' }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
     }
 
     if (url.pathname === '/api/health') {
