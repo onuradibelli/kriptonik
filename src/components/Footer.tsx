@@ -53,35 +53,43 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Sinyal ve Göstergeler */}
+          {/* Sinyal Merkezleri — gruplandırılmış (P2-7) */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-[var(--foreground)] uppercase tracking-wider font-mono">Sinyal Merkezleri</h4>
-            <ul className="space-y-2 text-xs">
-              {footerLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={
-                      link.highlight === 'green'
-                        ? 'text-[#00A86B] dark:text-[#00E699] font-semibold hover:underline'
-                        : 'hover:text-[#2962FF] transition-colors'
-                    }
-                  >
-                    {link.label}
-                    {link.highlight === 'hesapla' && (
-                      <span className="ml-1.5 rounded bg-[#2962FF]/15 text-[#00A86B] dark:text-[#00E699] px-1 py-0.5 text-[11px] font-mono">HESAPLA</span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {['Türev & Likidasyon', 'Kurumsal & On-Chain', 'Araçlar & Kaynaklar'].map((group) => {
+              const items = footerLinks.filter((l) => (l.group || 'Araçlar & Kaynaklar') === group);
+              if (items.length === 0) return null;
+              return (
+                <div key={group}>
+                  <h4 className="text-[11px] font-semibold text-[var(--card-muted)] uppercase tracking-wider font-mono mb-1.5">{group}</h4>
+                  <ul className="space-y-2 text-xs">
+                    {items.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className={
+                            link.highlight === 'green'
+                              ? 'text-[#00A86B] dark:text-[#00E699] font-semibold hover:underline'
+                              : 'hover:text-[#2962FF] transition-colors'
+                          }
+                        >
+                          {link.label}
+                          {link.highlight === 'hesapla' && (
+                            <span className="ml-1.5 rounded bg-[#2962FF]/15 text-[#00A86B] dark:text-[#00E699] px-1 py-0.5 text-[11px] font-mono">HESAPLA</span>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
 
           {/* Programmatic Top Coins (SEO Directory) */}
           <div className="space-y-3">
             <h4 className="text-xs font-semibold text-[var(--foreground)] uppercase tracking-wider font-mono">Coin Terminali</h4>
             <ul className="space-y-2 text-xs">
-              {COINS_DATA.slice(0, 8).map((coin) => (
+              {COINS_DATA.filter((c) => ['bitcoin', 'ethereum', 'solana', 'ripple', 'binancecoin', 'dogecoin', 'avalanche-2', 'cardano'].includes(c.slug)).map((coin) => (
                 <li key={coin.id}>
                   <Link href={`/kripto/${coin.slug}/`} className="hover:text-[#2962FF] transition-colors flex items-center justify-between">
                     <span>{coin.name} ({coin.symbol})</span>

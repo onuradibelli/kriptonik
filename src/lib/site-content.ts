@@ -59,6 +59,7 @@ export interface FooterLink {
   label: string;
   href: string;
   highlight?: string;
+  group?: string;
 }
 
 export function getFooterLinks(): FooterLink[] {

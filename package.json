@@ -1,34 +1,38 @@
 {
-	"name": "kriptonik",
-	"description": "Kriptonik — Canlı Kripto Veri, Likidasyon Haritası ve On-Chain Analiz Terminali",
-	"version": "1.0.0",
-	"type": "module",
-	"private": true,
-	"license": "MIT",
-	"engines": {
-		"node": ">=22"
-	},
-	"scripts": {
-		"dev": "next dev",
-		"build": "next build",
-		"start": "npx serve dist -l 3000",
-		"typecheck": "tsc --noEmit",
-		"deploy": "wrangler deploy"
-	},
-	"dependencies": {
-		"lucide-react": "^1.70.0",
-		"next": "^15.5.29",
-		"react": "^19.3.1",
-		"react-dom": "^19.3.1"
-	},
-	"devDependencies": {
-		"@types/node": "^26.6.6",
-		"@types/react": "^19.3.0",
-		"@types/react-dom": "^19.3.0",
-		"autoprefixer": "^10.6.2",
-		"postcss": "^8.5.32",
-		"tailwindcss": "^3.4.19",
-		"typescript": "^5.9.3",
-		"wrangler": "^4.136.1"
-	}
+  "name": "kriptonik",
+  "description": "Kriptonik — Canlı Kripto Veri, Likidasyon Haritası ve On-Chain Analiz Terminali",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve dist -l 3000",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "lint": "eslint src --ext .ts,.tsx --max-warnings=200",
+    "test": "node --test --experimental-strip-types tests/"
+  },
+  "dependencies": {
+    "lucide-react": "^1.70.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.6.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "postcss": "^8.5.32",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.136.1"
+  }
 }
