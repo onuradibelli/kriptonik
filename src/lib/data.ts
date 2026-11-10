@@ -1,4 +1,4 @@
-import { CoinData, WhaleTransaction, FearAndGreedData, EtfSummaryData, CurrencyRate } from './types';
+import { CoinData } from './types';
 
 // 1. VERIFIED LIVE CRYPTO MARKET DATA (Direct from CoinGecko, Binance & Bybit APIs - 135 Top Liquid Traded Assets with Official Logos)
 export const COINS_DATA: CoinData[] = [
@@ -6443,188 +6443,6 @@ export const COINS_DATA: CoinData[] = [
 ];
 
 
-// 2. VERIFIED REAL FEAR & GREED INDEX (Alternative.me API Live Sync)
-export const FEAR_AND_GREED: FearAndGreedData = {
-  value: 28,
-  classification: 'Korku (Fear)',
-  yesterday: 50,
-  lastWeek: 30,
-  lastMonth: 64,
-  history30Days: [
-    { date: 'Bugün', value: 28, classification: 'Korku' },
-    { date: 'Dün', value: 50, classification: 'Nötr' },
-    { date: '2 Gün Önce', value: 34, classification: 'Korku' },
-    { date: '3 Gün Önce', value: 26, classification: 'Korku' },
-    { date: '4 Gün Önce', value: 37, classification: 'Korku' },
-    { date: '5 Gün Önce', value: 34, classification: 'Korku' },
-    { date: '6 Gün Önce', value: 30, classification: 'Korku' },
-    { date: '7 Gün Önce', value: 30, classification: 'Korku' },
-    { date: '8 Gün Önce', value: 51, classification: 'Nötr' },
-    { date: '9 Gün Önce', value: 51, classification: 'Nötr' },
-    { date: '10 Gün Önce', value: 48, classification: 'Nötr' },
-    { date: '11 Gün Önce', value: 50, classification: 'Nötr' },
-    { date: '12 Gün Önce', value: 54, classification: 'Nötr' },
-    { date: '13 Gün Önce', value: 51, classification: 'Nötr' },
-    { date: '14 Gün Önce', value: 50, classification: 'Nötr' },
-    { date: '15 Gün Önce', value: 68, classification: 'Açgözlülük' },
-    { date: '16 Gün Önce', value: 63, classification: 'Açgözlülük' },
-    { date: '17 Gün Önce', value: 55, classification: 'Açgözlülük' },
-    { date: '18 Gün Önce', value: 59, classification: 'Açgözlülük' },
-    { date: '19 Gün Önce', value: 53, classification: 'Nötr' },
-    { date: '20 Gün Önce', value: 55, classification: 'Açgözlülük' },
-    { date: '21 Gün Önce', value: 63, classification: 'Açgözlülük' },
-    { date: '22 Gün Önce', value: 53, classification: 'Nötr' },
-    { date: '23 Gün Önce', value: 62, classification: 'Açgözlülük' },
-    { date: '24 Gün Önce', value: 57, classification: 'Açgözlülük' },
-    { date: '25 Gün Önce', value: 69, classification: 'Açgözlülük' },
-    { date: '26 Gün Önce', value: 61, classification: 'Açgözlülük' },
-    { date: '27 Gün Önce', value: 64, classification: 'Açgözlülük' },
-    { date: '28 Gün Önce', value: 59, classification: 'Açgözlülük' },
-    { date: '29 Gün Önce', value: 64, classification: 'Açgözlülük' }
-  ]
-};
-
-// 3. VERIFIED LIVE CURRENCY RATES (USD/TRY, USDT/TRY)
-export const LIVE_CURRENCY_RATES = {
-  USD_TRY: 50.18,
-  USDT_TRY: 50.09,
-  EUR_TRY: 54.42,
-  TCMB_USD: 50.12,
-  KAPALICARSI_USD: 50.28,
-  BINANCE_TR_USDT: 50.09,
-  UPDATED_AT: 'Piyasa Gösterge Kuru (Statik Referans)'
-};
-
-// 4. DETAILED SPOT ETF DATA (Bitcoin & Ethereum ETF Flows - Institutional Verified)
-export const BITCOIN_ETF_SUMMARY: EtfSummaryData = {
-  type: 'BTC',
-  assetName: 'Spot Bitcoin ETF',
-  totalAumUsd: 93810000000, // $93.81 Billion
-  cumulativeNetInflowUsd: 37950000000, // $37.95B
-  lastDayNetFlowUsd: -438400000, // -$438.4M Net Çıkış
-  funds: [
-    { ticker: 'FBTC', fundName: 'Fidelity Wise Origin Bitcoin', issuer: 'Fidelity', netFlowUsd24h: -196400000, totalAumUsd: 17900000000, feePercent: 0.25, holdingsCoins: 236000 },
-    { ticker: 'IBIT', fundName: 'iShares Bitcoin Trust', issuer: 'BlackRock', netFlowUsd24h: -105200000, totalAumUsd: 48600000000, feePercent: 0.25, holdingsCoins: 642000 },
-    { ticker: 'GBTC', fundName: 'Grayscale Bitcoin Trust', issuer: 'Grayscale', netFlowUsd24h: -48100000, totalAumUsd: 13650000000, feePercent: 1.50, holdingsCoins: 180000 },
-    { ticker: 'BITB', fundName: 'Bitwise Bitcoin ETF', issuer: 'Bitwise', netFlowUsd24h: -32700000, totalAumUsd: 4350000000, feePercent: 0.20, holdingsCoins: 57400 },
-    { ticker: 'ARKB', fundName: 'ARK 21Shares Bitcoin ETF', issuer: 'ARK / 21Shares', netFlowUsd24h: -28500000, totalAumUsd: 5050000000, feePercent: 0.21, holdingsCoins: 66500 },
-    { ticker: 'HODL', fundName: 'VanEck Bitcoin ETF', issuer: 'VanEck', netFlowUsd24h: -15200000, totalAumUsd: 1630000000, feePercent: 0.20, holdingsCoins: 21500 },
-    { ticker: 'BRRR', fundName: 'CoinShares Valkyrie Bitcoin', issuer: 'Valkyrie', netFlowUsd24h: -7100000, totalAumUsd: 880000000, feePercent: 0.25, holdingsCoins: 11600 },
-    { ticker: 'EZBC', fundName: 'Franklin Bitcoin ETF', issuer: 'Franklin Templeton', netFlowUsd24h: -5200000, totalAumUsd: 675000000, feePercent: 0.19, holdingsCoins: 8850 }
-  ],
-  recentDailyFlows: [
-    { date: 'Dün', netInflowUsd: -438.4, btcPriceAtDate: 75728 },
-    { date: '05 Kas', netInflowUsd: -142.1, btcPriceAtDate: 75809 },
-    { date: '04 Kas', netInflowUsd: 210.4, btcPriceAtDate: 74210 },
-    { date: '03 Kas', netInflowUsd: 870.3, btcPriceAtDate: 76500 },
-    { date: '02 Kas', netInflowUsd: 312.0, btcPriceAtDate: 73900 },
-    { date: '01 Kas', netInflowUsd: 421.5, btcPriceAtDate: 74100 },
-    { date: '31 Eki', netInflowUsd: 893.2, btcPriceAtDate: 72400 },
-    { date: '30 Eki', netInflowUsd: 540.8, btcPriceAtDate: 71800 },
-    { date: '29 Eki', netInflowUsd: 210.4, btcPriceAtDate: 71200 },
-    { date: '28 Eki', netInflowUsd: 185.0, btcPriceAtDate: 70800 }
-  ]
-};
-
-export const ETHEREUM_ETF_SUMMARY: EtfSummaryData = {
-  type: 'ETH',
-  assetName: 'Spot Ethereum ETF',
-  totalAumUsd: 9780000000, // $9.78 Billion
-  cumulativeNetInflowUsd: 3180000000,
-  lastDayNetFlowUsd: -68400000, // -$68.4M Net Çıkış
-  funds: [
-    { ticker: 'ETHE', fundName: 'Grayscale Ethereum Trust', issuer: 'Grayscale', netFlowUsd24h: -54200000, totalAumUsd: 3540000000, feePercent: 2.50, holdingsCoins: 1590000 },
-    { ticker: 'FETH', fundName: 'Fidelity Ethereum Fund', issuer: 'Fidelity', netFlowUsd24h: -14200000, totalAumUsd: 1435000000, feePercent: 0.25, holdingsCoins: 644000 },
-    { ticker: 'ETHA', fundName: 'iShares Ethereum Trust', issuer: 'BlackRock', netFlowUsd24h: 0, totalAumUsd: 3450000000, feePercent: 0.25, holdingsCoins: 1548000 },
-    { ticker: 'ETHW', fundName: 'Bitwise Ethereum ETF', issuer: 'Bitwise', netFlowUsd24h: 0, totalAumUsd: 480000000, feePercent: 0.20, holdingsCoins: 215000 }
-  ],
-  recentDailyFlows: [
-    { date: 'Dün', netInflowUsd: -68.4, btcPriceAtDate: 2227 },
-    { date: '05 Kas', netInflowUsd: -18.4, btcPriceAtDate: 2246 },
-    { date: '04 Kas', netInflowUsd: 24.1, btcPriceAtDate: 2210 },
-    { date: '03 Kas', netInflowUsd: 114.2, btcPriceAtDate: 2280 },
-    { date: '02 Kas', netInflowUsd: 48.0, btcPriceAtDate: 2190 }
-  ]
-};
-
-export const SOLANA_ETF_SUMMARY: EtfSummaryData = {
-  type: 'SOL',
-  assetName: 'Spot Solana ETF & Kurumsal Fonlar',
-  totalAumUsd: 2625000000, // $2.625 Billion
-  cumulativeNetInflowUsd: 1850000000,
-  lastDayNetFlowUsd: 36200000, // +$36.2M Net Giriş
-  funds: [
-    { ticker: 'GSOL', fundName: 'Grayscale Solana Trust / Spot ETF', issuer: 'Grayscale', netFlowUsd24h: 12400000, totalAumUsd: 1420000000, feePercent: 2.50, holdingsCoins: 15690000 },
-    { ticker: 'VSOL', fundName: 'VanEck Solana Trust ETF', issuer: 'VanEck', netFlowUsd24h: 11800000, totalAumUsd: 410000000, feePercent: 0.25, holdingsCoins: 4530000 },
-    { ticker: 'TSOL', fundName: '21Shares Core Solana ETF', issuer: '21Shares', netFlowUsd24h: 6800000, totalAumUsd: 320000000, feePercent: 0.25, holdingsCoins: 3535000 },
-    { ticker: 'BSOL', fundName: 'Bitwise Solana ETF', issuer: 'Bitwise', netFlowUsd24h: 3400000, totalAumUsd: 280000000, feePercent: 0.20, holdingsCoins: 3090000 },
-    { ticker: 'CSOL', fundName: 'Canary Solana ETF', issuer: 'Canary Capital', netFlowUsd24h: 1800000, totalAumUsd: 195000000, feePercent: 0.25, holdingsCoins: 2154000 }
-  ],
-  recentDailyFlows: [
-    { date: 'Dün', netInflowUsd: 36.2, btcPriceAtDate: 90.5 },
-    { date: '05 Kas', netInflowUsd: 22.4, btcPriceAtDate: 88.2 },
-    { date: '04 Kas', netInflowUsd: 45.1, btcPriceAtDate: 86.4 },
-    { date: '03 Kas', netInflowUsd: 18.6, btcPriceAtDate: 89.1 },
-    { date: '02 Kas', netInflowUsd: 12.8, btcPriceAtDate: 84.7 }
-  ]
-};
-
-// 5. WHALE TRANSACTIONS
-export const WHALE_TRANSACTIONS: WhaleTransaction[] = [
-  {
-    id: 'tx-1',
-    hash: '0x3a8f...9d2e',
-    symbol: 'BTC',
-    amount: 1200,
-    amountUsd: 90873600,
-    fromType: 'WALLET',
-    fromName: 'Bilinmeyen Cüzdan (1P5ZED...)',
-    toType: 'EXCHANGE',
-    toName: 'Binance',
-    timestamp: '2 dakika önce',
-    type: 'INFLOW'
-  },
-  {
-    id: 'tx-2',
-    hash: '0x7c12...4b9a',
-    symbol: 'ETH',
-    amount: 28500,
-    amountUsd: 63486600,
-    fromType: 'EXCHANGE',
-    fromName: 'Coinbase Pro',
-    toType: 'WALLET',
-    toName: 'Soğuk Cüzdan (0x9482...)',
-    timestamp: '8 dakika önce',
-    type: 'OUTFLOW'
-  },
-  {
-    id: 'tx-3',
-    hash: '0x1e45...a3bc',
-    symbol: 'SOL',
-    amount: 450000,
-    amountUsd: 40725000,
-    fromType: 'WALLET',
-    fromName: 'Kraken Custody',
-    toType: 'WALLET',
-    toName: 'Bilinmeyen Balina (5ynK...)',
-    timestamp: '15 dakika önce',
-    type: 'TRANSFER'
-  },
-  {
-    id: 'tx-4',
-    hash: '0x8f99...22dc',
-    symbol: 'XRP',
-    amount: 52000000,
-    amountUsd: 61620000,
-    fromType: 'EXCHANGE',
-    fromName: 'Bithumb',
-    toType: 'WALLET',
-    toName: 'Bilinmeyen Cüzdan (rEb8...)',
-    timestamp: '25 dakika önce',
-    type: 'OUTFLOW'
-  }
-];
-
 // Helper methods
 export function getAllCoins(): CoinData[] {
   return COINS_DATA;
@@ -6654,167 +6472,39 @@ export interface KacTlItem {
   symbol: string;
   name: string;
   unitAmount: number;
-  rateUsd: number;
-  rateTry: number;
-  change24h: number;
-  tcmbTry: number;
-  binanceTrTry: number;
+  /** Canlı olarak istemcide dolar/TL fiyatı sağlanır — statik fiyat YOK (P0-4) */
+  rateUsd: number | null;
+  rateTry: number | null;
+  change24h: number | null;
+  tcmbTry: number | null;
+  binanceTrTry: number | null;
   description: string;
 }
 
 export function getKacTlItems(): KacTlItem[] {
-  const usdRate = LIVE_CURRENCY_RATES.USD_TRY;
-  const usdtRate = LIVE_CURRENCY_RATES.USDT_TRY;
-
-  return [
-    {
-      slug: '1-dolar-kac-tl',
-      symbol: 'USD',
-      name: 'Amerikan Doları',
-      unitAmount: 1,
-      rateUsd: 1,
-      rateTry: usdRate,
-      change24h: 0.12,
-      tcmbTry: LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: LIVE_CURRENCY_RATES.BINANCE_TR_USDT,
-      description: '1 Amerikan Doları Serbest Piyasa, TCMB ve Kapalıçarşı canlı Türk Lirası karşılığı.'
-    },
-    {
-      slug: '1-usdt-kac-tl',
-      symbol: 'USDT',
-      name: 'Tether (USDT)',
-      unitAmount: 1,
-      rateUsd: 1,
-      rateTry: usdtRate,
-      change24h: 0.08,
-      tcmbTry: LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: LIVE_CURRENCY_RATES.BINANCE_TR_USDT,
-      description: '1 USDT Tether kripto para borsaları ve Binance TR canlı alış/satış TL fiyatı.'
-    },
-    {
-      slug: '1-btc-kac-tl',
-      symbol: 'BTC',
-      name: 'Bitcoin',
-      unitAmount: 1,
-      rateUsd: 75728.00,
-      rateTry: 75728.00 * usdtRate,
-      change24h: -0.11,
-      tcmbTry: 75728.00 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 75728.00 * usdtRate,
-      description: '1 Bitcoin (BTC) anlık Türk Lirası fiyatı, 24 saatlik değişim ve Binance TR tahta derinliği.'
-    },
-    {
-      slug: '1-eth-kac-tl',
-      symbol: 'ETH',
-      name: 'Ethereum',
-      unitAmount: 1,
-      rateUsd: 2227.60,
-      rateTry: 2227.60 * usdtRate,
-      change24h: -0.85,
-      tcmbTry: 2227.60 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 2227.60 * usdtRate,
-      description: '1 Ethereum (ETH) kaç TL? Güncel canlı kur, spot piyasa alış satış ve arbitraj makası.'
-    },
-    {
-      slug: '1-sol-kac-tl',
-      symbol: 'SOL',
-      name: 'Solana',
-      unitAmount: 1,
-      rateUsd: 90.50,
-      rateTry: 90.50 * usdtRate,
-      change24h: 0.85,
-      tcmbTry: 90.50 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 90.50 * usdtRate,
-      description: '1 Solana (SOL) anlık Türk Lirası çevirici ve canlı grafik.'
-    },
-    {
-      slug: '1-bnb-kac-tl',
-      symbol: 'BNB',
-      name: 'BNB',
-      unitAmount: 1,
-      rateUsd: 695.50,
-      rateTry: 695.50 * usdtRate,
-      change24h: 1.04,
-      tcmbTry: 695.50 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 695.50 * usdtRate,
-      description: '1 BNB kaç Türk Lirası? Canlı çeviri hesaplama aracı.'
-    },
-    {
-      slug: '1-xrp-kac-tl',
-      symbol: 'XRP',
-      name: 'Ripple (XRP)',
-      unitAmount: 1,
-      rateUsd: 1.185,
-      rateTry: 1.185 * usdtRate,
-      change24h: -4.63,
-      tcmbTry: 1.185 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 1.185 * usdtRate,
-      description: '1 Ripple (XRP) canlı TL kuru, serbest piyasa ve borsa fiyatı.'
-    },
-    {
-      slug: '1-doge-kac-tl',
-      symbol: 'DOGE',
-      name: 'Dogecoin',
-      unitAmount: 1,
-      rateUsd: 0.0729,
-      rateTry: 0.0729 * usdtRate,
-      change24h: 1.87,
-      tcmbTry: 0.0729 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 0.0729 * usdtRate,
-      description: '1 Dogecoin (DOGE) kaç TL? Canlı kur ve dönüştürme tablosu.'
-    },
-    {
-      slug: '1-sui-kac-tl',
-      symbol: 'SUI',
-      name: 'Sui',
-      unitAmount: 1,
-      rateUsd: 0.871,
-      rateTry: 0.871 * usdtRate,
-      change24h: 3.45,
-      tcmbTry: 0.871 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 0.871 * usdtRate,
-      description: '1 Sui (SUI) kaç TL? Canlı kur ve dönüştürme tablosu.'
-    },
-    {
-      slug: '1-link-kac-tl',
-      symbol: 'LINK',
-      name: 'Chainlink',
-      unitAmount: 1,
-      rateUsd: 10.94,
-      rateTry: 10.94 * usdtRate,
-      change24h: -1.25,
-      tcmbTry: 10.94 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 10.94 * usdtRate,
-      description: '1 Chainlink (LINK) kaç Türk Lirası? Spot borsa fiyatı.'
-    },
-    {
-      slug: '1-ada-kac-tl',
-      symbol: 'ADA',
-      name: 'Cardano (ADA)',
-      unitAmount: 1,
-      rateUsd: 0.1876,
-      rateTry: 0.1876 * usdtRate,
-      change24h: 0.72,
-      tcmbTry: 0.1876 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 0.1876 * usdtRate,
-      description: '1 Cardano (ADA) kaç TL? Canlı hesaplama tablosu.'
-    },
-    {
-      slug: '1-avax-kac-tl',
-      symbol: 'AVAX',
-      name: 'Avalanche (AVAX)',
-      unitAmount: 1,
-      rateUsd: 8.40,
-      rateTry: 8.40 * usdtRate,
-      change24h: 1.15,
-      tcmbTry: 8.40 * LIVE_CURRENCY_RATES.TCMB_USD,
-      binanceTrTry: 8.40 * usdtRate,
-      description: '1 Avalanche (AVAX) anlık Türk Lirası karşılığı.'
-    }
+  // Fiyatlar statik değil — istemcide canlı veriyle (useBinanceTickers + useLiveKurTr) sağlanır.
+  // Statik HTML'de iskelet/açıklayıcı metin görünür (P0-4).
+  const items: Array<{ slug: string; symbol: string; name: string; unitAmount: number; description: string }> = [
+    { slug: '1-dolar-kac-tl', symbol: 'USD', name: 'Amerikan Doları', unitAmount: 1, description: '1 Amerikan Doları Serbest Piyasa canlı Türk Lirası karşılığı.' },
+    { slug: '1-usdt-kac-tl', symbol: 'USDT', name: 'Tether (USDT)', unitAmount: 1, description: '1 USDT Tether BtcTürk canlı TL fiyatı.' },
+    { slug: '1-btc-kac-tl', symbol: 'BTC', name: 'Bitcoin', unitAmount: 1, description: '1 Bitcoin (BTC) anlık Türk Lirası fiyatı ve çevirici.' },
+    { slug: '1-eth-kac-tl', symbol: 'ETH', name: 'Ethereum', unitAmount: 1, description: '1 Ethereum (ETH) kaç TL? Anlık çevirici.' },
+    { slug: '1-sol-kac-tl', symbol: 'SOL', name: 'Solana', unitAmount: 1, description: '1 Solana (SOL) anlık Türk Lirası çevirici.' },
+    { slug: '1-bnb-kac-tl', symbol: 'BNB', name: 'BNB', unitAmount: 1, description: '1 BNB kaç Türk Lirası? Canlı çeviri aracı.' },
+    { slug: '1-xrp-kac-tl', symbol: 'XRP', name: 'Ripple (XRP)', unitAmount: 1, description: '1 Ripple (XRP) canlı TL kuru ve çevirici.' },
+    { slug: '1-doge-kac-tl', symbol: 'DOGE', name: 'Dogecoin', unitAmount: 1, description: '1 Dogecoin (DOGE) kaç TL? Canlı dönüştürme.' },
+    { slug: '1-sui-kac-tl', symbol: 'SUI', name: 'Sui', unitAmount: 1, description: '1 Sui (SUI) kaç TL? Canlı dönüştürme.' },
+    { slug: '1-link-kac-tl', symbol: 'LINK', name: 'Chainlink', unitAmount: 1, description: '1 Chainlink (LINK) kaç TL? Canlı dönüştürme.' },
   ];
+  return items.map((it) => ({
+    ...it,
+    rateUsd: null,
+    rateTry: null,
+    change24h: null,
+    tcmbTry: null,
+    binanceTrTry: null,
+  }));
 }
-
-// Programmatic Natural Turkish Content Generator (SEO Booster)
 export function generateProgrammaticAnalysis(coin: CoinData, type: 'likidasyon' | 'fonlama' | 'unlock' | 'oi') {
   if (type === 'likidasyon') {
     return {

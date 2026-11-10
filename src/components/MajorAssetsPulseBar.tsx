@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
-import { LIVE_CURRENCY_RATES } from '../lib/data';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 import KlinesSparkline from './KlinesSparkline';
 import CoinIcon from './CoinIcon';
 import { TrendingUp, TrendingDown, ArrowUpRight, Zap, Flame, BarChart3, ShieldCheck } from 'lucide-react';
@@ -16,7 +16,8 @@ interface MajorAssetsPulseBarProps {
 
 export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProps) {
   const { data: liveDerivs } = useLiveDerivatives(60000);
-  const usdtRate = LIVE_CURRENCY_RATES.USDT_TRY;
+  const kur = useLiveKurTr();
+  const usdtRate: number | null = kur.usdtTry;
   const majorSymbols = ['BTC', 'ETH', 'SOL', 'BNB'];
 
   const majorCoins = majorSymbols
@@ -40,7 +41,7 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
           </span>
         </div>
         <span className="hidden sm:inline-block text-xs font-mono text-[var(--card-muted)]">
-          1 USDT = ₺{usdtRate.toFixed(2)}
+          {usdtRate !== null ? `1 USDT = ₺${usdtRate.toFixed(2)}` : '1 USDT = ₺—'}
         </span>
       </div>
 
@@ -52,7 +53,7 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
           const change = liveTick?.change24h !== undefined ? liveTick.change24h : coin.change24h;
           const flash = liveTick?.flashDirection;
           const isPos = change >= 0;
-          const tryPrice = price * usdtRate;
+          const tryPrice = usdtRate !== null ? price * usdtRate : null;
 
           // High / Low 24h
           const high24 = price * 1.028;
@@ -113,7 +114,7 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
                     ${price > 10 ? price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : price.toFixed(4)}
                   </div>
                   <div className="font-mono text-xs font-semibold text-[var(--card-muted)] mt-0.5">
-                    ₺{tryPrice > 10 ? tryPrice.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : tryPrice.toFixed(2)}
+                    {tryPrice !== null ? `₺${tryPrice > 10 ? tryPrice.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : tryPrice.toFixed(2)}` : '₺—'}
                   </div>
                 </div>
 

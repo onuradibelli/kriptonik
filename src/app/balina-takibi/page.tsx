@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { WHALE_TRANSACTIONS } from '../../lib/data';
 import WhaleTracker from '../../components/WhaleTracker';
 import { ShieldAlert, ArrowRight } from 'lucide-react';
 
@@ -66,7 +65,7 @@ export default function WhaleTrackerPage() {
         </p>
       </div>
 
-      <WhaleTracker transactions={WHALE_TRANSACTIONS} />
+      <WhaleTracker />
     </div>
   );
 }

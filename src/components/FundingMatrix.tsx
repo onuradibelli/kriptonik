@@ -3,9 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
-import { LIVE_CURRENCY_RATES } from '../lib/data';
 import {
   DollarSign,
   Search,
@@ -26,6 +26,7 @@ interface FundingMatrixProps {
 
 export default function FundingMatrix({ }: FundingMatrixProps) {
   const { data: liveDerivsAll } = useLiveDerivatives(45000);
+  const kur = useLiveKurTr();
   const [searchTerm, setSearchTerm] = useState('');
   const [sortKey, setSortKey] = useState<'binance' | 'volume' | 'spread'>('spread');
   const [sortDesc, setSortDesc] = useState(true);
@@ -40,7 +41,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
   // Countdown to next 8-hour funding settlement (03:00, 11:00, 19:00 TSİ)
   const [countdownStr, setCountdownStr] = useState<string>('04:18:22');
 
-  const usdtTry = LIVE_CURRENCY_RATES.USDT_TRY; // 50.04
+  const usdtTry: number | null = kur.usdtTry;
 
   useEffect(() => {
     const updateCountdown = () => {
@@ -385,7 +386,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
                   +${returnPer8hUsd.toFixed(2)}
                 </div>
                 <div className="text-[11px] text-[var(--card-muted)]">
-                  ≈ ₺{(returnPer8hUsd * usdtTry).toFixed(1)} TRY
+                  ≈ ₺{usdtTry !== null ? (returnPer8hUsd * usdtTry).toFixed(1) : '—'} TRY
                 </div>
               </div>
 
@@ -395,7 +396,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
                   +${returnPer24hUsd.toFixed(2)}
                 </div>
                 <div className="text-[11px] text-[var(--card-muted)]">
-                  ≈ ₺{(returnPer24hUsd * usdtTry).toFixed(1)} TRY
+                  ≈ ₺{usdtTry !== null ? (returnPer24hUsd * usdtTry).toFixed(1) : '—'} TRY
                 </div>
               </div>
 
@@ -405,7 +406,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
                   +${returnMonthlyUsd.toFixed(1)}
                 </div>
                 <div className="text-[11px] text-[var(--card-muted)]">
-                  ≈ ₺{(returnMonthlyUsd * usdtTry).toLocaleString('tr-TR', { maximumFractionDigits: 0 })} TRY
+                  ≈ ₺{usdtTry !== null ? (returnMonthlyUsd * usdtTry).toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : '—'} TRY
                 </div>
               </div>
 
@@ -419,7 +420,7 @@ export default function FundingMatrix({ }: FundingMatrixProps) {
                 <div className="text-right">
                   <span className="text-xs text-[var(--card-muted)] block">Yıllık Tahmini Net Gelir:</span>
                   <strong className="text-base font-black text-[var(--foreground)]">
-                    +${returnAnnualUsd.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} USD (₺{(returnAnnualUsd * usdtTry).toLocaleString('tr-TR', { maximumFractionDigits: 0 })} TRY)
+                    +${returnAnnualUsd.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} USD ({usdtTry !== null ? `(₺${(returnAnnualUsd * usdtTry).toLocaleString('tr-TR', { maximumFractionDigits: 0 })} TRY)` : ''})
                   </strong>
                 </div>
               </div>

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
-import { LIVE_CURRENCY_RATES } from '../lib/data';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { Calendar, AlertCircle, Clock, ShieldAlert, ArrowRight, Search, Zap, CheckCircle2, Info } from 'lucide-react';
 
 interface TokenUnlockCalendarProps {
@@ -12,9 +12,10 @@ interface TokenUnlockCalendarProps {
 
 export default function TokenUnlockCalendar({ }: TokenUnlockCalendarProps) {
   const [filterMode, setFilterMode] = useState<'ALL' | 'HIGH_RISK' | 'THIS_WEEK' | 'CLIFF' | 'LINEAR'>('ALL');
+  const kur = useLiveKurTr();
   const [searchTerm, setSearchTerm] = useState('');
 
-  const usdtTry = LIVE_CURRENCY_RATES.USDT_TRY; // 50.04
+  const usdtTry: number | null = kur.usdtTry;
   const [now] = useState(() => new Date());
 
   const unlockCoins = COINS_DATA
@@ -23,7 +24,7 @@ export default function TokenUnlockCalendar({ }: TokenUnlockCalendarProps) {
 
   // Compute Total Monitored Unlock Value
   const totalUnlockValueUsd = unlockCoins.reduce((acc, c) => acc + (c.tokenUnlock?.unlockValueUsd || 0), 0);
-  const totalUnlockValueTry = totalUnlockValueUsd * usdtTry;
+  const totalUnlockValueTry = usdtTry !== null ? totalUnlockValueUsd * usdtTry : null;
 
   const filteredCoins = unlockCoins.filter((coin) => {
     const unlock = coin.tokenUnlock!;

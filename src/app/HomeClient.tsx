@@ -2,13 +2,13 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { COINS_DATA, LIVE_CURRENCY_RATES } from '../lib/data';
+import { COINS_DATA } from '../lib/data';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { formatLargeUsd } from '../lib/format';
-import { getLiquidationSummary } from '../lib/liquidationModel';
 import { useMultiExchangeLiquidationStream } from '../lib/useMultiExchangeLiquidationStream';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
 import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { useEtfOverview } from '../lib/useEtfOverview';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
@@ -37,6 +37,7 @@ interface HomeClientProps {
 
 export default function HomeClient({ ads }: HomeClientProps) {
   const [selectedCoinSlug, setSelectedCoinSlug] = useState('bitcoin');
+  const kur = useLiveKurTr();
   const [watchlist, setWatchlist] = useState<string[]>([]);
   const [copiedBrief, setCopiedBrief] = useState(false);
 
@@ -55,7 +56,6 @@ export default function HomeClient({ ads }: HomeClientProps) {
   const selectedCoin = COINS_DATA.find((c) => c.slug === selectedCoinSlug) || COINS_DATA[0];
 
   // Dynamic liquidation summary derived proportionally from active coin volumes & volatility
-  const liqSummary = useMemo(() => getLiquidationSummary(COINS_DATA), []);
   // GERÇEK canlı likidasyon akışı: Binance forceOrder WS (30 dk pencere) + OKX REST (120 sn cache)
   const liveLiq = useMultiExchangeLiquidationStream(30);
   const { liquidations: okxLiq, liquidationSource } = useLiveDerivatives();
@@ -80,7 +80,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
     classification: 'Aşırı Korku',
     yesterday: 28
   });
-  const [liveUsdTry, setLiveUsdTry] = useState<number>(50.18);
+
 
   useEffect(() => {
     // 1. Fetch live Fear and Greed from Alternative.me
@@ -105,25 +105,11 @@ export default function HomeClient({ ads }: HomeClientProps) {
       } catch {}
     };
 
-    // 2. Fetch live USD/TRY rate from Open Forex API
-    const fetchUsd = async () => {
-      try {
-        const res = await fetch('https://open.er-api.com/v6/latest/USD');
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.rates?.TRY) {
-            setLiveUsdTry(parseFloat(data.rates.TRY));
-          }
-        }
-      } catch {}
-    };
 
     fetchFng();
-    fetchUsd();
     const timer = setInterval(() => {
       fetchFng();
-      fetchUsd();
-    }, 45000);
+      }, 45000);
     return () => clearInterval(timer);
   }, []);
 
@@ -166,8 +152,8 @@ export default function HomeClient({ ads }: HomeClientProps) {
     const dateStr = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
     const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
     
-    const usdtTry = tickers['USDTTRY']?.price || 50.09;
-    const usdTry = liveUsdTry > 0 ? liveUsdTry : 50.18;
+    const usdtTry = kur.usdtTry;
+    const usdTry = kur.usdTry;
     const spreadPct = ((usdtTry - usdTry) / usdTry) * 100;
 
     const btcVolBillion = ((((btcTick as any)?.volumeUsd || 4500000000)) / 1e9).toFixed(2);
@@ -182,12 +168,12 @@ export default function HomeClient({ ads }: HomeClientProps) {
       `• BNB/USDT: $${bnbTick.price.toLocaleString('tr-TR')} (${bnbTick.change24h >= 0 ? '+' : ''}${bnbTick.change24h.toFixed(2)}%)\r\n` +
       `• XRP/USDT: $${xrpTick.price.toLocaleString('tr-TR', { minimumFractionDigits: 3 })} (${xrpTick.change24h >= 0 ? '+' : ''}${xrpTick.change24h.toFixed(2)}%)\r\n\r\n` +
       `💵 SERBEST PİYASA & DÖVİZ MAKASI\r\n` +
-      `• Tether (USDT/TRY): ₺${usdtTry.toFixed(2)} (Binance TR Canlı)\r\n` +
-      `• Dolar (USD/TRY): ₺${usdTry.toFixed(2)}\r\n` +
-      `• Kripto Dolar Arbitraj Primi: %${spreadPct.toFixed(2)} (${spreadPct <= 0 ? 'İskontolu Alım Avantajı' : 'Primli'})\r\n\r\n` +
+      `• Tether (USDT/TRY): ${usdtTry !== null ? '₺' + usdtTry.toFixed(2) + ' (BtcTürk canlı)' : 'veri alınamadı'}\r\n` +
+      `• Dolar (USD/TRY): ${usdTry !== null ? '₺' + usdTry.toFixed(2) : 'veri alınamadı'}\r\n` +
+      `• Kripto Dolar Primi: ${usdtTry !== null && usdTry !== null ? `%${(((usdtTry - usdTry) / usdTry) * 100).toFixed(2)}` : 'veri alınamadı'}\r\n\r\n` +
       `🔥 PİYASA HACMİ & TASFİYE\r\n` +
       `• Bitcoin 24s Hacim: $${btcVolBillion} Milyar\r\n` +
-      `• 24s Modellenen Tasfiye: ${formatLargeUsd(liqSummary.totalLiqUsd)} (%${liqSummary.longPct.toFixed(1)} Long / %${liqSummary.shortPct.toFixed(1)} Short)\r\n` +
+      `• 24s Likidasyon (gerçek): ${real24.hasData ? formatLargeUsd(real24.total.longUsd + real24.total.shortUsd) : liveTotal > 0 ? formatLargeUsd(liveTotal) : 'veri alınamadı'}\r\n` +
       `• Piyasa Duyarlılığı: ${liveFearGreed.value} / 100 (${liveFearGreed.classification})\r\n` +
       `• Genel Trend: ${btcTick.change24h >= 0 ? 'Pozitif (Boğa Eğilimli)' : 'Satış Baskısı (Düzeltme)'}\r\n\r\n` +
       `🔗 Detaylı Canlı Isı Haritası, TradingView Grafikleri & Arbitraj:\r\n` +
@@ -308,7 +294,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                   ? formatLargeUsd(real24.total.longUsd + real24.total.shortUsd)
                   : liveTotal > 0
                     ? formatLargeUsd(liveTotal)
-                    : formatLargeUsd(liqSummary.totalLiqUsd)}
+                    : '—'}
               </div>
               <div className={`mt-1 self-start text-[11px] font-mono px-1.5 py-0.5 rounded border w-fit ${
                 real24.hasData || liveTotal > 0
@@ -319,7 +305,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                   ? `CANLI · Gerçek 24s — ${real24.total.count} emir (OKX)`
                   : liveTotal > 0
                     ? `CANLI — Son ${liveLiq.windowMinutes} dk Gerçek Veri`
-                    : 'Model Tahmini (İlk 20 Coin)'}
+                    : 'Canlı akış bağlanıyor…'}
               </div>
             </div>
 
@@ -327,22 +313,22 @@ export default function HomeClient({ ads }: HomeClientProps) {
             <div className="space-y-1">
               <div className="h-2.5 w-full rounded-full bg-[var(--border)] overflow-hidden flex">
                 <div
-                  style={{ width: `${real24.hasData ? (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? liveLongPct : liqSummary.longPct}%` }}
+                  style={{ width: `${real24.hasData ? (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? liveLongPct : 50}%` }}
                   className="bg-[#00C087] h-full transition-all duration-300"
-                  title={real24.hasData ? `Gerçek 24s Long: ${formatLargeUsd(real24.total.longUsd)}` : liveTotal > 0 ? `Gerçek Long Tasfiye: ${formatLargeUsd(liveLongUsd)}` : `Model Long: ${formatLargeUsd(liqSummary.totalLongUsd)}`}
+                  title={real24.hasData ? `Gerçek 24s Long: ${formatLargeUsd(real24.total.longUsd)}` : liveTotal > 0 ? `Gerçek Long Tasfiye: ${formatLargeUsd(liveLongUsd)}` : 'Veri bekleniyor'}
                 />
                 <div
-                  style={{ width: `${real24.hasData ? 100 - (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? 100 - liveLongPct : liqSummary.shortPct}%` }}
+                  style={{ width: `${real24.hasData ? 100 - (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? 100 - liveLongPct : 50}%` }}
                   className="bg-[#FF3B56] h-full transition-all duration-300"
-                  title={real24.hasData ? `Gerçek 24s Short: ${formatLargeUsd(real24.total.shortUsd)}` : liveTotal > 0 ? `Gerçek Short Tasfiye: ${formatLargeUsd(liveShortUsd)}` : `Model Short: ${formatLargeUsd(liqSummary.totalShortUsd)}`}
+                  title={real24.hasData ? `Gerçek 24s Short: ${formatLargeUsd(real24.total.shortUsd)}` : liveTotal > 0 ? `Gerçek Short Tasfiye: ${formatLargeUsd(liveShortUsd)}` : 'Veri bekleniyor'}
                 />
               </div>
               <div className="flex justify-between text-[11px] font-mono">
                 <span className="text-[#00A86B] dark:text-[#00E699] font-bold">
-                  %{(real24.hasData ? (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? liveLongPct : liqSummary.longPct).toFixed(1)} Long ({formatLargeUsd(real24.hasData ? real24.total.longUsd : liveTotal > 0 ? liveLongUsd : liqSummary.totalLongUsd)})
+                  %{(real24.hasData ? (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? liveLongPct : null)?.toFixed(1) ?? '—'} Long ({real24.hasData ? formatLargeUsd(real24.total.longUsd) : liveTotal > 0 ? formatLargeUsd(liveLongUsd) : '—'})
                 </span>
                 <span className="text-[#FF3B56] font-bold">
-                  %{(real24.hasData ? 100 - (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? 100 - liveLongPct : liqSummary.shortPct).toFixed(1)} Short ({formatLargeUsd(real24.hasData ? real24.total.shortUsd : liveTotal > 0 ? liveShortUsd : liqSummary.totalShortUsd)})
+                  %{(real24.hasData ? 100 - (real24.total.longUsd / Math.max(1, real24.total.longUsd + real24.total.shortUsd)) * 100 : liveTotal > 0 ? 100 - liveLongPct : null)?.toFixed(1) ?? '—'} Short ({real24.hasData ? formatLargeUsd(real24.total.shortUsd) : liveTotal > 0 ? formatLargeUsd(liveShortUsd) : '—'})
                 </span>
               </div>
             </div>
@@ -403,11 +389,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
                       {row.netInflow1d >= 0 ? '+' : '-'}${Math.abs(row.netInflow1d / 1e6).toFixed(1)}M
                     </strong>
                   </span>
-                )) : <>
-                  <span>BTC: <strong className="text-[#FF3B56]">-$438M</strong></span>
-                  <span>ETH: <strong className="text-[#FF8A00]">-$68M</strong></span>
-                  <span>SOL: <strong className="text-[#00E699]">+$36M</strong></span>
-                </>}
+                )) : <span>Veri alınamadı</span>}
               </div>
             </div>
 
@@ -417,9 +399,9 @@ export default function HomeClient({ ads }: HomeClientProps) {
           {/* Card 4:
           {/* Card 4: USDT/TRY and USD/TRY Live Spread */}
           {(() => {
-            const liveUsdt = tickers['USDTTRY']?.price || 50.09;
-            const liveFlash = tickers['USDTTRY']?.flashDirection;
-            const spread = ((liveUsdt - liveUsdTry) / liveUsdTry) * 100;
+            const liveUsdt = kur.usdtTry;
+            const liveFlash = null;
+            const spread = liveUsdt !== null && kur.usdTry !== null ? ((liveUsdt - kur.usdTry) / kur.usdTry) * 100 : null;
             return (
               <div className="cockpit-card p-4 space-y-3">
                 <div className="flex items-center justify-between text-xs">
@@ -435,12 +417,12 @@ export default function HomeClient({ ads }: HomeClientProps) {
                     <span className={`text-2xl font-black font-mono px-1 rounded transition-colors inline-block ${
                       liveFlash === 'UP' ? 'tick-flash-up text-[#00E699]' : liveFlash === 'DOWN' ? 'tick-flash-down text-[#FF3B56]' : 'text-[#00A86B] dark:text-[#00E699]'
                     }`}>
-                      ₺{liveUsdt.toFixed(2)}
+                      {liveUsdt !== null ? `₺${liveUsdt.toFixed(2)}` : '₺—'}
                     </span>
                   </div>
                   <div className="text-right">
                     <div className="text-xs font-mono text-[var(--card-muted)]">
-                      USD: <strong className="text-[var(--foreground)]">₺{liveUsdTry.toFixed(2)}</strong>
+                      USD: <strong className="text-[var(--foreground)]">{kur.usdTry !== null ? `₺${kur.usdTry.toFixed(2)}` : '₺—'}</strong>
                     </div>
                   </div>
                 </div>
@@ -448,8 +430,8 @@ export default function HomeClient({ ads }: HomeClientProps) {
                 {/* Visual Premium Spread Indicator */}
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-[var(--card-muted)]">Bybit TR & Binance TR: <strong>₺{liveUsdt.toFixed(2)}</strong></span>
-                    <span className="text-[#00A86B] dark:text-[#00E699] font-bold">%{spread.toFixed(2)} {spread <= 0 ? 'İskonto' : 'Prim'}</span>
+                    <span className="text-[var(--card-muted)]">BtcTürk: <strong>{liveUsdt !== null ? `₺${liveUsdt.toFixed(2)}` : "—"}</strong></span>
+                    <span className="text-[#00A86B] dark:text-[#00E699] font-bold">{spread !== null ? `%${spread.toFixed(2)} ${spread <= 0 ? 'İskonto' : 'Prim'}` : "—"}</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-[var(--border)] overflow-hidden">
                     <div style={{ width: '48%' }} className="bg-[#00E699] h-full" />

@@ -865,6 +865,44 @@ async function handlePerformanceSummary(env) {
   return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=120' } });
 }
 
+
+// ---------- Türkiye Kurları (BtcTürk gerçek + er-api USD/TRY) ----------
+async function handleKurTr(env) {
+  const out = { source: 'btcturk+er-api', updatedAt: new Date().toISOString() };
+  const jobs = [];
+  const fetchTicker = async (pair) => {
+    try {
+      const r = await fetch(`https://api.btcturk.com/api/v2/ticker?pairSymbol=${pair}`, { headers: { Accept: 'application/json' } });
+      const j = await r.json();
+      const t = j && j.data && j.data[0];
+      return t ? { last: t.last, dailyPercent: t.dailyPercent } : null;
+    } catch { return null; }
+  };
+  jobs.push((async () => {
+    const [usdt, btc, eth] = await Promise.all([fetchTicker('USDTTRY'), fetchTicker('BTCTRY'), fetchTicker('ETHTRY')]);
+    out.usdtTry = usdt ? Math.round(usdt.last * 100) / 100 : null;
+    out.usdtTryChangePct = usdt ? usdt.dailyPercent : null;
+    out.btcTry = btc ? Math.round(btc.last) : null;
+    out.btcTryChangePct = btc ? btc.dailyPercent : null;
+    out.ethTry = eth ? Math.round(eth.last) : null;
+    out.ethTryChangePct = eth ? eth.dailyPercent : null;
+  })());
+  jobs.push((async () => {
+    try {
+      const r = await fetch('https://open.er-api.com/v6/latest/USD', { headers: { Accept: 'application/json' } });
+      const j = await r.json();
+      out.usdTry = j && j.rates && j.rates.TRY ? Math.round(j.rates.TRY * 100) / 100 : null;
+    } catch { out.usdTry = null; }
+  })());
+  await Promise.all(jobs);
+  // USDT primi: USDT/TRY ile USD/TRY farkı
+  if (out.usdtTry && out.usdTry) {
+    out.usdtPremiumPct = Math.round(((out.usdtTry - out.usdTry) / out.usdTry) * 10000) / 100;
+  }
+  return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' } });
+}
+
+    if (url.pathname === '/api/kur-tr') return handleKurTr(env, url);
     if (url.pathname === '/api/performance-summary') return handlePerformanceSummary(env, url);
     if (url.pathname === '/api/performance-detail') return handlePerformanceDetail(env, url);
 

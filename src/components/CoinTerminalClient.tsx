@@ -6,7 +6,7 @@ import { CoinData } from '../lib/types';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { useKlines, computeRsi, getRsiZone } from '../lib/useKlines';
 import { useLiveDerivatives, normalizePair, LiveDerivativeItem } from '../lib/useLiveDerivatives';
-import { LIVE_CURRENCY_RATES } from '../lib/data';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { formatUsd, formatTry } from '../lib/format';
 import TradingViewChart from './TradingViewChart';
 import LiquidationHeatmap from './LiquidationHeatmap';
@@ -55,6 +55,7 @@ interface CoinTerminalClientProps {
 
 export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTerminalClientProps) {
   const { tickers } = useBinanceTickers();
+  const kur = useLiveKurTr();
   const [activeTab, setActiveTab] = useState<'chart' | 'heatmap' | 'arbitrage' | 'markets'>('chart');
   const [copied, setCopied] = useState(false);
   const [converterAmount, setConverterAmount] = useState<number>(1);
@@ -66,8 +67,8 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
   const change = liveTick?.change24h !== undefined ? liveTick.change24h : coin.change24h;
   const isPos = change >= 0;
 
-  const usdtRate = LIVE_CURRENCY_RATES.USDT_TRY;
-  const tryPrice = price * usdtRate;
+  const usdtRate: number | null = kur.usdtTry;
+  const tryPrice = usdtRate !== null ? price * usdtRate : null;
 
   // High & Low 24h calculations
   const high24 = liveTick?.high24h || coin.high24h || price * 1.028;
@@ -102,10 +103,10 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
 
   // Converter Calculations
   const convertedUsd = converterAmount * price;
-  const convertedTry = convertedUsd * usdtRate;
+  const convertedTry = usdtRate !== null ? convertedUsd * usdtRate : null;
 
   const handleShare = () => {
-    const text = `🚨 ${coin.name} (${coin.symbol}) Canlı Fiyatı: $${price.toLocaleString('tr-TR')} (₺${tryPrice.toLocaleString('tr-TR', { maximumFractionDigits: 0 })}). Likidasyon haritası ve türev göstergeleri: https://kriptonik.com/kripto/${coin.slug}/`;
+    const text = `🚨 ${coin.name} (${coin.symbol}) Canlı Fiyatı: $${price.toLocaleString('tr-TR')}${tryPrice !== null ? ` (₺${tryPrice.toLocaleString('tr-TR', { maximumFractionDigits: 0 })})` : ''}. Likidasyon haritası ve türev göstergeleri: https://kriptonik.com/kripto/${coin.slug}/`;
     if (navigator.share) {
       navigator.share({
         title: `${coin.name} Analiz Terminali | Kriptonik`,
@@ -129,21 +130,17 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
 
   const isTurkishExchangeListed = TURKISH_LOCAL_LISTED.has(coin.symbol.toUpperCase());
 
-  const marketPairs = isTurkishExchangeListed
-    ? [
-        { exchange: 'Binance TR', pair: `${coin.symbol}/TRY`, priceUsd: price, priceTry: tryPrice, spreadPct: 0.02, volume24hUsd: coin.volume24hUsd * 0.28, trust: 'Yüksek (Tier 1)', link: 'https://www.trbinance.com' },
-        { exchange: 'Bybit TR', pair: `${coin.symbol}/TRY`, priceUsd: price * 1.0004, priceTry: tryPrice * 1.0004, spreadPct: 0.04, volume24hUsd: coin.volume24hUsd * 0.18, trust: 'Yüksek (Tier 1)', link: 'https://www.bybit.tr' },
-        { exchange: 'OKX', pair: `${coin.symbol}/USDT`, priceUsd: price * 0.9998, priceTry: tryPrice * 0.9998, spreadPct: 0.03, volume24hUsd: coin.volume24hUsd * 0.22, trust: 'Yüksek (Tier 1)', link: 'https://www.okx.com' },
-        { exchange: 'Paribu', pair: `${coin.symbol}/TL`, priceUsd: price * 1.0015, priceTry: tryPrice * 1.0015, spreadPct: 0.15, volume24hUsd: coin.volume24hUsd * 0.14, trust: 'Orta (Yerel)', link: 'https://www.paribu.com' },
-        { exchange: 'BtcTurk Kripto', pair: `${coin.symbol}/TRY`, priceUsd: price * 1.0012, priceTry: tryPrice * 1.0012, spreadPct: 0.12, volume24hUsd: coin.volume24hUsd * 0.12, trust: 'Yüksek (Yerel)', link: 'https://www.btcturk.com' }
-      ]
-    : [
-        { exchange: 'Binance Global', pair: `${coin.symbol}/USDT`, priceUsd: price, priceTry: tryPrice, spreadPct: 0.02, volume24hUsd: coin.volume24hUsd * 0.42, trust: 'Yüksek (Tier 1)', link: 'https://www.binance.com' },
-        { exchange: 'Bybit', pair: `${coin.symbol}/USDT`, priceUsd: price * 1.0003, priceTry: tryPrice * 1.0003, spreadPct: 0.03, volume24hUsd: coin.volume24hUsd * 0.25, trust: 'Yüksek (Tier 1)', link: 'https://www.bybit.com' },
-        { exchange: 'OKX', pair: `${coin.symbol}/USDT`, priceUsd: price * 0.9998, priceTry: tryPrice * 0.9998, spreadPct: 0.03, volume24hUsd: coin.volume24hUsd * 0.20, trust: 'Yüksek (Tier 1)', link: 'https://www.okx.com' },
-        { exchange: 'MEXC', pair: `${coin.symbol}/USDT`, priceUsd: price * 1.0006, priceTry: tryPrice * 1.0006, spreadPct: 0.06, volume24hUsd: coin.volume24hUsd * 0.08, trust: 'Orta (Global Altcoin)', link: 'https://www.mexc.com' },
-        { exchange: 'Gate.io', pair: `${coin.symbol}/USDT`, priceUsd: price * 1.0005, priceTry: tryPrice * 1.0005, spreadPct: 0.05, volume24hUsd: coin.volume24hUsd * 0.05, trust: 'Orta (Global Altcoin)', link: 'https://www.gate.io' }
-      ];
+  // Borsa karşılaştırma tablosu: SADECE gerçek veri (P0-4)
+  // Borsa bazında gerçek fiyat/hacim API'leri entegre edilene kadar sentetik satır gösterilmez.
+  const marketPairs: Array<{
+    exchange: string; pair: string; priceUsd: number | null; priceTry: number | null;
+    spreadPct: number | null; volume24hUsd: number | null; trust: string; link: string;
+  }> = [
+    ...(tryPrice !== null && isTurkishExchangeListed ? [{
+      exchange: 'BtcTürk', pair: `${coin.symbol}/TRY`, priceUsd: null, priceTry: tryPrice,
+      spreadPct: null, volume24hUsd: null, trust: 'Hesaplanan: küresel USD fiyatı × BtcTürk USDT/TRY (canlı)', link: 'https://www.btcturk.com'
+    }] : []),
+  ];
 
   // Default FAQs
   const faqs = coin.faqs || [
@@ -376,7 +373,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
             </h3>
           </div>
           <div className="text-xs font-mono text-[var(--card-muted)]">
-            1 USDT = ₺{usdtRate.toFixed(2)} (Serbest Piyasa & Binance TR)
+            {usdtRate !== null ? `1 USDT = ₺${usdtRate.toFixed(2)} (BtcTürk, canlı)` : '1 USDT = ₺— (kur yükleniyor)'}
           </div>
         </div>
 
@@ -644,16 +641,16 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                       </td>
                       <td className="py-3 text-[var(--card-muted)]">{mp.pair}</td>
                       <td className="py-3 text-right font-bold text-[var(--foreground)]">
-                        {formatUsd(mp.priceUsd)}
+                        {mp.priceUsd !== null ? formatUsd(mp.priceUsd) : '—'}
                       </td>
                       <td className="py-3 text-right text-[var(--foreground)]">
-                        {formatTry(mp.priceTry)}
-                      </td>
-                      <td className="py-3 text-right text-[#00E699]">
-                        +{mp.spreadPct.toFixed(2)}%
+                        {mp.priceTry !== null ? formatTry(mp.priceTry) : '—'}
                       </td>
                       <td className="py-3 text-right text-[var(--card-muted)]">
-                        ${(mp.volume24hUsd / 1_000_000).toFixed(1)}M
+                        {mp.spreadPct !== null ? `+${mp.spreadPct.toFixed(2)}%` : '—'}
+                      </td>
+                      <td className="py-3 text-right text-[var(--card-muted)]">
+                        {mp.volume24hUsd !== null ? `$${(mp.volume24hUsd / 1_000_000).toFixed(1)}M` : '—'}
                       </td>
                       <td className="py-3 text-center">
                         <a

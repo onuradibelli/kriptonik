@@ -1,30 +1,35 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useBinanceTickers } from '../lib/useBinanceTickers';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { Copy, Check, Calculator, ArrowRightLeft } from 'lucide-react';
 
 interface InteractiveKacTlBoxProps {
   initialAmount?: number;
   symbol: string;
   name: string;
-  rateTry: number;
-  rateUsd?: number;
 }
 
 export default function InteractiveKacTlBox({
   initialAmount = 1,
   symbol,
-  name,
-  rateTry,
-  rateUsd
+  name
 }: InteractiveKacTlBoxProps) {
   const [amount, setAmount] = useState<number>(initialAmount);
   const [copied, setCopied] = useState(false);
+  const { tickers } = useBinanceTickers();
+  const kur = useLiveKurTr();
 
-  const totalTry = (amount || 0) * rateTry;
-  const totalUsd = rateUsd ? (amount || 0) * rateUsd : null;
+  // Canlı kur (P0-4): USD→er-api, USDT→BtcTürk, coin→Binance×USDT/TRY
+  const liveUsd: number | null = symbol === 'USD' ? kur.usdTry : tickers[`${symbol}USDT`]?.price ?? null;
+  const liveTry: number | null = symbol === 'USD' ? kur.usdTry : symbol === 'USDT' ? kur.usdtTry : liveUsd !== null && kur.usdtTry !== null ? liveUsd * kur.usdtTry : null;
+
+  const totalTry = liveTry !== null ? (amount || 0) * liveTry : null;
+  const totalUsd = liveUsd !== null ? (amount || 0) * liveUsd : null;
 
   const handleCopy = () => {
+    if (totalTry === null) return;
     const textToCopy = `${amount} ${symbol} = ₺${totalTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}`;
     navigator.clipboard.writeText(textToCopy);
     setCopied(true);
@@ -43,7 +48,7 @@ export default function InteractiveKacTlBox({
           </h3>
         </div>
         <span className="font-mono text-[12px] text-[var(--card-muted)]">
-          1 {symbol} = ₺{rateTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
+          1 {symbol} = {liveTry !== null ? `₺${liveTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}` : '₺…'}
         </span>
       </div>
 
@@ -84,11 +89,11 @@ export default function InteractiveKacTlBox({
               {amount} {name} Karşılığı (TL)
             </div>
             <div className="font-mono text-xl sm:text-2xl font-black text-[#00C087] mt-0.5">
-              ₺{totalTry.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              {totalTry !== null ? `₺${totalTry.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '₺…'}
             </div>
             {totalUsd && symbol !== 'USD' && (
               <div className="text-[12px] font-mono text-[var(--card-muted)] mt-0.5">
-                Dolar Eşdeğeri: ${totalUsd.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
+                Dolar Eşdeğeri: {totalUsd !== null ? `$${totalUsd.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}` : '—'}
               </div>
             )}
           </div>

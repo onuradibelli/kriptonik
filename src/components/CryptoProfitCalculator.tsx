@@ -2,17 +2,18 @@
 
 import React, { useState } from 'react';
 import { Calculator, TrendingUp, TrendingDown, DollarSign, ArrowRight, Sparkles, Percent, Target, ShieldAlert, CheckCircle2 } from 'lucide-react';
-import { LIVE_CURRENCY_RATES } from '../lib/data';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 
 export default function CryptoProfitCalculator() {
   const [entryPrice, setEntryPrice] = useState<number>(75000);
+  const kur = useLiveKurTr();
   const [exitPrice, setExitPrice] = useState<number>(85000);
   const [investmentUsd, setInvestmentUsd] = useState<number>(2000);
   const [direction, setDirection] = useState<'LONG' | 'SHORT'>('LONG');
   const [leverage, setLeverage] = useState<number>(1);
   const [feeRatePercent, setFeeRatePercent] = useState<number>(0.05); // Standard 0.05% taker
 
-  const usdtTry = LIVE_CURRENCY_RATES.USDT_TRY; // 50.04
+  const usdtTry: number | null = kur.usdtTry;
 
   // Calculations
   const positionSizeUsd = investmentUsd * leverage;
@@ -37,10 +38,10 @@ export default function CryptoProfitCalculator() {
 
   // Net Results
   const netPnlUsd = grossPnlUsd - totalFeesUsd;
-  const netPnlTry = netPnlUsd * usdtTry;
+  const netPnlTry = usdtTry !== null ? netPnlUsd * usdtTry : null;
   const roiPercent = investmentUsd > 0 ? (netPnlUsd / investmentUsd) * 100 : 0;
   const totalReturnUsd = Math.max(0, investmentUsd + netPnlUsd);
-  const totalReturnTry = totalReturnUsd * usdtTry;
+  const totalReturnTry = usdtTry !== null ? totalReturnUsd * usdtTry : null;
 
   // Quick Target Price Presets
   const applyTargetRoi = (targetRoi: number) => {
@@ -182,7 +183,7 @@ export default function CryptoProfitCalculator() {
               <label className="text-xs font-bold text-[var(--foreground)] flex items-center justify-between">
                 <span>Yatırılan Ana Para:</span>
                 <span className="font-mono text-[11px] text-[var(--card-muted)]">
-                  ≈ ₺{(investmentUsd * usdtTry).toLocaleString('tr-TR', { maximumFractionDigits: 0 })} TRY
+                  ≈ ₺{usdtTry !== null ? (investmentUsd * usdtTry).toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : '—'} TRY
                 </span>
               </label>
               <div className="flex items-center rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 focus-within:border-[#2962FF] transition-all">
@@ -303,7 +304,7 @@ export default function CryptoProfitCalculator() {
               <div className="text-sm font-mono font-bold text-[var(--foreground)] flex items-center gap-1 pt-0.5">
                 <span>Türk Lirası Karşılığı:</span>
                 <strong className={isProfit ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
-                  {isProfit ? '+' : ''}₺{netPnlTry.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TRY
+                  {netPnlTry !== null ? `${isProfit ? '+' : ''}₺${netPnlTry.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TRY` : '₺— TRY'}
                 </strong>
               </div>
             </div>
@@ -345,7 +346,7 @@ export default function CryptoProfitCalculator() {
                 </span>
               </div>
               <div className="text-right text-[12px] text-[var(--card-muted)]">
-                ≈ ₺{totalReturnTry.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} TRY
+                ≈ ₺{totalReturnTry !== null ? totalReturnTry.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : '—'} TRY
               </div>
             </div>
           </div>

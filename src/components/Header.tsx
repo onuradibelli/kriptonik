@@ -4,7 +4,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
-import { FEAR_AND_GREED, LIVE_CURRENCY_RATES } from '../lib/data';
 import ThemeToggle from './ThemeToggle';
 import PreferencesPanel from './PreferencesPanel';
 import BreakingNewsTicker from './BreakingNewsTicker';

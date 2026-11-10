@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import KacTlSlugLive, { KacTlSlugLiveHero } from './KacTlSlugLive';
 import { getKacTlItems } from '../../../lib/data';
 import InteractiveKacTlBox from '../../../components/InteractiveKacTlBox';
 import { Calculator, HelpCircle, ArrowLeft, TrendingUp, TableProperties, ArrowRight } from 'lucide-react';
@@ -76,7 +77,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
             name: `1 ${item.symbol} (${item.name}) şu an kaç TL?`,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `1 ${item.symbol} anlık serbest piyasa ve borsa kuruyla yaklaşık ${formatTry(item.rateTry)} Türk Lirası değerindedir.`
+              text: `Güncel ${item.symbol}/TRY değeri sayfadaki canlı panelde gösterilir; veriler Binance canlı fiyatı ve BtcTürk USDT/TRY kurundan gerçek zamanlı hesaplanır.`
             }
           },
           {
@@ -84,7 +85,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
             name: `10 ${item.symbol} kaç TL eder?`,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `10 ${item.symbol} güncel kurla yaklaşık ${formatTry(item.rateTry * 10)} Türk Lirası değerindedir.`
+              text: `10 ${item.symbol} karşılığı TL değerini canlı dönüşüm çizelgesinden görebilirsiniz; değer güncel kurla anlık hesaplanır.`
             }
           },
           {
@@ -92,7 +93,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
             name: `100 ${item.symbol} kaç TL eder?`,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `100 ${item.symbol} güncel kurla yaklaşık ${formatTry(item.rateTry * 100)} Türk Lirası etmektedir.`
+              text: `100 ${item.symbol} karşılığı TL değerini canlı dönüşüm çizelgesinden görebilirsiniz.`
             }
           },
           {
@@ -100,7 +101,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
             name: `1.000 ${item.symbol} kaç TL eder?`,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `1.000 ${item.symbol} anlık piyasa fiyatıyla yaklaşık ${formatTry(item.rateTry * 1000)} TL değerindedir.`
+              text: `1.000 ${item.symbol} karşılığı TL değerini canlı dönüşüm çizelgesinden görebilirsiniz.`
             }
           },
           {
@@ -150,14 +151,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
           </div>
         </div>
 
-        <div className="text-right font-mono">
-          <div className="text-2xl font-black text-[#00C087]">
-            {formatTry(item.rateTry)} ₺
-          </div>
-          <div className={`text-xs font-semibold ${item.change24h >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
-            {item.change24h >= 0 ? '+' : ''}{item.change24h.toFixed(2)}% (Son 24s)
-          </div>
-        </div>
+        <KacTlSlugLiveHero symbol={item.symbol} />
       </div>
 
       {/* Interactive Custom Amount Converter */}
@@ -165,11 +159,9 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
         initialAmount={item.unitAmount}
         symbol={item.symbol}
         name={item.name}
-        rateTry={item.rateTry}
-        rateUsd={item.rateUsd}
       />
 
-      {/* Programmatic Popular Conversion Tiers Table (SEO Traffic Multiplier) */}
+      {/* Popular Conversion Tiers — canlı */}
       <section className="panel-card p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
           <div className="flex items-center gap-2">
@@ -179,51 +171,10 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
             </h2>
           </div>
           <span className="font-mono text-[12px] text-[var(--card-muted)]">
-            Serbest Piyasa & Binance TR Canlı Tahtası
+            Binance WS + BtcTürk canlı veri
           </span>
         </div>
-
-        <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-          <table className="w-full text-left text-xs font-mono">
-            <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--subtle)] text-[12px] text-[var(--card-muted)]">
-                <th className="py-2.5 px-3.5">Miktar ({item.symbol})</th>
-                <th className="py-2.5 px-3.5">Serbest Piyasa (TRY)</th>
-                <th className="py-2.5 px-3.5">TCMB Gösterge (TRY)</th>
-                <th className="py-2.5 px-3.5">Binance TR Tahtası (TRY)</th>
-                <th className="py-2.5 px-3.5 text-right">Dolar Değeri ($USD)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border)] bg-[var(--card)]">
-              {tiers.map((amt) => {
-                const tryVal = amt * item.rateTry;
-                const tcmbVal = amt * item.tcmbTry;
-                const btrVal = amt * item.binanceTrTry;
-                const usdVal = amt * item.rateUsd;
-
-                return (
-                  <tr key={amt} className="hover:bg-[var(--hover-bg)] transition-colors">
-                    <td className="py-2.5 px-3.5 font-bold text-[var(--foreground)]">
-                      {amt} {item.symbol}
-                    </td>
-                    <td className="py-2.5 px-3.5 font-bold text-[#00C087]">
-                      {formatTry(tryVal)} ₺
-                    </td>
-                    <td className="py-2.5 px-3.5 text-[var(--card-muted)]">
-                      {formatTry(tcmbVal)} ₺
-                    </td>
-                    <td className="py-2.5 px-3.5 font-semibold text-[var(--foreground)]">
-                      {formatTry(btrVal)} ₺
-                    </td>
-                    <td className="py-2.5 px-3.5 text-right font-semibold text-[var(--card-muted)]">
-                      ${usdVal > 10 ? usdVal.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : usdVal.toFixed(4)}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <KacTlSlugLive symbol={item.symbol} tiers={tiers} />
       </section>
 
       {/* Programmatic Editorial Section */}
@@ -234,10 +185,10 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
         </h2>
         <div className="space-y-3 text-xs sm:text-sm text-[var(--card-muted)] leading-relaxed">
           <p>
-            Mevcut piyasa koşullarında <strong>1 {item.symbol}</strong> karşılığı yaklaşık <strong>{formatTry(item.rateTry)} Türk Lirası</strong> seviyesindedir. Uluslararası piyasalarda {item.name} birim fiyatı ${item.rateUsd.toLocaleString('tr-TR')} USD seviyesinde işlem görürken, Türkiye iç piyasasındaki USDT/TRY paritesi üzerinden hesaplanan canlı fiyatlama yukarıdaki hesaplama panelinde yansıtılmaktadır.
+            {item.name} fiyatı, küresel USD fiyatı (Binance canlı) ile BtcTürk USDT/TRY kurunun çarpımıyla gerçek zamanlı hesaplanır ve yukarıdaki panelde gösterilir. Statik fiyat kullanılmaz.
           </p>
           <p>
-            Yatırımcılar ve transfer yapan kullanıcılar için en önemli konu, bankalardaki döviz makasları ile kripto borsalarındaki spread farkıdır. Kriptonik, TCMB gösterge kuru ({formatTry(item.tcmbTry)} TL) ile Binance TR spot kurunu ({formatTry(item.binanceTrTry)} TL) karşılaştırmalı olarak sunar.
+            Kripto borsalarındaki TL fiyatları ile banka kurları arasındaki fark (prim/makas), transfer maliyetlerini etkileyen başlıca unsurdur. USDT/TRY ile USD/TRY arasındaki güncel primi <a href="/kac-tl/" className="text-[#2962FF] hover:underline">Kaç TL sayfasında</a> izleyebilirsiniz. Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.
           </p>
         </div>
       </section>
@@ -252,13 +203,13 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
           <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4 text-xs">
             <h4 className="font-bold text-[var(--foreground)] text-sm">1 {item.symbol} şu anda kaç TL?</h4>
             <p className="mt-1.5 text-[var(--card-muted)] leading-relaxed">
-              1 {item.symbol} anlık olarak {formatTry(item.rateTry)} TL'ye eşittir.
+              1 {item.symbol} karşılığı canlı TL değeri yukarıdaki panelde gösterilir.
             </p>
           </div>
           <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4 text-xs">
             <h4 className="font-bold text-[var(--foreground)] text-sm">100 {item.symbol} kaç TL eder?</h4>
             <p className="mt-1.5 text-[var(--card-muted)] leading-relaxed">
-              100 {item.symbol} anlık olarak {formatTry(item.rateTry * 100)} TL değerindedir.
+              100 {item.symbol} anlık olarak {item.symbol} başına canlı TL değeri çizelgede gösterilir.
             </p>
           </div>
           <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4 text-xs">

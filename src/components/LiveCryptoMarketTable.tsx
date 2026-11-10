@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
-import { LIVE_CURRENCY_RATES } from '../lib/data';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { formatUsd, formatTry } from '../lib/format';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import KlinesSparkline from './KlinesSparkline';
@@ -41,6 +41,7 @@ export default function LiveCryptoMarketTable({
   onToggleWatchlist,
 }: LiveCryptoMarketTableProps) {
   const router = useRouter();
+  const kur = useLiveKurTr();
   const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt, liquidations: liveLiqs } = useLiveDerivatives();
   const [activeCategory, setActiveCategory] = useState<CategoryType>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -49,7 +50,7 @@ export default function LiveCryptoMarketTable({
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(50);
 
-  const usdtRate = LIVE_CURRENCY_RATES.USDT_TRY;
+  const usdtRate: number | null = kur.usdtTry;
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -258,7 +259,7 @@ export default function LiveCryptoMarketTable({
           <tbody className="divide-y divide-[var(--border)]">
             {displayedCoins.map((coin) => {
               const isPos = coin.effectiveChange >= 0;
-              const tryPrice = coin.effectivePrice * usdtRate;
+              const tryPrice = usdtRate !== null ? coin.effectivePrice * usdtRate : null;
               const isFav = watchlist.includes(coin.symbol);
 
               const high24 = coin.high24h || coin.effectivePrice * 1.025;

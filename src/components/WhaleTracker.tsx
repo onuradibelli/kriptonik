@@ -1,14 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { WhaleTransaction } from '../lib/types';
 import { useTickers } from '../context/TickerContext';
 import { formatUsd, formatLargeUsd } from '../lib/format';
 import { ShieldAlert, ArrowRight, Volume2, VolumeX, Copy, Check, ExternalLink, Activity } from 'lucide-react';
 
-interface WhaleTrackerProps {
-  transactions: WhaleTransaction[];
-}
+interface WhaleTrackerProps {}
 
 interface DynamicWhaleTx {
   id: string;
@@ -23,7 +20,7 @@ interface DynamicWhaleTx {
   secondsAgo: number;
 }
 
-export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
+export default function WhaleTracker({ }: WhaleTrackerProps) {
   const { tickers } = useTickers();
   const btcPrice = tickers['BTCUSDT']?.price || 76000;
 
@@ -31,21 +28,8 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
 
-  // Live dynamic transaction feed starting with verified historical records
-  const [liveList, setLiveList] = useState<DynamicWhaleTx[]>(() =>
-    transactions.map((t, idx) => ({
-      id: t.id,
-      hash: t.hash,
-      fullHash: t.hash.length > 20 ? t.hash : `mempool-${t.id}`,
-      symbol: t.symbol,
-      amount: t.amount,
-      amountUsd: t.amountUsd,
-      fromName: 'Bilinmeyen Cüzdan',
-      toName: 'Bilinmeyen Cüzdan',
-      timestamp: t.timestamp,
-      secondsAgo: (idx + 1) * 120
-    }))
-  );
+  // Sadece GERÇEK mempool.space verisi — sahte seed yok (P0-4)
+  const [liveList, setLiveList] = useState<DynamicWhaleTx[]>([]);
 
   // Audio synthesizer for large transaction ping
   const playAlert = () => {
@@ -83,13 +67,13 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data) && isSubscribed && data.length > 0) {
-          const currentBtcPrice = btcPrice > 1000 ? btcPrice : 76000;
+          const currentBtcPrice = btcPrice > 1000 ? btcPrice : null;
           const newEntries: DynamicWhaleTx[] = [];
+          const WHALE_THRESHOLD_BTC = 10; // eşik: ≥10 BTC
 
-          for (const item of data.slice(0, 5)) {
+          for (const item of data.slice(0, 30)) {
             const btcAmount = item.value ? item.value / 1e8 : 0;
-            const usdVal = btcAmount * currentBtcPrice;
-            if (usdVal < 50000) continue; // Only surface significant transfers > $50K
+            if (btcAmount < WHALE_THRESHOLD_BTC) continue;
 
             const shortHash = item.txid ? `${item.txid.slice(0, 6)}...${item.txid.slice(-4)}` : 'Mempool';
 
@@ -99,7 +83,7 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
               fullHash: item.txid || '',
               symbol: 'BTC',
               amount: parseFloat(btcAmount.toFixed(2)),
-              amountUsd: Math.round(usdVal),
+              amountUsd: currentBtcPrice !== null ? Math.round(btcAmount * currentBtcPrice) : 0,
               fromName: 'Bilinmeyen Cüzdan',
               toName: 'Bilinmeyen Cüzdan',
               timestamp: 'Az önce',
@@ -241,7 +225,7 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
                   : 'border border-[var(--border)] bg-[var(--card)] text-[var(--card-muted)] hover:text-[var(--foreground)]'
               }`}
             >
-              {amt === 0 ? 'Tümü' : `>${formatLargeUsd(amt)}`}
+              {amt === 0 ? 'Tümü (≥10 BTC)' : `>${formatLargeUsd(amt)}`}
             </button>
           ))}
         </div>
@@ -264,6 +248,15 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)] font-mono">
+            {filtered.length === 0 && (
+              <tr>
+                <td colSpan={5} className="py-8 text-center text-sm text-[var(--card-muted)]">
+                  {liveList.length === 0
+                    ? 'mempool.space canlı dinleniyor — ≥10 BTC transferleri burada görünecek'
+                    : 'Bu filtreye uyan işlem yok'}
+                </td>
+              </tr>
+            )}
             {filtered.map((tx) => (
               <tr key={tx.id} className="hover:bg-[var(--card-subtle)] transition-colors">
                 <td className="py-3 text-[var(--card-muted)] text-[12px]">
@@ -281,9 +274,11 @@ export default function WhaleTracker({ transactions }: WhaleTrackerProps) {
                   <div className="font-black text-[var(--foreground)]">
                     {tx.amount.toLocaleString('tr-TR')} {tx.symbol}
                   </div>
-                  <div className="text-[12px] text-[var(--card-muted)]">
-                    ≈ {formatLargeUsd(tx.amountUsd)}
-                  </div>
+                  {tx.amountUsd > 0 && (
+                    <div className="text-[12px] text-[var(--card-muted)]">
+                      ≈ {formatLargeUsd(tx.amountUsd)}
+                    </div>
+                  )}
                 </td>
                 <td className="py-3 text-[12px]">
                   <div className="flex items-center gap-1.5 text-[var(--card-muted)]">

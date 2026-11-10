@@ -4,7 +4,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { COINS_DATA } from '../lib/data';
-import { LIVE_CURRENCY_RATES } from '../lib/data';
+import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { computeSquarifiedTreemap, TreemapNode } from '../lib/squarify';
 import CoinIcon from './CoinIcon';
 import { 
@@ -103,6 +103,7 @@ const getTradingViewColor = (change: number, isStable: boolean): { bg: string; t
 
 export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: CryptoMarketHeatmapGridProps) {
   const [filterGroup, setFilterGroup] = useState<CoinFilter>('ALL');
+  const kur = useLiveKurTr();
   const [isSectorMode, setIsSectorMode] = useState<boolean>(false);
   const [weightMetric, setWeightMetric] = useState<'MARKET_CAP' | 'VOLUME'>('MARKET_CAP');
   const [timeframe, setTimeframe] = useState<'24H' | '1H' | '7D'>('24H');
@@ -118,7 +119,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
     height: 640
   });
 
-  const usdtRate = LIVE_CURRENCY_RATES.USDT_TRY;
+  const usdtRate: number | null = kur.usdtTry;
 
   // Measure container dimensions for pixel-perfect squarified aspect ratio calculation
   useEffect(() => {
@@ -585,7 +586,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
               <div className="flex justify-between items-center">
                 <span className="text-white/60">TL Karşılığı:</span>
                 <span className="font-black text-white/90">
-                  ₺{(hoveredCoin.coin.effectivePrice * usdtRate).toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
+                  {usdtRate !== null ? `₺${(hoveredCoin.coin.effectivePrice * usdtRate).toLocaleString('tr-TR', { maximumFractionDigits: 2 })}` : '₺—'}
                 </span>
               </div>
               <div className="flex justify-between items-center">

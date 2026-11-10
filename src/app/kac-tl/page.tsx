@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { getKacTlItems, LIVE_CURRENCY_RATES } from '../../lib/data';
+import { getKacTlItems } from '../../lib/data';
+import { KacTlLivePrices, KacTlLiveChange } from '../../components/KacTlLive';
 import KacTlConverter from '../../components/KacTlConverter';
 import { Calculator, ArrowRight, HelpCircle, TrendingUp, DollarSign } from 'lucide-react';
 
@@ -46,7 +47,7 @@ export default function KacTlHubPage() {
             name: '1 Dolar kaç TL?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `1 Amerikan Doları anlık serbest piyasada yaklaşık ${LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)} TL seviyesindedir.`
+              text: 'Güncel USD/TRY kuru sayfadaki canlı çeviricide gösterilir; veri open.er-api.com canlı API\'sinden gelir.'
             }
           },
           {
@@ -54,7 +55,7 @@ export default function KacTlHubPage() {
             name: '1 USDT (Tether) kaç TL?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `1 USDT Tether kripto para borsalarında ${LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)} TL bandında işlem görmektedir.`
+              text: 'Güncel USDT/TRY fiyatı BtcTürk canlı API\'sinden alınarak sayfada gösterilir. USDT/TRY ile USD/TRY arasındaki fark "kripto dolar primi" olarak bilinir.'
             }
           },
           {
@@ -62,7 +63,7 @@ export default function KacTlHubPage() {
             name: '1 Bitcoin (BTC) kaç TL?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `1 Bitcoin güncel spot fiyat ve dolar kuruyla yaklaşık ${(75728 * LIVE_CURRENCY_RATES.USDT_TRY).toLocaleString('tr-TR')} Türk Lirası değerindedir.`
+              text: 'BTC/TRY değeri, Bitcoin\'in küresel USD fiyatının güncel USDT/TRY kuruyla çarpımıyla hesaplanır. Canlı değer sayfadaki çeviricide anlık gösterilir.'
             }
           }
         ]
@@ -117,19 +118,11 @@ export default function KacTlHubPage() {
                   <span className="font-bold text-[var(--foreground)] text-sm group-hover:text-[#00C087] transition-colors">
                     {it.unitAmount} {it.symbol} Kaç TL?
                   </span>
-                  <span className={`font-mono text-xs font-bold ${it.change24h >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
-                    {it.change24h >= 0 ? '+' : ''}{it.change24h.toFixed(2)}%
-                  </span>
+                  <KacTlLiveChange symbol={it.symbol} />
                 </div>
                 <div className="text-[12px] text-[var(--card-muted)] mt-0.5">{it.name}</div>
 
-                <div className="mt-3 font-mono text-lg font-black text-[var(--foreground)]">
-                  {it.rateTry > 10 ? it.rateTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : it.rateTry.toFixed(4)} ₺
-                </div>
-
-                <div className="mt-1 text-[12px] font-mono text-[var(--card-muted)]">
-                  ${it.rateUsd.toLocaleString('tr-TR')} USD
-                </div>
+                <KacTlLivePrices symbol={it.symbol} />
               </div>
 
               <div className="mt-3 pt-2.5 border-t border-[var(--border)] text-[12px] font-semibold text-[#00C087] flex items-center justify-between">
