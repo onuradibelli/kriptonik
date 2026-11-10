@@ -208,6 +208,110 @@ async function ensureSchema(env) {
   await env.LIQ_DB.prepare(
     'CREATE TABLE IF NOT EXISTS liq_client_events (ts INTEGER NOT NULL, symbol TEXT NOT NULL, side TEXT NOT NULL, usd INTEGER)'
   ).run();
+  await env.LIQ_DB.prepare(
+    'CREATE TABLE IF NOT EXISTS auto_news (id INTEGER PRIMARY KEY AUTOINCREMENT, tag TEXT, title TEXT, date TEXT, link TEXT, auto INTEGER DEFAULT 1)'
+  ).run();
+}
+
+
+// ---------- Otomatik Haber Üretimi (gerçek piyasa verilerinden) ----------
+async function generateAutoNews(env) {
+  const news = [];
+  const now = Date.now();
+  try {
+    // 1) BTC/ETH/SOL fiyat hareketleri (Binance)
+    const prices = await Promise.all([
+      fetchJson('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT').catch(() => null),
+      fetchJson('https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT').catch(() => null),
+      fetchJson('https://api.binance.com/api/v3/ticker/24hr?symbol=SOLUSDT').catch(() => null),
+    ]);
+    const assets = ['BTC', 'ETH', 'SOL'];
+    const slugs = ['/kripto/bitcoin/', '/kripto/ethereum/', '/kripto/solana/'];
+    prices.forEach((p, i) => {
+      if (!p) return;
+      const chg = parseFloat(p.priceChangePercent);
+      const px = parseFloat(p.lastPrice);
+      const dir = chg >= 0 ? 'yükseliş' : 'düşüş';
+      news.push({
+        tag: 'PİYASA',
+        title: assets[i] + ' son 24 saatte yüzde ' + Math.abs(chg).toFixed(2) + ' ' + dir + ' ile ' + Math.round(px).toLocaleString('tr-TR') + ' dolar seviyesinde işlem görüyor.',
+        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }),
+        link: slugs[i],
+      });
+    });
+
+    // 2) Korku & Açgözlülük
+    const fng = await fetchJson('https://api.alternative.me/fng/?limit=1').catch(() => null);
+    if (fng && fng.data && fng.data[0]) {
+      const val = parseInt(fng.data[0].value);
+      const label = fng.data[0].value_classification;
+      news.push({
+        tag: 'DUYARLILIK',
+        title: 'Kripto Korku ve Açgözlülük Endeksi ' + val + ' — ' + label + ' bölgesinde.',
+        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }),
+        link: '/bulten/',
+      });
+    }
+
+    // 3) Bybit OI + fonlama
+    const bybit = await fetchJson('https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT').catch(() => null);
+    if (bybit && bybit.result && bybit.result.list && bybit.result.list[0]) {
+      const t = bybit.result.list[0];
+      const oi = parseFloat(t.openInterest) || 0;
+      const fr = parseFloat(t.fundingRate) || 0;
+      const frDir = fr >= 0 ? 'pozitif' : 'negatif';
+      news.push({
+        tag: 'TÜREV',
+        title: 'BTC açık pozisyon ' + oi.toLocaleString('tr-TR') + ' kontrat, fonlama oranı yüzde ' + (fr * 100).toFixed(4) + ' (' + frDir + ').',
+        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }),
+        link: '/fonlama-oranlari/',
+      });
+    }
+
+    // 4) Toplam likidasyon (D1)
+    try {
+      await ensureSchema(env);
+      const since = now - 24 * 3600000;
+      const liqRow = await env.LIQ_DB.prepare(
+        'SELECT SUM(long_usd) AS long_usd, SUM(short_usd) AS short_usd FROM liq_ticks WHERE ts >= ?'
+      ).bind(since).first();
+      if (liqRow && (liqRow.long_usd || liqRow.short_usd)) {
+        const longM = Math.round((liqRow.long_usd || 0) / 1000000);
+        const shortM = Math.round((liqRow.short_usd || 0) / 1000000);
+        news.push({
+          tag: 'LİKİDASYON',
+          title: 'Son 24 saatte kripto piyasasında ' + longM + ' milyon dolar long, ' + shortM + ' milyon dolar short likidasyon gerçekleşti.',
+          date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }),
+          link: '/likidasyon/',
+        });
+      }
+    } catch (e) { /* D1 hatası */ }
+  } catch (e) { /* genel hata */ }
+  return news.slice(0, 5);
+}
+
+async function storeAutoNews(env) {
+  const news = await generateAutoNews(env);
+  if (news.length === 0) return;
+  await ensureSchema(env);
+  await env.LIQ_DB.prepare('DELETE FROM auto_news WHERE auto = 1').run();
+  for (const n of news) {
+    await env.LIQ_DB.prepare(
+      'INSERT INTO auto_news (tag, title, date, link, auto) VALUES (?, ?, ?, ?, 1)'
+    ).bind(n.tag, n.title, n.date, n.link).run();
+  }
+}
+
+async function getAutoNews(env) {
+  try {
+    await ensureSchema(env);
+    const rows = await env.LIQ_DB.prepare(
+      'SELECT tag, title, date, link FROM auto_news WHERE auto = 1 ORDER BY rowid LIMIT 5'
+    ).all();
+    return (rows.results || []).map((r, i) => ({
+      id: i + 1, tag: r.tag, title: r.title, date: r.date, link: r.link,
+    }));
+  } catch { return []; }
 }
 
 async function runCollector(env) {
@@ -646,6 +750,11 @@ export default {
     if (url.pathname === '/api/etf-overview') return handleEtfOverview(env);
 
     if (url.pathname === '/api/liquidation-report') return handleLiquidationReport(request, env, url);
+
+    if (url.pathname === '/api/announcements-live') {
+      const news = await getAutoNews(env);
+      return new Response(JSON.stringify({ items: news, source: 'auto-generated' }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+    }
 
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });

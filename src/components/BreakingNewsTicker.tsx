@@ -17,8 +17,29 @@ interface BreakingNewsTickerProps {
   items?: NewsItem[];
 }
 
-export default function BreakingNewsTicker({ items: news = [] }: BreakingNewsTickerProps) {
+export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingNewsTickerProps) {
+  const [liveNews, setLiveNews] = useState<NewsItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Canlı otomatik haberleri çek (cron'dan üretilen gerçek veriler)
+  useEffect(() => {
+    let active = true;
+    const load = async () => {
+      try {
+        const res = await fetch('/api/announcements-live');
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json.items && Array.isArray(json.items) && json.items.length > 0 && active) {
+          setLiveNews(json.items);
+        }
+      } catch { /* sessizce statik habere dön */ }
+    };
+    load();
+    const timer = setInterval(load, 120000);
+    return () => { active = false; clearInterval(timer); };
+  }, []);
+
+  const news = liveNews.length > 0 ? liveNews : staticNews;
   const [typedText, setTypedText] = useState('');
   const [isTypingDone, setIsTypingDone] = useState(false);
   const typeTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
