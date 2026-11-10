@@ -292,6 +292,9 @@ async function getRealLiquidation24h(env) {
     "SELECT symbol, SUM(CASE WHEN side = 'long' THEN usd ELSE 0 END) AS long_usd, SUM(CASE WHEN side = 'short' THEN usd ELSE 0 END) AS short_usd, COUNT(*) AS count FROM liq_client_events WHERE ts >= ? GROUP BY symbol"
   ).bind(since).all();
   const symbols = {};
+  let totalLong = 0;
+  let totalShort = 0;
+  let totalCount = 0;
   (rows.results || []).forEach((r) => {
     symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0, source: 'okx' };
     totalLong += r.long_usd || 0;
@@ -311,10 +314,6 @@ async function getRealLiquidation24h(env) {
     totalShort += r.short_usd || 0;
     totalCount += r.count || 0;
   });
-  const symbolsOnly = symbols;
-  let totalLong = 0;
-  let totalShort = 0;
-  let totalCount = 0;
   return {
     updatedAt: new Date().toISOString(),
     source: 'okx-real-24h',
