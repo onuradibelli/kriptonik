@@ -9,7 +9,7 @@ import { getLiquidationSummary } from '../lib/liquidationModel';
 import { useMultiExchangeLiquidationStream } from '../lib/useMultiExchangeLiquidationStream';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
 import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
-import { PerformanceMatrix } from '../lib/usePerformanceData';
+import { PerformanceMatrix } from '../components/PerformanceMatrix';
 import { useEtfOverview } from '../lib/useEtfOverview';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
