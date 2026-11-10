@@ -177,7 +177,7 @@ export default function PerformanceClient() {
             {items.map((item) => (
               <tr key={item.symbol} className="hover:bg-[var(--card-hover)] transition-colors">
                 <td className="py-2 px-2">
-                  <Link href={`/kripto/${item.id}/`} className="flex items-center gap-1.5 font-bold text-[var(--foreground)] hover:text-[var(--tab-active-bg)] transition-colors text-[13px]">
+                  <Link href={`/performans/${item.symbol}/`} className="flex items-center gap-1.5 font-bold text-[var(--foreground)] hover:text-[var(--tab-active-bg)] transition-colors text-[13px] cursor-pointer">
                     {item.symbol}
                   </Link>
                 </td>

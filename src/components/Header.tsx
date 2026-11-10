@@ -184,6 +184,13 @@ export default function Header({ announcements = [] }: HeaderProps) {
       icon: BookOpen,
       items: [
         {
+          label: 'Getiri Performansı',
+          href: '/performans/',
+          desc: 'Çoklu dönem getiri analizi ve ısı haritası',
+          icon: BookOpen,
+          color: 'text-[#22D3EE]'
+        },
+        {
           label: 'Kripto Rehberleri',
           href: '/rehber/',
           desc: 'Fonlama, likidasyon, OI ve risk konularında sade rehberler',
