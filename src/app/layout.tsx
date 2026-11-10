@@ -117,8 +117,8 @@ export default function RootLayout({
       <head>
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090D16" />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFD" />
-        <link rel="preload" href="/fonts/schibsted-400.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/schibsted-700.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/schibsted-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/schibsted-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="alternate" type="application/rss+xml" title="Kriptonik Bülten (RSS)" href="/rss.xml" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
