@@ -52,7 +52,7 @@ export default function BreakingNewsTicker({ items: news = [] }: BreakingNewsTic
         if (typeTimerRef.current) clearInterval(typeTimerRef.current);
         setIsTypingDone(true);
       }
-    }, 30);
+    }, 15);
     return () => { if (typeTimerRef.current) clearInterval(typeTimerRef.current); };
   }, [currentIndex, news]);
 
