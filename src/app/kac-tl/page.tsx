@@ -6,6 +6,7 @@ import { getKacTlItems } from '../../lib/data';
 import { KacTlLivePrices, KacTlLiveChange } from '../../components/KacTlLive';
 import KacTlConverter from '../../components/KacTlConverter';
 import { Calculator, ArrowRight, HelpCircle, TrendingUp, DollarSign } from 'lucide-react';
+import { TrMakasCard } from '../../components/TrMakasCard';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Kripto Kaç TL? — Canlı USD/TRY ve USDT/TRY Çevirici | Kriptonik',
@@ -89,6 +90,9 @@ export default function KacTlHubPage() {
 
       {/* Interactive Converter */}
       <KacTlConverter initialSlug="1-dolar-kac-tl" />
+
+      {/* P3-1: TR borsa makası — BtcTürk vs global fiyat makası */}
+      <TrMakasCard />
 
       {/* High-Intent SEO Cards Grid */}
       <div className="panel-card p-6 space-y-4">

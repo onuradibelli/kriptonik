@@ -919,6 +919,54 @@ async function handleKurTr(env) {
 }
 
     if (url.pathname === '/api/kur-tr') return handleKurTr(env, url);
+    if (url.pathname === '/api/tr-makas') return handleTrMakas(env);
+
+// ---------- P3-1: TR borsa makası (BtcTürk gerçek TRY fiyatı vs Binance global × USDT/TRY) ----------
+const TR_MAKAS_PAIRS = [
+  { binance: 'BTCUSDT', btcturk: 'BTCTRY', symbol: 'BTC', name: 'Bitcoin' },
+  { binance: 'ETHUSDT', btcturk: 'ETHTRY', symbol: 'ETH', name: 'Ethereum' },
+  { binance: 'SOLUSDT', btcturk: 'SOLTRY', symbol: 'SOL', name: 'Solana' },
+  { binance: 'XRPUSDT', btcturk: 'XRPTRY', symbol: 'XRP', name: 'Ripple' },
+  { binance: 'DOGEUSDT', btcturk: 'DOGETRY', symbol: 'DOGE', name: 'Dogecoin' },
+];
+
+async function handleTrMakas(env) {
+  const out = { source: 'btcturk+binance', updatedAt: new Date().toISOString(), items: [] };
+  try {
+    const usdtRes = await fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: { Accept: 'application/json' } });
+    const usdtJson = await usdtRes.json();
+    const usdtLast = usdtJson?.data?.[0]?.last;
+    if (!usdtLast) throw new Error('USDT/TRY yok');
+    out.usdtTry = Math.round(usdtLast * 100) / 100;
+
+    const items = await Promise.all(TR_MAKAS_PAIRS.map(async (p) => {
+      const [bin, tr] = await Promise.all([
+        (async () => {
+          try {
+            const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${p.binance}`, { headers: { Accept: 'application/json' } });
+            const j = await r.json();
+            return j?.price ? parseFloat(j.price) : null;
+          } catch { return null; }
+        })(),
+        (async () => {
+          try {
+            const r = await fetch(`https://api.btcturk.com/api/v2/ticker?pairSymbol=${p.btcturk}`, { headers: { Accept: 'application/json' } });
+            const j = await r.json();
+            return j?.data?.[0]?.last || null;
+          } catch { return null; }
+        })(),
+      ]);
+      if (!bin || !tr) return { symbol: p.symbol, name: p.name, binanceUsd: bin, btcturkTry: tr, impliedTry: null, spreadPct: null };
+      const impliedTry = bin * usdtLast;
+      const spreadPct = impliedTry > 0 ? Math.round(((tr - impliedTry) / impliedTry) * 10000) / 100 : null;
+      return { symbol: p.symbol, name: p.name, binanceUsd: bin, btcturkTry: tr, impliedTry: Math.round(impliedTry), spreadPct };
+    }));
+    out.items = items;
+  } catch (e) {
+    out.error = 'Veri alınamadı';
+  }
+  return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' } });
+}
 
 // ---------- CSP ihbar toplama ----------
 async function handleCspReport(request, env) {

@@ -9,6 +9,7 @@ import Analytics from '../components/Analytics';
 import { GA_MEASUREMENT_ID } from '../lib/analytics';
 import { getSiteSettings, getAnnouncements, getAdsConfig } from '../lib/site-content';
 import ConsentBanner from '../components/ConsentBanner';
+import PwaRegister from '../components/PwaRegister';
 
 export const metadata: Metadata = {
   title: {
@@ -176,6 +177,7 @@ d.setAttribute('data-blur',p.reduceBlur?'reduced':'full');
           <MobileBottomNav />
         </TickerProvider>
         <Analytics />
+        <PwaRegister />
         <ConsentBanner />
       </body>
     </html>
