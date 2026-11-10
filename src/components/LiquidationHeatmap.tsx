@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { computeSquarifiedTreemap } from '../lib/squarify';
 import { estimateCoinLiquidation, isStablecoin } from '../lib/liquidationModel';
 import { formatLargeUsd } from '../lib/format';

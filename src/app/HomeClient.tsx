@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { formatLargeUsd } from '../lib/format';
 import { useMultiExchangeLiquidationStream } from '../lib/useMultiExchangeLiquidationStream';

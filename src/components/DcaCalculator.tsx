@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { Layers, Plus, Trash2, Calculator, TrendingUp, DollarSign, Target, RefreshCw, CheckCircle2 } from 'lucide-react';
 
 interface BuyEntry {

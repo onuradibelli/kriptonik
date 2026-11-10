@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import LiquidationHeatmap from './LiquidationHeatmap';
 import { Flame, ArrowRight, Search, Layers, HelpCircle, ArrowUpRight } from 'lucide-react';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';

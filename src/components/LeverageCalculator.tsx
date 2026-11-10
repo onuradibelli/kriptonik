@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { Calculator, AlertTriangle, ShieldCheck, TrendingUp, TrendingDown, DollarSign, Percent, ArrowRightLeft, RefreshCw, Info, Radio } from 'lucide-react';
 

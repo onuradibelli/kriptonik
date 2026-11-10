@@ -233,6 +233,7 @@ function determineCategory(c) {
     });
 
     const dataFilePath = path.join(__dirname, '../src/lib/data.ts');
+    const clientFilePath = path.join(__dirname, '../src/lib/coins-client.ts');
     const existingContent = fs.readFileSync(dataFilePath, 'utf8');
 
     // Split before FEAR_AND_GREED
@@ -243,6 +244,17 @@ function determineCategory(c) {
     }
 
     const restOfFile = existingContent.slice(splitIndex);
+
+    // P1-5: Client bundle — faqs + descriptionTr çıkarılmış hafif kopya
+    const clientCoins = coinsDataArray.map((c) => {
+      const { faqs, descriptionTr, ...rest } = c;
+      return rest;
+    });
+    fs.writeFileSync(
+      clientFilePath,
+      `// CLIENT BUNDLE INDEX (P1-5) — faqs + descriptionTr yok (server-only).\nimport { CoinData } from './types';\n\nexport const COINS_CLIENT_DATA: CoinData[] = ${JSON.stringify(clientCoins, null, 2)};\n`
+    );
+
 
     const newCoinsDataCode = `import { CoinData, WhaleTransaction, FearAndGreedData, EtfSummaryData, CurrencyRate } from './types';
 

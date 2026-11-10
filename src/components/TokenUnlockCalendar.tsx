@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { Calendar, AlertCircle, Clock, ShieldAlert, ArrowRight, Search, Zap, CheckCircle2, Info } from 'lucide-react';
 

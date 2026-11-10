@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import { Compass, TrendingUp, TrendingDown, AlertCircle, Search, ArrowUpRight, Flame, Layers } from 'lucide-react';
 

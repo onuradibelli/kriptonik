@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { getFooterLinks, getSiteSettings } from '../lib/site-content';
 import { Cpu, ShieldCheck } from 'lucide-react';
 

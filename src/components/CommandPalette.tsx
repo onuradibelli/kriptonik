@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { Search, Flame, DollarSign, Calendar, Compass, ShieldAlert, Newspaper, Calculator, BarChart3, ArrowRight, Zap, ExternalLink, X, Layers, LayoutGrid } from 'lucide-react';
 
 interface PaletteItem {

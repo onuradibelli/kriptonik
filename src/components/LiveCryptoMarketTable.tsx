@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CoinData } from '../lib/types';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { formatUsd, formatTry } from '../lib/format';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';

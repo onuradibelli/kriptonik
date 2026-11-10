@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import { CoinData } from '../lib/types';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { useLiveKurTr } from '../lib/useLiveKurTr';
 import KlinesSparkline from './KlinesSparkline';
 import CoinIcon from './CoinIcon';

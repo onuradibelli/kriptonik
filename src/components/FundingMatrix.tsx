@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { CoinData } from '../lib/types';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import {
   DollarSign,
   Search,

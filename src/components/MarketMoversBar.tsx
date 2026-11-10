@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
-import { COINS_DATA } from '../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { TrendingUp, TrendingDown, Flame, ArrowUpRight, BarChart2 } from 'lucide-react';
 
 interface MarketMoversBarProps {

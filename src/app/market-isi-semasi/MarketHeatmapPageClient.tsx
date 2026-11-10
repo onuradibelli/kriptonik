@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { COINS_DATA } from '../../lib/data';
+import { COINS_CLIENT_DATA as COINS_DATA } from '../../lib/coins-client';
 import { useBinanceTickers } from '../../lib/useBinanceTickers';
 import CryptoMarketHeatmapGrid from '../../components/CryptoMarketHeatmapGrid';
 import MarketMoversBar from '../../components/MarketMoversBar';
