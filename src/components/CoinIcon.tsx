@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { LOCAL_COIN_LOGOS } from '../lib/local-coin-logos';
 
 interface CoinIconProps {
   symbol: string;
@@ -21,16 +22,17 @@ export default function CoinIcon({
   const cleanSymbol = symbol.toUpperCase();
   const lowerSymbol = symbol.toLowerCase();
 
-  // Multi-tier reliable CDN fallbacks:
-  // 1. Primary: Direct CoinGecko imageUrl if provided
-  // 2. Secondary: Binance official high-res logo CDN (covers 100% of Binance/Bybit listed tokens)
-  // 3. Tertiary: CoinCap high-res icon CDN
-  // 4. Quaternary: Cryptocurrency Icons CDN
+  // Multi-tier fallbacks (P1-5):
+  // 1. Primary: Yerel WebP (public/coins/ — ilk 100 coin barındırılır; hız sınırı/gizlilik/LCP iyileştirmesi)
+  // 2. Secondary: Direct CoinGecko imageUrl
+  // 3. Tertiary: Binance logo CDN
+  // 4. Quaternary: CoinCap CDN
+  // 5. Last: harf avatarı
   const fallbackUrls = [
+    ...(LOCAL_COIN_LOGOS.has(lowerSymbol) ? [`/coins/${lowerSymbol}.webp`] : []),
     imageUrl,
     `https://bin.bnbstatic.com/static/assets/logos/${cleanSymbol}.png`,
-    `https://assets.coincap.io/assets/icons/${lowerSymbol}@2x.png`,
-    `https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@1a63539be1e3741faef35e2100e1ae6834d16752/svg/color/${lowerSymbol}.svg`
+    `https://assets.coincap.io/assets/icons/${lowerSymbol}@2x.png`
   ].filter(Boolean) as string[];
 
   const currentSrc = fallbackUrls[errorStage];

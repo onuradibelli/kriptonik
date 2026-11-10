@@ -297,6 +297,31 @@ export const COINS_DATA: CoinData[] = ${JSON.stringify(coinsDataArray, null, 2)}
     fs.writeFileSync(path.join(__dirname, '..', 'public', '_redirects'), redirectLines.join('\n') + '\n', 'utf8');
     console.log('Generated public/_redirects with', redirectLines.length - 1, 'redirects');
 
+    // P1-5: Yerel coin logoları — ilk 100 coinin logosunu scripts/.logo-tmp/ altına indir.
+    // WebP dönüşümü + manifest için: npm run logos:webp (python3 Pillow gerektirir)
+    try {
+      const tmpDir = path.join(__dirname, '.logo-tmp');
+      fs.mkdirSync(tmpDir, { recursive: true });
+      const logoCoins = coinsDataArray.slice(0, 100);
+      let n = 0;
+      for (const coin of logoCoins) {
+        const slugSafe = coin.symbol.toLowerCase().replace(/[^a-z0-9]/g, '') || coin.slug;
+        const dest = path.join(tmpDir, slugSafe + '.png');
+        if (fs.existsSync(dest) && process.env.FORCE_LOGO_REFRESH !== '1') { n++; continue; }
+        try {
+          const res = await fetch(coin.imageUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+          if (!res.ok) continue;
+          const buf = Buffer.from(await res.arrayBuffer());
+          if (buf.length < 500) continue;
+          fs.writeFileSync(dest, buf);
+          n++;
+        } catch {}
+      }
+      console.log('Logolar indirildi:', n, '→ scripts/.logo-tmp/ (WebP için: npm run logos:webp)');
+    } catch (logoErr) {
+      console.warn('Logo indirme hatası (non-fatal):', logoErr.message);
+    }
+
     console.log('Successfully updated src/lib/data.ts with', coinsDataArray.length, 'rich coins with official logos!');
   } catch (err) {
     console.error('Error in build-coins-data:', err);

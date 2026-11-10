@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "deploy": "wrangler deploy",
     "lint": "eslint src --ext .ts,.tsx --max-warnings=200",
-    "test": "node --test --experimental-strip-types tests/"
+    "test": "node --test --experimental-strip-types tests/",
+    "logos:webp": "python3 scripts/convert-logos.py"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",
