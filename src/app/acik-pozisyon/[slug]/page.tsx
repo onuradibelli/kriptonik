@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { COINS_DATA, generateProgrammaticAnalysis } from '../../../lib/data';
 import { Compass, ArrowLeft, TrendingUp, TrendingDown, HelpCircle } from 'lucide-react';
+import OpenInterestLive from './OpenInterestLive';
 
 export async function generateStaticParams() {
   return COINS_DATA.map((coin) => ({ slug: coin.slug }));
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: `${coin.symbol} Açık Pozisyon (OI)`,
-    description: `${coin.name} vadeli işlemlerinde açık pozisyon kontrat büyüklüğü $${(coin.openInterestUsd / 1_000_000_000).toFixed(2)}B, long/short rasyosu ve piyasa yönü analizi.`,
+    description: `${coin.name} vadeli işlemlerinde açık pozisyon (OI) büyüklüğü, fonlama oranı ve piyasa yönü verileri — Binance, Bybit ve OKX canlı API'lerinden.`,
     keywords: [
       `${coin.name.toLowerCase()} open interest`,
       `${coin.symbol.toLowerCase()} açık pozisyon`,
@@ -46,7 +47,6 @@ export default async function CoinOpenInterestPage({ params }: { params: Promise
   }
 
   const analysis = generateProgrammaticAnalysis(coin, 'oi');
-  const isOiUp = coin.openInterestChange24h >= 0;
 
   // JSON-LD Structured Data
   const jsonLd = {
@@ -126,41 +126,8 @@ export default async function CoinOpenInterestPage({ params }: { params: Promise
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="panel-card p-4 space-y-1">
-          <div className="text-xs text-[var(--card-muted)]">Toplam Açık Pozisyon (OI)</div>
-          <div className="text-xl font-mono font-bold text-[var(--foreground)]">
-            ${(coin.openInterestUsd / 1_000_000_000).toFixed(2)}B
-          </div>
-          <div className="text-[12px] text-[var(--card-muted)]">Tüm türev borsaları</div>
-        </div>
-
-        <div className="panel-card p-4 space-y-1">
-          <div className="text-xs text-[var(--card-muted)]">24s OI Değişimi</div>
-          <div className={`text-xl font-mono font-bold flex items-center gap-1.5 ${isOiUp ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
-            {isOiUp ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
-            {isOiUp ? '+' : ''}{coin.openInterestChange24h.toFixed(2)}%
-          </div>
-          <div className="text-[12px] text-[var(--card-muted)]">Sermaye Akış Yönü</div>
-        </div>
-
-        <div className="panel-card p-4 space-y-1">
-          <div className="text-xs text-[var(--card-muted)]">Long / Short Oranı</div>
-          <div className="text-xl font-mono font-bold text-[#2962FF]">
-            {coin.longShortRatio.toFixed(2)}
-          </div>
-          <div className="text-[12px] text-[var(--card-muted)] font-mono">%{coin.longPercentage.toFixed(1)} Long • %{coin.shortPercentage.toFixed(1)} Short</div>
-        </div>
-
-        <div className="panel-card p-4 space-y-1">
-          <div className="text-xs text-[var(--card-muted)]">24s Vadeli İşlem Hacmi</div>
-          <div className="text-xl font-mono font-bold text-[var(--foreground)]">
-            ${(coin.volume24hUsd / 1_000_000_000).toFixed(2)}B
-          </div>
-          <div className="text-[12px] text-[var(--card-muted)]">Yüksek Likidite</div>
-        </div>
-      </div>
+      {/* KPI Cards — canlı veri */}
+      <OpenInterestLive binanceSymbol={coin.binanceSymbol} coinSymbol={coin.symbol} volume24hUsd={coin.volume24hUsd} />
 
       {/* Programmatic Paragraphs */}
       <section className="panel-card p-6 space-y-4">

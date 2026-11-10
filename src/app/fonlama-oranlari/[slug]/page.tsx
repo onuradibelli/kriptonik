@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { COINS_DATA, generateProgrammaticAnalysis } from '../../../lib/data';
 import { DollarSign, ArrowLeft, Zap, HelpCircle } from 'lucide-react';
+import FundingCardsLive from './FundingCardsLive';
 
 export async function generateStaticParams() {
   return COINS_DATA.map((coin) => ({ slug: coin.slug }));
@@ -47,10 +48,7 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
 
   const analysis = generateProgrammaticAnalysis(coin, 'fonlama');
 
-  const binanceRate = coin.fundingRates.binance;
-  const bybitRate = coin.fundingRates.bybit;
-  const okxRate = coin.fundingRates.okx;
-  const predictedRate = coin.fundingRates.predicted;
+  // Fonlama oranları canlı API'den (FundingCards) alınır — statik/sentetik değer gösterilmez
 
   // JSON-LD Structured Data
   const jsonLd = {
@@ -107,7 +105,7 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
             <div className="flex items-center gap-3 text-xs text-[var(--card-muted)] mt-0.5 font-mono">
               <span>Spot: ${coin.price.toLocaleString('tr-TR')}</span>
               <span>•</span>
-              <span>Sıradaki Fonlama: {coin.fundingRates.nextFundingTime}</span>
+              <span>Canlı fonlama verisi — Binance · Bybit · OKX</span>
             </div>
           </div>
         </div>
@@ -128,40 +126,8 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
         </div>
       </div>
 
-      {/* Multi-Exchange Funding Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="panel-card p-4 space-y-1">
-          <div className="text-xs text-[var(--card-muted)] font-mono">Binance Futures</div>
-          <div className={`text-xl font-mono font-bold ${binanceRate >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
-            {binanceRate >= 0 ? '+' : ''}{(binanceRate * 100).toFixed(4)}%
-          </div>
-          <div className="text-[12px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
-        </div>
-
-        <div className="panel-card p-4 space-y-1">
-          <div className="text-xs text-[var(--card-muted)] font-mono">Bybit Linear</div>
-          <div className={`text-xl font-mono font-bold ${bybitRate >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
-            {bybitRate >= 0 ? '+' : ''}{(bybitRate * 100).toFixed(4)}%
-          </div>
-          <div className="text-[12px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
-        </div>
-
-        <div className="panel-card p-4 space-y-1">
-          <div className="text-xs text-[var(--card-muted)] font-mono">OKX Swap</div>
-          <div className={`text-xl font-mono font-bold ${okxRate >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
-            {okxRate >= 0 ? '+' : ''}{(okxRate * 100).toFixed(4)}%
-          </div>
-          <div className="text-[12px] text-[var(--card-muted)]">Periyot: 8 Saatlik</div>
-        </div>
-
-        <div className="panel-card p-4 space-y-1">
-          <div className="text-xs text-[var(--card-muted)] font-mono">Tahmini Bir Sonraki Oran</div>
-          <div className="text-xl font-mono font-bold text-[#2962FF]">
-            {predictedRate >= 0 ? '+' : ''}{(predictedRate * 100).toFixed(4)}%
-          </div>
-          <div className="text-[12px] text-[var(--card-muted)]">Kriptonik Algoritması</div>
-        </div>
-      </div>
+      {/* Multi-Exchange Funding Cards — canlı */}
+      <FundingCardsLive binanceSymbol={coin.binanceSymbol} />
 
       {/* Programmatic Analysis Paragraphs */}
       <section className="panel-card p-6 space-y-4">

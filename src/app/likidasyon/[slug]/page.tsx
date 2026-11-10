@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: `${coin.symbol} Likidasyon Isı Haritası`,
-    description: `${coin.name} vadeli işlemlerinde son 24 saatte gerçekleşen tasfiyeler, dominant tasfiye seviyesi $${coin.dominantLiquidationLevel} ve 100x kaldıraç havuzları.`,
+    description: `${coin.name} vadeli işlemlerinde son 24 saatte gerçekleşen tasfiyeler — Binance, Bybit ve OKX gerçek zamanlı likidasyon akışlarından.`,
     keywords: [
       `${coin.name.toLowerCase()} likidasyon`,
       `${coin.symbol.toLowerCase()} liquidation heatmap`,

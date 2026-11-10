@@ -95,9 +95,9 @@ export default function LiveCryptoMarketTable({
     } else if (activeCategory === 'LOSERS') {
       result = result.filter((c) => c.effectiveChange < 0).sort((a, b) => a.effectiveChange - b.effectiveChange);
     } else if (activeCategory === 'LIQUIDATION') {
-      result = result.sort((a, b) => b.totalLiquidation24hUsd - a.totalLiquidation24hUsd);
+      result = result.sort((a, b) => ((liveLiqs?.[normalizePair(b.binanceSymbol)]?.longUsd || 0) + (liveLiqs?.[normalizePair(b.binanceSymbol)]?.shortUsd || 0)) - ((liveLiqs?.[normalizePair(a.binanceSymbol)]?.longUsd || 0) + (liveLiqs?.[normalizePair(a.binanceSymbol)]?.shortUsd || 0)));
     } else if (activeCategory === 'OI') {
-      result = result.sort((a, b) => b.openInterestUsd - a.openInterestUsd);
+      result = result.sort((a, b) => (liveDerivs[normalizePair(b.binanceSymbol)]?.openInterestUsd || 0) - (liveDerivs[normalizePair(a.binanceSymbol)]?.openInterestUsd || 0));
     } else if (activeCategory === 'FAVORITES') {
       result = result.filter((c) => watchlist.includes(c.symbol));
     }
@@ -111,7 +111,7 @@ export default function LiveCryptoMarketTable({
         else if (sortField === 'change') diff = a.effectiveChange - b.effectiveChange;
         else if (sortField === 'liquidation') { const la = liveLiqs?.[normalizePair(a.binanceSymbol)]; const lb = liveLiqs?.[normalizePair(b.binanceSymbol)]; diff = ((la ? la.longUsd + la.shortUsd : 0) - (lb ? lb.longUsd + lb.shortUsd : 0)); }
         else if (sortField === 'funding') diff = (liveDerivs[normalizePair(a.binanceSymbol)]?.funding.binance ?? 0) - (liveDerivs[normalizePair(b.binanceSymbol)]?.funding.binance ?? 0);
-        else if (sortField === 'oi') diff = a.openInterestUsd - b.openInterestUsd;
+        else if (sortField === 'oi') diff = (liveDerivs[normalizePair(a.binanceSymbol)]?.openInterestUsd || 0) - (liveDerivs[normalizePair(b.binanceSymbol)]?.openInterestUsd || 0);
         return sortOrder === 'asc' ? diff : -diff;
       });
     }
@@ -392,16 +392,12 @@ export default function LiveCryptoMarketTable({
                   {/* Open Interest */}
                   <td className="py-3 px-3 hidden xl:table-cell">
                     <div className="font-mono font-bold text-[var(--foreground)]">
-                      ${(oiUsd / 1_000_000_000).toFixed(2)}B
+                      {oiUsd !== null ? `$${(oiUsd / 1_000_000_000).toFixed(2)}B` : '—'}
                     </div>
                     {liveDeriv?.openInterestUsd != null ? (
                       <div className="text-[11px] font-mono text-[#00E699]">canlı</div>
                     ) : (
-                      <div className={`text-[11px] font-mono ${
-                        coin.openInterestChange24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'
-                      }`}>
-                        {coin.openInterestChange24h >= 0 ? '+' : ''}{coin.openInterestChange24h.toFixed(1)}% (24s)
-                      </div>
+                      <div className="text-[11px] font-mono text-[var(--card-muted)]">veri yok</div>
                     )}
                   </td>
 

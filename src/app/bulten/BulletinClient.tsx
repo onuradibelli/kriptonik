@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { COINS_DATA, FEAR_AND_GREED, BITCOIN_ETF_SUMMARY, ETHEREUM_ETF_SUMMARY, SOLANA_ETF_SUMMARY, LIVE_CURRENCY_RATES } from '../../lib/data';
+import { COINS_DATA } from '../../lib/data';
 import { formatLargeUsd } from '../../lib/format';
-import { getLiquidationSummary } from '../../lib/liquidationModel';
+import { useRealLiquidation24h } from '../../lib/useRealLiquidation24h';
+import { useEtfOverview } from '../../lib/useEtfOverview';
 import {
   Newspaper,
   Flame,
@@ -62,22 +63,66 @@ export default function BulletinClient() {
     }, 600);
   };
 
+  // ===== CANLI VERİ KATMANI (P0-4: sentetik veri yok, gerçek API) =====
+  const [livePrices, setLivePrices] = useState<Record<string, number>>({});
+  const [fng, setFng] = useState<{ value: number; label: string } | null>(null);
+  const [usdTry, setUsdTry] = useState<number | null>(null);
+  const liq = useRealLiquidation24h(120000);
+  const etfOverview = useEtfOverview();
+
+  useEffect(() => {
+    let active = true;
+    // Canlı fiyatlar (Binance/Bybit) — /api/announcements-live title'larından ayrıştırma yerine
+    // doğrudan Bybit tickers kullan
+    const loadPrices = async () => {
+      try {
+        const res = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT');
+        const j = await res.json();
+        const p = parseFloat(j?.result?.list?.[0]?.lastPrice);
+        if (active && p > 0) setLivePrices((prev) => ({ ...prev, BTC: p }));
+      } catch { /* sessiz */ }
+    };
+    const loadFng = async () => {
+      try {
+        const res = await fetch('https://api.alternative.me/fng/?limit=1');
+        const j = await res.json();
+        const d = j?.data?.[0];
+        if (active && d) setFng({ value: parseInt(d.value), label: d.value_classification });
+      } catch { /* sessiz */ }
+    };
+    const loadUsdTry = async () => {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        const j = await res.json();
+        const r = j?.rates?.TRY;
+        if (active && r) setUsdTry(r);
+      } catch { /* sessiz */ }
+    };
+    loadPrices(); loadFng(); loadUsdTry();
+    const t = setInterval(() => { loadPrices(); loadFng(); loadUsdTry(); }, 120000);
+    return () => { active = false; clearInterval(t); };
+  }, []);
+
   const btc = COINS_DATA.find((c) => c.slug === 'bitcoin') || COINS_DATA[0];
   const eth = COINS_DATA.find((c) => c.slug === 'ethereum') || COINS_DATA[1];
-  const sol = COINS_DATA.find((c) => c.slug === 'solana') || COINS_DATA[4] || COINS_DATA[0];
-  const totalEtf = ((BITCOIN_ETF_SUMMARY.lastDayNetFlowUsd + ETHEREUM_ETF_SUMMARY.lastDayNetFlowUsd + (SOLANA_ETF_SUMMARY?.lastDayNetFlowUsd || 0)) / 1_000_000).toFixed(1);
-  const isEtfPositive = Number(totalEtf) >= 0;
-
-  // Dynamic liquidation metrics calculated from active 24h market model
-  const liqSummary = useMemo(() => getLiquidationSummary(COINS_DATA), []);
+  const btcPrice = livePrices.BTC ?? null;
+  const liqTotal = liq.hasData ? liq.total.longUsd + liq.total.shortUsd : null;
+  const liqLongPct = liq.hasData && (liq.total.longUsd + liq.total.shortUsd) > 0
+    ? (liq.total.longUsd / (liq.total.longUsd + liq.total.shortUsd)) * 100 : null;
+  const etfTotal = (() => {
+    const items = etfOverview?.items;
+    if (!items || items.length === 0) return null;
+    const sum = items.reduce((s, r) => s + (r.netInflow1d || 0), 0);
+    return Number.isFinite(sum) ? sum : null;
+  })();
 
   // 30-Second Digest Text formatted for 1-Click Sharing
   const digestShareText = `📊 KRİPTONİK GÜNLÜK PİYASA ÖZETİ (${todayDate})\n\n` +
-    `🪙 BTC: $${btc.price.toLocaleString('tr-TR')} | ETH: $${eth.price.toLocaleString('tr-TR')} | SOL: $${sol.price.toLocaleString('tr-TR')}\n` +
-    `💵 USDT/TRY: ₺${LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)} | USD/TRY: ₺${LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)}\n` +
-    `🔥 24s Likidasyon: ${formatLargeUsd(liqSummary.totalLiqUsd)} (%${liqSummary.longPct.toFixed(1)} Long Tasfiyesi)\n` +
-    `🏦 Spot ETF Kurumsal Akış: ${isEtfPositive ? '+' : ''}$${totalEtf}M\n` +
-    `😱 Korku ve Açgözlülük: ${FEAR_AND_GREED.value}/100 (${FEAR_AND_GREED.classification.split(' ')[0]})\n\n` +
+    `🪙 BTC: ${btcPrice !== null ? '$' + btcPrice.toLocaleString('tr-TR') : 'veri alınamadı'}\n` +
+    `💵 USD/TRY: ${usdTry !== null ? '₺' + usdTry.toFixed(2) : 'veri alınamadı'}\n` +
+    `🔥 24s Likidasyon: ${liqTotal !== null ? formatLargeUsd(liqTotal) + (liqLongPct !== null ? ` (%${liqLongPct.toFixed(1)} Long)` : '') : 'veri alınamadı'}\n` +
+    `🏦 Spot ETF Net Akış: ${etfTotal !== null ? (etfTotal >= 0 ? '+' : '-') + '$' + formatLargeUsd(Math.abs(etfTotal)).replace('$', '') : 'veri alınamadı'}\n` +
+    `😱 Korku ve Açgözlülük: ${fng ? `${fng.value}/100 (${fng.label})` : 'veri alınamadı'}\n\n` +
     `Detaylı Analiz & Isı Haritası:\n👉 https://kriptonik.com/bulten/`;
 
   const handleCopyDigest = () => {
@@ -99,85 +144,103 @@ export default function BulletinClient() {
     }
   };
 
-  // Programmatic rich intelligence reports constructed from live market data
+  // ===== CANLI BÜLTEN — tüm rakamlar gerçek API'den; veri yoksa '—' (P0-4) =====
+  const fmtUsdN = (v: number | null) => (v === null ? '—' : '$' + v.toLocaleString('tr-TR', { maximumFractionDigits: 0 }));
+  const fmtEtf = (v: number | null) => {
+    if (v === null) return '—';
+    const abs = Math.abs(v);
+    const s = abs >= 1e9 ? `$${(abs / 1e9).toFixed(2)}B` : abs >= 1e6 ? `$${(abs / 1e6).toFixed(1)}M` : `$${abs.toFixed(0)}`;
+    return (v >= 0 ? '+' : '-') + s;
+  };
+  const fngTr = (l: string) => ({ 'Extreme Fear': 'Aşırı Korku', Fear: 'Korku', Neutral: 'Nötr', Greed: 'Açgözlülük', 'Extreme Greed': 'Aşırı Açgözlülük' }[l] || l);
+  const solEtfItem = etfOverview?.items?.find((i) => i.symbol === 'SOL');
+  const btcEtfItem = etfOverview?.items?.find((i) => i.symbol === 'BTC');
+
   const articles: ReportArticle[] = [
     {
       id: 'sabah-piyasa-raporu',
       category: 'GÜNLÜK PİYASA RAPORU',
       categoryColor: 'bg-[#2962FF]/15 text-[#2962FF]',
-      title: `Bitcoin $${btc.price.toLocaleString('tr-TR')} Seviyesinde Taban Ararken Korku Endeksi ${FEAR_AND_GREED.value} Seviyesinde: Kurumsal Fon Akışları`,
-      subtitle: `Bireysel yatırımcı duyarlılığı temkinli seyrederken kurumsal fonlarda ${isEtfPositive ? 'net +' + totalEtf + 'M$ giriş' : 'net -' + Math.abs(Number(totalEtf)) + 'M$ çıkış'} kaydedildi.`,
+      title: `Bitcoin ${btcPrice !== null ? '$' + btcPrice.toLocaleString('tr-TR') : 'Canlı Fiyat'} — Korku Endeksi ${fng ? fng.value : '—'} Seviyesinde`,
+      subtitle: `Duyarlılık: ${fng ? fngTr(fng.label) : 'veri alınamadı'} · Spot ETF Net Akış: ${fmtEtf(etfTotal)}`,
       date: `${todayDate}, 10:45`,
       readTime: '3 dk',
       metrics: [
-        { label: 'Spot BTC', value: `$${btc.price.toLocaleString('tr-TR')}` },
-        { label: 'Korku/Açgözlülük', value: `${FEAR_AND_GREED.value}/100 (${FEAR_AND_GREED.classification.split(' ')[0]})` },
-        { label: 'ETF Net Akış', value: `${isEtfPositive ? '+' : '-'}$${Math.abs(Number(totalEtf))}M`, isGood: isEtfPositive }
+        { label: 'Spot BTC', value: btcPrice !== null ? `$${btcPrice.toLocaleString('tr-TR')}` : '—' },
+        { label: 'Korku/Açgözlülük', value: fng ? `${fng.value}/100 (${fngTr(fng.label)})` : '—' },
+        { label: 'ETF Net Akış', value: fmtEtf(etfTotal), isGood: etfTotal !== null ? etfTotal >= 0 : undefined }
       ],
-      summary: `Bitcoin, $${btc.price.toLocaleString('tr-TR')} bandında akümülasyon sürecini sürdürürken vadeli piyasalardaki Açık Pozisyon (OI) $${(btc.openInterestUsd / 1_000_000_000).toFixed(2)} milyar dolar seviyesinde konsolide oluyor. Bireysel duyarlılık endeksinin ${FEAR_AND_GREED.value} puan ile dengelenmesi kurumsal tarafta yeni pozisyonlanmalara zemin hazırlıyor.`,
+      summary: `Bitcoin ${btcPrice !== null ? '$' + btcPrice.toLocaleString('tr-TR') + ' ' : ''}seviyesinde işlem görüyor. Trader psikolojisini ölçen Korku ve Açgözlülük Endeksi ${fng ? fng.value + ' puan ile ' + fngTr(fng.label).toLowerCase() + ' bölgesinde' : 'şu anda okunamadı'}. Tüm rakamlar canlı API'lerden alınır.`,
       content: [
-        `Piyasa genelinde son 24 saatlik fiyat hareketleri $${btc.price.toLocaleString('tr-TR')} civarında dengelenme gösteriyor. Trader psikolojisini ölçen endeks ${FEAR_AND_GREED.value} puan ile seyrediyor. Tarihsel on-chain döngü verileri incelendiğinde, bu tür yatay konsolidasyon dönemlerinin likidite temizliğine ve kurumsal yeniden pozisyonlanma dönemlerine zemin hazırladığı gözlemlenmektedir.`,
-        `Kurumsal takas bilançolarına göre Spot ETF fonlarında son seansta ${isEtfPositive ? '+' : '-'}$${Math.abs(Number(totalEtf))} milyonluk akış gerçekleşti. Analistler bu hareketin makroekonomik faiz beklentileriyle paralel ilerlediğini belirtiyor.`,
-        `Teknik olarak en yakın kritik tasfiye bariyeri $${btc.dominantLiquidationLevel.toLocaleString('tr-TR')} seviyesindedir. Fiyatın bu seviyeyi aşması durumunda short pozisyonların zorunlu alımlarıyla sert bir yukarı yönlü sıkışma (Short Squeeze) tetiklenebilir.`
+        `Piyasa verileri Bybit gerçek zamanlı tickers ve alternative.me duyarlılık endeksinden alınır. Bu sayfadaki her değer sayfayı açtığınız anda güncellenir; statik snapshot kullanılmaz.`,
+        btcEtfItem ? `Spot Bitcoin ETF'lerinin son raporlama günündeki net akışı ${fmtEtf(btcEtfItem.netInflow1d)} (SoSoValue, ${btcEtfItem.date || 'son veri tarihi'}).` : `Spot ETF net akış verisi şu anda alınamıyor; veri günlük, ABD piyasa kapanışı sonrası güncellenir.`,
+        `Yatırım kararı öncesi birden fazla kaynakla doğrulama yapın. Bu bülten bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.`
       ]
     },
     {
       id: 'turev-tasfiye-bulteni',
       category: 'TASFİYE & TÜREV RAPORU',
       categoryColor: 'bg-[#FF3B56]/15 text-[#FF3B56]',
-      title: `Türev Piyasalarında Son 24 Saatte ${formatLargeUsd(liqSummary.totalLiqUsd)} Pozisyon Tasfiye Edildi: ${liqSummary.dominantSide}`,
-      subtitle: `Tasfiyelerin %${liqSummary.longPct.toFixed(1)}'lik kısmı long, %${liqSummary.shortPct.toFixed(1)}'lik kısmı short pozisyonlardan oluştu.`,
+      title: liqTotal !== null
+        ? `Türev Piyasalarında Son 24 Saatte ${formatLargeUsd(liqTotal)} Pozisyon Tasfiye Edildi`
+        : `Türev Piyasaları — 24 Saatlik Tasfiye Verisi`,
+      subtitle: liqLongPct !== null
+        ? `Tasfiyelerin %${(100 - liqLongPct).toFixed(1)}'lik kısmı short, %${liqLongPct.toFixed(1)}'lik kısmı long pozisyonlardan oluştu.`
+        : `Veri şu anda alınamadı.`,
       date: `${todayDate}, 09:30`,
       readTime: '4 dk',
       metrics: [
-        { label: '24s Tasfiye', value: formatLargeUsd(liqSummary.totalLiqUsd) },
-        { label: 'Long Oranı', value: `%${liqSummary.longPct.toFixed(1)}` },
-        { label: 'Model', value: 'Hacim & Volatilite' }
+        { label: '24s Tasfiye', value: liqTotal !== null ? formatLargeUsd(liqTotal) : '—' },
+        { label: 'Long Oranı', value: liqLongPct !== null ? `%${liqLongPct.toFixed(1)}` : '—' },
+        { label: 'Kaynak', value: 'Binance + Bybit WS + OKX' }
       ],
-      summary: `Kripto vadeli işlem borsalarında kaldıraçlı pozisyonlar üzerinde yoğun bir tasfiye süreci yaşandı. $${btc.dominantLiquidationLevel.toLocaleString('tr-TR')} civarındaki likidite havuzları piyasa yapıcılar için ana çekim merkezi olmaya devam ediyor.`,
+      summary: `Kaldıraçlı pozisyon tasfiyeleri Binance, Bybit ve OKX borsalarının gerçek zamanlı WebSocket akışlarından derlenir. Model tahmini kullanılmaz.`,
       content: [
-        `Son 24 saatte kaydedilen tasfiyelerin ağırlıklı kısmını yüksek kaldıraç kullanan vadeli pozisyonlar oluşturdu.`,
-        `Binance ve Bybit türev verilerine göre piyasa genelinde ortalama fonlama oranı dengeli bölgede seyretmektedir.`,
-        `Kriptonik Likidasyon Haritası motoru, 24 saatlik işlem hacmi ve fiyat dalgalanmasını temel alarak olası tasfiye yoğunluklarını hesaplamaktadır.`
+        liqTotal !== null
+          ? `Son 24 saatte kaydedilen toplam tasfiye: ${formatLargeUsd(liqTotal)}. Bu veri, borsaların likidasyon mesajlarından doğrudan toplanır.`
+          : `24 saatlik tasfiye verisi şu anda alınamadı; veri toplama altyapısı kısa süre içinde yeniden bağlanır.`,
+        `Tasfiye, kaldıraçlı pozisyonun teminatı bakım marjının altına düştüğünde borsa tarafından zorunlu olarak kapatılır. Yoğun tasfiye dönemleri volatilitenin arttığı dönemlere denk gelir.`,
+        `Kriptonik likidasyon verileri tamamen gerçek borsa akışlarından gelir; hacim-volatilite formülüyle üretilen tahmini rakamlar kullanılmaz.`
       ]
     },
     {
-      id: 'solana-ve-altcoin-rotasyonu',
-      category: 'ALTCOIN & ETF AKIŞI',
+      id: 'spot-etf-akislari',
+      category: 'ETF & KURUMSAL',
       categoryColor: 'bg-purple-500/15 text-purple-400',
-      title: `Solana Spot ETF Fon Büyüklüğü $2.62 Milyara Ulaştı: Kurumsal Sermaye Girişi`,
-      subtitle: `GSOL, VSOL ve TSOL fonları öncülüğünde Solana $${sol.price.toFixed(2)} seviyesinde kurumsal taleple destekleniyor.`,
+      title: `Spot ETF Akışları — ${btcEtfItem ? `BTC ${fmtEtf(btcEtfItem.netInflow1d)}` : 'Günlük Veri'}${solEtfItem ? `, SOL ${fmtEtf(solEtfItem.netInflow1d)}` : ''}`,
+      subtitle: `Veri: SoSoValue · Günlük (ABD piyasa kapanışı sonrası) güncellenir`,
       date: `${todayDate}, 08:45`,
       readTime: '3 dk',
       metrics: [
-        { label: 'SOL Spot Fiyat', value: `$${sol.price.toFixed(2)}` },
-        { label: 'Aktif ETF AUM', value: '$2.62B' },
-        { label: '24s Net Giriş', value: '+$36.2M' }
+        { label: 'BTC Net Akış', value: btcEtfItem ? fmtEtf(btcEtfItem.netInflow1d) : '—', isGood: btcEtfItem ? btcEtfItem.netInflow1d >= 0 : undefined },
+        { label: 'SOL Net Akış', value: solEtfItem ? fmtEtf(solEtfItem.netInflow1d) : '—', isGood: solEtfItem ? solEtfItem.netInflow1d >= 0 : undefined },
+        { label: 'Toplam (10 varlık)', value: fmtEtf(etfTotal), isGood: etfTotal !== null ? etfTotal >= 0 : undefined }
       ],
-      summary: `Solana kurumsal ETF fonlarının aktif işlem görmesiyle birlikte kurumsal yatırımcıların ilgisi Bitcoin ve Ethereum ötesine taşındı. Günlük +$36.2M net giriş kaydedilen Solana fonları ekosistemin DeFi kilitli değerini (TVL) güçlendiriyor.`,
+      summary: `Spot kripto ETF'lerinin günlük net sermaye akışları SoSoValue API'sinden alınır. Veriler ABD piyasa kapanışından sonra günleşir; aşağıdaki değerler son raporlama gününe aittir.`,
       content: [
-        `Kurumsal fon yöneticileri Solana fonlarına net sermaye tahsisini sürdürüyor. İşlem hacmi ve on-chain hız avantajı kurumsal portföylerde Solana ağırlığını artırıyor.`,
-        `Solana vadeli piyasalarında fonlama oranları %${(sol.fundingRates.binance * 100).toFixed(3)} ile sağlıklı boğa primini koruyor.`,
-        `Yatırımcılar için kritik direnç $${(sol.price * 1.08).toFixed(2)} bölgesinde kümelenmiştir.`
+        btcEtfItem ? `Bitcoin ETF'lerinin toplam net varlık değeri ${fmtUsdN(btcEtfItem.netAssetsUsd)}, kümülatif net akış ${fmtEtf(btcEtfItem.cumNetInflowUsd)} seviyesinde.` : `Bitcoin ETF verisi şu anda alınamıyor.`,
+        solEtfItem ? `Solana ETF'lerinde son raporlama gününde ${fmtEtf(solEtfItem.netInflow1d)} net akış kaydedildi.` : `SOL ETF verisi şu anda alınamıyor.`,
+        `Kurumsal akışlar piyasa duyarlılığının önemli göstergelerinden biridir; ancak tek başına yön tahmini aracı değildir. Bilgilendirme amaçlıdır.`
       ]
     },
     {
       id: 'doviz-ve-kripto-arbitraj',
       category: 'KUR & ARBİTRAJ',
       categoryColor: 'bg-[#00E699]/15 text-[#00E699]',
-      title: `USD/TRY ₺${LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)}, USDT/TRY ₺${LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)}: Yerli Borsalarda Komisyon & Arbitraj Fırsatları`,
-      subtitle: `TCMB gösterge kuru ₺${LIVE_CURRENCY_RATES.TCMB_USD.toFixed(2)} iken Binance TR, Bybit TR ve BtcTurk arasındaki makas avantajı sürüyor.`,
+      title: `USD/TRY ${usdTry !== null ? '₺' + usdTry.toFixed(2) : 'Canlı Kur'}: Kripto Kur Primi ve Maliyetler`,
+      subtitle: `Kaynak: open.er-api.com · Canlı güncellenir`,
       date: `${todayDate}, 08:15`,
       readTime: '3 dk',
       metrics: [
-        { label: 'Serbest Piyasa Dolar', value: `₺${LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)}` },
-        { label: 'Binance TR USDT', value: `₺${LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)}` },
-        { label: 'Kripto Dolar Primi', value: '-%0.22 İskonto' }
+        { label: 'Serbest Piyasa Dolar', value: usdTry !== null ? `₺${usdTry.toFixed(2)}` : '—' },
+        { label: 'USDT/TRY Primi', value: 'Yerli borsa canlı verisi /kac-tl/ sayfasında' },
+        { label: 'Komisyonlar', value: 'Borsa bazında değişir — simülatörde hesaplayın' }
       ],
-      summary: `Dolar ve Tether kurları arasındaki prim marjı incelendiğinde, yerli kripto yatırımcıları için USDT/TRY paritesinde işlem maliyetlerinin oldukça avantajlı seviyelere indiği tespit edildi. Bybit TR'nin %0.04 ve Binance TR'nin %0.08 piyasa yapıcı komisyon oranları aktif arbitraj yapan trader'lar için kârlılığı artırıyor.`,
+      summary: `USD/TRY kuru canlı olarak open.er-api.com'dan alınır. Yerli borsalardaki USDT/TRY primi, küresel kura göre kripto doların TL bazında işlem görme farkıdır; canlı değeri "Kaç TL" sayfasında gösterilir.`,
       content: [
-        `Dolar kurunun serbest piyasada ₺${LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)} seviyesinde bulunmasıyla stabil kripto para Tether (USDT), yerel borsalarda ₺${LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)} üzerinden işlem görüyor.`,
-        `Bankacılık sistemindeki FAST entegrasyonu sayesinde Türk Lirası transferleri kesintisiz devam ederken borsalar arası fiyat makasları algoritmik emirlerle anında dengeleniyor.`
+        usdTry !== null ? `Serbest piyasada dolar ₺${usdTry.toFixed(2)} seviyesinde işlem görüyor. Yerli kripto borsalarındaki USDT/TRY fiyatı ile küresel kur arasındaki fark "kripto dolar primi" olarak adlandırılır.` : `Dolar kuru şu anda okunamadı.`,
+        `Primi etkileyen başlıca etkenler: TL/USD likidite koşulları, yerli arz-talep dengesi ve bankacılık transfer kanallarının hızı. Prim gün içinde dalgalanabilir.`,
+        `Komisyon oranları borsa ve işlem çiftine göre değişir. Yatırım kararı öncesi güncel oranları borsanın resmi sayfasından doğrulayın; bu içerik yatırım tavsiyesi değildir.`
       ]
     }
   ];
@@ -286,32 +349,32 @@ export default function BulletinClient() {
           </div>
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
-            <span className="text-[12px] text-[var(--card-muted)] block">24s Modellenen Tasfiye</span>
+            <span className="text-[12px] text-[var(--card-muted)] block">24s Tasfiye (gerçek)</span>
             <strong className="text-base sm:text-lg font-black text-[#FF3B56]">
-              {formatLargeUsd(liqSummary.totalLiqUsd)}
+              {liqTotal !== null ? formatLargeUsd(liqTotal) : '—'}
             </strong>
             <span className="text-[11px] text-[var(--card-muted)] block mt-0.5">
-              %{liqSummary.longPct.toFixed(1)} Long ({liqSummary.dominantSide.split(' ')[0]})
+              {liqLongPct !== null ? `%${liqLongPct.toFixed(1)} Long` : 'Veri alınamadı'} · WS + OKX
             </span>
           </div>
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
-            <span className="text-[12px] text-[var(--card-muted)] block">Tether & Dolar</span>
+            <span className="text-[12px] text-[var(--card-muted)] block">USD/TRY (canlı)</span>
             <strong className="text-base sm:text-lg font-black text-[#00A86B] dark:text-[#00E699]">
-              ₺{LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)}
+              {usdTry !== null ? `₺${usdTry.toFixed(2)}` : '—'}
             </strong>
             <span className="text-[11px] text-[var(--card-muted)] block mt-0.5">
-              USD: ₺{LIVE_CURRENCY_RATES.USD_TRY.toFixed(2)}
+              open.er-api.com · USDT primi: /kac-tl/
             </span>
           </div>
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
             <span className="text-[12px] text-[var(--card-muted)] block">Piyasa Duyarlılığı</span>
             <strong className="text-base sm:text-lg font-black text-[#FF3B56]">
-              {FEAR_AND_GREED.value} / 100
+              {fng ? `${fng.value} / 100` : '—'}
             </strong>
             <span className="text-[11px] text-[#FF3B56] font-bold block mt-0.5">
-              {FEAR_AND_GREED.classification.split(' ')[0]}
+              {fng ? fngTr(fng.label) : 'alternative.me'}
             </span>
           </div>
         </div>
@@ -324,13 +387,13 @@ export default function BulletinClient() {
           </h3>
           <ul className="space-y-1.5 text-xs text-[var(--card-muted)] leading-relaxed list-disc list-inside">
             <li>
-              <strong className="text-[var(--foreground)]">Likidasyon Tuzağı:</strong> 24 saatte $190.2M tasfiyenin $124.8M kısmı long pozisyonlarda gerçekleşti; $74.500 ve $77.000 bandı arasına sıkışma devam ediyor.
+              <strong className="text-[var(--foreground)]">Likidasyon:</strong> Son 24 saatte toplam {liqTotal !== null ? formatLargeUsd(liqTotal) : '—'} tasfiye gerçekleşti{liqLongPct !== null ? ` (long payı %${liqLongPct.toFixed(1)})` : ''} — veriler gerçek borsa akışlarından.
             </li>
             <li>
-              <strong className="text-[var(--foreground)]">Kurumsal Akış:</strong> Solana ETF fonları +$36.2M net giriş ile pozitif ayrışırken Bitcoin ETF fonlarında temkinli bir dengelenme izleniyor.
+              <strong className="text-[var(--foreground)]">Kurumsal Akış:</strong> Spot ETF'lerin son raporlama günündeki toplam net akışı {fmtEtf(etfTotal)} (SoSoValue).
             </li>
             <li>
-              <strong className="text-[var(--foreground)]">Arbitraj & TRY Fırsatı:</strong> Tether (USDT) serbest piyasada ₺{LIVE_CURRENCY_RATES.USDT_TRY.toFixed(2)} ile dolar kuruna karşı %0.22 iskontolu seyrediyor; yerli borsalarda alım maliyeti cazip kalıyor.
+              <strong className="text-[var(--foreground)]">Kur & Prim:</strong> USD/TRY {usdTry !== null ? `₺${usdTry.toFixed(2)}` : '—'}; USDT/TRY primi ve borsa komisyonları canlı olarak /kac-tl/ sayfasında takip edilebilir.
             </li>
           </ul>
         </div>

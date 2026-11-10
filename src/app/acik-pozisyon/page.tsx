@@ -86,7 +86,7 @@ export default function OpenInterestHubPage() {
               key={coin.id}
               href={`/acik-pozisyon/${coin.slug}/`}
               className="rounded-full border border-[var(--border)] bg-[var(--card-subtle)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--card-muted)] hover:text-[var(--tab-active-bg)] hover:border-[var(--tab-active-bg)] transition-colors"
-              title={`${coin.name} — Açık pozisyon: $${(coin.openInterestUsd / 1_000_000_000).toFixed(2)}B`}
+              title={`${coin.name} — Açık pozisyon (OI)`}
             >
               {coin.symbol}
             </Link>

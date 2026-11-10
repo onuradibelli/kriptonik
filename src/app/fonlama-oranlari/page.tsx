@@ -87,7 +87,7 @@ export default function FundingHubPage() {
               key={coin.id}
               href={`/fonlama-oranlari/${coin.slug}/`}
               className="rounded-full border border-[var(--border)] bg-[var(--card-subtle)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--card-muted)] hover:text-[#00C087] hover:border-[#00C087] transition-colors"
-              title={`${coin.name} — Binance fonlama: ${(coin.fundingRates.binance * 100).toFixed(4)}%`}
+              title={`${coin.name} — Canlı fonlama oranı`}
             >
               {coin.symbol}
             </Link>
