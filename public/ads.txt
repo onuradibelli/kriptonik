@@ -1,3 +1,1 @@
-# Google AdSense / reklam ağı kayıtları buraya eklenir.
-# AdSense onayı sonrası bu dosyaya eklenir: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
-# Örnek: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-8206625529275513, DIRECT, f08c47fec0942fa0
