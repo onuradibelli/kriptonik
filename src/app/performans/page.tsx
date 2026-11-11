@@ -1,6 +1,7 @@
 import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import { Metadata } from 'next';
+import MarketIndicators from '../../components/MarketIndicators';
 import PerformanceClient from './PerformanceClient';
 
 export const metadata: Metadata = {
@@ -61,6 +62,8 @@ export default function PerformancePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      {/* P3-5: ek piyasa göstergeleri — halving geri sayımı + ETH/BTC */}
+      <MarketIndicators />
       <PerformanceClient />
     </>
   );
