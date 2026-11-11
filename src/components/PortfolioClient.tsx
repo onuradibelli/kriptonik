@@ -97,33 +97,42 @@ export default function PortfolioClient() {
     [getTicker]
   );
 
-  // P3-2: Alarm kontrolü — canlı fiyat geldiğinde ve her 30 sn'de bir
+  // P3-2: Alarm kontrolü — canlı fiyat geldiğinde ve her 30 sn'de bir.
+  // Fonksiyonel setState kullanılır (stale closure + gereksiz render önlenir).
   useEffect(() => {
-    if (mounted && notifState === 'granted' && store.alarms.length > 0) {
+    if (mounted && notifState === 'granted') {
       const check = () => {
-        const stillActive: Alarm[] = [];
-        for (const a of store.alarms) {
-          const p = livePrice(a.symbol);
-          if (p === null) { stillActive.push(a); continue; }
-          const hit = a.direction === 'above' ? p >= a.targetUsd : p <= a.targetUsd;
-          if (hit && !a.triggered) {
-            try {
-              new Notification(`Kriptonik Alarm: ${a.symbol}`, {
-                body: `${a.symbol} ${a.direction === 'above' ? '⬆' : '⬇'} hedef ${fmt(a.targetUsd)} → şimdi ${fmt(p)}`,
-                icon: '/icon-192.png',
-              });
-            } catch { /* bildirim gösterilemedi */ }
-          } else if (!hit) {
-            stillActive.push({ ...a, triggered: false });
+        setStore((prev) => {
+          if (prev.alarms.length === 0) return prev;
+          let fired = false;
+          const stillActive: Alarm[] = [];
+          for (const a of prev.alarms) {
+            const p = getTicker(a.symbol)?.price ?? null;
+            if (p === null) { stillActive.push(a); continue; }
+            const hit = a.direction === 'above' ? p >= a.targetUsd : p <= a.targetUsd;
+            if (hit && !a.triggered) {
+              fired = true;
+              try {
+                new Notification(`Kriptonik Alarm: ${a.symbol}`, {
+                  body: `${a.symbol} ${a.direction === 'above' ? '⬆' : '⬇'} hedef ${fmt(a.targetUsd)} → şimdi ${fmt(p)}`,
+                  icon: '/icon-192.png',
+                });
+              } catch { /* bildirim gösterilemedi */ }
+            } else if (!hit) {
+              stillActive.push({ ...a, triggered: false });
+            }
           }
-        }
-        if (stillActive.length !== store.alarms.length) update({ ...store, alarms: stillActive });
+          if (!fired && stillActive.length === prev.alarms.length) return prev;
+          const next = { ...prev, alarms: stillActive };
+          saveStore(next);
+          return next;
+        });
       };
       check();
       const iv = setInterval(check, 30000);
       return () => clearInterval(iv);
     }
-  }, [store.alarms, notifState, livePrice, update, mounted]);
+  }, [notifState, getTicker, mounted]);
 
   const askPermission = async () => {
     if (typeof Notification === 'undefined') return;
