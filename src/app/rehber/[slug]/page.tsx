@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -19,12 +20,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: guide.title,
     description: guide.description,
     alternates: {
-      canonical: `https://kriptonik.com/rehber/${guide.slug}/`
+      canonical: `${SITE_URL}/rehber/${guide.slug}/`
     },
     openGraph: {
       title: guide.title,
       description: guide.description,
-      url: `https://kriptonik.com/rehber/${guide.slug}/`,
+      url: `${SITE_URL}/rehber/${guide.slug}/`,
       type: 'article',
     },
   };
@@ -42,10 +43,10 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
     '@type': 'Article',
     headline: guide.title,
     description: guide.description,
-    url: `https://kriptonik.com/rehber/${guide.slug}/`,
+    url: `${SITE_URL}/rehber/${guide.slug}/`,
     inLanguage: 'tr-TR',
-    author: { '@type': 'Organization', name: guide.author || 'Kriptonik Araştırma', url: 'https://kriptonik.com' },
-    publisher: { '@type': 'Organization', name: 'Kriptonik', url: 'https://kriptonik.com' },
+    author: { '@type': 'Organization', name: guide.author || 'Kriptonik Araştırma', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: 'Kriptonik', url: SITE_URL },
     ...(guide.publishedAt ? { datePublished: guide.publishedAt } : {}),
     ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}),
   };
@@ -54,8 +55,8 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com' },
-      { '@type': 'ListItem', position: 2, name: 'Rehber', item: 'https://kriptonik.com/rehber/' },
+      { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Rehber', item: SITE_URL + '/rehber/' },
       { '@type': 'ListItem', position: 3, name: guide.category },
     ],
   };

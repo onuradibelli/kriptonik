@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import { buildPageMetadata } from '../../lib/seo';
 import React from 'react';
 import Link from 'next/link';
@@ -16,12 +17,12 @@ export default function GuideHubPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Kriptonik Rehberleri',
-    url: 'https://kriptonik.com/rehber/',
+    url: SITE_URL + '/rehber/',
     inLanguage: 'tr-TR',
     hasPart: GUIDES.map((g) => ({
       '@type': 'Article',
       headline: g.title,
-      url: `https://kriptonik.com/rehber/${g.slug}/`,
+      url: `${SITE_URL}/rehber/${g.slug}/`,
     })),
   };
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { SITE_URL } from '../lib/site-url';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
@@ -106,12 +107,12 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
   const convertedTry = usdtRate !== null ? convertedUsd * usdtRate : null;
 
   const handleShare = () => {
-    const text = `🚨 ${coin.name} (${coin.symbol}) Canlı Fiyatı: $${price.toLocaleString('tr-TR')}${tryPrice !== null ? ` (₺${tryPrice.toLocaleString('tr-TR', { maximumFractionDigits: 0 })})` : ''}. Likidasyon haritası ve türev göstergeleri: https://kriptonik.com/kripto/${coin.slug}/`;
+    const text = `🚨 ${coin.name} (${coin.symbol}) Canlı Fiyatı: $${price.toLocaleString('tr-TR')}${tryPrice !== null ? ` (₺${tryPrice.toLocaleString('tr-TR', { maximumFractionDigits: 0 })})` : ''}. Likidasyon haritası ve türev göstergeleri: ${SITE_URL}/kripto/${coin.slug}/`;
     if (navigator.share) {
       navigator.share({
         title: `${coin.name} Analiz Terminali | Kriptonik`,
         text,
-        url: `https://kriptonik.com/kripto/${coin.slug}/`
+        url: `${SITE_URL}/kripto/${coin.slug}/`
       }).catch(() => {});
     } else {
       navigator.clipboard.writeText(text);

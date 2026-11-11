@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import { buildPageMetadata } from '../../lib/seo';
 import React from 'react';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ export default function GlossaryHubPage() {
     '@context': 'https://schema.org',
     '@type': 'DefinedTermSet',
     name: 'Kriptonik Kripto Sözlüğü',
-    url: 'https://kriptonik.com/sozluk/',
+    url: SITE_URL + '/sozluk/',
     inLanguage: 'tr-TR',
     description: 'Kripto para terimlerinin Türkçe açıklamaları',
     hasDefinedTerm: GLOSSARY.map((t) => ({
@@ -27,7 +28,7 @@ export default function GlossaryHubPage() {
       name: t.term,
       alternateName: t.en,
       description: t.shortDef,
-      url: `https://kriptonik.com/sozluk/${t.slug}/`,
+      url: `${SITE_URL}/sozluk/${t.slug}/`,
     })),
   };
 

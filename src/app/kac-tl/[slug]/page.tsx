@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       'kripto kaç tl'
     ],
     alternates: {
-      canonical: `https://kriptonik.com/kac-tl/${item.slug}/`
+      canonical: `${SITE_URL}/kac-tl/${item.slug}/`
     }
   };
 }
@@ -64,9 +65,9 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com' },
-          { '@type': 'ListItem', position: 2, name: 'Kaç TL? Çevirici', item: 'https://kriptonik.com/kac-tl/' },
-          { '@type': 'ListItem', position: 3, name: `${item.unitAmount} ${item.symbol} Kaç TL?`, item: `https://kriptonik.com/kac-tl/${item.slug}/` }
+          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Kaç TL? Çevirici', item: SITE_URL + '/kac-tl/' },
+          { '@type': 'ListItem', position: 3, name: `${item.unitAmount} ${item.symbol} Kaç TL?`, item: `${SITE_URL}/kac-tl/${item.slug}/` }
         ]
       },
       {

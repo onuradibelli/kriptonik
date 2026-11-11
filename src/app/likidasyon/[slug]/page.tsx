@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       follow: true,
     },
     alternates: {
-      canonical: `https://kriptonik.com/likidasyon/${coin.slug}/`
+      canonical: `${SITE_URL}/likidasyon/${coin.slug}/`
     }
   };
 }
@@ -55,9 +56,9 @@ export default async function CoinLiquidationPage({ params }: { params: Promise<
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com' },
-          { '@type': 'ListItem', position: 2, name: 'Likidasyon Haritası', item: 'https://kriptonik.com/likidasyon/' },
-          { '@type': 'ListItem', position: 3, name: `${coin.name} Likidasyon`, item: `https://kriptonik.com/likidasyon/${coin.slug}/` }
+          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Likidasyon Haritası', item: SITE_URL + '/likidasyon/' },
+          { '@type': 'ListItem', position: 3, name: `${coin.name} Likidasyon`, item: `${SITE_URL}/likidasyon/${coin.slug}/` }
         ]
       },
       {

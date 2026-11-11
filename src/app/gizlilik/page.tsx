@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Gizlilik ve KVKK Politikası',
   description: 'Kriptonik gizlilik politikası, veri güvenliği taahhüdü ve 6698 sayılı KVKK kapsamında aydınlatma metni.',
   alternates: {
-    canonical: 'https://kriptonik.com/gizlilik/'
+    canonical: SITE_URL + '/gizlilik/'
   }
 };
 

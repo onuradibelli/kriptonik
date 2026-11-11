@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Hakkımızda',
   description: 'Kriptonik platformunun misyonu, veri ilkeleri, teknik mimarisi ve bağımsız kripto türev analiz vizyonu.',
   alternates: {
-    canonical: 'https://kriptonik.com/hakkimizda/'
+    canonical: SITE_URL + '/hakkimizda/'
   }
 };
 

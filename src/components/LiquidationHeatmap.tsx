@@ -1,5 +1,6 @@
 'use client';
 
+import { SITE_URL } from '../lib/site-url';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
@@ -156,7 +157,7 @@ export default function LiquidationHeatmap({ coin }: LiquidationHeatmapProps) {
       `🟢 Uzun (Long): ${formatLargeUsd(totalLongUsd)} (%${overallLongPct.toFixed(1)})\r\n` +
       `🔴 Kısa (Short): ${formatLargeUsd(totalShortUsd)} (%${overallShortPct.toFixed(1)})\r\n` +
       `Lider Varlık: ${topLiquidatedCoin.name} (${topLiquidatedCoin.symbol}) - ${formatLargeUsd(topLiquidatedCoin.volumeUsd)}\r\n` +
-      `Detaylı Canlı Isı Haritası: https://kriptonik.com/likidasyon/`;
+      `Detaylı Canlı Isı Haritası: ${SITE_URL}/likidasyon/`;
     
     if (navigator?.clipboard) {
       navigator.clipboard.writeText(text);

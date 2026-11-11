@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -6,7 +7,7 @@ import { Database, ShieldCheck, RefreshCw, FileText } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Veri ve Metodoloji | Kriptonik',
   description: "Kriptonik'te kullanılan her veri kaynağı, güncelleme sıklığı, model/gerçek veri ayrımı ve editöryel ilkeler — şeffaflık politikamız.",
-  alternates: { canonical: 'https://kriptonik.com/metodoloji/' },
+  alternates: { canonical: SITE_URL + '/metodoloji/' },
 };
 
 const SOURCES: Array<{ name: string; use: string; freq: string }> = [

@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Kripto Varlıklar Risk Bildirimi ve Yasal Uyarı',
   description: 'Kaldıraçlı işlemler, türev kontratlar ve kripto varlık alım satımına ilişkin risk bildirimi ve yasal uyarı metni.',
   alternates: {
-    canonical: 'https://kriptonik.com/risk-bildirimi/'
+    canonical: SITE_URL + '/risk-bildirimi/'
   }
 };
 

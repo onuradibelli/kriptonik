@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Kullanım Koşulları',
   description: 'Kriptonik platformu kullanım şartları, hizmet kapsamı, fikri mülkiyet hakları ve kullanıcı yükümlülükleri.',
   alternates: {
-    canonical: 'https://kriptonik.com/kullanim-kosullari/'
+    canonical: SITE_URL + '/kullanim-kosullari/'
   }
 };
 

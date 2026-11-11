@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -23,8 +24,8 @@ export default function KacTlHubPage() {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com' },
-          { '@type': 'ListItem', position: 2, name: 'Kaç TL? Canlı Çevirici', item: 'https://kriptonik.com/kac-tl/' }
+          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Kaç TL? Canlı Çevirici', item: SITE_URL + '/kac-tl/' }
         ]
       },
       {

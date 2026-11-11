@@ -1,5 +1,6 @@
 'use client';
 
+import { SITE_URL } from '../../lib/site-url';
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { COINS_CLIENT_DATA as COINS_DATA } from '../../lib/coins-client';
@@ -123,7 +124,7 @@ export default function BulletinClient() {
     `🔥 24s Likidasyon: ${liqTotal !== null ? formatLargeUsd(liqTotal) + (liqLongPct !== null ? ` (%${liqLongPct.toFixed(1)} Long)` : '') : 'veri alınamadı'}\n` +
     `🏦 Spot ETF Net Akış: ${etfTotal !== null ? (etfTotal >= 0 ? '+' : '-') + '$' + formatLargeUsd(Math.abs(etfTotal)).replace('$', '') : 'veri alınamadı'}\n` +
     `😱 Korku ve Açgözlülük: ${fng ? `${fng.value}/100 (${fng.label})` : 'veri alınamadı'}\n\n` +
-    `Detaylı Analiz & Isı Haritası:\n👉 https://kriptonik.com/bulten/`;
+    `Detaylı Analiz & Isı Haritası:\n👉 ${SITE_URL}/bulten/`;
 
   const handleCopyDigest = () => {
     if (navigator?.clipboard) {
@@ -134,9 +135,9 @@ export default function BulletinClient() {
   };
 
   const handleShareArticle = (art: ReportArticle) => {
-    const text = `📰 [Kriptonik Raporu] ${art.title}\n\nDetaylar: https://kriptonik.com/bulten/`;
+    const text = `📰 [Kriptonik Raporu] ${art.title}\n\nDetaylar: ${SITE_URL}/bulten/`;
     if (navigator.share) {
-      navigator.share({ title: art.title, text, url: 'https://kriptonik.com/bulten/' }).catch(() => {});
+      navigator.share({ title: art.title, text, url: SITE_URL + '/bulten/' }).catch(() => {});
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedId(art.id);
@@ -305,7 +306,7 @@ export default function BulletinClient() {
 
             {/* Share on Telegram */}
             <a
-              href={`https://t.me/share/url?url=${encodeURIComponent('https://kriptonik.com/bulten/')}&text=${encodeURIComponent(digestShareText)}`}
+              href={`https://t.me/share/url?url=${encodeURIComponent(SITE_URL + '/bulten/')}&text=${encodeURIComponent(digestShareText)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 font-bold text-[var(--foreground)] hover:border-[#0088CC] hover:text-[#0088CC] transition-colors shadow-xs"

@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import { Metadata } from 'next';
 import CoinPerformanceClient from './CoinPerformanceClient';
@@ -14,11 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ symbol: s
     title: `${S} Aylık Getiri Isı Haritası — Yıllık Performans ve Mevsimsellik | Kriptonik`,
     description: `${S} kripto varlığının aylık getiri ısı haritası, yıllık toplam getiriler ve tarihsel mevsimsellik analizi. Hangi ay ${S} tarihsel olarak ne kadar kazandırdı? Gerçek borsa verisiyle, ücretsiz.`,
     keywords: [`${S} aylık getiri`, `${S} performans`, `${S} ısı haritası`, `${S.toLowerCase()} mevsimsellik`, `kripto ${S.toLowerCase()} yıllık getiri`, `${S} kaç para kazandırdı`, 'kripto performans analizi'],
-    alternates: { canonical: `https://kriptonik.com/performans/${S}/` },
+    alternates: { canonical: `${SITE_URL}/performans/${S}/` },
     openGraph: {
       title: `${S} Aylık Getiri Isı Haritası | Kriptonik`,
       description: `${S} coininin yıl bazında aylık getirileri ve mevsimsellik analizi — gerçek veriyle.`,
-      url: `https://kriptonik.com/performans/${S}/`,
+      url: `${SITE_URL}/performans/${S}/`,
       type: 'website',
     },
   };
@@ -53,9 +54,9 @@ export default async function CoinPerformancePage({ params }: { params: Promise<
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Getiri Performansı', item: 'https://kriptonik.com/performans/' },
-      { '@type': 'ListItem', position: 3, name: S, item: `https://kriptonik.com/performans/${S}/` },
+      { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Getiri Performansı', item: SITE_URL + '/performans/' },
+      { '@type': 'ListItem', position: 3, name: S, item: `${SITE_URL}/performans/${S}/` },
     ],
   };
   return (

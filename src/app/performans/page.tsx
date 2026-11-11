@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import { Metadata } from 'next';
 import PerformanceClient from './PerformanceClient';
@@ -6,11 +7,11 @@ export const metadata: Metadata = {
   title: 'Kripto Getiri Performansı — Aylık Isı Haritası, Yıllık Getiri ve Mevsimsellik | Kriptonik',
   description: 'Bitcoin, Ethereum ve 50+ kripto varlığının 24 saat, 7 gün, 30 gün ve 1 yıllık getiri performansı. Aylık getiri ısı haritası, yıllık toplamlar ve tarihsel mevsimsellik analizi — gerçek borsa verisiyle, ücretsiz.',
   keywords: ['kripto performans', 'bitcoin aylık getiri', 'btc ısı haritası', 'kripto yıllık getiri', 'kripto mevsimsellik', 'coin performans karşılaştırma', 'btc ne kadar kazandırdı', 'kripto getiri analizi'],
-  alternates: { canonical: 'https://kriptonik.com/performans/' },
+  alternates: { canonical: SITE_URL + '/performans/' },
   openGraph: {
     title: 'Kripto Getiri Performansı — Aylık Isı Haritası | Kriptonik',
     description: '50+ kripto varlığının çoklu dönem getiri performansı, aylık ısı haritası ve mevsimsellik analizi.',
-    url: 'https://kriptonik.com/performans/',
+    url: SITE_URL + '/performans/',
     type: 'website',
   },
 };
@@ -50,8 +51,8 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Getiri Performansı', item: 'https://kriptonik.com/performans/' },
+    { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Getiri Performansı', item: SITE_URL + '/performans/' },
   ],
 };
 

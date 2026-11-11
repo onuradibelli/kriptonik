@@ -1,5 +1,6 @@
 'use client';
 
+import { SITE_URL } from '../lib/site-url';
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
@@ -177,7 +178,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
       `• Piyasa Duyarlılığı: ${liveFearGreed.value} / 100 (${liveFearGreed.classification})\r\n` +
       `• Genel Trend: ${btcTick.change24h >= 0 ? 'Pozitif (Boğa Eğilimli)' : 'Satış Baskısı (Düzeltme)'}\r\n\r\n` +
       `🔗 Detaylı Canlı Isı Haritası, TradingView Grafikleri & Arbitraj:\r\n` +
-      `👉 https://kriptonik.com\r\n`;
+      `👉 ${SITE_URL}\r\n`;
 
     if (navigator?.clipboard) {
       navigator.clipboard.writeText(text);

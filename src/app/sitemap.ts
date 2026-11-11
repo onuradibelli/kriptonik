@@ -1,3 +1,4 @@
+import { SITE_URL } from '../lib/site-url';
 import { MetadataRoute } from 'next';
 import { COINS_DATA, getKacTlItems } from '../lib/data';
 import { GUIDES } from '../lib/guides';
@@ -7,7 +8,7 @@ import { PERF_COINS } from '../lib/perf-coins';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://kriptonik.com';
+  const baseUrl = SITE_URL;
 
   // 1. Static Hub & Legal Pages
   // Canlı veri sayfalarında lastModified verilmez (P1-3: Google sahte 'now' tarihini yok sayar).

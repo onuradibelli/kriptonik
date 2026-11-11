@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -17,12 +18,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${term.term} Nedir? (${term.en}) — Kripto Sözlüğü`,
     description: term.shortDef.slice(0, 155),
     alternates: {
-      canonical: `https://kriptonik.com/sozluk/${term.slug}/`
+      canonical: `${SITE_URL}/sozluk/${term.slug}/`
     },
     openGraph: {
       title: `${term.term} Nedir? | Kriptonik Kripto Sözlüğü`,
       description: term.shortDef.slice(0, 155),
-      url: `https://kriptonik.com/sozluk/${term.slug}/`,
+      url: `${SITE_URL}/sozluk/${term.slug}/`,
       type: 'article',
     },
   };
@@ -41,11 +42,11 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ s
     name: term.term,
     alternateName: term.en,
     description: term.shortDef,
-    url: `https://kriptonik.com/sozluk/${term.slug}/`,
+    url: `${SITE_URL}/sozluk/${term.slug}/`,
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
       name: 'Kriptonik Kripto Sözlüğü',
-      url: 'https://kriptonik.com/sozluk/',
+      url: SITE_URL + '/sozluk/',
     },
     inLanguage: 'tr-TR',
   };

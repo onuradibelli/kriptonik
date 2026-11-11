@@ -1,6 +1,7 @@
+import { SITE_URL } from './site-url';
 import { Metadata } from 'next';
 
-const SITE_URL = 'https://kriptonik.com';
+
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 /**

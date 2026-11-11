@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       follow: true,
     },
     alternates: {
-      canonical: `https://kriptonik.com/acik-pozisyon/${coin.slug}/`
+      canonical: `${SITE_URL}/acik-pozisyon/${coin.slug}/`
     }
   };
 }
@@ -55,9 +56,9 @@ export default async function CoinOpenInterestPage({ params }: { params: Promise
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com' },
-          { '@type': 'ListItem', position: 2, name: 'Açık Pozisyon', item: 'https://kriptonik.com/acik-pozisyon/' },
-          { '@type': 'ListItem', position: 3, name: `${coin.name} Açık Pozisyon`, item: `https://kriptonik.com/acik-pozisyon/${coin.slug}/` }
+          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Açık Pozisyon', item: SITE_URL + '/acik-pozisyon/' },
+          { '@type': 'ListItem', position: 3, name: `${coin.name} Açık Pozisyon`, item: `${SITE_URL}/acik-pozisyon/${coin.slug}/` }
         ]
       },
       {

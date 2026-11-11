@@ -1,3 +1,4 @@
+import { SITE_URL } from '../lib/site-url';
 import type { Metadata } from 'next';
 import './globals.css';
 import Header from '../components/Header';
@@ -18,10 +19,10 @@ export const metadata: Metadata = {
   },
   description:
     'Sıfır gürültü, maksimum sinyal. Canlı likidasyon ısı haritası, borsalar arası fonlama oranları (funding rate), kurumsal Spot ETF net akışları, balina hareketleri, borsa komisyon ve kaldıraç hesaplayıcı.',
-  authors: [{ name: 'Kriptonik', url: 'https://kriptonik.com' }],
+  authors: [{ name: 'Kriptonik', url: SITE_URL }],
   creator: 'Kriptonik',
   publisher: 'Kriptonik',
-  metadataBase: new URL('https://kriptonik.com'),
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -37,13 +38,13 @@ export const metadata: Metadata = {
     title: 'Kriptonik — Canlı Kripto ve Likidasyon Terminali',
     description:
       'Halka açık borsa ve zincir üstü verilerle canlı kripto türev, likidasyon ısı haritası ve fonlama analizi terminali.',
-    url: 'https://kriptonik.com',
+    url: SITE_URL,
     siteName: 'Kriptonik',
     locale: 'tr_TR',
     type: 'website',
     images: [
       {
-        url: 'https://kriptonik.com/og-image.png',
+        url: SITE_URL + '/og-image.png',
         width: 1200,
         height: 630,
         type: 'image/png',
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Kriptonik — Finansal Kripto Analiz Terminali',
     description: 'Canlı Likidasyon Isı Haritası, Spot ETF Girişleri, Fonlama Oranları ve Açık Pozisyon Radarı.',
-    images: ['https://kriptonik.com/og-image.png']
+    images: [SITE_URL + '/og-image.png']
   },
   robots: {
     index: true,
@@ -83,23 +84,23 @@ export default function RootLayout({
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': 'https://kriptonik.com/#website',
-        url: 'https://kriptonik.com',
+        '@id': SITE_URL + '/#website',
+        url: SITE_URL,
         name: 'Kriptonik',
         description: 'Canlı Kripto Veri, Likidasyon Haritası ve On-Chain Türev İstihbarat Terminali',
         publisher: {
-          '@id': 'https://kriptonik.com/#organization'
+          '@id': SITE_URL + '/#organization'
         },
         inLanguage: 'tr-TR'
       },
       {
         '@type': 'Organization',
-        '@id': 'https://kriptonik.com/#organization',
+        '@id': SITE_URL + '/#organization',
         name: 'Kriptonik',
-        url: 'https://kriptonik.com',
+        url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
-          url: 'https://kriptonik.com/icon-512.png'
+          url: SITE_URL + '/icon-512.png'
         },
         ...(siteSettings.twitterUrl || siteSettings.xUrl || siteSettings.telegramUrl
           ? {
@@ -109,9 +110,9 @@ export default function RootLayout({
       },
       {
         '@type': 'WebApplication',
-        '@id': 'https://kriptonik.com/#app',
+        '@id': SITE_URL + '/#app',
         name: 'Kriptonik Kripto Veri Terminali',
-        url: 'https://kriptonik.com',
+        url: SITE_URL,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'All',
         description: 'Canlı likidasyon havuzları, borsalar arası fonlama arbitrajı, açık pozisyon ve spot ETF sermaye akışları takip arayüzü.'

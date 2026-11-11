@@ -205,32 +205,32 @@ export default function LiveCryptoMarketTable({
         <table className="w-full text-left text-xs font-mono">
           <thead>
             <tr className="border-b border-[var(--border)] bg-[var(--card-subtle)] text-xs text-[var(--card-muted)] select-none">
-              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('rank')}>
+              <th aria-sort={sortField === 'rank' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('rank')}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span># Varlık</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('price')}>
+              <th aria-sort={sortField === 'price' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('price')}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Canlı Fiyat ($ / ₺)</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('change')}>
+              <th aria-sort={sortField === 'change' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('change')}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>24s Değişim</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
               <th scope="col" className="py-3 px-3 hidden lg:table-cell">24s Fiyat Aralığı</th>
-              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden md:table-cell" onClick={() => handleSort('liquidation')}>
+              <th aria-sort={sortField === 'liquidation' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden md:table-cell" onClick={() => handleSort('liquidation')}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>24s Likidasyon</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} title={derivsLive ? 'Binance borsa API\u2019sinin gerçek 8s fonlama oranı' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
+              <th aria-sort={sortField === 'funding' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} title={derivsLive ? 'Binance borsa API\u2019sinin gerçek 8s fonlama oranı' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Fonlama (APR)</span>
                   {derivsLive ? (
@@ -241,7 +241,7 @@ export default function LiveCryptoMarketTable({
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} title={derivsLive ? 'Bybit borsa API\u2019sinin gerçek açık pozisyon verisi' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
+              <th aria-sort={sortField === 'oi' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} title={derivsLive ? 'Bybit borsa API\u2019sinin gerçek açık pozisyon verisi' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Açık Pozisyon (OI)</span>
                   {derivsLive ? (

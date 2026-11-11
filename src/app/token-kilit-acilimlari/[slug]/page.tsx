@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       `${coin.name.toLowerCase()} dolaşımdaki arz`
     ],
     alternates: {
-      canonical: `https://kriptonik.com/token-kilit-acilimlari/${coin.slug}/`
+      canonical: `${SITE_URL}/token-kilit-acilimlari/${coin.slug}/`
     },
     robots: {
       index: false,
@@ -59,9 +60,9 @@ export default async function CoinTokenUnlockPage({ params }: { params: Promise<
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com' },
-          { '@type': 'ListItem', position: 2, name: 'Token Kilit Açılımları', item: 'https://kriptonik.com/token-kilit-acilimlari/' },
-          { '@type': 'ListItem', position: 3, name: `${coin.name} Kilit Açılımı`, item: `https://kriptonik.com/token-kilit-acilimlari/${coin.slug}/` }
+          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Token Kilit Açılımları', item: SITE_URL + '/token-kilit-acilimlari/' },
+          { '@type': 'ListItem', position: 3, name: `${coin.name} Kilit Açılımı`, item: `${SITE_URL}/token-kilit-acilimlari/${coin.slug}/` }
         ]
       },
       {

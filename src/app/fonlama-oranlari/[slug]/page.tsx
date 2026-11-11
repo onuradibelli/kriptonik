@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       follow: true,
     },
     alternates: {
-      canonical: `https://kriptonik.com/fonlama-oranlari/${coin.slug}/`
+      canonical: `${SITE_URL}/fonlama-oranlari/${coin.slug}/`
     }
   };
 }
@@ -57,9 +58,9 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: 'https://kriptonik.com' },
-          { '@type': 'ListItem', position: 2, name: 'Fonlama Oranları', item: 'https://kriptonik.com/fonlama-oranlari/' },
-          { '@type': 'ListItem', position: 3, name: `${coin.name} Fonlama`, item: `https://kriptonik.com/fonlama-oranlari/${coin.slug}/` }
+          { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Fonlama Oranları', item: SITE_URL + '/fonlama-oranlari/' },
+          { '@type': 'ListItem', position: 3, name: `${coin.name} Fonlama`, item: `${SITE_URL}/fonlama-oranlari/${coin.slug}/` }
         ]
       },
       {

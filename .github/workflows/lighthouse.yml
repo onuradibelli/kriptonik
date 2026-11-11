@@ -16,8 +16,14 @@ jobs:
             --collect.url=https://kriptonik.com/sozluk/ \
             --collect.url=https://kriptonik.com/rehber/ \
             --collect.numberOfRuns=1 \
+            --collect.settings.emulatedFormFactor=mobile \
+            --collect.settings.chromeFlags="--no-sandbox --headless" \
             --assert.assertions.performance=0.7 \
             --assert.assertions.accessibility=0.8 \
             --assert.assertions.best-practices=0.7 \
-            --assert.assertions.seo=0.8
+            --assert.assertions.seo=0.8 \
+            --assert.assertions.resource-summary:script:count=15 \
+            --assert.assertions.resource-summary:script:size=450000 \
+            --assert.assertions.resource-summary:total:byte-weight=1200000
           # Rapor P1: başarısızlık yutulmasın — threshold altı skor işi gerçekten düşürsün
+          # JS bütçesi: gzip değil ham; ana sayfa ilk JS ~103 kB shared + sayfa chunk'ları

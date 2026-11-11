@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${coin.symbol} Canlı Fiyatı ve Terminali`,
       description: `${coin.name} için anlık fiyat, ₺ çevirici, ATH verileri ve Coinglass standartlarında likidasyon derinlik haritası.`,
-      url: `https://kriptonik.com/kripto/${coin.slug}/`,
+      url: `${SITE_URL}/kripto/${coin.slug}/`,
       type: 'website'
     },
     twitter: {
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: `${coin.name} canlı türev ve spot piyasa analizleri.`
     },
     alternates: {
-      canonical: `https://kriptonik.com/kripto/${coin.slug}/`
+      canonical: `${SITE_URL}/kripto/${coin.slug}/`
     }
   };
 }

@@ -1,3 +1,4 @@
+import { SITE_URL } from '../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Çerez (Cookie) Politikası',
   description: 'Kriptonik platformunda kullanılan teknik ve tercih çerezlerine ilişkin aydınlatma metni.',
   alternates: {
-    canonical: 'https://kriptonik.com/cerez-politikasi/'
+    canonical: SITE_URL + '/cerez-politikasi/'
   }
 };
 
