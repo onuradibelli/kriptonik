@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import FundingMatrix from '../../components/FundingMatrix';
+import FundingArbCalculator from '../../components/FundingArbCalculator';
 import { DollarSign, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -66,6 +67,9 @@ export default function FundingHubPage() {
 
       {/* Main Funding Matrix Component */}
       <FundingMatrix  />
+
+      {/* P3-4: borsa karşılaştırmalı fonlama arbitraj hesabı */}
+      <FundingArbCalculator />
 
       {/* Directory Cards */}
       <div className="panel-card p-6 space-y-4">
