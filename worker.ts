@@ -987,6 +987,9 @@ async function handleCspReport(request, env) {
 }
 
     if (url.pathname === '/api/csp-report') return handleCspReport(request, env);
+
+    // P3-7: Gömülebilir widget'lar (iframe için minimal HTML + "Kriptonik ile güçlendirilmiştir" geri bağlantısı)
+    if (url.pathname.startsWith('/embed/')) return handleEmbed(request, env, url);
     if (url.pathname === '/api/performance-summary') return handlePerformanceSummary(env, url);
     if (url.pathname === '/api/performance-detail') return handlePerformanceDetail(env, url);
 
@@ -1230,4 +1233,108 @@ async function handleTrMakas(env) {
     out.error = 'Veri alınamadı: ' + String(e).slice(0, 120);
   }
   return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' } });
+}
+
+// ---------- P3-7: Gömülebilir widget'lar ----------
+// /embed/fng — Korku & Açgözlülük Endeksi (alternative.me gerçek verisi)
+// /embed/usdt-try — BtcTürk canlı USDT/TRY + primi
+// /embed/funding?symbol=BTCUSDT — Binance+Bybit 8h fonlama
+// Her response kendi frame-ancestors başlığıyla gelir (sitede CSP kısıtı engellememesi için).
+const EMBED_CSS = `
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0B0E14;color:#E8ECF4;display:flex;flex-direction:column;justify-content:center;padding:14px 16px;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.label{font-size:11px;color:#7A8598;letter-spacing:.5px;text-transform:uppercase}
+.value{font-size:26px;font-weight:800}
+.sub{font-size:11px;color:#7A8598}
+.brand{font-size:10px;color:#7A8598;margin-top:4px}
+.brand a{color:#2962FF;text-decoration:none;font-weight:700}
+.g-pos{color:#00C087}.g-neg{color:#FF3B56}.g-neu{color:#F0B90B}`;
+
+const EMBED_FOOTER = `<div class="brand">⚡ <a href="https://kriptonik.com/" target="_blank" rel="noopener">Kriptonik ile güçlendirilmiştir</a></div>`;
+
+const EMBED_HEADERS = (): Record<string, string> => ({
+  'Content-Type': 'text/html; charset=utf-8',
+  'Cache-Control': 'public, max-age=60',
+  // Gömülebilecek herhangi bir sayfa; CSP zorlamaya geçildiğinde ana site kuralı bunları engellemesin:
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors *; form-action 'none'",
+  'X-Content-Type-Options': 'nosniff',
+});
+
+function embedPage(body: string, fng: string): string {
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${EMBED_CSS}</style>${fng}</head><body>${body}${EMBED_FOOTER}</body></html>`;
+}
+
+async function handleEmbed(request: Request, env: Env, url: URL): Promise<Response> {
+  const kind = url.pathname.slice('/embed/'.length).toLowerCase();
+
+  if (kind === 'fng') {
+    let value: number | null = null;
+    let label = '';
+    try {
+      const r = await fetch('https://api.alternative.me/fng/?limit=1', { headers: { Accept: 'application/json' } });
+      const j: any = await r.json();
+      const d = j?.data?.[0];
+      if (d) { value = parseInt(d.value); label = d.value_classification || ''; }
+    } catch { /* '—' gösterilir */ }
+    const cls = value === null ? 'g-neu' : value >= 55 ? 'g-pos' : value <= 45 ? 'g-neg' : 'g-neu';
+    const body = `<div class="row"><span class="label">Korku & Açgözlülük</span><span class="sub">${label}</span></div>
+<div class="row"><span class="value ${cls}">${value ?? '—'}</span><span class="sub">${new Date().toLocaleDateString('tr-TR')}</span></div>`;
+    return new Response(embedPage(body, ''), { headers: EMBED_HEADERS() });
+  }
+
+  if (kind === 'usdt-try') {
+    let usdtTry: number | null = null;
+    let usdtPct: number | null = null;
+    let usdTry: number | null = null;
+    let premium: number | null = null;
+    try {
+      const r = await fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: { Accept: 'application/json' } });
+      const j: any = await r.json();
+      const t = j?.data?.[0];
+      if (t) { usdtTry = t.last; usdtPct = t.dailyPercent; }
+    } catch { /* — */ }
+    try {
+      const r = await fetch('https://open.er-api.com/v6/latest/USD', { headers: { Accept: 'application/json' } });
+      const j: any = await r.json();
+      usdTry = j?.rates?.TRY || null;
+    } catch { /* — */ }
+    if (usdtTry && usdTry) premium = Math.round(((usdtTry - usdTry) / usdTry) * 10000) / 100;
+    const pctCls = usdtPct === null ? 'g-neu' : usdtPct >= 0 ? 'g-pos' : 'g-neg';
+    const body = `<div class="row"><span class="label">USDT / TRY (BtcTürk)</span><span class="sub">USD/TRY: ${usdTry ?? '—'}</span></div>
+<div class="row"><span class="value">${usdtTry ?? '—'}</span><span class="sub ${pctCls}">${usdtPct === null ? '' : (usdtPct >= 0 ? '+' : '') + usdtPct + '% 24s'}</span></div>
+<div class="row"><span class="sub">Kripto dolar primi: <strong>${premium === null ? '—' : premium + '%'}</strong></span></div>`;
+    return new Response(embedPage(body, ''), { headers: EMBED_HEADERS() });
+  }
+
+  if (kind === 'funding') {
+    const sym = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
+    let binance: number | null = null;
+    let bybit: number | null = null;
+    const [bRes, byRes] = await Promise.allSettled([
+      fetch(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${sym}`, { headers: { Accept: 'application/json' } }),
+      fetch(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}`, { headers: { Accept: 'application/json' } }),
+    ]);
+    try {
+      if (bRes.status === 'fulfilled' && bRes.value.ok) {
+        const j: any = await bRes.value.json();
+        binance = j?.lastFundingRate != null ? parseFloat(j.lastFundingRate) : null;
+      }
+    } catch { /* — */ }
+    try {
+      if (byRes.status === 'fulfilled' && byRes.value.ok) {
+        const j: any = await byRes.value.json();
+        bybit = j?.result?.list?.[0]?.fundingRate != null ? parseFloat(j.result.list[0].fundingRate) : null;
+      }
+    } catch { /* — */ }
+    const pct = (v: number | null) => (v === null ? '—' : (v * 100).toFixed(4) + '%');
+    const cls = (v: number | null) => (v === null ? 'g-neu' : v >= 0 ? 'g-pos' : 'g-neg');
+    const body = `<div class="row"><span class="label">${sym} Fonlama (8h)</span></div>
+<div class="row"><span class="label" style="text-transform:none">Binance</span><span class="sub ${cls(binance)}">${pct(binance)}</span></div>
+<div class="row"><span class="label" style="text-transform:none">Bybit</span><span class="sub ${cls(bybit)}">${pct(bybit)}</span></div>
+<div class="row"><span class="sub">APR tahmini: ${binance !== null ? (binance * 3 * 365 * 100).toFixed(1) : '—'}% / ${bybit !== null ? (bybit * 3 * 365 * 100).toFixed(1) : '—'}%</span></div>`;
+    return new Response(embedPage(body, ''), { headers: EMBED_HEADERS() });
+  }
+
+  return new Response(embedPage('<div class="row"><span class="label">Bilinmeyen widget</span></div>', ''), { status: 404, headers: EMBED_HEADERS() });
 }

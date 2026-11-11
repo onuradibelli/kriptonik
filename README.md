@@ -45,6 +45,21 @@ npm run deploy       # wrangler deploy (manuel; normal akış GitHub Actions)
 
 `CMS_GITHUB_SECRET`, `SOSO_API_KEY`, `CF_API_TOKEN`, `CF_ZONE_ID`, `CLOUDFLARE_ACCOUNT_ID`, `GA_MEASUREMENT_ID`, `ADS_CLIENT`.
 
+## Gömülebilir Widget'lar (P3-7)
+
+Herhangi bir sayfaya iframe ile gömülebilir; her widget "Kriptonik ile güçlendirilmiştir" geri bağlantısı taşır:
+
+```html
+<!-- Korku & Açgözlülük Endeksi -->
+<iframe src="https://kriptonik.com/embed/fng" width="280" height="120" style="border:0"></iframe>
+
+<!-- BtcTürk canlı USDT/TRY + kripto dolar primi -->
+<iframe src="https://kriptonik.com/embed/usdt-try" width="280" height="130" style="border:0"></iframe>
+
+<!-- 8 saatlik fonlama oranı (sorgu parametresiyle sembol seçin) -->
+<iframe src="https://kriptonik.com/embed/funding?symbol=BTCUSDT" width="280" height="150" style="border:0"></iframe>
+```
+
 ## İçerik
 
 `content/` klasörü: rehberler, sözlük, duyurular, footer bağlantıları, site ayarları, reklam yapılandırması. `/admin` paneli ile düzenlenir; doğrudan JSON dosyası olarak da düzenlenebilir.
