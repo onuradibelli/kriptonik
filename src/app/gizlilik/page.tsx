@@ -45,7 +45,10 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-[var(--foreground)]">2. 6698 Sayılı KVKK Kapsamında Aydınlatma</h2>
           <p>
-            Platformumuz doğrudan kişisel kimlik verisi toplamamaktadır. Web sitesi ziyaretiniz sırasında, bilgi güvenliğinin sağlanması ve teknik hataların tespiti amacıyla yalnızca standart sunucu logları (IP adresi, istek zamanı, kullanıcı tarayıcı bilgisi) Cloudflare altyapısında mevzuata uygun sürelerle tutulmaktadır.
+            <strong>Veri sorumlusu:</strong> Kriptonik · İletişim: destek@kriptonik.com
+          </p>
+          <p>
+            Platformumuz doğrudan kişisel kimlik verisi toplamamaktadır. Web sitesi ziyaretiniz sırasında, bilgi güvenliğinin sağlanması ve teknik hataların tespiti amacıyla yalnızca standart sunucu logları (IP adresi, istek zamanı, kullanıcı tarayıcı bilgisi) Cloudflare altyapısında mevzuata uygun sürelerle tutulmaktadır. Cloudflare Web Analytics çerezsiz ve anonimize ölçüm kullanır; sizi kişisel olarak tanımlamaz. İletişim formunu kullanırsanız, ad/e-posta/mesaj içeriğiniz yalnızca talebinize dönüş yapmak amacıyla saklanır ve bu amaçla kullanılmaz.
           </p>
         </section>
 

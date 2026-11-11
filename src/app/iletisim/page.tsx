@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { Mail, MessageSquare, Send } from 'lucide-react';
 import { getSiteSettings } from '../../lib/site-content';
+import ContactForm from '../../components/ContactForm';
 
 export const metadata: Metadata = {
   title: 'İletişim & Geri Bildirim',
@@ -53,6 +54,9 @@ export default function ContactPage() {
           </p>
         </div>
       </div>
+
+      {/* P3-11: Turnstile korumalı iletişim formu */}
+      <ContactForm />
     </div>
   );
 }

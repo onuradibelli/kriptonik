@@ -10,6 +10,7 @@ export interface Env {
   ASSETS: Fetcher;
   CMS_GITHUB_SECRET?: string;
   SOSO_API_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 interface ScheduledEvent {
@@ -242,6 +243,9 @@ async function ensureSchema(env) {
       ).run();
       await env.LIQ_DB.prepare(
         'CREATE TABLE IF NOT EXISTS auto_news (id INTEGER PRIMARY KEY AUTOINCREMENT, tag TEXT, title TEXT, date TEXT, link TEXT, auto INTEGER DEFAULT 1)'
+      ).run();
+      await env.LIQ_DB.prepare(
+        'CREATE TABLE IF NOT EXISTS contact_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, name TEXT, email TEXT, subject TEXT, message TEXT, ip TEXT)'
       ).run();
     })().catch((err) => {
       schemaPromise = null;
@@ -772,6 +776,12 @@ export default {
     }
 
     if (url.pathname === '/api/deploy-done') return handleDeployDone(request, env, url);
+
+    // P3-11: iletişim formu (Turnstile korumalı)
+    if (url.pathname === '/api/contact') {
+      if (request.method === 'GET') return getContactMessages(env, request);
+      return handleContact(request, env);
+    }
     if (url.pathname === '/api/deploy-status') return getDeployStatus(env);
     if (url.pathname === '/api/cms/login' || url.pathname === '/api/cms/auth') return handleCmsAuth(env);
     if (url.pathname === '/api/cms/callback') return handleCmsCallback(request, env);
@@ -1337,4 +1347,87 @@ async function handleEmbed(request: Request, env: Env, url: URL): Promise<Respon
   }
 
   return new Response(embedPage('<div class="row"><span class="label">Bilinmeyen widget</span></div>', ''), { status: 404, headers: EMBED_HEADERS() });
+}
+
+// ---------- P3-11: İletişim formu (Cloudflare Turnstile korumalı) ----------
+// Akış: tarayıcı widget token'ı → /api/contact → siteverify (TURNSTILE_SECRET_KEY) → D1'e kaydet.
+// Secret Cloudflare Workers Secrets'ta tutulur (TURNSTILE_SECRET_KEY); repoya konmaz.
+// Sahip mesajları okumak için: GET /api/contact (Authorization: Bearer <CMS_GITHUB_SECRET>).
+async function handleContact(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') {
+    return new Response(JSON.stringify({ error: 'Yalnızca POST' }), { status: 405, headers: JSON_HEADERS });
+  }
+
+  let body: any = null;
+  try {
+    body = await request.json();
+  } catch { /* doğrulama hatası */ }
+  const name = (typeof body?.name === 'string' ? body.name : '').trim().slice(0, 120);
+  const email = (typeof body?.email === 'string' ? body.email : '').trim().slice(0, 200);
+  const subject = (typeof body?.subject === 'string' ? body.subject : '').trim().slice(0, 160);
+  const message = (typeof body?.message === 'string' ? body.message : '').trim().slice(0, 4000);
+  const token = typeof body?.turnstileToken === 'string' ? body.turnstileToken : '';
+
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
+    return new Response(JSON.stringify({ error: 'Lütfen ad, geçerli e-posta ve en az 10 karakterlik mesaj girin.' }), { status: 400, headers: JSON_HEADERS });
+  }
+
+  // Turnstile doğrulaması zorunlu
+  if (!env.TURNSTILE_SECRET_KEY) {
+    return new Response(JSON.stringify({ error: 'Form doğrulama servisi henüz yapılandırılmadı. Lütfen e-posta ile yazın.' }), { status: 503, headers: JSON_HEADERS });
+  }
+  if (!token || token.length === 0 || token.length > 2048) {
+    return new Response(JSON.stringify({ error: 'Lütfen insan doğrulamasını tamamlayın.' }), { status: 400, headers: JSON_HEADERS });
+  }
+
+  let siteverifyOk = false;
+  try {
+    const clientIp = request.headers.get('CF-Connecting-IP') || undefined;
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(10000),
+      body: new URLSearchParams({
+        secret: env.TURNSTILE_SECRET_KEY,
+        response: token,
+        ...(clientIp ? { remoteip: clientIp } : {}),
+      }),
+    });
+    if (!r.ok) throw new Error(`siteverify ${r.status}`);
+    const result: any = await r.json();
+    // Frontend hostname beklentisi: yalnızca kriptonik.com'dan gelen token kabul edilir
+    siteverifyOk = result?.success === true && (result?.hostname === 'kriptonik.com' || result?.hostname === 'www.kriptonik.com');
+  } catch {
+    siteverifyOk = false;
+  }
+  if (!siteverifyOk) {
+    return new Response(JSON.stringify({ error: 'Doğrulama başarısız. Sayfayı yenileyip tekrar deneyin.' }), { status: 403, headers: JSON_HEADERS });
+  }
+
+  try {
+    await ensureSchema(env);
+    await env.LIQ_DB.prepare(
+      'INSERT INTO contact_messages (created_at, name, email, subject, message, ip) VALUES (?, ?, ?, ?, ?, ?)'
+    ).bind(Date.now(), name, email, subject || null, message, request.headers.get('CF-Connecting-IP') || null).run();
+    return new Response(JSON.stringify({ ok: true, message: 'Mesajınız alındı. En kısa sürede dönüş yapacağız.' }), { headers: JSON_HEADERS });
+  } catch {
+    return new Response(JSON.stringify({ error: 'Mesaj kaydedilemedi. Lütfen e-posta ile yazın.' }), { status: 500, headers: JSON_HEADERS });
+  }
+}
+
+// Sahibin mesaj okuma ucu (Bearer korumalı)
+async function getContactMessages(env: Env, request: Request): Promise<Response> {
+  const auth = request.headers.get('Authorization') || '';
+  if (!env.CMS_GITHUB_SECRET || auth !== `Bearer ${env.CMS_GITHUB_SECRET}`) {
+    return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: JSON_HEADERS });
+  }
+  try {
+    await ensureSchema(env);
+    const rows = await env.LIQ_DB.prepare(
+      'SELECT id, created_at, name, email, subject, message FROM contact_messages ORDER BY id DESC LIMIT 100'
+    ).all();
+    return new Response(JSON.stringify({ items: rows.results || [] }), { headers: JSON_HEADERS });
+  } catch {
+    return new Response(JSON.stringify({ items: [] }), { status: 200, headers: JSON_HEADERS });
+  }
 }

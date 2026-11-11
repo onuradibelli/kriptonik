@@ -9,6 +9,6 @@
  * Token boşsa hiçbir script yüklenmez (site etkilenmez).
  */
 
-export const CF_BEACON_TOKEN = '';
+export const CF_BEACON_TOKEN = '25af4a6a322645e1a0cf2814df16d8d5';
 /** GA4 Measurement ID (G-XXXXXXXXXX) veya Google Tag Manager Container ID (GTM-XXXXXXX). Boşsa yüklenmez. */
 export const GA_MEASUREMENT_ID = 'G-DG4W6G7JKK';
