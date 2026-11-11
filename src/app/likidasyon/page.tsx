@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import LiquidationHubClient from '../../components/LiquidationHubClient';
+import LiquidationHistoryChart from '../../components/LiquidationHistoryChart';
 import { Flame } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -68,6 +69,9 @@ export default function LiquidationHubPage() {
       </div>
 
       <LiquidationHubClient  />
+
+      {/* P3-3: 48 saatlik gerçek likidasyon zaman serisi */}
+      <LiquidationHistoryChart />
     </div>
   );
 }

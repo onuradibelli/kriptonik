@@ -781,6 +781,26 @@ export default {
       return new Response(JSON.stringify(data), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
     }
 
+    // P3-3: Likidasyon zaman serisi — liq_ticks 5 dakikalık kovalara toplar (48 saat)
+    if (url.pathname === '/api/likidasyon-gecmis') {
+      try {
+        const now = Date.now();
+        const bucketMs = 5 * 60 * 1000;
+        const rows = await env.LIQ_DB.prepare(
+          'SELECT (ts / ?) * ? AS bucket, SUM(long_usd) AS longUsd, SUM(short_usd) AS shortUsd, SUM(count) AS cnt FROM liq_ticks WHERE ts >= ? GROUP BY bucket ORDER BY bucket ASC'
+        ).bind(bucketMs, bucketMs, now - 48 * 3600_000).all();
+        const items = (rows.results || []).map((r: Record<string, unknown>) => ({
+          ts: Number(r.bucket),
+          longUsd: Math.round(Number(r.longUsd) || 0),
+          shortUsd: Math.round(Number(r.shortUsd) || 0),
+          count: Number(r.cnt) || 0,
+        }));
+        return new Response(JSON.stringify({ source: 'okx-real', bucketMinutes: 5, items, updatedAt: new Date().toISOString() }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+      } catch {
+        return new Response(JSON.stringify({ source: 'okx-real', items: [], error: 'Veri alınamadı' }), { status: 200, headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+      }
+    }
+
     if (url.pathname === '/api/etf-flows') return handleEtfFlows(env, url);
     if (url.pathname === '/api/etf-overview') return handleEtfOverview(env);
 
