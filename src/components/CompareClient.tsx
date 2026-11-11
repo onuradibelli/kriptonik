@@ -28,9 +28,7 @@ export default function CompareClient({ initialA, initialB }: { initialA: string
   const coinB = COINS_DATA.find((c) => c.slug === slugB) || COINS_DATA[1];
 
   const stat = useMemo(() => {
-    // COINS_DATA alanları şemalı ama derin erişimde any kullanımı bilinçli (tip düzeyinde zaten zayıf)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- plugin kurulu değil
-    const build = (coin: any) => {
+    const build = (coin: typeof COINS_DATA[number]) => {
       const t = getTicker(coin.symbol);
       const price = t?.price ?? null;
       const change = t?.change24h ?? null;
