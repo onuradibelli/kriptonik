@@ -1,52 +1,118 @@
 {
   "slug": "coklu-zincir-cuzdan-yonetimi",
-  "title": "Çoklu Zincir Cüzdan Yönetimi: Ethereum, BNB Chain, Solana Farkları",
-  "description": "Çoklu zincir (multichain) cüzdan kullanımı: ağ farkları, gas ücreti, token standartları (ERC-20, BEP-20, SPL) ve yanlış ağ transferi riskleri.",
+  "title": "Çoklu zincir cüzdan yönetimi: Adres, ağ ve token farkı",
+  "description": "Çoklu zincir cüzdanlarında aynı adres, farklı ağ ve token sözleşmesi ne anlama gelir? Köprü, gas ve yanlış ağ ayrımlarını öğrenin.",
   "category": "Cüzdan & Güvenlik",
-  "hero": "/rehber-gorseller/cuzdan.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/coklu-zincir-cuzdan-yonetimi-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/coin-ve-token-farki/",
     "label": "Sözlükte: Coin ve Token Farkı"
   },
-  "intro": "Aynı token birkaç ağda var olabilir: USDT hem Ethereum hem Tron hem Solana ağındadır. Ağ farkını bilmemek, yanlış ağ transferi ile varlık kaybına yol açar.",
+  "intro": "Çoklu zincir cüzdanı, farklı ağlardaki hesapları tek arayüzde yönetebilir. Aynı adresin birden fazla ağda görünmesi, bu ağların bakiyelerinin ortak veya tokenların otomatik olarak taşınabilir olduğu anlamına gelmez.",
   "sections": [
     {
-      "heading": "Token standartları ne anlama gelir?",
+      "heading": "Adres, ağ ve sözleşme üçlüsü",
       "paragraphs": [
-        "ERC-20 Ethereum ağı tokenıdır; BEP-20 BNB Chain; SPL Solana. Aynı isimli token birden fazla ağda bulunabilir — ama aynı token değildir, farklı zincirlerde ayrı ayrı basılır. Transfer sırasında ağ seçimi kritiktir."
+        "Bazı EVM uyumlu ağlar aynı adres biçimini kullanır. Buna rağmen her ağın işlem geçmişi ve bakiyesi ayrıdır. Token sembolü de benzersiz kimlik değildir: aynı adla farklı sözleşmeler bulunabilir. Bir varlık ağ kimliği ve doğrulanmış sözleşme adresiyle birlikte tanımlanır."
       ],
-      "bullets": [
-        "Ethereum: en yaygın ama gas pahalı (birkaç dolar — yoğunlukta onlarca dolar)",
-        "BNB Chain: ucuz ama ekosistem farklı",
-        "Solana: çok ucuz ve hızlı — token standardı farklı (SPL)",
-        "Tron: USDT transferleri yaygın — TRC-20 standardı"
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "bridge",
+        "wrong"
       ]
     },
     {
-      "heading": "Yanlış ağ transferi — en sık hata",
+      "heading": "Ağ eklemek varlık transferi değildir",
       "paragraphs": [
-        "Alıcının adresi Ethereum adresi ama siz BNB Chain ağından gönderirseniz fonlar alıcının beklediği ağa ulaşmaz. Geri alınamaz. Ağ seçimini mutlaka alıcıyla doğrulayın ve küçük test transferi yapın."
+        "Cüzdana ağ bilgisi eklemek yalnızca arayüzün ilgili ağa bağlanmasını sağlar. Başka zincirdeki bakiyeyi taşımaz. Tokenı listeye eklemek de yeni varlık üretmez. Bazen doğru ağda zaten bulunan bakiye arayüzde gizli olduğu için görünmeyebilir; bu durum kayıp transferle karıştırılmamalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "bridge",
+        "wrong"
       ]
     },
     {
-      "heading": "Pratik ipuçları",
+      "heading": "Köprü ve ağ ücreti",
       "paragraphs": [
-        "Borsalar bazı ağlarda aynı tokenı listelemez — çekim sırasında sadece desteklenen ağlar görünür. Köprü (bridge) ile varlık taşıma ekstra risk yaratır: resmi köprüleri ve küçük test transferleri kullanın. Ayrıca her ağda gas tokenı farklıdır — Ethereum'da ETH, BNB Chain'de BNB, Solana'da SOL gerekir."
+        "Köprü, ağlar arasında mesaj veya varlık temsili taşıyan ayrı bir mekanizmadır. Kilitleme, yakma ve basma gibi farklı tasarımlar bulunur. Köprü sözleşmesi, doğrulayıcılar ve bekleme süreleri yeni bağımlılıklar ekler. Kaynak ağdaki ücret tokenı ile hedef ağda işlem için gereken token farklı olabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "bridge",
+        "wrong"
+      ]
+    },
+    {
+      "heading": "Kayıtların anlamı",
+      "paragraphs": [
+        "Bir transfer incelemesinde kaynak ağ, hedef ağ, işlem hash’i, alıcı ve token sözleşmesi birlikte kaydedilir. Borsalar her ağı desteklemeyebilir. Aynı adres biçimini görmek doğru yatırma ağı kullanıldığına kanıt değildir; bazı yanlış ağ gönderimlerinde kurtarma mümkünken bazılarında alıcı hizmetin müdahalesi gerekir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "bridge",
+        "wrong"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Aynı tokenı farklı ağlardan alabilir miyim?",
-      "answer": "Evet ama alıcı ile aynı ağda olmanız gerekir. Ethereum ağından alınan USDT, Tron ağındaki USDT'den farklıdır ve doğrudan transfer edilmez."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Çoklu zincir cüzdanı, farklı ağlardaki hesapları tek arayüzde yönetebilir. Aynı adresin birden fazla ağda görünmesi, bu ağların bakiyelerinin ortak veya tokenların otomatik olarak taşınabilir olduğu anlamına gelmez."
     },
     {
-      "question": "Hangi ağ daha ucuz?",
-      "answer": "Solana en ucuzu, BNB Chain ve Tron da ucuza yakındır. Ethereum en pahalıdır ama en likit ve en geniş ekosisteme sahiptir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Bir transfer incelemesinde kaynak ağ, hedef ağ, işlem hash’i, alıcı ve token sözleşmesi birlikte kaydedilir. Borsalar her ağı desteklemeyebilir. Aynı adres biçimini görmek doğru yatırma ağı kullanıldığına kanıt değildir; bazı yanlış ağ gönderimlerinde kurtarma mümkünken bazılarında alıcı hizmetin müdahalesi gerekir."
     }
   ],
   "publishedAt": "2025-08-08",
-  "updatedAt": "2025-08-17",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "wallet",
+      "title": "Ethereum — Cüzdan, hesap ve anahtar farkı",
+      "url": "https://ethereum.org/wallets/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "bridge",
+      "title": "Ethereum — Blokzincir köprüleri",
+      "url": "https://ethereum.org/bridges/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "wrong",
+      "title": "MetaMask — Yanlış ağ veya adrese gönderim",
+      "url": "https://support.metamask.io/manage-crypto/move-crypto/send/funds-sent-on-wrong-network/",
+      "organization": "MetaMask",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Çoklu zincir cüzdan yönetimi: Adres, ağ ve token farkı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "networks",
+  "status": "published",
+  "keywords": [
+    "Çoklu Zincir Cüzdan Yönetimi",
+    "coklu zincir cuzdan yonetimi"
+  ],
+  "summary": "Çoklu zincir cüzdanı, farklı ağlardaki hesapları tek arayüzde yönetebilir. Aynı adresin birden fazla ağda görünmesi, bu ağların bakiyelerinin ortak veya tokenların otomatik olarak taşınabilir olduğu anlamına gelmez.",
+  "relatedGuides": [
+    "borsalar-arasi-transfer-maliyetleri",
+    "gas-ucreti-optimizasyonu",
+    "katman-2-aglari-karsilastirma"
+  ],
+  "thumbnail": "/rehber-gorseller/coklu-zincir-cuzdan-yonetimi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/coklu-zincir-cuzdan-yonetimi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback, ReactNode } from 'react';
 import { TRACKED_BINANCE_SYMBOLS } from '../lib/symbols';
+const TRACKED_PAIRS=new Set([...TRACKED_BINANCE_SYMBOLS.map(s=>s+'USDT'),'USDTTRY']);
 
 export interface LiveTicker {
   price: number;
@@ -11,6 +12,7 @@ export interface LiveTicker {
   volumeUsd?: number;
   flashDirection?: 'UP' | 'DOWN' | null;
   lastUpdated?: number;
+  source?: string;
 }
 
 interface TickerContextValue {
@@ -31,52 +33,30 @@ export function TickerProvider({ children }: { children: ReactNode }) {
   const [tickers, setTickers] = useState<Record<string, LiveTicker>>({});
   const [isConnected, setIsConnected] = useState(false);
   const [isWsActive, setIsWsActive] = useState(false);
+  const [,refreshClock]=useState(0);
   
   const tickersRef = useRef<Record<string, LiveTicker>>({});
   const wsRef = useRef<WebSocket | null>(null);
   const pollTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isTabVisibleRef = useRef<boolean>(true);
   const isWsActiveRef = useRef<boolean>(false);
+  const lastMessageRef = useRef(0);
+  const lastRestRef = useRef(0);
+  const stoppedRef = useRef(false);
+  const reconnectRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Fallback REST fetch: ONLY runs if WebSocket is disconnected AND tab is visible.
   // Requests only the tracked symbols (2 chunked calls) instead of the full 2MB+ market dump.
   const fetchRestTickers = useCallback(async () => {
-    if (!isTabVisibleRef.current || isWsActiveRef.current) return;
-
-    const requestSymbols = [...TRACKED_BINANCE_SYMBOLS.map((s) => `${s}USDT`), 'USDTTRY'];
-    const chunks: string[][] = [];
-    for (let i = 0; i < requestSymbols.length; i += 100) {
-      chunks.push(requestSymbols.slice(i, i + 100));
-    }
+    if (!isTabVisibleRef.current) return;
 
     try {
-      // Chunk'lar birbirinden bağımsız işlenir: biri 400 dönse bile diğerleri işlenir.
-      const results = await Promise.allSettled(
-        chunks.map((chunk) =>
-          fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(chunk))}`, {
-            cache: 'no-store',
-            headers: { Accept: 'application/json' },
-          })
-        )
-      );
-      const data: any[] = [];
-      for (const result of results) {
-        if (result.status === 'fulfilled' && result.value.ok) {
-          const json = await result.value.json();
-          if (Array.isArray(json)) data.push(...json);
-        }
-      }
-      // Sembol filtreli istek tamamen başarısız olduysa (delist vb.) tüm piyasa fallback'i
-      if (data.length === 0) {
-        const res = await fetch('https://api.binance.com/api/v3/ticker/24hr', {
-          cache: 'no-store',
-          headers: { Accept: 'application/json' },
-        });
-        if (!res.ok) return;
-        const full = await res.json();
-        if (Array.isArray(full)) data.push(...full);
-      }
-
+      const response=await fetch('/api/spot-tickers?symbols='+encodeURIComponent([...TRACKED_PAIRS].join(',')),{cache:'no-store',headers:{Accept:'application/json'},signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw new Error('Spot API erişilemiyor');
+      const json=await response.json();
+      if(json.ok!==true || !Array.isArray(json.items) || !json.items.length)throw new Error('Spot şeması geçersiz');
+      const data=json.items;
+      lastRestRef.current=Date.now();
       const nextTickers: Record<string, LiveTicker> = { ...tickersRef.current };
       let changed = false;
 
@@ -85,9 +65,10 @@ export function TickerProvider({ children }: { children: ReactNode }) {
         const sym = item.symbol;
         const price = parseFloat(item.lastPrice);
         const change24h = parseFloat(item.priceChangePercent);
-        if (isNaN(price)) continue;
+        if (!Number.isFinite(price) || price <= 0 || !TRACKED_PAIRS.has(sym)) continue;
 
         const prev = nextTickers[sym];
+        if(item.source==='binance' && isWsActiveRef.current && Date.now()-lastMessageRef.current<20000 && prev?.source==='binance' && prev.lastUpdated && Date.now()-prev.lastUpdated<20000)continue;
         let flash: 'UP' | 'DOWN' | null = null;
         if (prev && prev.price !== price) {
           flash = price > prev.price ? 'UP' : 'DOWN';
@@ -101,21 +82,21 @@ export function TickerProvider({ children }: { children: ReactNode }) {
           low24h: parseFloat(item.lowPrice) || undefined,
           volumeUsd: parseFloat(item.quoteVolume) || undefined,
           flashDirection: flash,
-          lastUpdated: Date.now(),
+          lastUpdated: Math.min(Date.now(),Number(item.dataUpdatedAt)||Date.now()),
+          source: item.source || 'binance',
         };
       }
 
-      if (changed || Object.keys(tickersRef.current).length === 0) {
+      if (data.length > 0) {
         tickersRef.current = nextTickers;
         setTickers(nextTickers);
       }
       setIsConnected(true);
-    } catch {
-      // Network hiccup - ignore
-    }
+    } catch { setIsConnected(false); }
   }, []);
 
   useEffect(() => {
+    stoppedRef.current = false;
     // 1. Initial REST fetch for instant paint
     fetchRestTickers();
 
@@ -140,7 +121,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
 
     // 3. Connect WebSocket (!miniTicker@arr streams real 1000ms market ticks)
     const connectWebSocket = () => {
-      if (typeof window === 'undefined' || !isTabVisibleRef.current) return;
+      if (stoppedRef.current || typeof window === 'undefined' || !isTabVisibleRef.current) return;
       if (wsRef.current && (wsRef.current.readyState === WebSocket.OPEN || wsRef.current.readyState === WebSocket.CONNECTING)) {
         return;
       }
@@ -159,6 +140,7 @@ export function TickerProvider({ children }: { children: ReactNode }) {
           try {
             const list = JSON.parse(event.data);
             if (!Array.isArray(list)) return;
+            lastMessageRef.current = Date.now();
 
             const next: Record<string, LiveTicker> = { ...tickersRef.current };
             let hasSignificantUpdate = false;
@@ -169,9 +151,10 @@ export function TickerProvider({ children }: { children: ReactNode }) {
 
               const price = parseFloat(item.c);
               const open = parseFloat(item.o);
-              if (isNaN(price)) continue;
+              if (!Number.isFinite(price) || price <= 0 || !TRACKED_PAIRS.has(sym)) continue;
 
-              const change24h = open > 0 ? ((price - open) / open) * 100 : 0;
+              if(!Number.isFinite(open)||open<=0)continue;
+              const change24h = ((price-open)/open)*100;
               const prev = next[sym];
 
               let flash: 'UP' | 'DOWN' | null = null;
@@ -188,10 +171,11 @@ export function TickerProvider({ children }: { children: ReactNode }) {
                 volumeUsd: parseFloat(item.q) || prev?.volumeUsd,
                 flashDirection: flash,
                 lastUpdated: Date.now(),
+                source: 'binance',
               };
             }
 
-            if (hasSignificantUpdate || Object.keys(tickersRef.current).length === 0) {
+            if (list.length > 0) {
               tickersRef.current = next;
               setTickers(next);
             }
@@ -209,8 +193,8 @@ export function TickerProvider({ children }: { children: ReactNode }) {
           setIsWsActive(false);
           isWsActiveRef.current = false;
           // Auto reconnect after 5s if tab is still visible
-          if (isTabVisibleRef.current) {
-            setTimeout(connectWebSocket, 5000);
+          if (!stoppedRef.current && isTabVisibleRef.current) {
+            reconnectRef.current = setTimeout(connectWebSocket, 5000);
           }
         };
       } catch {
@@ -223,12 +207,15 @@ export function TickerProvider({ children }: { children: ReactNode }) {
 
     // 4. Fallback polling only when WS is inactive
     pollTimerRef.current = setInterval(() => {
-      if (!isWsActiveRef.current && isTabVisibleRef.current) {
+      refreshClock((n)=>n+1);
+      if ((!isWsActiveRef.current || Date.now()-lastMessageRef.current > 20000 || Date.now()-lastRestRef.current>30000) && isTabVisibleRef.current) {
         fetchRestTickers();
       }
     }, 12000);
 
     return () => {
+      stoppedRef.current = true;
+      if(reconnectRef.current) clearTimeout(reconnectRef.current);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (wsRef.current) {
         wsRef.current.close();
@@ -240,11 +227,12 @@ export function TickerProvider({ children }: { children: ReactNode }) {
   }, [fetchRestTickers]);
 
   const getTicker = (symbol: string): LiveTicker | undefined => {
-    return tickers[symbol] || tickers[`${symbol}USDT`];
+    const t=tickers[symbol] || tickers[`${symbol}USDT`];return t?.lastUpdated && Date.now()-t.lastUpdated<60000?t:undefined;
   };
 
+  const freshTickers=Object.fromEntries(Object.entries(tickers).filter(([,t])=>t.lastUpdated && Date.now()-t.lastUpdated<60000));
   return (
-    <TickerContext.Provider value={{ tickers, isConnected, isWsActive, getTicker }}>
+    <TickerContext.Provider value={{ tickers: freshTickers, isConnected: isConnected && Object.keys(freshTickers).length > 0, isWsActive, getTicker }}>
       {children}
     </TickerContext.Provider>
   );

@@ -29,6 +29,7 @@ type FormState = 'idle' | 'submitting' | 'success' | 'error';
 export default function ContactForm() {
   const [formState, setFormState] = useState<FormState>('idle');
   const [feedback, setFeedback] = useState<string>('');
+  const succeeded=formState==='success';
   const [scriptReady, setScriptReady] = useState(false);
   const [token, setToken] = useState<string>('');
   const widgetRef = useRef<HTMLDivElement>(null);
@@ -39,22 +40,28 @@ export default function ContactForm() {
   useEffect(() => {
     if (document.querySelector(`script[src="${TURNSTILE_SCRIPT}"]`)) {
       if (window.turnstile) setScriptReady(true);
+      const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SCRIPT}"]`)!;
+      const ready = () => setScriptReady(true);
+      existing.addEventListener('load', ready);
+      return () => existing.removeEventListener('load', ready);
     }
     window.onTurnstileLoad = () => setScriptReady(true);
     const s = document.createElement('script');
     s.src = TURNSTILE_SCRIPT;
     s.async = true;
     s.defer = true;
+    s.onload = () => setScriptReady(true);
     s.onerror = () => setFeedback('Doğrulama servisi yüklenemedi. Lütfen e-posta ile yazın.');
     document.head.appendChild(s);
     return () => {
+      s.onload = null;
       delete window.onTurnstileLoad;
     };
   }, []);
 
   // Widget'ı render et
   useEffect(() => {
-    if (!scriptReady || !widgetRef.current || widgetIdRef.current) return;
+    if (succeeded || !scriptReady || !widgetRef.current || widgetIdRef.current) return;
     try {
       widgetIdRef.current = window.turnstile?.render(widgetRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
@@ -73,7 +80,7 @@ export default function ContactForm() {
         widgetIdRef.current = null;
       }
     };
-  }, [scriptReady]);
+  }, [scriptReady,succeeded]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,7 +130,7 @@ export default function ContactForm() {
         <CheckCircle2 className="h-10 w-10 text-[#00C087] mx-auto" />
         <h2 className="text-base font-black text-[var(--foreground)]">Mesajınız iletildi</h2>
         <p className="text-xs text-[var(--card-muted)]">{feedback}</p>
-        <button onClick={() => setFormState('idle')} className="text-xs text-[#2962FF] hover:underline font-semibold">
+        <button onClick={() => {setFeedback('');setFormState('idle')}} className="text-xs text-[#2962FF] hover:underline font-semibold">
           Yeni mesaj yaz
         </button>
       </div>
@@ -155,7 +162,7 @@ export default function ContactForm() {
       </label>
       <label className="block text-[11px] text-[var(--card-muted)]">
         Mesaj *
-        <textarea name="message" required minLength={10} maxLength={4000} rows={5} className={`mt-1 ${inputCls}`} placeholder="Mesajınız…" />
+        <textarea name="message" required minLength={10} maxLength={4000} rows={5} className={`mt-1 ${inputCls}`} placeholder="İlgili sayfa URL’si, metrik, kaynak zamanı ve gözlemlediğiniz farkı yazabilirsiniz…" />
       </label>
 
       {/* Turnstile widget */}

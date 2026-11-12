@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  distDir: 'dist',
+  distDir: process.env.NODE_ENV === 'development' ? '.next' : 'dist',
   images: {
     unoptimized: true,
   },

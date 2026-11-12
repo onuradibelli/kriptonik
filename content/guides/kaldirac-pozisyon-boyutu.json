@@ -1,52 +1,107 @@
 {
   "slug": "kaldirac-pozisyon-boyutu",
-  "title": "Kaldıraçlı İşlemde Pozisyon Boyutu: Riskin Matematiği",
-  "description": "Kaldıraçta pozisyon boyutu nasıl belirlenir, yüzde 1 risk kuralı nedir, stop-loss mesafesi ile pozisyon büyüklüğü nasıl hesaplanır ve likidasyon mesafesi nasıl korunur.",
+  "title": "Kaldıraçlı işlemde pozisyon boyutu: Nominal riskin matematiği",
+  "description": "Pozisyon miktarı, nominal büyüklük ve teminata göre risk nasıl ayrılır? Komisyon, slipaj ve gerçekleşme varsayımlarıyla hesap örneği.",
   "category": "Türev Piyasası",
-  "hero": "/rehber-gorseller/turev.jpg",
-  "readMinutes": 6,
+  "hero": "/rehber-gorseller/kaldirac-pozisyon-boyutu-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/hesaplayici/",
     "label": "Kaldıraç Hesaplayıcı ile Uygula"
   },
-  "intro": "Kaldıraçta en büyük hata kaç kat kullanayım sorusuna odaklanmaktır. Doğru soru bu işlemde en fazla kaç dolar kaybetmeyi kabul ediyorum sorusudur. Pozisyon boyutu, buna göre hesaplanır.",
+  "intro": "Pozisyon boyutu, fiyat hareketinin hesap üzerinde oluşturacağı parasal etkiyi belirler. Kaldıraç oranı tek başına risk ölçüsü değildir; nominal büyüklük, teminat ve gerçekleşme varsayımı birlikte değerlendirilir. Herkes için geçerli bir yüzde 1 kuralı yoktur.",
   "sections": [
     {
-      "heading": "Yüzde 1 risk kuralı",
+      "heading": "Nominal tutar ve miktar",
       "paragraphs": [
-        "Deneyimli işlem yapanların çoğu, tek bir işlemin toplam sermayenin en fazla yüzde 1'ini riske atılmasını hedefler. Bu, kaldıraç büyüklüğü değil, pozisyon boyutu ile stop mesafesinin hesabının sonucudur."
+        "Doğrusal sözleşmede miktar × fiyat nominal büyüklüğü verir. Varsayımsal 50 dolarlık bir varlıktan 20 adet taşıyan pozisyon 1.000 dolar nominal riske sahiptir. Aynı nominal büyüklük farklı teminatla kurulursa fiyat başına parasal fark değişmez; teminata oran ve tasfiye mesafesi değişebilir."
       ],
-      "bullets": [
-        "Örnek: 10.000 dolar sermaye, yüzde 1 risk = 100 dolar en fazla zarar",
-        "Stop mesafesi yüzde 2 ise pozisyon büyüklüğü = 100 / 0,02 = 5.000 dolar",
-        "Stop mesafesi yüzde 1 ise pozisyon büyüklüğü = 10.000 dolar — aynı riski taşımak için",
-        "Yani: stop ne kadar yakınsa pozisyon o kadar büyük, o kadar uzaksa o kadar küçük olmalı"
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "byoi"
       ]
     },
     {
-      "heading": "Kaldıraç yalnızca bir sonuçtur",
+      "heading": "Planlanan kayıp ile gerçekleşen kayıp",
       "paragraphs": [
-        "Kaldıraç, hesaplanan pozisyon boyutunu karşılamak için gereken teminatın kat sayısıdır. 10x kaldıraçla 10.000 dolar pozisyon derken aslında 1.000 dolar teminat kullanıyorsunuz — risk aynı, yalnızca teminat miktarı değişiyor."
+        "Sadece matematiği göstermek için 100 dolarlık kayıp sınırı ve birim başına 2 dolarlık fiyat mesafesi varsayılırsa miktar 50 birim çıkar. Bu hesap komisyon ve slipaj içermez. Bir stopun beklenen seviyede gerçekleşmemesi halinde kayıp 100 doları aşabilir; dolayısıyla hesap bir zarar garantisi değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "byoi"
       ]
     },
     {
-      "heading": "Likidasyon mesafesine dikkat",
+      "heading": "Aynı risk iki kez sayılabilir mi?",
       "paragraphs": [
-        "Stop-loss'unuzu likidasyon mesafenizden önce koyun. Likidasyon fiyatına çok yakınsanız stop tetiklenmeden pozisyon kapanabilir — bu, stop'un işlevini tamamen boşa çıkarır. Volatilite yüksekse likidasyon mesafesini genişletmek yerine pozisyon boyutunu küçültmek daha sağlıklı bir stratejidir."
+        "İki farklı sembol taşımak iki bağımsız risk demek değildir. Ortak teminat, aynı borsa veya benzer fiyat davranışı kayıpların birlikte oluşmasına yol açabilir. Nominal tutarları toplamak ilk bakış sunar, ancak korelasyon ve hesap kuralları olmadan bütün riski açıklamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "byoi"
+      ]
+    },
+    {
+      "heading": "Hesap çıktısını okumak",
+      "paragraphs": [
+        "Miktar, giriş, teminat, kontrat çarpanı ve ücret varsayımları açık olmalıdır. Sabit risk yüzdeleri bir kişinin mali durumunu veya kayıp kapasitesini temsil etmez. Bu yazı bir pozisyon büyüklüğü önermek yerine, kullanılan formüllerde hangi varsayımların bulunduğunu açıklamaktadır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "byoi"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Yeni başlayan için en uygun kaldıraç ne kadar?",
-      "answer": "1x-3x arası yeterlidir. Kaldıraç arttıkça tek mumda likidasyon olma ihtimali ciddi şekilde artar — büyük kaldıraç deneyim olmadan zarar verir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Pozisyon boyutu, fiyat hareketinin hesap üzerinde oluşturacağı parasal etkiyi belirler. Kaldıraç oranı tek başına risk ölçüsü değildir; nominal büyüklük, teminat ve gerçekleşme varsayımı birlikte değerlendirilir. Herkes için geçerli bir yüzde 1 kuralı yoktur."
     },
     {
-      "question": "Yüzde 1 risk kuralı her işlem için mi geçerli?",
-      "answer": "Genelde evet. Toplam açık pozisyon riskiniz (birkaç işlem birden) toplam sermayenin yüzde 3-5'ini geçmemeli — korelasyonlu işlemler aynı riske sahiptir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Miktar, giriş, teminat, kontrat çarpanı ve ücret varsayımları açık olmalıdır. Sabit risk yüzdeleri bir kişinin mali durumunu veya kayıp kapasitesini temsil etmez. Bu yazı bir pozisyon büyüklüğü önermek yerine, kullanılan formüllerde hangi varsayımların bulunduğunu açıklamaktadır."
     }
   ],
   "publishedAt": "2025-12-05",
-  "updatedAt": "2025-12-12",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "margin",
+      "title": "CME Group — Başlangıç ve bakım teminatı",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "byoi",
+      "title": "Bybit — Open interest veri birimleri",
+      "url": "https://bybit-exchange.github.io/docs/v5/market/open-interest",
+      "organization": "Bybit",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kaldıraçlı işlemde pozisyon boyutu: Nominal riskin matematiği — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "funding",
+  "status": "published",
+  "keywords": [
+    "Kaldıraçlı İşlemde Pozisyon Boyutu",
+    "kaldirac pozisyon boyutu"
+  ],
+  "summary": "Pozisyon boyutu, fiyat hareketinin hesap üzerinde oluşturacağı parasal etkiyi belirler. Kaldıraç oranı tek başına risk ölçüsü değildir; nominal büyüklük, teminat ve gerçekleşme varsayımı birlikte değerlendirilir. Herkes için geçerli bir yüzde 1 kuralı yoktur.",
+  "relatedGuides": [
+    "acik-pozisyon-oi-nedir",
+    "fonlama-orani-nedir",
+    "long-short-pozisyon-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/kaldirac-pozisyon-boyutu-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kaldirac-pozisyon-boyutu-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

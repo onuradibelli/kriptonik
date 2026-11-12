@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {fundingProjection,bybitLiquidation,portfolioTotal} from '../src/lib/finance.ts';
+test('equal hedge annual income matches daily income times 365',()=>{const day=fundingProjection(10000,.0002,8,1)!;assert.equal(day,3);assert.equal(fundingProjection(10000,.0002),day*365)});
+test('funding period and capital validation',()=>{assert.equal(fundingProjection(0,.01),null);assert.equal(fundingProjection(1000,.001,0),null);assert.equal(fundingProjection(1000,.001,4,1),3)});
+test('Bybit documented Buy is long; Sell is short',()=>{assert.equal(bybitLiquidation({s:'BTCUSDT',S:'Buy',v:'2',p:'100'})?.side,'long');assert.equal(bybitLiquidation({s:'BTCUSDT',S:'Sell',v:'2',p:'100'})?.side,'short');assert.equal(bybitLiquidation({s:'BTCUSDT',S:'?',v:'2',p:'100'}),null)});
+test('missing price cannot be counted as a loss',()=>{assert.equal(portfolioTotal([{value:100,cost:90},{value:null,cost:50}]),null);assert.equal(portfolioTotal([{value:100,cost:90}]),10)});

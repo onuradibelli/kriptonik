@@ -8,7 +8,7 @@ import { Calendar, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Token Kilit Açılımları (Unlocks) Takvimi | Kriptonik',
-  description: 'Kripto projelerinin token kilit açılım (vesting/unlock) takvimi, açılan arz miktarı ve satış baskısı risk analizi.',
+  description: 'Token kilit açılımlarını değerlendirmek için kaynak kontrolü ve arz etkisi hesaplayıcı. Doğrulanmamış tarihler yayımlanmaz.',
   path: '/token-kilit-acilimlari/',
 });
 
@@ -48,11 +48,11 @@ export default function TokenUnlockHubPage() {
             <Calendar className="h-5 w-5" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)]">
-            Kripto Token Kilit Açılım Takvimi & Satış Baskısı Radarı
+            Token Kilit Açılımları & Arz Etkisi
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
-          Kilitli arzların dolaşıma girmesi spot piyasalarda sert dalgalanmalara yol açabilir. Projelerin Cliff (toplu) ve Linear (doğrusal) kilit açılış tarihlerini, dolaşımdaki arza etkisini ve risk skorunu anlık takip edin.
+          Cliff ve doğrusal açılımları proje belgelerinden doğrulayın. Token adedinin referans dolaşımdaki arza oranını hesaplayın; açılım tek başına satış veya fiyat düşüşü anlamına gelmez.
         </p>
       </div>
 

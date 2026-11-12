@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Hourglass, TrendingUp, Activity, RefreshCw } from 'lucide-react';
 import { useTickers } from '../context/TickerContext';
+import {useSharedResource} from '../lib/useSharedResource';
 
 /**
  * P3-5: Ek piyasa göstergeleri (gerçek veri, sentetik yok):
@@ -21,14 +22,15 @@ interface HalvingState {
 
 export default function MarketIndicators() {
   const { getTicker } = useTickers();
+  const {data:globalMarket,isFresh:globalFresh,error:globalError,loading:globalLoading,refresh:refreshGlobal}=useSharedResource<any>('/api/market-global',300000);
   const [halving, setHalving] = useState<HalvingState>({ tipHeight: null, fetchedAt: null });
   const [error, setError] = useState<string | null>(null);
 
   const load = async () => {
     try {
-      const res = await fetch('https://mempool.space/api/blocks/tip/height', { headers: { Accept: 'text/plain' } });
+      const res = await fetch('/api/mempool?kind=height', { headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error('ok');
-      const h = parseInt(await res.text(), 10);
+      const h = Number((await res.json()).height);
       if (!Number.isFinite(h)) throw new Error('ok');
       setHalving({ tipHeight: h, fetchedAt: Date.now() });
       setError(null);
@@ -57,7 +59,7 @@ export default function MarketIndicators() {
   })();
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {/* Halving geri sayımı */}
       <div className="panel-card p-5 space-y-3">
         <div className="flex items-center justify-between">
@@ -83,7 +85,7 @@ export default function MarketIndicators() {
               <span>Blok {halving.tipHeight?.toLocaleString('tr-TR')} / 1.050.000</span>
             </div>
             <p className="text-[11px] text-[var(--card-muted)]">
-              Halving'de blok ödülü %50 düşer (4.125 → 2.0625 BTC). Kaynak: mempool.space · {halving.fetchedAt ? new Date(halving.fetchedAt).toLocaleTimeString('tr-TR') : ''}
+              Halving'de blok ödülü %50 düşer (3,125 → 1,5625 BTC). Kaynak: mempool.space · {halving.fetchedAt ? new Date(halving.fetchedAt).toLocaleTimeString('tr-TR') : ''}
             </p>
           </>
         ) : (
@@ -111,7 +113,7 @@ export default function MarketIndicators() {
               ETH ${ethPrice?.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} · BTC ${btcPrice?.toLocaleString('tr-TR', { maximumFractionDigits: 0 })}
             </div>
             <p className="text-[11px] text-[var(--card-muted)] leading-relaxed">
-              Oran yükselince ETH güçlü (altcoin sezonu sinyali), düşünce BTC güçlü. Canlı Binance fiyatlarından hesaplanır.
+              Oran, ETH fiyatının BTC fiyatına bölümüdür. Aynı andaki taze spot fiyatlardan hesaplanır; altcoin sezonunu veya gelecek fiyatı tek başına göstermez.
             </p>
           </>
         ) : (
@@ -120,6 +122,7 @@ export default function MarketIndicators() {
           </div>
         )}
       </div>
+      <div className="panel-card p-5 space-y-3"><div className="flex justify-between gap-2"><h3 className="text-sm font-black">Bitcoin dominansı</h3><button onClick={refreshGlobal} aria-label="Bitcoin dominansını yenile" className="text-xs underline">Yenile</button></div><div className="text-3xl font-black font-mono">{globalFresh&&globalMarket?.btcDominancePct!=null?`%${Number(globalMarket.btcDominancePct).toFixed(2)}`:'—'}</div><p className="text-xs text-[var(--card-muted)]">{globalLoading?'Kaynaklar kontrol ediliyor…':globalError?'Kaynağa erişilemedi; yeniden deneyebilirsiniz.':`Kaynak: ${globalMarket?.source||'—'}${globalMarket?.stale?' · Son başarılı kayıt (gecikmiş)':''}. Sağlayıcının kapsadığı piyasa değerleri içindeki BTC payıdır.`}</p>{globalMarket&&<p className="text-xs text-[var(--card-muted)]">{globalMarket.dataUpdatedAt?`Veri zamanı: ${new Date(globalMarket.dataUpdatedAt).toLocaleString('tr-TR')}`:'Sağlayıcı veri zamanı bildirmiyor.'} API kontrolü: {new Date(globalMarket.fetchedAt).toLocaleString('tr-TR')}. Fiyat öngörüsü değildir.</p>}</div>
     </div>
   );
 }

@@ -8,17 +8,8 @@ import MarketMoversBar from '../../components/MarketMoversBar';
 import { Flame, Layers, Sparkles, Filter } from 'lucide-react';
 
 export default function MarketHeatmapPageClient() {
-  const defaultTickers = {
-    BTCUSDT: { price: 75728.00, change24h: -0.11 },
-    ETHUSDT: { price: 2227.60, change24h: -0.85 },
-    SOLUSDT: { price: 90.50, change24h: 0.85 },
-    BNBUSDT: { price: 695.50, change24h: 1.04 },
-    XRPUSDT: { price: 1.185, change24h: -4.63 },
-    DOGEUSDT: { price: 0.0729, change24h: 1.87 },
-    SUIUSDT: { price: 0.871, change24h: 2.85 }
-  };
 
-  const { tickers } = useBinanceTickers(defaultTickers);
+  const { tickers } = useBinanceTickers();
   const [selectedCategory, setSelectedCategory] = useState<'ALL' | 'layer-1' | 'defi' | 'ai' | 'meme'>('ALL');
 
 

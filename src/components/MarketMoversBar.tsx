@@ -1,5 +1,7 @@
 'use client';
+import type {LiveTicker} from '../context/TickerContext';
 
+import {formatUsd} from '../lib/format';
 import React from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
@@ -7,28 +9,29 @@ import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { TrendingUp, TrendingDown, Flame, ArrowUpRight, BarChart2 } from 'lucide-react';
 
 interface MarketMoversBarProps {
-  tickers: Record<string, { price: number; change24h: number; flashDirection?: 'UP' | 'DOWN' | null }>;
+  tickers: Record<string, LiveTicker>;
 }
 
 export default function MarketMoversBar({ tickers }: MarketMoversBarProps) {
   // Map COINS_DATA with their live ticker values
-  const coinsWithLive = COINS_DATA.map((c) => {
+  const coinsWithLive = COINS_DATA.filter(c=>!!tickers[c.binanceSymbol]).map((c) => {
     const tick = tickers[c.binanceSymbol];
-    const livePrice = tick?.price || c.price;
-    const liveChange = tick?.change24h !== undefined ? tick.change24h : c.change24h;
+    const livePrice = tick?.price ?? 0;
+    const liveChange = tick?.change24h !== undefined ? tick.change24h : 0;
     return {
       ...c,
       price: livePrice,
       change24h: liveChange,
+      volume24hUsd: tick?.volumeUsd??0,
       flash: tick?.flashDirection
     };
   });
 
   // Top 3 Gainers
-  const topGainers = [...coinsWithLive].sort((a, b) => b.change24h - a.change24h).slice(0, 3);
+  const topGainers = coinsWithLive.filter(c=>c.change24h>0).sort((a, b) => b.change24h - a.change24h).slice(0, 3);
 
   // Top 3 Losers
-  const topLosers = [...coinsWithLive].sort((a, b) => a.change24h - b.change24h).slice(0, 3);
+  const topLosers = coinsWithLive.filter(c=>c.change24h<0).sort((a, b) => a.change24h - b.change24h).slice(0, 3);
 
   // Top 3 Volume Leaders
   const volumeLeaders = [...coinsWithLive].sort((a, b) => b.volume24hUsd - a.volume24hUsd).slice(0, 3);
@@ -70,7 +73,7 @@ export default function MarketMoversBar({ tickers }: MarketMoversBarProps) {
 
               <div className="text-right font-mono">
                 <div className="text-xs font-bold text-[var(--foreground)]">
-                  ${c.price > 10 ? c.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : c.price.toFixed(4)}
+                  {formatUsd(c.price)}
                 </div>
                 <div className="text-[12px] font-bold text-[#00E699]">
                   +{c.change24h.toFixed(2)}%
@@ -116,7 +119,7 @@ export default function MarketMoversBar({ tickers }: MarketMoversBarProps) {
 
               <div className="text-right font-mono">
                 <div className="text-xs font-bold text-[var(--foreground)]">
-                  ${c.price > 10 ? c.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : c.price.toFixed(4)}
+                  {formatUsd(c.price)}
                 </div>
                 <div className="text-[12px] font-bold text-[#FF3B56]">
                   {c.change24h.toFixed(2)}%

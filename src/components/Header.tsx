@@ -57,17 +57,8 @@ export default function Header({ announcements = [] }: HeaderProps) {
   }, [pathname]);
 
   // Verified live seed tickers from Binance API
-  const defaultTickers = {
-    BTCUSDT: { price: 75728.00, change24h: -0.11 },
-    ETHUSDT: { price: 2227.60, change24h: -0.85 },
-    SOLUSDT: { price: 90.50, change24h: 0.85 },
-    BNBUSDT: { price: 695.50, change24h: 1.04 },
-    XRPUSDT: { price: 1.185, change24h: -4.63 },
-    DOGEUSDT: { price: 0.0729, change24h: 1.87 },
-    SUIUSDT: { price: 0.871, change24h: 2.85 }
-  };
 
-  const { tickers, isConnected } = useBinanceTickers(defaultTickers);
+  const { tickers, isConnected } = useBinanceTickers();
 
   const handleOpenSearch = () => {
     if (typeof window !== 'undefined') {
@@ -102,21 +93,21 @@ export default function Header({ announcements = [] }: HeaderProps) {
         {
           label: 'Likidasyon Isı Haritası',
           href: '/likidasyon/',
-          desc: '10x - 100x tasfiye havuzları ve emir tahtası derinliği',
+          desc: 'Kayıtlı tasfiyeler ve açıkça etiketlenmiş model bölgeleri',
           icon: Flame,
           color: 'text-[#FF3B56]'
         },
         {
           label: 'Fonlama Oranları (Funding Rate)',
           href: '/fonlama-oranlari/',
-          desc: 'Borsalar arası arbitraj ve sonraki seans tahminleri',
+          desc: 'Gerçek ödeme aralıklarıyla borsalar arası fonlama karşılaştırması',
           icon: DollarSign,
           color: 'text-[#00E699]'
         },
         {
           label: 'Açık Pozisyon (Open Interest)',
           href: '/acik-pozisyon/',
-          desc: 'Vadeli kontrat büyüklüğü ve kurumsal pozisyon radarı',
+          desc: 'Bybit vadeli kontrat açık pozisyon büyüklüğü',
           icon: Compass,
           color: 'text-[#2962FF]'
         }
@@ -137,21 +128,21 @@ export default function Header({ announcements = [] }: HeaderProps) {
         {
           label: 'Spot ETF Akışları',
           href: '/etf/',
-          desc: 'BlackRock, Fidelity ve Grayscale günlük net sermaye akışı',
+          desc: 'Spot ETF toplam net akışları ve rapor geçmişi',
           icon: BarChart3,
           color: 'text-[#FF8A00]'
         },
         {
           label: 'Balina Takibi (Whale Tracker)',
           href: '/balina-takibi/',
-          desc: 'Büyük borsa giriş/çıkışları ve soğuk cüzdan transferleri',
+          desc: 'Bitcoin zincirindeki büyük işlem çıktıları',
           icon: ShieldAlert,
           color: 'text-indigo-400'
         },
         {
           label: 'Token Kilit Açılımları',
           href: '/token-kilit-acilimlari/',
-          desc: '30 günlük kilit açılış takvimi ve satış baskısı skoru',
+          desc: 'Arz etkisi hesaplama ve resmi proje kaynakları',
           icon: Calendar,
           color: 'text-amber-400'
         }
@@ -164,14 +155,14 @@ export default function Header({ announcements = [] }: HeaderProps) {
       items: [
         {
           label: 'Borsa Komisyon & Kâr Simülatörü',
-          href: '/hesaplayici/',
+          href: '/hesaplayici/?arac=fees',
           desc: 'Binance TR, BtcTurk, Paribu komisyon farkları ve net ROI',
           icon: ArrowRightLeft,
           color: 'text-[#00E699]'
         },
         {
           label: 'Kaldıraç & Tasfiye Hesaplayıcı',
-          href: '/hesaplayici/',
+          href: '/hesaplayici/?arac=leverage',
           desc: '1x - 125x marj gereksinimi ve likidasyon fiyatı senaryoları',
           icon: Layers,
           color: 'text-[#2962FF]'
@@ -359,7 +350,7 @@ export default function Header({ announcements = [] }: HeaderProps) {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[#2962FF] transition-all cursor-pointer"
-            aria-label="Menüyü Aç"
+            aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen?"Menüyü Kapat":"Menüyü Aç"}
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

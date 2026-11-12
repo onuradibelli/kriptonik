@@ -5,6 +5,7 @@ const path = require('path');
 function fetchJson(url) {
   return new Promise((resolve, reject) => {
     https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' } }, res => {
+      if(res.statusCode < 200 || res.statusCode >= 300){res.resume();reject(new Error('HTTP '+res.statusCode+' '+new URL(url).hostname));return;}
       let data = '';
       res.on('data', chunk => data += chunk);
       res.on('end', () => {
@@ -14,7 +15,7 @@ function fetchJson(url) {
           reject(e);
         }
       });
-    }).on('error', reject);
+    }).on('error', reject).setTimeout(15000,function(){this.destroy(new Error('API timeout'))});
   });
 }
 
@@ -68,7 +69,8 @@ function determineCategory(c) {
 
     console.log('Fetching CoinGecko global market cap...');
     const globalData = await fetchJson('https://api.coingecko.com/api/v3/global');
-    const totalMarketCapUsd = globalData?.data?.total_market_cap?.usd || 2800000000000;
+    const totalMarketCapUsd = Number(globalData?.data?.total_market_cap?.usd);
+    if(!Number.isFinite(totalMarketCapUsd)||totalMarketCapUsd<=0)throw new Error('CoinGecko toplam piyasa değeri yok');
     console.log('Total market cap:', totalMarketCapUsd);
 
     // Filter to coins listed on Binance or Bybit
@@ -98,8 +100,8 @@ function determineCategory(c) {
       const price = bTick ? parseFloat(bTick.lastPrice) : (cg.current_price || 1);
       const change24h = bTick ? parseFloat(bTick.priceChangePercent) : (cg.price_change_percentage_24h || 0);
       const volume24hUsd = bTick ? parseFloat(bTick.quoteVolume) : (cg.total_volume || 1000000);
-      const high24h = bTick ? parseFloat(bTick.highPrice) : (cg.high_24h || price * 1.05);
-      const low24h = bTick ? parseFloat(bTick.lowPrice) : (cg.low_24h || price * 0.95);
+      const high24h = bTick ? parseFloat(bTick.highPrice) : (cg.high_24h || 0);
+      const low24h = bTick ? parseFloat(bTick.lowPrice) : (cg.low_24h || 0);
       const marketCapUsd = cg.market_cap || (price * (cg.circulating_supply || 1000000));
       const marketCapRank = idx + 1;
       const category = determineCategory(cg);
@@ -207,13 +209,13 @@ function determineCategory(c) {
         circulatingSupply: cg.circulating_supply || 0,
         totalSupply: cg.total_supply || cg.circulating_supply || 0,
         maxSupply: cg.max_supply || null,
-        athUsd: cg.ath || price * 1.5,
-        athChangePercent: cg.ath_change_percentage || -35,
-        athDate: cg.ath_date ? cg.ath_date.split('T')[0] : '2024-11-01',
-        atlUsd: cg.atl || price * 0.05,
-        atlChangePercent: cg.atl_change_percentage || 500,
-        atlDate: cg.atl_date ? cg.atl_date.split('T')[0] : '2020-03-12',
-        fdvUsd: cg.fully_diluted_valuation || marketCapUsd,
+        athUsd: cg.ath || null,
+        athChangePercent: cg.ath_change_percentage ?? null,
+        athDate: cg.ath_date ? cg.ath_date.split('T')[0] : '',
+        atlUsd: cg.atl || null,
+        atlChangePercent: cg.atl_change_percentage ?? null,
+        atlDate: cg.atl_date ? cg.atl_date.split('T')[0] : '',
+        fdvUsd: cg.fully_diluted_valuation ?? null,
         dominancePercent: parseFloat(((marketCapUsd / totalMarketCapUsd) * 100).toFixed(2)),
         category,
         descriptionTr: `${cg.name} (${sym}), ${category} kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.`,
@@ -222,7 +224,7 @@ function determineCategory(c) {
         explorerUrl: links.explorer,
         twitterUrl: links.twitter,
         githubUrl: links.github,
-        tokenUnlock: SAMPLE_TOKEN_UNLOCKS[sym] || undefined,
+        tokenUnlock: SAMPLE_TOKEN_UNLOCKS[sym] ? {...SAMPLE_TOKEN_UNLOCKS[sym], verifiedAt: undefined, unlockValueUsd:SAMPLE_TOKEN_UNLOCKS[sym].unlockedTokens*price, unlockedPercent:SAMPLE_TOKEN_UNLOCKS[sym].unlockedTokens/(cg.circulating_supply||1)*100, riskScore:Math.min(100,Math.round(SAMPLE_TOKEN_UNLOCKS[sym].unlockedTokens/(cg.circulating_supply||1)*500))} : undefined,
         faqs: [
           {
             question: `1 ${cg.name} (${sym}) Kaç TL?`,
@@ -230,7 +232,7 @@ function determineCategory(c) {
           },
           {
             question: `${cg.name} En Yüksek Kaç Doları (ATH) Gördü?`,
-            answer: `${cg.name} tüm zamanların en yüksek fiyatına (ATH) $${(cg.ath || price * 1.5).toLocaleString('tr-TR')} seviyesinde ulaşmıştır.`
+            answer: `${cg.name} tüm zamanların en yüksek fiyatına (ATH) $${(cg.ath ? cg.ath.toLocaleString('tr-TR') : 'veri yok')} seviyesinde ulaşmıştır.`
           },
           {
             question: `${cg.name} Dolaşımdaki Arzı Ne Kadar?`,

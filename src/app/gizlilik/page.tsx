@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
             <strong>Veri sorumlusu:</strong> Kriptonik · İletişim: destek@kriptonik.com
           </p>
           <p>
-            Platformumuz doğrudan kişisel kimlik verisi toplamamaktadır. Web sitesi ziyaretiniz sırasında, bilgi güvenliğinin sağlanması ve teknik hataların tespiti amacıyla yalnızca standart sunucu logları (IP adresi, istek zamanı, kullanıcı tarayıcı bilgisi) Cloudflare altyapısında mevzuata uygun sürelerle tutulmaktadır. Cloudflare Web Analytics çerezsiz ve anonimize ölçüm kullanır; sizi kişisel olarak tanımlamaz. İletişim formunu kullanırsanız, ad/e-posta/mesaj içeriğiniz yalnızca talebinize dönüş yapmak amacıyla saklanır ve bu amaçla kullanılmaz.
+            Platformumuz doğrudan kişisel kimlik verisi toplamamaktadır. Web sitesi ziyaretiniz sırasında, bilgi güvenliğinin sağlanması ve teknik hataların tespiti amacıyla yalnızca standart sunucu logları (IP adresi, istek zamanı, kullanıcı tarayıcı bilgisi) Cloudflare altyapısında altyapı sağlayıcısının ayarlarında belirlenen sürelerle tutulmaktadır. Cloudflare Web Analytics çerezsiz ve anonimize ölçüm kullanır; sizi kişisel olarak tanımlamaz. İletişim formunu kullanırsanız, ad/e-posta/mesaj içeriğiniz yalnızca talebinize dönüş yapmak amacıyla saklanır ve başka amaçla kullanılmaz.
           </p>
         </section>
 
@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
             <strong> yalnızca çerez onay banner'ından &quot;Kabul Et&quot; seçeneğini seçtiğinizde</strong> devreye girer; reddettiğinizde hiçbir
             ölçüm çerezi yüklenmez. GA4 IP adreslerini anonimleştirerek (<code>anonymize_ip</code>) işler; toplanan veriler Google
             altyapısında saklanır ve saklama süresi Google Analytics varsayılan ayarlarına tabidir. Onayınızı dilediğiniz zaman
-            çerez ayarlarınızı tarayıcıdan temizleyerek geri alabilirsiniz.
+            alt bilgideki Çerez tercihleri düğmesinden geri alabilirsiniz.
           </p>
 
           <h2 className="text-base font-bold text-[var(--foreground)]">5. İletişim</h2>

@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Static Hub & Legal Pages
   // Canlı veri sayfalarında lastModified verilmez (P1-3: Google sahte 'now' tarihini yok sayar).
   const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
+    { path: 'durum/', priority: 0.4, changeFrequency: 'hourly' },
+    { path: 'gecmis/', priority: 0.7, changeFrequency: 'daily' },
     { path: '', priority: 1.0, changeFrequency: 'hourly' },
     { path: 'market-isi-semasi/', priority: 0.95, changeFrequency: 'hourly' },
     { path: 'likidasyon/', priority: 0.95, changeFrequency: 'hourly' },
@@ -76,17 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 1.7 Token unlock detail pages — sabit liste yerine veriden üret (P1-3)
-  COINS_DATA
-    .filter((coin) => coin.tokenUnlock !== undefined)
-    .forEach((coin) => {
-      sitemapEntries.push({
-        url: `${baseUrl}/token-kilit-acilimlari/${coin.slug}/`,
-        changeFrequency: 'weekly',
-        priority: 0.7
-      });
-    });
-
+  // Unverified reference calendars remain noindex and outside sitemap.
   // 2. Dynamic Coin Terminal Pages — yalnızca ilk 40 likit coin (P1-4: ince içerik riski)
   // Coin detay sayfaları canlı fiyat gösterir; statik lastModified verilmez.
   const INDEXABLE_COINS = COINS_DATA.slice(0, 40);

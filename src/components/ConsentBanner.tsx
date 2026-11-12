@@ -21,6 +21,8 @@ function loadConsent(): Consent {
 
 /** Onay verildiğinde Consent Mode v2 çerezlerini açar (gtag zaten head'de yüklüdür). */
 function grantConsent() {
+  (window as any)['ga-disable-'+GA_MEASUREMENT_ID]=false;
+  if (!document.getElementById('kriptonik-ga') && GA_MEASUREMENT_ID) {const s=document.createElement('script');s.id='kriptonik-ga';s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_MEASUREMENT_ID;document.head.appendChild(s);}
   const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
   if (!w.gtag) {
     w.dataLayer = w.dataLayer || [];
@@ -46,6 +48,7 @@ export default function ConsentBanner() {
     const consent = loadConsent();
     if (consent === 'granted') grantConsent();
     else if (consent === null) setShow(true);
+    const reopen=()=>setShow(true);window.addEventListener('kriptonik-consent-open',reopen);return()=>window.removeEventListener('kriptonik-consent-open',reopen);
   }, []);
 
   const decide = (value: Exclude<Consent, null>) => {
@@ -56,6 +59,7 @@ export default function ConsentBanner() {
     }
     setShow(false);
     if (value === 'granted') grantConsent();
+    else { (window as any).gtag?.('consent','update',{analytics_storage:'denied'}); (window as any)['ga-disable-'+GA_MEASUREMENT_ID]=true; document.cookie.split(';').forEach(c=>{const key=c.split('=')[0].trim();if(key.startsWith('_ga')){document.cookie=key+'=; Max-Age=0; path=/';document.cookie=key+'=; Max-Age=0; path=/; domain=.'+location.hostname;}}); }
   };
 
   if (!show) return null;

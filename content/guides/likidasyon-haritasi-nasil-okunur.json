@@ -1,65 +1,111 @@
 {
   "slug": "likidasyon-haritasi-nasil-okunur",
-  "title": "Likidasyon Isı Haritası Nasıl Okunur?",
-  "description": "Likidasyon ısı haritası neyi gösterir, kutu boyutu ve renkleri nasıl yorumlanır, kaldıraçlı havuzlar fiyatı neden çeker ve harita hangi yanlış anlamalara açıktır? Örnekli rehber.",
+  "title": "Likidasyon haritası nasıl okunur? Kayıt ile tahmin farkı",
+  "description": "Gerçekleşmiş tasfiye kayıtları ile tahmini likidasyon seviyeleri farklıdır. Kriptonik ekranının veri kapsamını ve sınırlarını öğrenin.",
   "category": "Türev Piyasası",
-  "readMinutes": 6,
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/likidasyon/",
     "label": "Canlı Likidasyon Isı Haritası"
   },
-  "intro": "Likidasyon ısı haritası, kaldıraçlı pozisyonların yoğunlaştığı fiyat bölgelerini görselleştirir. TradingView ve CoinGlass ekosisteminde yaygınlaşan bu görünüm, doğru okunduğunda likidite hareketleri hakkında güçlü bağlam verir — yanlış okunduğunda ise yanıltıcıdır.",
+  "intro": "Likidasyon görselleri aynı veriyi göstermez: gerçekleşmiş tasfiye kayıtları ile gelecekteki olası tasfiye fiyatlarının tahmini farklı ürünlerdir. Kriptonik görünümü izlenen gerçekleşmiş kayıtları sunar; gelecekteki kaldıraç havuzlarını hesapladığı anlamına gelmez.",
   "sections": [
     {
-      "heading": "Kutular ne anlama gelir?",
+      "heading": "Gerçekleşmiş olay ile tahmini seviye farkı",
       "paragraphs": [
-        "Her kutu, bir varlığın (ya da borsanın) o zaman diliminde modellenen tasfiye büyüklüğünü temsil eder. Kutu ne kadar büyükse o varlıkta tasfiye hacmi o kadar yoğun modellenmiştir.",
-        "Yeşil ağırlık uzun (long) tarafın, kırmızı ağırlık kısa (short) tarafın baskın olduğunu gösterir. Kutunun içindeki yüzde, dengenin hangi tarafta olduğunu sayısallaştırır."
+        "Gerçekleşmiş tasfiye, borsanın risk sistemi tarafından kapatılmış bir pozisyona ilişkin olaydır. Olası tasfiye haritası ise açık risklerin hangi fiyatlarda kapanabileceğini varsayımlarla tahmin eder. Geçmişte çok olay görülen bir bölge gelecekte kesin fiyat hedefi değildir. İki görsele aynı isim verilmesi bu farkı ortadan kaldırmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "liq",
+        "margin"
       ]
     },
     {
-      "heading": "Veri nasıl üretilir — dürüstlük notu",
+      "heading": "Bir kutu veya kart neyi anlatır?",
       "paragraphs": [
-        "Borsalar tasfiye akışını gerçek zamanlı olarak tam olarak yayınlamaz. Bu yüzden Kriptonik haritası, 24 saatlik gerçek işlem hacmi ve fiyat oynaklığı katsayılarıyla modellenmiş bir tahmin sunar; sayfada da \"Model\" rozetiyle bunu açıkça belirtir.",
-        "Yani harita \"şu an tam bu fiyattan şu kadar pozisyon silinecek\" demez; \"oynaklık ve hacme göre tasfiye baskısı nerede yoğun\" sorusuna olasılık ağırlıklı bir bakış sunar."
+        "Kartın büyüklüğü, seçilen kapsamdaki kayıtların parasal toplamını temsil edebilir. Long/short dağılımı kapatılan pozisyonların tarafıdır; şu anda açık kalan bütün pozisyonların dağılımı değildir. Yeşil renk olumlu bir yatırım sonucu, kırmızı renk de sonraki fiyatın düşeceği anlamına gelmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "liq",
+        "margin"
       ]
     },
     {
-      "heading": "Pratik okuma çerçevesi",
+      "heading": "Kaynak kapsamı neden önemlidir?",
       "paragraphs": [
-        "Haritayı şöyle okuyabilirsiniz:"
+        "Borsalar olayları farklı kanallardan ve farklı ayrıntı düzeyleriyle iletir. Binance akış dokümanı, sembol başına bin milisaniyelik aralıkta son tasfiyenin iletildiğini belirtir. Kaydın gerçek olması, akışın bütün olayları eksiksiz kapsadığını göstermez. Kesintiler, kısa örnekleme aralıkları veya izlenmeyen ürünler toplamı etkiler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "liq",
+        "margin"
+      ]
+    },
+    {
+      "heading": "Kriptonik verisi nasıl okunmalı?",
+      "paragraphs": [
+        "Ekranda seçilen varlık sayısı, dönem ve son toplama zamanı birlikte okunmalıdır. Kriptonik toplamı bütün piyasanın tasfiye tutarı olarak sunulmamalıdır. Dönemler toplama zamanına göre gruplanır; gecikmeli gelen olayın gerçekleşme zamanı farklı olabilir. Veri alınamaması sıfır tasfiye anlamına gelmez."
       ],
       "bullets": [
-        "Tek kutunun aşırı büyüklüğü: O varlıkta tek yönlü kaldıraç birikimi — ters hareket volatiliteyi büyütür",
-        "Renk dengesinin ani değişimi: Kalabalığın taraf değiştirdiği anlar; momentum kırılmalarında sık görülür",
-        "Borsa görünümü: Kalabalığın hangi borsada yoğunlaştığını gösterir; likidite derinliği farklı borsalarda farklı tepki üretir",
-        "Zaman dilimi kıyası: 1 saatlik görünüm anlık baskıyı, 24 saatlik görünüm gün içi birikimi anlatır"
-      ]
-    },
-    {
-      "heading": "Yaygın yanlış anlamalar",
-      "paragraphs": [
-        "Şu hatalar sık görülür:"
+        "Gerçekleşmiş mi, modellenmiş mi?",
+        "Hangi borsalar ve sözleşmeler kapsanıyor?",
+        "Zaman damgası olaya mı, toplanmasına mı ait?"
       ],
-      "bullets": [
-        "Haritadaki sayıyı gerçek tasfiye verisi sanmak (model tahmini olduğu unutulmamalı)",
-        "Büyük kutu = kesin fiyat hedefi sanmak; likidasyon bölgeleri mıknatıs gibi davranabilir ama garantisi yoktur",
-        "Stablecoin kutularını tasfiye riski sanmak (Kriptonik modeli stablecoin’leri zaten hariç tutar)"
+      "sourceIds": [
+        "liq",
+        "margin"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Likidasyon haritasındaki rakamlar gerçek mi?",
-      "answer": "Borsalar tam tasfiye akışını yayınlamadığı için Kriptonik haritası 24 saatlik hacim ve volatiliteden türetilmiş şeffaf bir model tahminidir. Sayfada hangi verinin model olduğunu rozetlerle belirtiyoruz."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Likidasyon görselleri aynı veriyi göstermez: gerçekleşmiş tasfiye kayıtları ile gelecekteki olası tasfiye fiyatlarının tahmini farklı ürünlerdir. Kriptonik görünümü izlenen gerçekleşmiş kayıtları sunar; gelecekteki kaldıraç havuzlarını hesapladığı anlamına gelmez."
     },
     {
-      "question": "Likidasyon fiyatımı haritadan çıkarabilir miyim?",
-      "answer": "Hayır. Kendi likidasyon fiyatınız giriş fiyatı, kaldıraç ve bakım teminat oranına bağlıdır. Bunu hesaplayıcı aracımızla net şekilde görebilirsiniz."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Ekranda seçilen varlık sayısı, dönem ve son toplama zamanı birlikte okunmalıdır. Kriptonik toplamı bütün piyasanın tasfiye tutarı olarak sunulmamalıdır. Dönemler toplama zamanına göre gruplanır; gecikmeli gelen olayın gerçekleşme zamanı farklı olabilir. Veri alınamaması sıfır tasfiye anlamına gelmez."
     }
   ],
-  "hero": "/rehber-gorseller/turev.jpg",
+  "hero": "/rehber-gorseller/likidasyon-haritasi-nasil-okunur-kapak-v2.webp",
   "publishedAt": "2026-04-03",
-  "updatedAt": "2026-04-08",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "liq",
+      "title": "Binance — Tasfiye akışının kapsamı",
+      "url": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market",
+      "organization": "Binance",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "margin",
+      "title": "CME Group — Başlangıç ve bakım teminatı",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Likidasyon haritası nasıl okunur? Kayıt ile tahmin farkı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "status": "published",
+  "keywords": [
+    "Likidasyon Isı Haritası Nasıl Okunur?",
+    "likidasyon haritasi nasil okunur"
+  ],
+  "summary": "Likidasyon görselleri aynı veriyi göstermez: gerçekleşmiş tasfiye kayıtları ile gelecekteki olası tasfiye fiyatlarının tahmini farklı ürünlerdir. Kriptonik görünümü izlenen gerçekleşmiş kayıtları sunar; gelecekteki kaldıraç havuzlarını hesapladığı anlamına gelmez.",
+  "relatedGuides": [
+    "spot-ve-vadeli-farklari",
+    "btc-dominansi-nedir",
+    "destek-ve-direnc-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/likidasyon-haritasi-nasil-okunur-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/likidasyon-haritasi-nasil-okunur-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

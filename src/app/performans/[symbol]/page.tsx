@@ -63,7 +63,7 @@ export default async function CoinPerformancePage({ params }: { params: Promise<
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <CoinPerformanceClient symbol={S} />
+      <h1 className="text-3xl font-bold">{S} Aylık Getiri Isı Haritası</h1><p className="text-sm">Bybit vadeli mum verisi; açık ay ve eksik yıl kısmi dönemdir.</p><CoinPerformanceClient symbol={S} />
     </>
   );
 }

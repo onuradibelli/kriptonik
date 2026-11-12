@@ -1,3 +1,5 @@
+import {binanceLiquidation,bybitLiquidation,okxUsdtContract} from './src/lib/finance.ts';
+import { marketJson, sourceFetch, numeric, positive, parseSymbolList, loadSpotTickers, loadKlines, loadInstruments, bybitOi, contractRow, CONTRACT_ALIASES, etfRows, performanceFromCandles, BYBIT_SYMBOL_ALIASES, canonicalContractSymbol, contractMultiplier, loadGlobalMarket } from './src/lib/market-sources.ts';
 /**
  * Kriptonik Canlı Türev Veri Worker — TypeScript
  * ----------------------------------------------
@@ -9,6 +11,8 @@ export interface Env {
   LIQ_DB: D1Database;
   ASSETS: Fetcher;
   CMS_GITHUB_SECRET?: string;
+  CONTACT_ADMIN_SECRET?: string;
+  DEPLOY_WEBHOOK_SECRET?: string;
   SOSO_API_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
 }
@@ -137,15 +141,28 @@ const JSON_HEADERS = {
   'Cache-Control': `public, max-age=${CACHE_TTL}`,
 };
 
-async function fetchJson(url) {
-  const res = await (fetch as unknown as (u: string, o?: RequestInit & { cf?: Record<string, unknown> }) => Promise<Response>)(url, {
-    headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(8000),
-    cf: { cacheTtl: 60, cacheEverything: true },
-  });
-  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
-  return (res.json() as unknown as Promise<any>);
+async function fetchJson(url) { return marketJson(url); }
+
+async function globalMarketWithStorage(env:Env) {
+  try {
+    const data=await loadGlobalMarket();
+    if(!data.stale)try {
+      await env.LIQ_DB.prepare('CREATE TABLE IF NOT EXISTS global_market_cache (id INTEGER PRIMARY KEY, payload TEXT NOT NULL, fetched_at INTEGER NOT NULL)').run();
+      await env.LIQ_DB.prepare('INSERT INTO global_market_cache (id,payload,fetched_at) VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,fetched_at=excluded.fetched_at WHERE excluded.fetched_at > global_market_cache.fetched_at').bind(JSON.stringify(data),data.fetchedAt).run();
+    }catch { /* a storage error must not discard valid provider data */ }
+    return data;
+  }catch(error){
+    try {
+      const row=await env.LIQ_DB.prepare('SELECT payload,fetched_at FROM global_market_cache WHERE id=1').first<{payload:string;fetched_at:number}>();
+      if(row && Date.now()-Number(row.fetched_at)<6*3600000){
+        const data=JSON.parse(row.payload);
+        if(positive(data.totalMarketCapUsd)!==null&&positive(data.btcDominancePct)!==null&&data.btcDominancePct<=100)return {...data,stale:true,providerErrors:{refresh:error instanceof Error?error.message:'Erişilemedi'}};
+      }
+    }catch { /* no previous valid record */ }
+    throw error;
+  }
 }
+
 
 function toNum(v) {
   const n = parseFloat(v);
@@ -163,8 +180,8 @@ async function collectOkxLiquidations(symbols) {
     const inst = await fetchJson(OKX_INSTRUMENTS);
     (inst?.data || []).forEach((row) => {
       if (row.instFamily) {
-        const ctVal = parseFloat(row.ctVal);
-        if (Number.isFinite(ctVal)) ctValMap.set(row.instFamily, ctVal);
+        const ctVal = okxUsdtContract(row);
+        if (ctVal!==null) ctValMap.set(row.instFamily, ctVal);
       }
     });
   } catch {
@@ -259,6 +276,15 @@ async function ensureSchema(env) {
 // ---------- Otomatik Haber Üretimi (gerçek piyasa verilerinden) ----------
 interface AutoNewsItem { tag: string; title: string; date: string; link: string; }
 interface AutoNewsResult { debug: { btcFetch: boolean; ethFetch: boolean; solFetch: boolean; fngFetch: boolean; bybitFetch: boolean; newsCount: number }; items: AutoNewsItem[]; }
+// Ondalık farkındalıklı fiyat metni (DOGE gibi <$1 varlıklarda "0 dolar" üretmez)
+function fmtPriceNews(px: number): string {
+  if (!Number.isFinite(px)) return '—';
+  if (px >= 1000) return Math.round(px).toLocaleString('tr-TR');
+  if (px >= 10) return px.toFixed(1).replace('.', ',');
+  if (px >= 1) return px.toFixed(2).replace('.', ',');
+  return px.toFixed(4).replace('.', ',');
+}
+
 async function generateAutoNews(env): Promise<AutoNewsResult> {
   const news = [];
   const now = Date.now();
@@ -275,20 +301,49 @@ async function generateAutoNews(env): Promise<AutoNewsResult> {
       findTicker('ETHUSDT'),
       findTicker('SOLUSDT'),
     ];
+    // 2) Anacoinlerin 24s değişimi — yön vurgusuyla (BTC/ETH/SOL + XRP/BNB/DOGE)
     const assets = ['BTC', 'ETH', 'SOL'];
     const slugs = ['/kripto/bitcoin/', '/kripto/ethereum/', '/kripto/solana/'];
     prices.forEach((p, i) => {
-      if (!p) return;
+      if (!p || numeric(p.price24hPcnt)===null || positive(p.lastPrice)===null) return;
       const chg = parseFloat(p.price24hPcnt) * 100;
       const px = parseFloat(p.lastPrice);
       const dir = chg >= 0 ? 'yükseliş' : 'düşüş';
       news.push({
         tag: 'PİYASA',
-        title: assets[i] + ' son 24 saatte yüzde ' + Math.abs(chg).toFixed(2) + ' ' + dir + ' ile ' + Math.round(px).toLocaleString('tr-TR') + ' dolar seviyesinde işlem görüyor.',
-        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }),
+        title: assets[i] + ' Bybit sürekli vadeli piyasasında son 24 saatte yüzde ' + Math.abs(chg).toFixed(2) + ' ' + dir + ' ile ' + fmtPriceNews(px) + ' dolar seviyesinde işlem görüyor.',
+        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short',timeZone:'Europe/Istanbul' }),
         link: slugs[i],
       });
     });
+
+    // 2b) Majör USDT perpetuallar arasında günün en güçlü yükselişi/düşüşü
+    const majors = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPUSDT', 'BNBUSDT', 'DOGEUSDT', 'ADAUSDT', 'AVAXUSDT', 'LINKUSDT', 'LTCUSDT', 'SUIUSDT', 'DOTUSDT'];
+    const movers = tickers
+      .filter((t) => majors.includes(t.symbol) && Number.isFinite(parseFloat(t.price24hPcnt)) && positive(t.lastPrice)!==null)
+      .map((t) => ({ symbol: t.symbol, chg: parseFloat(t.price24hPcnt) * 100, px: parseFloat(t.lastPrice) }))
+      .sort((a, b) => b.chg - a.chg);
+    if (movers.length >= 4) {
+      const top = movers[0];
+      const bot = movers[movers.length - 1];
+      const base = (s) => (s || '').replace('USDT', '');
+      if (top.chg > 0.15) {
+        news.push({
+          tag: 'YÜKSELİŞ',
+          title: base(top.symbol) + ', majörler arasında öne çıkıyor: son 24 saatte yüzde ' + top.chg.toFixed(2) + ' yükselişle ' + fmtPriceNews(top.px) + ' dolar seviyesinde.',
+          date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short',timeZone:'Europe/Istanbul' }),
+          link: '/',
+        });
+      }
+      if (bot.chg < -0.15) {
+        news.push({
+          tag: 'DÜŞÜŞ',
+          title: base(bot.symbol) + ' majörler arasında zayıf kalan: son 24 saatte yüzde ' + Math.abs(bot.chg).toFixed(2) + ' gerilemeyle ' + fmtPriceNews(bot.px) + ' dolar seviyesinde.',
+          date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short',timeZone:'Europe/Istanbul' }),
+          link: '/',
+        });
+      }
+    }
 
     // 2) Korku & Açgözlülük
     fng = await fetchJson('https://api.alternative.me/fng/?limit=1').catch(() => null);
@@ -298,7 +353,7 @@ async function generateAutoNews(env): Promise<AutoNewsResult> {
       news.push({
         tag: 'DUYARLILIK',
         title: 'Kripto Korku ve Açgözlülük Endeksi ' + val + ' — ' + label + ' bölgesinde.',
-        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }),
+        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short',timeZone:'Europe/Istanbul' }),
         link: '/bulten/',
       });
     }
@@ -307,35 +362,47 @@ async function generateAutoNews(env): Promise<AutoNewsResult> {
     bybit = await fetchJson('https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT').catch(() => null);
     if (bybit && bybit.result && bybit.result.list && bybit.result.list[0]) {
       const t = bybit.result.list[0];
-      const oi = parseFloat(t.openInterest) || 0;
+      const oi = bybitOi(t);
       const fr = parseFloat(t.fundingRate) || 0;
       const frDir = fr >= 0 ? 'pozitif' : 'negatif';
       news.push({
         tag: 'TÜREV',
-        title: 'BTC açık pozisyon ' + oi.toLocaleString('tr-TR') + ' kontrat, fonlama oranı yüzde ' + (fr * 100).toFixed(4) + ' (' + frDir + ').',
-        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }),
+        title: 'BTC açık pozisyon (Bybit) ' + (oi === null ? 'veri yok' : '$' + Math.round(oi).toLocaleString('tr-TR')) + ', fonlama oranı yüzde ' + (fr * 100).toFixed(4) + ' (' + frDir + ').',
+        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short',timeZone:'Europe/Istanbul' }),
         link: '/fonlama-oranlari/',
       });
     }
 
-    // 4) Toplam likidasyon (D1)
-    try {
-      await ensureSchema(env);
-      const since = now - 24 * 3600000;
-      const liqRow = await env.LIQ_DB.prepare(
-        'SELECT SUM(long_usd) AS long_usd, SUM(short_usd) AS short_usd FROM liq_ticks WHERE ts >= ?'
-      ).bind(since).first();
-      if (liqRow && (liqRow.long_usd || liqRow.short_usd)) {
-        const longM = Math.round((liqRow.long_usd || 0) / 1000000);
-        const shortM = Math.round((liqRow.short_usd || 0) / 1000000);
-        news.push({
-          tag: 'LİKİDASYON',
-          title: 'Son 24 saatte kripto piyasasında ' + longM + ' milyon dolar long, ' + shortM + ' milyon dolar short likidasyon gerçekleşti.',
-          date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }),
-          link: '/likidasyon/',
-        });
-      }
-    } catch (e) { /* D1 hatası */ }
+    // 4) ETH fonlama oranı — türev duyarlılığı için ikinci sinyal
+    const ethT = findTicker('ETHUSDT');
+    if (ethT) {
+      const eFr = parseFloat(ethT.fundingRate) || 0;
+      const eFrDir = eFr >= 0 ? 'pozitif' : 'negatif';
+      news.push({
+        tag: 'TÜREV',
+        title: 'ETH perpetual fonlama oranı yüzde ' + (eFr * 100).toFixed(4) + ' (' + eFrDir + ') — long taraf ' + (eFr >= 0 ? 'fonlama ödüyor' : 'prim alıyor') + '.',
+        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short',timeZone:'Europe/Istanbul' }),
+        link: '/fonlama-oranlari/',
+      });
+    }
+
+    // 5) USDT/TRY primi (BtcTürk USDT kuru + er-api serbest kuru)
+    const [btcturkUsdt, erApi] = await Promise.all([
+      fetchJson('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY').catch(() => null),
+      fetchJson('https://open.er-api.com/v6/latest/USD').catch(() => null),
+    ]);
+    const usdtTry = btcturkUsdt?.data?.[0] ? parseFloat(btcturkUsdt.data[0].last) : null;
+    const usdTry = erApi?.rates?.TRY ? parseFloat(erApi.rates.TRY) : null;
+    if (usdtTry && usdTry) {
+      const prem = ((usdtTry - usdTry) / usdTry) * 100;
+      const premTxt = Math.abs(prem).toFixed(2);
+      news.push({
+        tag: 'KUR',
+        title: 'USDT/TRY ' + usdtTry.toFixed(2) + ' lira — serbest dolar kuruna göre ' + (prem >= 0 ? 'yüzde ' + premTxt + ' prim' : 'yüzde ' + premTxt + ' iskonto') + 'lı işlem görüyor.',
+        date: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short',timeZone:'Europe/Istanbul' }),
+        link: '/kac-tl/',
+      });
+    }
   } catch (e) { /* genel hata */ }
   const debug = {
     btcFetch: !!prices[0],
@@ -345,7 +412,7 @@ async function generateAutoNews(env): Promise<AutoNewsResult> {
     bybitFetch: !!bybit,
     newsCount: news.length,
   };
-  return { debug, items: news.slice(0, 5) } as AutoNewsResult;
+  return { debug, items: news.slice(0, 8) } as AutoNewsResult;
 }
 
 async function storeAutoNews(env) {
@@ -368,7 +435,7 @@ async function getAutoNews(env) {
   try {
     await ensureSchema(env);
     const rows = await env.LIQ_DB.prepare(
-      'SELECT tag, title, date, link FROM auto_news WHERE auto = 1 ORDER BY rowid LIMIT 5'
+      'SELECT tag, title, date, link FROM auto_news WHERE auto = 1 ORDER BY rowid LIMIT 8'
     ).all();
     return (rows.results || []).map((r, i) => ({
       id: i + 1, tag: r.tag, title: r.title, date: r.date, link: r.link,
@@ -385,8 +452,8 @@ async function runCollector(env) {
   try {
     const inst = await fetchJson(OKX_INSTRUMENTS);
     (inst?.data || []).forEach((row) => {
-      const ctVal = parseFloat(row.ctVal);
-      if (row.instFamily && Number.isFinite(ctVal)) ctValMap.set(row.instFamily, ctVal);
+      const ctVal = okxUsdtContract(row);
+      if (row.instFamily && ctVal!==null) ctValMap.set(row.instFamily, ctVal);
     });
   } catch {
     return; // enstrümanlar alınamazsa bu tur atlanır
@@ -446,16 +513,16 @@ async function runCollector(env) {
   } catch { /* yoksay */ }
 }
 
-async function getRealLiquidation24h(env) {
+async function getRealLiquidation24h(env, hours = 24) {
   await ensureSchema(env);
-  const since = Date.now() - 24 * 3600_000;
+  const since = Date.now() - hours * 3600_000;
   // OKX cron verisi
   const rows = await env.LIQ_DB.prepare(
-    'SELECT symbol, SUM(long_usd) AS long_usd, SUM(short_usd) AS short_usd, SUM(count) AS count FROM liq_ticks WHERE ts >= ? GROUP BY symbol'
+    'SELECT symbol, MAX(ts) AS last_ts, SUM(long_usd) AS long_usd, SUM(short_usd) AS short_usd, SUM(count) AS count FROM liq_ticks WHERE ts >= ? GROUP BY symbol'
   ).bind(since).all();
   // Crowdsourced Binance verisi (tarayıcılardan gelen)
   const clientRows = await env.LIQ_DB.prepare(
-    "SELECT symbol, SUM(CASE WHEN side = 'long' THEN usd ELSE 0 END) AS long_usd, SUM(CASE WHEN side = 'short' THEN usd ELSE 0 END) AS short_usd, COUNT(*) AS count FROM liq_client_events WHERE ts >= ? GROUP BY symbol"
+    "SELECT symbol, MAX(ts) AS last_ts, SUM(CASE WHEN side = 'long' THEN usd ELSE 0 END) AS long_usd, SUM(CASE WHEN side = 'short' THEN usd ELSE 0 END) AS short_usd, COUNT(*) AS count FROM liq_client_events WHERE ts >= ? GROUP BY symbol"
   ).bind(since).all();
   const symbols = {};
   let totalLong = 0;
@@ -472,9 +539,9 @@ async function getRealLiquidation24h(env) {
       symbols[r.symbol].longUsd += r.long_usd || 0;
       symbols[r.symbol].shortUsd += r.short_usd || 0;
       symbols[r.symbol].count += r.count || 0;
-      symbols[r.symbol].source = 'okx+binance';
+      symbols[r.symbol].source = 'okx+binance-bybit';
     } else {
-      symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0, source: 'binance-crowd' };
+      symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0, source: 'binance-bybit-sample' };
     }
     totalLong += r.long_usd || 0;
     totalShort += r.short_usd || 0;
@@ -482,7 +549,10 @@ async function getRealLiquidation24h(env) {
   });
   return {
     updatedAt: new Date().toISOString(),
-    source: 'okx-real-24h',
+    source: 'observed-liquidations',
+    hours,
+    dataUpdatedAt: [...(rows.results||[]),...(clientRows.results||[])].length ? new Date(Math.max(...[...(rows.results||[]),...(clientRows.results||[])].map((r:any)=>Number(r.last_ts)||0))).toISOString() : null,
+    coverage: 'İzlenen OKX kayıtları ve kısa Binance/Bybit örneklemeleri; tüm piyasanın eksiksiz toplamı değildir. Zaman aralığı toplama zamanına göredir.',
     symbols,
     total: { longUsd: totalLong, shortUsd: totalShort, count: totalCount },
   };
@@ -494,15 +564,16 @@ async function getRealLiquidation24h(env) {
 async function handleEtfFlows(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTC').toUpperCase();
   const country = (url.searchParams.get('country') || 'US').toUpperCase();
+  if(!/^[A-Z0-9]{2,10}$/.test(symbol)||!/^[A-Z]{2}$/.test(country))return Response.json({error:'Geçersiz ETF isteği'},{status:400});
 
   if (!env.SOSO_API_KEY) {
-    return new Response(JSON.stringify({ error: 'SOSO_API_KEY tanımlı değil.' }), { status: 500, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ error: 'SOSO_API_KEY tanımlı değil.' }), { status: 503, headers: JSON_HEADERS });
   }
 
-  const api_url = `${'https://openapi.sosovalue.com/openapi/v1'}/etfs/summary-history?symbol=${encodeURIComponent(symbol)}&country_code=${encodeURIComponent(country)}&limit=7`;
+  const api_url = `${'https://openapi.sosovalue.com/openapi/v1'}/etfs/summary-history?symbol=${encodeURIComponent(symbol)}&country_code=${encodeURIComponent(country)}&limit=30`;
 
   try {
-    const res = await fetch(api_url, {
+    const res = await sourceFetch(api_url, {
       headers: {
         'x-soso-api-key': env.SOSO_API_KEY,
         'Accept': 'application/json',
@@ -515,13 +586,8 @@ async function handleEtfFlows(env, url) {
 
     if (json.code !== 0) throw new Error(json.message || 'SoSoValue error');
 
-    const data = (json.data || []).map((row) => ({
-      date: row.date,
-      netInflowUsd: parseFloat(row.total_net_inflow) || 0,
-      valueTradedUsd: parseFloat(row.total_value_traded) || 0,
-      netAssetsUsd: parseFloat(row.total_net_assets) || 0,
-      cumNetInflowUsd: parseFloat(row.cum_net_inflow) || 0,
-    }));
+    const data = etfRows(json);
+    if (!data.length) throw new Error('ETF rapor verisi yok');
 
     // Toplamlar
     let totalNet = 0, totalTraded = 0;
@@ -536,7 +602,7 @@ async function handleEtfFlows(env, url) {
       items: data,
     }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
   } catch (e) {
-    return new Response(JSON.stringify({ error: String(e?.message || e).slice(0, 200), source: 'unavailable', stack: String(e?.stack || '').slice(0, 200) }), {
+    return new Response(JSON.stringify({ error: String(e?.message || e).slice(0, 200), source: 'unavailable', detail: 'Sağlayıcı yanıtı alınamadı' }), {
       status: 502, headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' }
     });
   }
@@ -546,7 +612,7 @@ async function handleEtfFlows(env, url) {
 // ---------- SoSoValue ETF Genel Görünüm (tüm semboller) ----------
 async function handleEtfOverview(env) {
   if (!env.SOSO_API_KEY) {
-    return new Response(JSON.stringify({ error: 'SOSO_API_KEY tanımlı değil.' }), { status: 500, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ error: 'SOSO_API_KEY tanımlı değil.' }), { status: 503, headers: JSON_HEADERS });
   }
 
   const SYMBOLS = ['BTC', 'ETH', 'XRP', 'SOL', 'LTC', 'HBAR', 'DOGE', 'LINK', 'AVAX', 'DOT'];
@@ -556,7 +622,7 @@ async function handleEtfOverview(env) {
   const results = await Promise.all(
     SYMBOLS.map(async (symbol) => {
       try {
-        const res = await fetch(
+        const res = await sourceFetch(
           `${'https://openapi.sosovalue.com/openapi/v1'}/etfs/summary-history?symbol=${symbol}&country_code=US&limit=30`,
           { headers: { 'x-soso-api-key': env.SOSO_API_KEY, Accept: 'application/json' },
             signal: AbortSignal.timeout(10000),
@@ -564,13 +630,7 @@ async function handleEtfOverview(env) {
         );
         if (!res.ok) return { symbol, items: [] };
         const json = await res.json();
-        const items = (json.data || []).map((row) => ({
-          date: row.date,
-          netInflowUsd: parseFloat(row.total_net_inflow) || 0,
-          valueTradedUsd: parseFloat(row.total_value_traded) || 0,
-          netAssetsUsd: parseFloat(row.total_net_assets) || 0,
-          cumNetInflowUsd: parseFloat(row.cum_net_inflow) || 0,
-        }));
+        const items = etfRows(json);
         return { symbol, items };
       } catch {
         return { symbol, items: [] };
@@ -579,25 +639,18 @@ async function handleEtfOverview(env) {
   );
 
   // Her sembol için 1s, 30s, cum, netAssets hesapla
-  const overview = results.map(({ symbol, items }) => {
-    const latest = items[0] || {};
-    // 30 gün net toplam
-    let net30d = 0;
-    items.forEach((row) => { net30d += row.netInflowUsd; });
-    return {
-      symbol,
-      etfCount: 0, // /etfs list endpoint'ten alınabilir
-      date: latest.date || null,
-      netInflow1d: Math.round(latest.netInflowUsd || 0),
-      netInflow30d: Math.round(net30d),
-      cumNetInflowUsd: Math.round(latest.cumNetInflowUsd || 0),
-      netAssetsUsd: Math.round(latest.netAssetsUsd || 0),
-      valueTradedUsd: Math.round(latest.valueTradedUsd || 0),
-    };
+  const overview = results.filter(({ items }) => items.length > 0).map(({ symbol, items }) => {
+    const latest = items[0];
+    const cutoff = new Date(latest.date + 'T00:00:00Z').getTime() - 29 * 86400000;
+    const net30d = items.filter((r) => Date.parse(r.date) >= cutoff).reduce((sum, r) => sum + r.netInflowUsd, 0);
+    return { symbol, etfCount: null, date: latest.date, netInflow1d: latest.netInflowUsd, netInflow30d: net30d,
+      cumNetInflowUsd: latest.cumNetInflowUsd, netAssetsUsd: latest.netAssetsUsd, valueTradedUsd: latest.valueTradedUsd,
+      observations: items.length, window: '30 calendar days ending at latest report' };
   });
+  if (!overview.length) return Response.json({ error: 'ETF kaynağından geçerli rapor alınamadı', source: 'unavailable' }, { status: 502, headers: JSON_HEADERS });
 
   // Sıralama: netAssets'e göre büyükten küçüğe
-  overview.sort((a, b) => b.netAssetsUsd - a.netAssetsUsd);
+  overview.sort((a, b) => (b.netAssetsUsd ?? 0) - (a.netAssetsUsd ?? 0));
 
   return new Response(JSON.stringify({
     source: 'sosovalue-live',
@@ -613,7 +666,7 @@ async function handleDeployDone(request, env, url) {
   const params = new URLSearchParams(url.search);
   // Bearer token zorunlu — key asla URL/query string'de taşınmaz (log güvenliği).
   const auth = request.headers.get('Authorization') || '';
-  const expected = env.CMS_GITHUB_SECRET;
+  const expected = env.DEPLOY_WEBHOOK_SECRET;
   if (!expected || auth !== `Bearer ${expected}`) {
     return new Response(JSON.stringify({ error: 'unauthorized' }), {
       status: 401,
@@ -654,81 +707,34 @@ async function getDeployStatus(env) {
 // eventleri D1'e yazılır. Bu, Coinglass'ın 7/24 WS toplama yaklaşımının
 // cron-tabanlı versiyonudur.
 
-function openWsAndCollect(url, subscribeMsg, durationMs) {
-  return new Promise((resolve) => {
-    const events = [];
-    let connected = false;
-    try {
-      const ws = new WebSocket(url);
-      const timer = setTimeout(() => {
-        try { ws.close(); } catch (e) {}
-        resolve(events);
-      }, durationMs);
-      ws.addEventListener('open', () => {
-        connected = true;
-        if (subscribeMsg) ws.send(JSON.stringify(subscribeMsg));
-      });
-      ws.addEventListener('message', (ev) => {
-        try {
-          const msg = JSON.parse(ev.data);
-          if (Array.isArray(msg)) {
-            for (const item of msg) {
-              if (item.e === 'forceOrder' && item.o) {
-                const qty = parseFloat(item.o.q);
-                const px = parseFloat(item.o.p);
-                if (Number.isFinite(qty) && Number.isFinite(px)) {
-                  events.push({
-                    ts: item.o.T || Date.now(),
-                    symbol: item.o.s,
-                    side: item.o.S === 'SELL' ? 'long' : 'short',
-                    usd: Math.round(qty * px),
-                  });
-                }
-              }
-            }
-          } else if (msg.topic && msg.data) {
-            // Bybit allLiquidation format
-            for (const item of (msg.data || [])) {
-              const sz = parseFloat(item.v);
-              const px = parseFloat(item.p);
-              if (Number.isFinite(sz) && Number.isFinite(px)) {
-                events.push({
-                  ts: item.T || Date.now(),
-                  symbol: item.symbol,
-                  side: item.side === 'Sell' ? 'long' : 'short',
-                  usd: Math.round(sz * px),
-                });
-              }
-            }
-          }
-        } catch { /* parse hatası yoksay */ }
-        ws.addEventListener('close', () => { clearTimeout(timer); resolve(events); });
-      });
-      ws.addEventListener('error', () => {
-        clearTimeout(timer);
-        resolve(events);
-      });
-    } catch {
-      resolve(events);
-    }
-  });
+function openWsAndCollect(url, subscribeMessages, durationMs) {
+ return new Promise<any[]>((resolve)=>{
+  const events:any[]=[];let ws:WebSocket;let timer:ReturnType<typeof setTimeout>;let finished=false;
+  const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);try{ws?.close()}catch{}resolve(events)};
+  try {ws=new WebSocket(url);timer=setTimeout(finish,durationMs);
+   ws.addEventListener('open',()=>{for(const msg of subscribeMessages||[])ws.send(JSON.stringify(msg));});
+   ws.addEventListener('message',(event)=>{try{const msg=JSON.parse(String(event.data));if(msg.success===false||msg.event==='error'){finish();return;}
+    if(msg.e==='forceOrder'&&msg.o){const row=binanceLiquidation(msg.o);if(row)events.push({...row,ts:row.ts||Date.now()});}
+    if(msg.topic?.startsWith('allLiquidation.')&&Array.isArray(msg.data))for(const item of msg.data){const row=bybitLiquidation(item);if(row)events.push({...row,ts:row.ts||Date.now()});}
+   }catch{}});
+   ws.addEventListener('close',finish);ws.addEventListener('error',finish);
+  }catch{finish()}
+ });
 }
 
 async function collectWsSnapshot(env) {
   // 1) Binance !forceOrder@arr snapshot (5 sn)
   const binancePromise = openWsAndCollect(
-    'wss://fstream.binance.com/ws/!forceOrder@arr',
+    'wss://fstream.binance.com/market/ws/!forceOrder@arr',
     null,  // !forceOrder@arr subscribe gerektirmez
     5000
   );
 
   // 2) Bybit allLiquidation snapshot (top 20 sembol, 5 sn)
-  const bybitArgs = CRON_SYMBOLS.slice(0, 20).map((s) => 'allLiquidation.' + s);
-  const bybitPromise = openWsAndCollect(
-    'wss://stream.bybit.com/v5/public/linear',
-    { op: 'subscribe', args: bybitArgs },
-    5000
-  );
+  const bybitTickers=await fetchJson(BYBIT_LINEAR).catch(()=>null);const map=new Map<string,any>((bybitTickers?.result?.list||[]).map((r:any)=>[r.symbol,r]));
+  const bybitArgs = CRON_SYMBOLS.slice(0,20).map((s)=>contractRow(map,s)?.symbol).filter(Boolean).map(s=>'allLiquidation.'+s);
+  const batches=[];for(let i=0;i<bybitArgs.length;i+=10)batches.push({op:'subscribe',args:bybitArgs.slice(i,i+10)});
+  const bybitPromise=openWsAndCollect('wss://stream.bybit.com/v5/public/linear',batches,5000);
 
   const [binanceEvents, bybitEvents] = await Promise.all([binancePromise, bybitPromise]);
   return { binanceEvents, bybitEvents };
@@ -742,7 +748,7 @@ async function storeWsSnapshot(env, binanceEvents, bybitEvents) {
     statements.push(
       env.LIQ_DB.prepare(
         'INSERT INTO liq_client_events (ts, symbol, side, usd) VALUES (?, ?, ?, ?)'
-      ).bind(ev.ts, ev.symbol, ev.side, ev.usd)
+      ).bind(ev.ts, canonicalContractSymbol(ev.symbol), ev.side, ev.usd)
     );
   }
   if (statements.length > 0) {
@@ -752,9 +758,55 @@ async function storeWsSnapshot(env, binanceEvents, bybitEvents) {
   }
   return statements.length;
 }
+
+async function historySchema(env){await env.LIQ_DB.prepare('CREATE TABLE IF NOT EXISTS market_history (ts INTEGER NOT NULL, symbol TEXT NOT NULL, funding REAL, oi REAL, PRIMARY KEY(ts,symbol))').run()}
+async function storeMarketHistory(env){
+ await historySchema(env);const j=await fetchJson(BYBIT_LINEAR);const ts=Math.floor(Date.now()/120000)*120000;
+ const items=(j?.result?.list||[]).filter(r=>CRON_SYMBOLS.includes(canonicalContractSymbol(r.symbol)));
+ await env.LIQ_DB.batch(items.map(r=>env.LIQ_DB.prepare('INSERT OR REPLACE INTO market_history(ts,symbol,funding,oi) VALUES(?,?,?,?)').bind(ts,canonicalContractSymbol(r.symbol),toNum(r.fundingRate),toNum(r.openInterestValue))));
+ await env.LIQ_DB.prepare('DELETE FROM market_history WHERE ts < ?').bind(Date.now()-90*86400000).run();
+}
+async function handleHistory(env,url){
+ const symbol=(url.searchParams.get('symbol')||'BTCUSDT').toUpperCase();if(!/^[A-Z0-9]{2,24}USDT$/.test(symbol))return Response.json({error:'Geçersiz sembol'},{status:400});
+ const kind=url.searchParams.get('kind')||'price';if(!['price','funding','oi'].includes(kind))return Response.json({error:'Geçersiz veri türü'},{status:400});let items=[];
+ if(kind==='price'){const rows=await loadKlines(symbol,'D',90);items=rows.map(r=>({ts:r.ts,value:r.close}))}
+ else {await historySchema(env);const column=kind==='funding'?'funding':'oi';const rows=await env.LIQ_DB.prepare(`SELECT ts, ${column} as value FROM market_history WHERE symbol=? AND ts>=? AND ${column} IS NOT NULL ORDER BY ts`).bind(symbol,Date.now()-30*86400000).all();items=(rows.results||[]).map((r:any)=>({ts:r.ts,value:Number(r.value)*(kind==='funding'?100:1)}))}
+ return Response.json({source:'bybit',items},{headers:{'Cache-Control':'public, max-age=120'}});
+}
+let sourceHealthCache: { at: number; data: any } | null = null;
+async function sourceStatus(env){
+ if(sourceHealthCache && Date.now()-sourceHealthCache.at<60000)return Response.json(sourceHealthCache.data,{headers:{'Cache-Control':'no-store'}});
+ const sources: Record<string,any>={};
+ const probes: Array<[string,string,(j:any)=>boolean]> = [
+ ['Binance spot','https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT',j=>positive(j.lastPrice)!==null],
+ ['Binance fonlama',BINANCE_FAPI,j=>Array.isArray(j)&&j.length>0],
+ ['Bybit spot','https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT',j=>positive(j.result?.list?.[0]?.lastPrice)!==null],
+ ['Bybit türev',BYBIT_LINEAR,j=>Array.isArray(j.result?.list)&&j.result.list.length>0],
+ ['OKX','https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP',j=>j.data?.[0]?.fundingRate!==undefined],
+ ['BtcTürk','https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY',j=>positive(j.data?.[0]?.last)!==null],
+ ['Bybit TR','https://api.bybit.tr/v5/market/tickers?category=spot&symbol=USDTTRY',j=>positive(j.result?.list?.[0]?.lastPrice)!==null],
+ ['Paribu','https://api.paribu.com/market/ticker?market=usdt_tl',j=>positive(j?.[0]?.last)!==null],
+ ['Binance TR','https://api.binance.me/api/v3/ticker/price?symbol=USDTTRY',j=>positive((j.data||j).price)!==null],
+ ['OKX TR','https://tr.okx.com/api/v5/market/ticker?instId=USDT-TRY',j=>positive(j.data?.[0]?.last)!==null],
+ ['ExchangeRate-API','https://open.er-api.com/v6/latest/USD',j=>positive(j.rates?.TRY)!==null],
+ ['Frankfurter v2','https://api.frankfurter.dev/v2/rate/usd/try',j=>positive(j.rate)!==null],
+ ['Alternative.me','https://api.alternative.me/fng/?limit=1',j=>numeric(j.data?.[0]?.value)!==null],
+ ['CoinGecko','https://api.coingecko.com/api/v3/global',j=>positive(j.data?.total_market_cap?.usd)!==null],
+ ];
+ await Promise.all(probes.map(async([name,url,valid])=>{const start=Date.now();try{const j=await fetchJson(url);if(!valid(j))throw new Error('Geçersiz veri şeması');sources[name]={status:'erişilebilir',latencyMs:Date.now()-start,checkedAt:new Date().toISOString()}}catch(error){sources[name]={status:'erişilemiyor',detail:String(error).slice(0,180),checkedAt:new Date().toISOString()}}}));
+ try{const j=await globalMarketWithStorage(env);sources['Global piyasa']={status:j.stale?'son kayıt (gecikmiş)':'erişilebilir',source:j.source,fallbackFor:j.unavailable,dataUpdatedAt:j.dataUpdatedAt,fetchedAt:j.fetchedAt,providerErrors:j.providerErrors}}catch{sources['Global piyasa']={status:'erişilemiyor'}}
+ try{const r=await sourceFetch('https://www.tcmb.gov.tr/kurlar/today.xml');const xml=await r.text();sources['TCMB']={status:/<ForexBuying>[0-9.]+/.test(xml)?'erişilebilir':'şema hatası',frequency:'günlük bülten'}}catch{sources['TCMB']={status:'erişilemiyor'}}
+ try{const r=await sourceFetch('https://mempool.space/api/blocks/tip/height');sources['Mempool.space']={status:positive((await r.text()).trim())!==null?'erişilebilir':'şema hatası'}}catch{sources['Mempool.space']={status:'erişilemiyor'}}
+ if(!env.SOSO_API_KEY)sources['SoSoValue ETF']={status:'yapılandırma gerekli',detail:'SOSO_API_KEY Workers secret olarak tanımlanmalı'};
+ else try{const j=await marketJson('https://openapi.sosovalue.com/openapi/v1/etfs/summary-history?symbol=BTC&country_code=US&limit=1',{headers:{'x-soso-api-key':env.SOSO_API_KEY}});sources['SoSoValue ETF']={status:etfRows(j).length?'erişilebilir':'rapor yok',frequency:'günlük rapor'}}catch{sources['SoSoValue ETF']={status:'erişilemiyor',detail:'Anahtar yetkisi veya sağlayıcı erişimi doğrulanamadı'}}
+ try{const j=await getRealLiquidation24h(env);sources['Tasfiye kayıtları']={lastCollection:j.dataUpdatedAt,coverage:j.coverage,status:j.total.count?'kayıt mevcut':'henüz kayıt yok'}}catch{sources['Tasfiye kayıtları']={status:'veri alınamadı'}}
+ const data={checkedAt:new Date().toISOString(),sources,note:'REST şema/erişim kontrolü. WebSocket abonelik ve olay testleri API denetim raporunda ayrı gösterilir.'};sourceHealthCache={at:Date.now(),data};return Response.json(data,{headers:{'Cache-Control':'no-store'}});
+}
+
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runCollector(env));
+    ctx.waitUntil(storeMarketHistory(env).catch(e=>console.error('market history',String(e))));
     // Binance + Bybit WS snapshot topla (her cron çalışmasında)
     ctx.waitUntil(
       (async () => {
@@ -770,6 +822,19 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if(url.pathname==='/api/history')return handleHistory(env,url).catch(()=>Response.json({error:'Kaynak erişilemiyor'},{status:502}));
+    if(url.pathname==='/api/source-status')return sourceStatus(env);
+    if(url.pathname==='/api/ws-symbols') {try{const j=await fetchJson(BYBIT_LINEAR);const map=new Map<string,any>((j.result?.list||[]).map((r:any)=>[r.symbol,r]));const symbols=CRON_SYMBOLS.slice(0,20).map(s=>contractRow(map,s)?.symbol).filter(Boolean);return Response.json({symbols},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=300'}})}catch{return Response.json({error:'Abonelik sembolleri alınamadı'},{status:502})}}
+    if(url.pathname==='/api/spot-tickers') {
+      let symbols; try { symbols = parseSymbolList(url.searchParams.get('symbols')); } catch { return Response.json({error:'Geçersiz sembol listesi'}, {status:400}); }
+      try { const payload=await loadSpotTickers(symbols); return Response.json(payload,{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=15'}}); }
+      catch { return Response.json({ok:false,error:'Spot kaynakları erişilemiyor',items:[]},{status:502,headers:JSON_HEADERS}); }
+    }
+    if(url.pathname==='/api/klines') return handleHourlyCloses(url);
+    if(url.pathname==='/api/fng') return handleFng();
+    if(url.pathname==='/api/market-global') {try{const j=await globalMarketWithStorage(env);return Response.json({ok:true,...j,updatedAt:new Date(j.fetchedAt).toISOString()},{headers:{...JSON_HEADERS,'Cache-Control':j.stale?'no-store':'public, max-age=180'}})}catch{return Response.json({ok:false,error:'Global piyasa kaynakları erişilemiyor; kullanılabilir son kayıt yok'},{status:502,headers:JSON_HEADERS})}}
+    if(url.pathname==='/api/mempool') return handleMempool(url);
+
 
     if (url.pathname === '/api/derivatives') {
       return handleDerivatives(request, url, ctx);
@@ -787,7 +852,8 @@ export default {
     if (url.pathname === '/api/cms/callback') return handleCmsCallback(request, env);
 
     if (url.pathname === '/api/likidasyon-durumu') {
-      const data = await getRealLiquidation24h(env);
+      const hours = Math.max(1,Math.min(24,Number(url.searchParams.get('hours'))||24));
+      const data = await getRealLiquidation24h(env,hours);
       return new Response(JSON.stringify(data), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
     }
 
@@ -826,13 +892,15 @@ export default {
 // ---------- Coin Detay Performans (aylık ısı haritası) ----------
 async function handlePerformanceDetail(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
+  if (!/^[A-Z0-9]{2,24}USDT$/.test(symbol)) return Response.json({error:'Geçersiz sembol'},{status:400});
   try {
-    const res = await fetch(
-      `https://api.bybit.com/v5/market/kline?category=linear&symbol=${encodeURIComponent(symbol)}&interval=M&limit=200`,
+    const res = await sourceFetch(
+      `https://api.bybit.com/v5/market/kline?category=linear&symbol=${encodeURIComponent(BYBIT_SYMBOL_ALIASES[symbol]||symbol)}&interval=M&limit=200`,
       { headers: { Accept: 'application/json' } }
     );
     if (!res.ok) throw new Error(`Bybit HTTP ${res.status}`);
     const json = await res.json();
+    if(json.retCode!==0)throw new Error('Bybit API hatası');
     const klines = json && json.result && json.result.list ? json.result.list : [];
     if (klines.length < 2) throw new Error('klines yetersiz');
 
@@ -840,10 +908,10 @@ async function handlePerformanceDetail(env, url) {
       const ts = parseInt(k[0]);
       const open = parseFloat(k[1]);
       const close = parseFloat(k[4]);
-      const year = new Date(ts).getFullYear();
-      const month = new Date(ts).getMonth();
+      const year = new Date(ts).getUTCFullYear();
+      const month = new Date(ts).getUTCMonth();
       const ret = open > 0 ? ((close - open) / open) * 100 : 0;
-      return { year, month, ret: Math.round(ret * 100) / 100, open, close };
+      return { year, month, ret: Math.round(ret * 100) / 100, open, close, complete: year !== new Date().getUTCFullYear() || month !== new Date().getUTCMonth() };
     });
 
     const yearMap = new Map();
@@ -857,7 +925,7 @@ async function handlePerformanceDetail(env, url) {
     }).sort(function (a, b) { return b.year - a.year; });
 
     const seasonality = Array.from({ length: 12 }, function (_, month) {
-      const monthRet = monthlyReturns.filter(function (m) { return m.month === month; }).map(function (m) { return m.ret; });
+      const monthRet = monthlyReturns.filter(function (m) { const now=new Date();return m.month === month && !(m.year===now.getUTCFullYear()&&m.month===now.getUTCMonth()); }).map(function (m) { return m.ret; });
       if (monthRet.length === 0) return { month: month, median: null, avg: null, winRate: null, count: 0 };
       const sorted = monthRet.slice().sort(function (a, b) { return a - b; });
       const mid = Math.floor(sorted.length / 2);
@@ -896,7 +964,7 @@ async function handlePerformanceSummary(env, url?) {
 
   jobs.push((async () => {
     try {
-      const r = await fetch('https://api.alternative.me/fng/?limit=1', { headers: { Accept: 'application/json' } });
+      const r = await sourceFetch('https://api.alternative.me/fng/?limit=1', { headers: { Accept: 'application/json' } });
       const j = await r.json();
       const d = j && j.data && j.data[0];
       out.fng = d ? { value: parseInt(d.value), label: d.value_classification } : null;
@@ -905,7 +973,7 @@ async function handlePerformanceSummary(env, url?) {
 
   jobs.push((async () => {
     try {
-      const r = await fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=D&limit=370', { headers: { Accept: 'application/json' } });
+      const r = await sourceFetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=D&limit=370', { headers: { Accept: 'application/json' } });
       const j = await r.json();
       const kl = j && j.result && j.result.list ? j.result.list : [];
       if (kl.length > 1) {
@@ -920,18 +988,18 @@ async function handlePerformanceSummary(env, url?) {
     try {
       const key = env && env.SOSO_API_KEY;
       if (!key) { out.etf = null; return; }
-      const r = await fetch('https://openapi.sosovalue.com/openapi/v1/etfs/summary-history?symbol=BTC&country_code=US&limit=2', { headers: { 'x-soso-api-key': key, Accept: 'application/json' } });
+      const r = await sourceFetch('https://openapi.sosovalue.com/openapi/v1/etfs/summary-history?symbol=BTC&country_code=US&limit=2', { headers: { 'x-soso-api-key': key, Accept: 'application/json' } });
       const j = await r.json();
-      const arr = j && j.data ? j.data : [];
-      if (arr.length > 0) out.etf = { date: arr[0].date, netInflow: arr[0].total_net_inflow };
+      const arr = etfRows(j);
+      if (arr.length > 0) out.etf = { date: arr[0].date, netInflow: arr[0].netInflowUsd };
     } catch { out.etf = null; }
   })());
 
   jobs.push((async () => {
     try {
       if (!env || !env.LIQ_DB) { out.liq24h = null; return; }
-      const row = await env.LIQ_DB.prepare('SELECT SUM(long_usd + short_usd) AS total, COUNT(*) AS n FROM liq_ticks WHERE ts > ?').bind(Date.now() - 24 * 3600 * 1000).first();
-      out.liq24h = row && row.total ? { usd: Math.round(row.total), events: row.n } : { usd: 0, events: 0 };
+      const records=await getRealLiquidation24h(env);
+      out.liq24h=records.total.count?{usd:records.total.longUsd+records.total.shortUsd,events:records.total.count,dataUpdatedAt:records.dataUpdatedAt,coverage:records.coverage}:null;
     } catch { out.liq24h = null; }
   })());
 
@@ -942,40 +1010,8 @@ async function handlePerformanceSummary(env, url?) {
 
 // ---------- Türkiye Kurları (BtcTürk gerçek + er-api USD/TRY) ----------
 async function handleKurTr(env, url?) {
-  const out: Record<string, unknown> = { source: 'btcturk+er-api', updatedAt: new Date().toISOString() };
-  const jobs = [];
-  const fetchTicker = async (pair) => {
-    try {
-      const r = await fetch(`https://api.btcturk.com/api/v2/ticker?pairSymbol=${pair}`, { headers: { Accept: 'application/json' } });
-      const j = await r.json();
-      const t = j && j.data && j.data[0];
-      return t ? { last: t.last, dailyPercent: t.dailyPercent } : null;
-    } catch { return null; }
-  };
-  jobs.push((async () => {
-    const [usdt, btc, eth] = await Promise.all([fetchTicker('USDTTRY'), fetchTicker('BTCTRY'), fetchTicker('ETHTRY')]);
-    out.usdtTry = usdt ? Math.round(usdt.last * 100) / 100 : null;
-    out.usdtTryChangePct = usdt ? usdt.dailyPercent : null;
-    out.btcTry = btc ? Math.round(btc.last) : null;
-    out.btcTryChangePct = btc ? btc.dailyPercent : null;
-    out.ethTry = eth ? Math.round(eth.last) : null;
-    out.ethTryChangePct = eth ? eth.dailyPercent : null;
-  })());
-  jobs.push((async () => {
-    try {
-      const r = await fetch('https://open.er-api.com/v6/latest/USD', { headers: { Accept: 'application/json' } });
-      const j = await r.json();
-      out.usdTry = j && j.rates && j.rates.TRY ? Math.round(j.rates.TRY * 100) / 100 : null;
-    } catch { out.usdTry = null; }
-  })());
-  await Promise.all(jobs);
-  // USDT primi: USDT/TRY ile USD/TRY farkı
-  const usdtTryVal = out.usdtTry as number | undefined;
-  const usdTryVal = out.usdTry as number | undefined;
-  if (usdtTryVal && usdTryVal) {
-    out.usdtPremiumPct = Math.round(((usdtTryVal - usdTryVal) / usdTryVal) * 10000) / 100;
-  }
-  return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' } });
+ try { const data=await loadKurPayload();return Response.json(data,{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=30'}}); }
+ catch { return Response.json({error:'Kur kaynaklarına erişilemiyor',source:'unavailable'},{status:502,headers:JSON_HEADERS}); }
 }
 
     if (url.pathname === '/api/kur-tr') return handleKurTr(env, url);
@@ -985,14 +1021,24 @@ async function handleKurTr(env, url?) {
 async function handleCspReport(request, env) {
   try {
     const body = await request.text();
-    if (body.length > 4000) return new Response('ok');
-    const j = JSON.parse(body);
-    const doc = j && j['csp-report'] ? j['csp-report'] : j;
-    const line = `${doc['violated-directive'] || ''} | ${doc['blocked-uri'] || ''} | ${(doc['source-file'] || '').slice(0, 80)}`;
-    await env.LIQ_DB.prepare('INSERT INTO auto_news (tag, title, date, link, auto) VALUES (?, ?, ?, ?, ?)')
-      .bind('CSP', line.slice(0, 300), new Date().toISOString(), '', 1).run();
-    await env.LIQ_DB.prepare("DELETE FROM auto_news WHERE tag = 'CSP' AND id NOT IN (SELECT id FROM auto_news WHERE tag = 'CSP' ORDER BY id DESC LIMIT 50)").run();
-  } catch { /* sessiz */ }
+    if (body.length > 2000) return new Response('ok');
+    let j, doc;
+    try { j = JSON.parse(body); } catch { return new Response('ok'); }
+    doc = j && j['csp-report'] ? j['csp-report'] : j;
+    if (!doc || !doc['violated-directive']) return new Response('ok');
+    // Input sanitization - sadece printable karakterler, kontrol karakterleri atla, max 200 char
+    const sanitize = (str) => String(str).replace(/[\x00-\x1f\x7f]/g, '').slice(0, 200);
+    const violated = sanitize(doc['violated-directive'] || '');
+    const blocked = sanitize(doc['blocked-uri'] || '');
+    const source = sanitize((doc['source-file'] || '').slice(0, 80));
+    const line = `${violated} | ${blocked} | ${source}`;
+    // IP'ten hash'le ayrı tablo (ana auto_news'i kirletme / rate limit)
+    await env.LIQ_DB.prepare('CREATE TABLE IF NOT EXISTS csp_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, line TEXT)').run();
+    const recent=await env.LIQ_DB.prepare('SELECT COUNT(*) as cnt FROM csp_reports WHERE ts>?').bind(Date.now()-30000).first();
+    if(Number(recent?.cnt)>100)return new Response('rate limited',{status:429});
+    await env.LIQ_DB.prepare('INSERT INTO csp_reports(ts,line) VALUES(?,?)').bind(Date.now(),line).run();
+    await env.LIQ_DB.prepare('DELETE FROM csp_reports WHERE ts<?').bind(Date.now()-7*86400000).run();
+  } catch { /* sessiz - CSP ihbari geri bildirim olmalı, uygulama quebralığına yol açmasın */ }
   return new Response('ok');
 }
 
@@ -1012,107 +1058,110 @@ async function handleCspReport(request, env) {
   },
 };
 
+let derivativeBaseCache:any=null,derivativeBaseAt=0,derivativeBasePending:Promise<any>|null=null;
+async function derivativeBase(){
+ if(derivativeBaseCache&&Date.now()-derivativeBaseAt<30000)return derivativeBaseCache;
+ if(derivativeBasePending)return derivativeBasePending;
+ derivativeBasePending=(async()=>{
+  const [binanceRes,bybitRes,instruments,binanceInfo]=await Promise.all([
+   fetchJson(BINANCE_FAPI).then(value=>({status:'fulfilled',value}),reason=>({status:'rejected',reason})),
+   fetchJson(BYBIT_LINEAR).then(value=>({status:'fulfilled',value}),reason=>({status:'rejected',reason})),
+   loadInstruments().catch(()=>[]),fetchJson('https://fapi.binance.com/fapi/v1/fundingInfo').catch(()=>null)
+  ]);
+  const data={binanceRes,bybitRes,instruments,binanceInfo};derivativeBaseCache=data;derivativeBaseAt=Date.now();return data;
+ })();
+ try{return await derivativeBasePending}finally{derivativeBasePending=null;}
+}
+
 async function handleDerivatives(request, url, ctx) {
-  const cache = (caches as unknown as { default: Cache }).default;
+  const cache = (globalThis as any).caches?.default;
   const cacheKey = new Request(url.toString(), { method: 'GET' });
 
-  const cached = await cache.match(cacheKey);
+  const cached = cache ? await cache.match(cacheKey) : null;
   if (cached) return cached;
 
-  const symbolsParam = url.searchParams.get('symbols') || '';
-  const requested = symbolsParam
-    ? symbolsParam.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean).slice(0, 250)
-    : null;
+  let requested;
+  try { requested = parseSymbolList(url.searchParams.get('symbols')); }
+  catch { return Response.json({error:'Geçersiz sembol listesi'}, {status:400,headers:JSON_HEADERS}); }
 
   // 1) Tüm piyasa verilerini paralel çek (tek istek = tüm semboller)
-  const [binanceRes, bybitRes] = await Promise.allSettled([fetchJson(BINANCE_FAPI), fetchJson(BYBIT_LINEAR)]);
+  const {binanceRes,bybitRes,instruments,binanceInfo}=await derivativeBase();
 
   const binanceList = binanceRes.status === 'fulfilled' && Array.isArray(binanceRes.value) ? binanceRes.value : [];
   const bybitList =
     bybitRes.status === 'fulfilled' && bybitRes.value?.result?.list ? bybitRes.value.result.list : [];
 
-  const binanceMap = new Map(binanceList.map((i: any) => [i.symbol, i]));
-  const bybitMap = new Map(bybitList.map((i: any) => [i.symbol, i]));
+  const binanceMap = new Map<string, any>(binanceList.map((i: any) => [i.symbol, i]));
+  const bybitMap = new Map<string, any>(bybitList.map((i: any) => [i.symbol, i]));
+  const binanceIntervals=new Map((Array.isArray(binanceInfo)?binanceInfo:[]).map((i:any)=>[i.symbol,positive(i.fundingIntervalHours)]));
+  const intervals=new Map(instruments.map((i:any)=>[i.symbol,positive(i.fundingInterval) === null ? null : Number(i.fundingInterval)/60]));
 
   // Hedef sembol kümesi: istek varsa o, yoksa Bybit turnover'a göre top-150
   let target;
   if (requested) {
     target = requested;
   } else {
-    target = [...bybitList]
+    target = [...(bybitList.length ? bybitList : binanceList)].filter((i) => i.symbol.endsWith('USDT'))
       .sort((a, b) => (parseFloat(b.turnover24h) || 0) - (parseFloat(a.turnover24h) || 0))
       .slice(0, 150)
-      .map((i) => i.symbol);
+      .map((i) => canonicalContractSymbol(i.symbol));
+    target = [...new Set([...target, ...Object.keys(CONTRACT_ALIASES)])];
   }
 
-  // 2) OKX sadece istek küçükse (<=3 sembol) tekil çekilir
-  const okxFundingMap = new Map();
-  if (requested && requested.length <= 3) {
-    const okxResults = await Promise.allSettled(
-      requested.map(async (sym) => {
-        const instId = sym.endsWith('USDT') ? `${sym.slice(0, -4)}-USDT-SWAP` : null;
-        if (!instId) return null;
-        const data = await fetchJson(`${OKX_FUNDING}?instId=${encodeURIComponent(instId)}`);
-        const row = data?.data?.[0];
-        return row ? [sym, toNum(row.fundingRate)] : null;
-      })
-    );
-    for (const r of okxResults) {
-      if (r.status === 'fulfilled' && r.value) okxFundingMap.set(r.value[0], r.value[1]);
-    }
-  }
+  // Bound OKX calls: requested products (up to 3), otherwise top 20 USDT products.
+  const okxFundingMap = new Map<string,any>();
+  const okxTargets = requested ? requested.slice(0,3) : target.slice(0,20);
+  const okxResults = await Promise.allSettled(okxTargets.map(async(sym)=>{
+    const instId=sym.endsWith('USDT')?`${sym.slice(0,-4)}-USDT-SWAP`:null;if(!instId)return null;
+    const data=await fetchJson(`${OKX_FUNDING}?instId=${encodeURIComponent(instId)}`);const row=data.data?.[0];if(!row)return null;
+    const current=positive(row.fundingTime),next=positive(row.nextFundingTime);
+    const hours=current&&next&&next>current?(next-current)/3600000:null;
+    return [sym,{rate:numeric(row.fundingRate),intervalHours:hours,nextFundingTime:current}];
+  }));
+  for(const result of okxResults)if(result.status==='fulfilled'&&result.value)okxFundingMap.set(result.value[0] as string,result.value[1]);
 
   // 3) Birleştir
   const items = {};
   for (const symbol of target) {
-    const b = binanceMap.get(symbol) as any | undefined;
-    const by = bybitMap.get(symbol) as any | undefined;
+    const b = contractRow(binanceMap, symbol) as any | undefined;
+    const by = contractRow(bybitMap, symbol) as any | undefined;
     if (!b && !by) continue;
 
     const funding = {
       binance: b ? toNum(b.lastFundingRate) : null,
       bybit: by ? toNum(by.fundingRate) : null,
-      okx: okxFundingMap.get(symbol) ?? null,
+      okx: okxFundingMap.get(symbol)?.rate ?? null,
     };
     const nextFundingTime = b ? toNum(b.nextFundingTime) : null;
 
-    // Bybit OI base cinsindendir; USD'ye çevirmek için mark fiyat kullanılır
-    let openInterestUsd = null;
-    if (by && by.openInterest != null) {
-      const oi = toNum(by.openInterest);
-      const mark = toNum(by.markPrice);
-      if (oi != null && mark != null) openInterestUsd = oi * mark;
-    }
+    const openInterestUsd = bybitOi(by);
 
     items[symbol] = {
       funding,
       openInterestUsd,
-      binanceMarkPrice: b ? toNum(b.markPrice) : null,
+      binanceFundingIntervalHours: b && Array.isArray(binanceInfo) ? binanceIntervals.get(b.symbol) ?? 8 : null,
+      okxNextFundingTime: okxFundingMap.get(symbol)?.nextFundingTime ?? null,
+      okxFundingIntervalHours: okxFundingMap.get(symbol)?.intervalHours ?? null,
+      bybitFundingIntervalHours: positive(by?.fundingIntervalHour) ?? intervals.get(by?.symbol) ?? null,
+      providerSymbols: { binance: b?.symbol ?? null, bybit: by?.symbol ?? null },
+      bybitNextFundingTime: by ? toNum(by.nextFundingTime) : null,
+      binanceMarkPrice: b ? Number(b.markPrice)/contractMultiplier(symbol,b.symbol) : null,
       nextFundingTime,
     };
   }
 
-  // Gerçek likidasyon verisi (OKX): tekil sembol isteklerinde veya top-20 sette
-  let liquidations = null;
-  let liquidationSource = 'skipped';
-  const liqTargets = requested ? requested.filter((s) => s.endsWith('USDT')).slice(0, 24) : target.filter((s) => s.endsWith('USDT')).slice(0, 20);
-  try {
-    const okxLiq = await collectOkxLiquidations(liqTargets);
-    if (okxLiq && Object.keys(okxLiq).length > 0) {
-      liquidations = okxLiq;
-      liquidationSource = 'okx-live';
-    }
-  } catch {
-    liquidationSource = 'unavailable';
-  }
+  // Liquidation totals have their own observed-event endpoint. Avoid 20 extra
+  // liquidation REST calls on every funding refresh.
+  const liquidations=null;
+  const liquidationSource='see-/api/likidasyon-durumu';
 
   const payload = {
     ok: binanceList.length > 0 || bybitList.length > 0,
     updatedAt: new Date().toISOString(),
     sources: {
-      binance: binanceRes.status === 'fulfilled' ? 'live' : 'unavailable',
-      bybit: bybitRes.status === 'fulfilled' ? 'live' : 'unavailable',
-      okx: okxFundingMap.size > 0 ? 'live' : (requested && requested.length > 3 ? 'skipped' : 'unavailable'),
+      binance: binanceList.length ? 'live' : 'unavailable',
+      bybit: bybitList.length ? 'live' : 'unavailable',
+      okx: okxFundingMap.size > 0 ? 'live' : 'unavailable',
     },
     count: Object.keys(items).length,
     items,
@@ -1121,79 +1170,25 @@ async function handleDerivatives(request, url, ctx) {
   };
 
   const response = new Response(JSON.stringify(payload), { headers: JSON_HEADERS });
-  ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  if (payload.ok && cache) ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
 }async function handlePerformance(env, url) {
-  const DEFAULT_COINS = 'BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,DOGEUSDT,BNBUSDT,ADAUSDT,LINKUSDT,LTCUSDT,AVAXUSDT,TRXUSDT,DOTUSDT,BCHUSDT,NEARUSDT,APTUSDT,ARBUSDT,OPUSDT,SUIUSDT,TONUSDT,SHIB1000USDT,UNIUSDT,XLMUSDT,HBARUSDT,FILUSDT,ATOMUSDT,ETCUSDT,INJUSDT,SEIUSDT,RUNEUSDT,AAVEUSDT,TIAUSDT,ICPUSDT,GRTUSDT,ALGOUSDT,VETUSDT,SANDUSDT,MANAUSDT,AXSUSDT,GALAUSDT,CRVUSDT,LDOUSDT,MKRUSDT,DYDXUSDT,WIFUSDT,JUPUSDT,STXUSDT,KASUSDT,PEPEUSDT,ORDIUSDT,FLOWUSDT';
-  const symbols = url.searchParams.get('symbols') || DEFAULT_COINS;
-  const symbolList = symbols.split(',').map(s => s.trim().toUpperCase()).slice(0, 60);
-
-  // 5 dk in-memory cache (worker isolate)
-  const cacheKey = 'perf:' + symbolList.join(',');
-  if (!globalThis.__perfCache) globalThis.__perfCache = new Map();
-  const cached = globalThis.__perfCache.get(cacheKey);
-  if (cached && Date.now() - cached.t < 5 * 60 * 1000) {
-    return new Response(JSON.stringify(cached.data), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=120' } });
-  }
-
-  const results = await Promise.all(
-    symbolList.map(async (symbol) => {
-      try {
-        // Bybit klines: D interval, 370 gün (1 yıl +)
-        const res = await fetch(
-          `https://api.bybit.com/v5/market/kline?category=linear&symbol=${encodeURIComponent(symbol)}&interval=D&limit=370`,
-          { headers: { Accept: 'application/json' } }
-        );
-        if (!res.ok) return null;
-        const json = await res.json();
-        const klines = json?.result?.list || [];
-        if (klines.length < 2) return null;
-
-        // klines: [{start, open, high, low, close, volume, turnover}] — en yeni önce
-        const closes = klines.map((k) => parseFloat(k[4])).filter(Number.isFinite).reverse();
-        if (closes.length < 2) return null;
-
-        const latest = closes[closes.length - 1];
-        const calcReturn = (daysBack) => {
-          const idx = closes.length - 1 - daysBack;
-          if (idx < 0 || !closes[idx]) return null;
-          return ((latest - closes[idx]) / closes[idx]) * 100;
-        };
-
-        return {
-          symbol: symbol.replace('USDT', ''),
-          name: symbol.replace('USDT', ''),
-          price: latest,
-          returns: {
-            '1h': calcReturn(1) !== null ? calcReturn(1) : null,
-            '24h': calcReturn(1) !== null ? calcReturn(1) : null,
-            '7d': calcReturn(7) !== null ? calcReturn(7) : null,
-            '14d': calcReturn(14) !== null ? calcReturn(14) : null,
-            '30d': calcReturn(30) !== null ? calcReturn(30) : null,
-            '60d': calcReturn(60) !== null ? calcReturn(60) : null,
-            '90d': calcReturn(90) !== null ? calcReturn(90) : null,
-            '200d': calcReturn(200) !== null ? calcReturn(200) : null,
-            '1y': calcReturn(365) !== null ? calcReturn(365) : null,
-          },
-          high370: Math.max(...closes),
-          low370: Math.min(...closes),
-        };
-      } catch {
-        return null;
-      }
-    })
-  );
-
-  const items = results.filter(Boolean);
-
-  const payload = {
-    source: 'bybit-klines-live',
-    updatedAt: new Date().toISOString(),
-    items,
-  };
-  globalThis.__perfCache.set(cacheKey, { t: Date.now(), data: payload });
-
-  return new Response(JSON.stringify(payload), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=120' } });
+  let symbols; try { symbols=parseSymbolList(url.searchParams.get('symbols') || 'BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,BNBUSDT,DOGEUSDT,ADAUSDT,LINKUSDT,LTCUSDT,AVAXUSDT,TRXUSDT,DOTUSDT,BCHUSDT,NEARUSDT,APTUSDT,ARBUSDT,OPUSDT,SUIUSDT,TONUSDT,SHIBUSDT,UNIUSDT,XLMUSDT,HBARUSDT,FILUSDT,ATOMUSDT,ETCUSDT,INJUSDT,SEIUSDT,RUNEUSDT,AAVEUSDT,TIAUSDT,ICPUSDT,GRTUSDT,ALGOUSDT,VETUSDT,SANDUSDT,MANAUSDT,AXSUSDT,GALAUSDT,CRVUSDT,LDOUSDT,DYDXUSDT,WIFUSDT,JUPUSDT,STXUSDT,KASUSDT,PEPEUSDT,ORDIUSDT,FLOWUSDT',60); }
+  catch { return Response.json({error:'Geçersiz sembol listesi'},{status:400,headers:JSON_HEADERS}); }
+  try {
+    const j=await fetchJson(BYBIT_LINEAR);const map=new Map<string, any>((j.result?.list||[]).map((r:any)=>[r.symbol,r]));
+    const results=[];
+    // Small batches avoid a burst of 60 simultaneous requests against one provider.
+    for(let index=0;index<symbols.length;index+=6){
+      const batch=await Promise.all(symbols.slice(index,index+6).map(async(symbol)=>{
+        try { const ticker=contractRow(map,symbol);if(!ticker)return null;const rows=await loadKlines(symbol,'D',370);const multiple=contractMultiplier(symbol,ticker.symbol);const normalized={...ticker,lastPrice:Number(ticker.lastPrice)/multiple,prevPrice1h:positive(ticker.prevPrice1h)===null?null:Number(ticker.prevPrice1h)/multiple};
+          return {symbol:symbol.replace('USDT',''),name:symbol.replace('USDT',''),providerSymbol:ticker.symbol,...performanceFromCandles(normalized,rows)};
+        } catch {return null;}
+      })); results.push(...batch.filter(Boolean));
+    }
+    if(!results.length)throw new Error('Performans verisi yok');
+    return Response.json({source:'bybit-klines-live',updatedAt:new Date().toISOString(),basis:'1h ve 24h ticker referanslarıdır; 7g ve üzeri UTC günlük kapanışlarına göre yaklaşık getiridir.',items:results},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=120'}});
+  } catch {return Response.json({error:'Performans kaynağı erişilemiyor',items:[],source:'unavailable'},{status:502,headers:JSON_HEADERS});}
 }
 
 // ---------- P3-1: TR borsa makası (BtcTürk gerçek TRY fiyatı vs Binance global × USDT/TRY) ----------
@@ -1206,43 +1201,13 @@ const TR_MAKAS_PAIRS = [
 ];
 
 async function handleTrMakas(env) {
-  const out: Record<string, unknown> = { source: 'btcturk+bybit', updatedAt: new Date().toISOString(), items: [] };
-  try {
-    const usdtRes = await fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: { Accept: 'application/json' } });
-    const usdtJson = await usdtRes.json();
-    const usdtLast = usdtJson?.data?.[0]?.last;
-    if (!usdtLast) throw new Error('USDT/TRY yok');
-    out.usdtTry = Math.round(usdtLast * 100) / 100;
-
-    const items = await Promise.all(TR_MAKAS_PAIRS.map(async (p) => {
-      const [bin, tr] = await Promise.all([
-        (async () => {
-          try {
-            const r = await fetch(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${p.global}`, { headers: { Accept: 'application/json' } });
-            const j = await r.json();
-            const last = j?.result?.list?.[0]?.lastPrice;
-            return last ? parseFloat(last) : null;
-          } catch { return null; }
-        })(),
-        (async () => {
-          try {
-            const r = await fetch(`https://api.btcturk.com/api/v2/ticker?pairSymbol=${p.btcturk}`, { headers: { Accept: 'application/json' } });
-            const j = await r.json();
-            return j?.data?.[0]?.last || null;
-          } catch { return null; }
-        })(),
-      ]);
-      if (!bin || !tr) return { symbol: p.symbol, name: p.name, globalUsd: bin, btcturkTry: tr, impliedTry: null, spreadPct: null };
-      const impliedTry = bin * usdtLast;
-      const spreadPct = impliedTry > 0 ? Math.round(((tr - impliedTry) / impliedTry) * 10000) / 100 : null;
-      return { symbol: p.symbol, name: p.name, globalUsd: bin, btcturkTry: tr, impliedTry: Math.round(impliedTry), spreadPct };
-    }));
-    out.items = items;
-    out.globalSource = 'bybit';
-  } catch (e) {
-    out.error = 'Veri alınamadı: ' + String(e).slice(0, 120);
-  }
-  return new Response(JSON.stringify(out), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' } });
+ try {
+  const spot=await loadSpotTickers(TR_MAKAS_PAIRS.map(p=>p.global));const map=new Map(spot.items.map(r=>[r.symbol,r]));
+  const j=await fetchJson('https://api.btcturk.com/api/v2/ticker');const local=new Map((j.data||[]).map((r:any)=>[r.pair,r]));
+  const usdtTry=positive((local.get('USDTTRY') as any)?.last);if(!usdtTry)throw new Error('USDT/TRY yok');
+  const items=TR_MAKAS_PAIRS.map(p=>{const global=map.get(p.global) as any;const price=positive(global?.lastPrice);const tr=positive((local.get(p.btcturk) as any)?.last);const implied=price===null?null:price*usdtTry;return{symbol:p.symbol,name:p.name,globalUsd:price,globalSource:global?.source??null,quoteCurrency:'USDT',btcturkTry:tr,impliedTry:implied,spreadPct:tr!==null&&implied!==null?(tr/implied-1)*100:null}});
+  return Response.json({source:'spot+btcturk',quoteCurrency:'USDT',updatedAt:new Date().toISOString(),usdtTry,items},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=60'}});
+ }catch{return Response.json({source:'unavailable',error:'Borsa karşılaştırma kaynağı erişilemiyor',items:[]},{status:502,headers:JSON_HEADERS});}
 }
 
 // ---------- P3-7: Gömülebilir widget'lar ----------
@@ -1282,7 +1247,7 @@ async function handleEmbed(request: Request, env: Env, url: URL): Promise<Respon
     let value: number | null = null;
     let label = '';
     try {
-      const r = await fetch('https://api.alternative.me/fng/?limit=1', { headers: { Accept: 'application/json' } });
+      const r = await sourceFetch('https://api.alternative.me/fng/?limit=1', { headers: { Accept: 'application/json' } });
       const j: any = await r.json();
       const d = j?.data?.[0];
       if (d) { value = parseInt(d.value); label = d.value_classification || ''; }
@@ -1299,13 +1264,13 @@ async function handleEmbed(request: Request, env: Env, url: URL): Promise<Respon
     let usdTry: number | null = null;
     let premium: number | null = null;
     try {
-      const r = await fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: { Accept: 'application/json' } });
+      const r = await sourceFetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: { Accept: 'application/json' } });
       const j: any = await r.json();
       const t = j?.data?.[0];
       if (t) { usdtTry = t.last; usdtPct = t.dailyPercent; }
     } catch { /* — */ }
     try {
-      const r = await fetch('https://open.er-api.com/v6/latest/USD', { headers: { Accept: 'application/json' } });
+      const r = await sourceFetch('https://open.er-api.com/v6/latest/USD', { headers: { Accept: 'application/json' } });
       const j: any = await r.json();
       usdTry = j?.rates?.TRY || null;
     } catch { /* — */ }
@@ -1318,32 +1283,18 @@ async function handleEmbed(request: Request, env: Env, url: URL): Promise<Respon
   }
 
   if (kind === 'funding') {
-    const sym = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
-    let binance: number | null = null;
-    let bybit: number | null = null;
-    const [bRes, byRes] = await Promise.allSettled([
-      fetch(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${sym}`, { headers: { Accept: 'application/json' } }),
-      fetch(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}`, { headers: { Accept: 'application/json' } }),
-    ]);
-    try {
-      if (bRes.status === 'fulfilled' && bRes.value.ok) {
-        const j: any = await bRes.value.json();
-        binance = j?.lastFundingRate != null ? parseFloat(j.lastFundingRate) : null;
-      }
-    } catch { /* — */ }
-    try {
-      if (byRes.status === 'fulfilled' && byRes.value.ok) {
-        const j: any = await byRes.value.json();
-        bybit = j?.result?.list?.[0]?.fundingRate != null ? parseFloat(j.result.list[0].fundingRate) : null;
-      }
-    } catch { /* — */ }
-    const pct = (v: number | null) => (v === null ? '—' : (v * 100).toFixed(4) + '%');
-    const cls = (v: number | null) => (v === null ? 'g-neu' : v >= 0 ? 'g-pos' : 'g-neg');
-    const body = `<div class="row"><span class="label">${sym} Fonlama (8h)</span></div>
-<div class="row"><span class="label" style="text-transform:none">Binance</span><span class="sub ${cls(binance)}">${pct(binance)}</span></div>
-<div class="row"><span class="label" style="text-transform:none">Bybit</span><span class="sub ${cls(bybit)}">${pct(bybit)}</span></div>
-<div class="row"><span class="sub">APR tahmini: ${binance !== null ? (binance * 3 * 365 * 100).toFixed(1) : '—'}% / ${bybit !== null ? (bybit * 3 * 365 * 100).toFixed(1) : '—'}%</span></div>`;
-    return new Response(embedPage(body, ''), { headers: EMBED_HEADERS() });
+    const sym=(url.searchParams.get('symbol')||'BTCUSDT').toUpperCase();
+    if(!/^[A-Z0-9]{2,24}USDT$/.test(sym))return new Response('Geçersiz sembol',{status:400,headers:EMBED_HEADERS()});
+    const [bn,by,info]=await Promise.allSettled([fetchJson(BINANCE_FAPI),fetchJson(BYBIT_LINEAR),fetchJson('https://fapi.binance.com/fapi/v1/fundingInfo')]);
+    const b=bn.status==='fulfilled'&&Array.isArray(bn.value)?contractRow(new Map(bn.value.map((r:any)=>[r.symbol,r])),sym):null;
+    const y=by.status==='fulfilled'?contractRow(new Map((by.value.result?.list||[]).map((r:any)=>[r.symbol,r])),sym):null;
+    const hoursB=b&&info.status==='fulfilled'&&Array.isArray(info.value)?positive(info.value.find((r:any)=>r.symbol===b.symbol)?.fundingIntervalHours)||8:null;
+    const hoursY=positive(y?.fundingIntervalHour);
+    const rateB=numeric(b?.lastFundingRate),rateY=numeric(y?.fundingRate);
+    const pct=(n:number|null)=>n===null?'—':(n*100).toFixed(4)+'%';
+    const apr=(n:number|null,h:number|null)=>n===null||h===null?'—':(n*24/h*365*100).toFixed(1)+'%';
+    const body=`<div class="row"><span class="label">${sym} Fonlama</span></div><div class="row"><span class="label">Binance (${hoursB??'?'} saat)</span><span>${pct(rateB)}</span></div><div class="row"><span class="label">Bybit (${hoursY??'?'} saat)</span><span>${pct(rateY)}</span></div><div class="sub">Sabit oran varsayımıyla basit yıllık karşılık: ${apr(rateB,hoursB)} / ${apr(rateY,hoursY)}. Getiri garantisi değildir.</div>`;
+    return new Response(embedPage(body,''),{headers:EMBED_HEADERS()});
   }
 
   return new Response(embedPage('<div class="row"><span class="label">Bilinmeyen widget</span></div>', ''), { status: 404, headers: EMBED_HEADERS() });
@@ -1418,16 +1369,67 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
 // Sahibin mesaj okuma ucu (Bearer korumalı)
 async function getContactMessages(env: Env, request: Request): Promise<Response> {
   const auth = request.headers.get('Authorization') || '';
-  if (!env.CMS_GITHUB_SECRET || auth !== `Bearer ${env.CMS_GITHUB_SECRET}`) {
-    return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: JSON_HEADERS });
+  if (!env.CONTACT_ADMIN_SECRET || auth !== `Bearer ${env.CONTACT_ADMIN_SECRET}`) {
+    return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: {...JSON_HEADERS,'Cache-Control':'private, no-store'} });
   }
   try {
     await ensureSchema(env);
     const rows = await env.LIQ_DB.prepare(
       'SELECT id, created_at, name, email, subject, message FROM contact_messages ORDER BY id DESC LIMIT 100'
     ).all();
-    return new Response(JSON.stringify({ items: rows.results || [] }), { headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ items: rows.results || [] }), { headers: {...JSON_HEADERS,'Cache-Control':'private, no-store'} });
   } catch {
-    return new Response(JSON.stringify({ items: [] }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ items: [] }), { status: 200, headers: {...JSON_HEADERS,'Cache-Control':'private, no-store'} });
   }
+}
+
+async function handleHourlyCloses(url: URL) {
+  const symbol=(url.searchParams.get('symbol')||'BTCUSDT').toUpperCase();
+  const raw=Number(url.searchParams.get('limit')||100);
+  if(!/^[A-Z0-9]{2,24}USDT$/.test(symbol)||!Number.isInteger(raw)||raw<2||raw>1000)return Response.json({error:'Geçersiz mum isteği'},{status:400});
+  try {
+    let closes: number[],source: string;
+    try {const rows=await fetchJson(`https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=1h&limit=${raw}`);if(!Array.isArray(rows))throw new Error('Mum şeması yok');closes=rows.map(r=>positive(r[4])).filter((v):v is number=>v!==null);if(closes.length<2)throw new Error('Yetersiz mum');source='binance-spot';}
+    catch {const rows=await loadKlines(symbol,'60',raw,'spot');closes=rows.map(r=>r.close);source='bybit-spot';}
+    return Response.json({ok:true,source,interval:'1h',symbol,closes,updatedAt:new Date().toISOString()},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=60'}});
+  }catch{return Response.json({error:'Saatlik mum verisi alınamadı',closes:[]},{status:502});}
+}
+async function handleFng() {
+  try {const j=await fetchJson('https://api.alternative.me/fng/?limit=2');const items=(j.data||[]).map(r=>({value:numeric(r.value),classification:r.value_classification,dataUpdatedAt:positive(r.timestamp)!*1000})).filter(r=>r.value!==null&&r.value>=0&&r.value<=100&&Number.isFinite(r.dataUpdatedAt));if(!items.length)throw new Error('Endeks verisi yok');return Response.json({ok:true,source:'alternative.me',frequency:'daily',items,updatedAt:new Date().toISOString()},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=900'}});}
+  catch{return Response.json({error:'Duyarlılık kaynağı erişilemiyor',items:[]},{status:502});}
+}
+async function handleMempool(url: URL) {
+  const kind=url.searchParams.get('kind')||'recent';if(!['recent','height'].includes(kind))return Response.json({error:'Geçersiz mempool isteği'},{status:400});
+  for(const [host,source] of [['https://mempool.space','mempool.space'],['https://blockstream.info','blockstream.info']]){
+    try {const response=await sourceFetch(host+'/api/'+(kind==='height'?'blocks/tip/height':'mempool/recent'));
+      if(kind==='height'){const height=positive((await response.text()).trim());if(height===null||!Number.isInteger(height))throw new Error('Blok yüksekliği yok');return Response.json({ok:true,source,height,updatedAt:new Date().toISOString()},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=120'}});}
+      const list=await response.json();if(!Array.isArray(list))throw new Error('İşlem dizisi yok');const items=list.filter(r=>/^[0-9a-f]{64}$/.test(r.txid)&&numeric(r.value)!>=0);return Response.json({ok:true,source,items,updatedAt:new Date().toISOString(),coverage:'Son mempool işlemlerinin toplam çıktı tutarı; net ekonomik transfer veya kimlik belirlemesi değildir.'},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=15'}});
+    }catch{/* independent Esplora fallback */}
+  }
+  return Response.json({error:'Bitcoin ağ kaynakları erişilemiyor',items:[]},{status:502});
+}
+async function loadKurPayload() {
+  const out: any={source:'',updatedAt:new Date().toISOString(),quotes:{}};
+  const sources=new Set<string>();
+  const quote=(field:string,value:unknown,source:string,at:unknown,frequency:string,extra:any={})=>{
+    const price=positive(value);if(price===null)return false;
+    out[field]=price;sources.add(source);out.quotes[field]={source,dataUpdatedAt:at||null,frequency,...extra};return true;
+  };
+  const ticker=async(pair:string)=>{
+    try {const j=await fetchJson('https://api.btcturk.com/api/v2/ticker?pairSymbol='+pair);const t=j.data?.find(r=>r.pair===pair);if(positive(t?.last)!==null)return{last:Number(t.last),change:numeric(t.dailyPercent),source:'btcturk',at:numeric(t.timestamp)};}catch{}
+    try {const j=await fetchJson('https://api.bybit.tr/v5/market/tickers?category=spot&symbol='+pair);const t=j.result?.list?.[0];if(positive(t?.lastPrice)!==null)return{last:Number(t.lastPrice),change:numeric(t.price24hPcnt)===null?null:Number(t.price24hPcnt)*100,source:'bybit-tr',at:numeric(j.time)};}catch{}
+    return null;
+  };
+  await Promise.all([
+    ...[['USDTTRY','usdtTry'],['BTCTRY','btcTry'],['ETHTRY','ethTry']].map(async([pair,field])=>{const t=await ticker(pair);out[field]=null;out[field+'ChangePct']=null;if(t){quote(field,t.last,t.source,t.at,'exchange-ticker');out[field+'ChangePct']=t.change;}}),
+    (async()=>{out.usdTry=null;try{const j=await fetchJson('https://open.er-api.com/v6/latest/USD');if(quote('usdTry',j.rates?.TRY,'er-api',positive(j.time_last_update_unix)!*1000,'daily-reference'))return;}catch{}try{const j=await fetchJson('https://api.frankfurter.dev/v2/rate/usd/try');quote('usdTry',j.rate,'frankfurter-v2',j.date,'daily-reference');}catch{}})(),
+    (async()=>{out.tcmbUsdTry=null;try{const response=await sourceFetch('https://www.tcmb.gov.tr/kurlar/today.xml');const xml=await response.text();const usd=xml.match(/<Currency[^>]*Kod="USD"[\s\S]*?<\/Currency>/)?.[0]||'';const buy=positive(usd.match(/<ForexBuying>([\d.]+)/)?.[1]);const sell=positive(usd.match(/<ForexSelling>([\d.]+)/)?.[1]);if(buy&&sell)quote('tcmbUsdTry',(buy+sell)/2,'tcmb',xml.match(/Date="([^"]+)/)?.[1],'daily-reference',{buy,sell});}catch{}})(),
+    (async()=>{out.usdTryYahoo=null;try{const j=await marketJson('https://query1.finance.yahoo.com/v8/finance/chart/TRY=X?interval=1m&range=1d',{headers:{'User-Agent':'Kriptonik/1.0'}});const meta=j.chart?.result?.[0]?.meta;quote('usdTryYahoo',meta?.regularMarketPrice,'yahoo',positive(meta?.regularMarketTime)!*1000,'indicative-quote');}catch{}})(),
+    (async()=>{out.bybitTrUsdtTry=null;try{const j=await fetchJson('https://api.bybit.tr/v5/market/tickers?category=spot&symbol=USDTTRY');const t=j.result?.list?.[0];quote('bybitTrUsdtTry',t?.lastPrice,'bybit-tr',j.time,'exchange-ticker');out.bybitTrUsdtChangePct=numeric(t?.price24hPcnt)===null?null:Number(t.price24hPcnt)*100;}catch{}})(),
+    (async()=>{out.binanceTrUsdtTry=null;try{const j=await fetchJson('https://api.binance.me/api/v3/ticker/price?symbol=USDTTRY');const row=j.data||j;if(row.symbol==='USDTTRY')quote('binanceTrUsdtTry',row.price,'binance-tr',j.timestamp||null,'exchange-ticker');}catch{}})(),
+    (async()=>{out.okxTrUsdtTry=null;try{const j=await fetchJson('https://tr.okx.com/api/v5/market/ticker?instId=USDT-TRY');quote('okxTrUsdtTry',j.data?.[0]?.last,'okx-tr',j.data?.[0]?.ts,'exchange-ticker');}catch{}})(),
+    (async()=>{out.paribuUsdtTry=null;try{const j=await fetchJson('https://api.paribu.com/market/ticker?market=usdt_tl');const row=(Array.isArray(j)?j:j.result||[]).find(r=>r.market==='usdt_tl');quote('paribuUsdtTry',row?.last,'paribu',null,'exchange-ticker');}catch{}})(),
+  ]);
+  out.usdtPremiumPct=out.usdtTry&&out.usdTry?(out.usdtTry/out.usdTry-1)*100:null;
+  out.source=[...sources].join('+')||'unavailable';if(!sources.size)throw new Error('Kur kaynakları erişilemiyor');return out;
 }

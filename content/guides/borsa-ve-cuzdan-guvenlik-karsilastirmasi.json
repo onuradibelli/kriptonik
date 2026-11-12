@@ -1,54 +1,122 @@
 {
   "slug": "borsa-ve-cuzdan-guvenlik-karsilastirmasi",
-  "title": "Borsa mı, Cüzdan mı? Güvenlik Karşılaştırması",
-  "description": "Borsada tutmak ve kendi cüzdanınızda tutmak arasındaki risk farkları: custody riski, borsa iflasları, phishing yüzeyi ve hibrit saklama stratejileri.",
+  "title": "Borsa ve kişisel cüzdan: Anahtar kontrolü ve güvenlik farkları",
+  "description": "Borsada saklama ve kişisel cüzdan arasındaki anahtar kontrolü, kurtarma ve karşı taraf farkları. Ürün sıralaması içermeyen güvenlik rehberi.",
   "category": "Güvenlik",
-  "hero": "/rehber-gorseller/guvenlik.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/borsa-ve-cuzdan-guvenlik-karsilastirmasi-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/kripto-cuzdani/",
     "label": "Sözlükte: Kripto Cüzdanı"
   },
-  "intro": "BTC'yi borsada mı, cüzdanda mı tutmalıyım sorusunun cevabı tek kelime değil — risk karşılaştırmasıdır. İki yaklaşım da farklı saldırılara açıktır.",
+  "intro": "Borsada saklama ile kişisel cüzdan kullanımı, özel anahtarın kimin kontrolünde olduğu bakımından ayrılır. İki modelin de farklı sorumlulukları vardır; birinin bütün kullanıcılar için koşulsuz güvenli olduğunu söylemek doğru değildir.",
   "sections": [
     {
-      "heading": "Borsada tutmanın riskleri",
+      "heading": "Borsa bakiyesi neyi temsil eder?",
       "paragraphs": [
-        "Varlık üzerindeki kontrol borsaya aittir: iflas (FTX örneği), hesap kapatma, çekim engeli, insider saldırı ve hacking riskleri custodial dünyanın yapısı gereği vardır. Not your keys, not your coins ilkesi buradan gelir."
+        "Merkezi platformda görülen bakiye genellikle platformun kayıt sistemindeki müşteri alacağını gösterir. Kullanıcı her hesap hareketi için zincir üstü işlem yapmaz. Para çekme erişimi, platformun operasyonuna ve koşullarına bağlıdır. Güçlü hesap şifresi platformun saklama veya ödeme gücü riskini ortadan kaldırmaz."
       ],
-      "bullets": [
-        "Avantajları: fiat çevirisi kolay, hızlı, müşteri desteği, 2FA ve çekim beyaz listesi altyapısı hazır",
-        "Dezavantajları: iflas riski, çekim ücreti, KYC veri gizliliği, çekim limiti"
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "keys",
+        "por"
       ]
     },
     {
-      "heading": "Kendi cüzdanınızın riskleri",
+      "heading": "Kişisel cüzdanda kontrol ve sorumluluk",
       "paragraphs": [
-        "Anahtar sizdeyse borsa riski biter ama cüzdan riski başlar: phishing, cihaz zararlısı, seed kaybı ve yanlış ağ transferi. Ölümcül hata sayısı daha az ama hatayı telafi etme ihtimali de sıfıra yakındır."
+        "Kendi anahtarını tutan kişi işlemleri kendi imzasıyla yetkilendirir. Cüzdan uygulaması varlıkları telefonun içinde saklamaz; zincir üstü kayıtlara erişim ve imzalama arayüzü sağlar. Anahtar kaybı, yanlış imza veya yedek ifşası halinde merkezi şifre sıfırlama mekanizması bulunmayabilir."
       ],
-      "bullets": [
-        "Avantajları: tam kontrol, borsadan bağımsız, uzun vadeli saklama için ideal",
-        "Dezavantajları: kullanıcı hatası tek noktadan kayba yol açabilir"
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "keys",
+        "por"
       ]
     },
     {
-      "heading": "Hibrit strateji",
+      "heading": "Donanım ve hesap güvenliği farklı katmanlardır",
       "paragraphs": [
-        "Pratikte en sağlıklı yaklaşım katmanlıdır: kısa vade işlem için borsa, orta vade için sıcak cüzdan, uzun vade için soğuk cüzdan. Toplam sermayenin yüzde 1-5'inden fazlasını herhangi bir borsada tutmamak yaygın bir kuraldır. Büyük birikimlerde multisig ve çoklu lokasyon yedeği devreye girer."
+        "Donanım cüzdanı özel anahtarı genel amaçlı cihazdan ayırabilir; fakat kullanıcı kötü niyetli bir işlemi onaylarsa cihaz tek başına işlemi güvenli hale getirmez. Borsadaki 2FA da çalınan seed ile imzalanan zincir işlemlerini durdurmaz. Her korumanın hangi tehdide karşı çalıştığı ayrı değerlendirilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "keys",
+        "por"
+      ]
+    },
+    {
+      "heading": "Karşılaştırma nasıl yapılır?",
+      "paragraphs": [
+        "Erişilebilirlik, kurtarma süreci, anahtar kontrolü ve işlem doğrulama yöntemi birlikte incelenebilir. Borsanın rezerv raporu, bütün yükümlülüklerini veya gelecekteki çekim erişimini garanti etmez. Bu rehber belirli bir platform veya cüzdan ürünü sıralaması yapmaz."
+      ],
+      "bullets": [
+        "Anahtarı kim kontrol ediyor?",
+        "Kurtarma hangi bilgiye bağlı?",
+        "Bir işlem öncesinde hangi bilgiler görülebiliyor?"
+      ],
+      "sourceIds": [
+        "wallet",
+        "keys",
+        "por"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Hangi borsa daha güvenli?",
-      "answer": "Borsa güvenliği üç şeyden gelir: düzenleme statüsü, rezerv şeffaflığı ve tarihsel geçmiş. Proof of Reserves ve denetim raporu sunan borsalar daha iyi konumdadır ama hiçbir borsa self-custody kadar kontrol vermez."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Borsada saklama ile kişisel cüzdan kullanımı, özel anahtarın kimin kontrolünde olduğu bakımından ayrılır. İki modelin de farklı sorumlulukları vardır; birinin bütün kullanıcılar için koşulsuz güvenli olduğunu söylemek doğru değildir."
     },
     {
-      "question": "Soğuk cüzdana ne zaman geçmeliyim?",
-      "answer": "Kişisel risk toleransına bağlı: toplam kripto varlığınız 6 aylık yaşam giderinizin üzerine çıkıyorsa soğuk cüzdana geçiş mantıklıdır."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Erişilebilirlik, kurtarma süreci, anahtar kontrolü ve işlem doğrulama yöntemi birlikte incelenebilir. Borsanın rezerv raporu, bütün yükümlülüklerini veya gelecekteki çekim erişimini garanti etmez. Bu rehber belirli bir platform veya cüzdan ürünü sıralaması yapmaz."
     }
   ],
   "publishedAt": "2025-06-18",
-  "updatedAt": "2025-06-24",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "wallet",
+      "title": "Ethereum — Cüzdan, hesap ve anahtar farkı",
+      "url": "https://ethereum.org/wallets/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "keys",
+      "title": "Trezor — Açık ve özel anahtarlar",
+      "url": "https://trezor.io/learn/basics/public-and-private-keys-explained",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "por",
+      "title": "PCAOB — Rezerv kanıtı raporlarının sınırları",
+      "url": "https://pcaobus.org/news-events/news-releases/news-release-detail/investor-advisory-exercise-caution-with-third-party-verification-proof-of-reserve-reports",
+      "organization": "PCAOB",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Borsa ve kişisel cüzdan: Anahtar kontrolü ve güvenlik farkları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "wallet",
+  "status": "published",
+  "keywords": [
+    "Borsa mı, Cüzdan mı? Güvenlik Karşılaştırması",
+    "borsa ve cuzdan guvenlik karsilastirmasi"
+  ],
+  "summary": "Borsada saklama ile kişisel cüzdan kullanımı, özel anahtarın kimin kontrolünde olduğu bakımından ayrılır. İki modelin de farklı sorumlulukları vardır; birinin bütün kullanıcılar için koşulsuz güvenli olduğunu söylemek doğru değildir.",
+  "relatedGuides": [
+    "seed-yedekleme-yontemleri",
+    "mobil-cuzdan-guvenligi",
+    "soguk-cuzdan-kurulum-adimlari"
+  ],
+  "thumbnail": "/rehber-gorseller/borsa-ve-cuzdan-guvenlik-karsilastirmasi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/borsa-ve-cuzdan-guvenlik-karsilastirmasi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

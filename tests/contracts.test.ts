@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+test('generated client unlock valuations match canonical quantities',()=>{const raw=readFileSync(new URL('../src/lib/coins-client.ts',import.meta.url),'utf8');const a=raw.indexOf('=',raw.indexOf('export const'))+1;const items=JSON.parse(raw.slice(a,raw.lastIndexOf(';')));for(const c of items){if(c.tokenUnlock){assert.ok(Math.abs(c.tokenUnlock.unlockValueUsd-c.tokenUnlock.unlockedTokens*c.price)<.01)}}});

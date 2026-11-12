@@ -1,51 +1,118 @@
 {
   "slug": "emisyon-ve-enflasyon-kripto",
-  "title": "Emisyon ve Enflasyon: Token Arzı Zamanla Nasıl Değişir?",
-  "description": "Token emisyon mekanizmaları: sabit arz, enflasyonist arz, staking ödülleri, blok ödülü ve dolaşımdaki arz etkisi.",
+  "title": "Kripto emisyonu ve arz enflasyonu: Basım, dolaşım ve net arz",
+  "description": "Kripto emisyonu, dolaşımdaki arz, yeni basım ve net arz değişimi. Bitcoin ve Ethereum örnekleriyle token ekonomisinin temel ayrımları.",
   "category": "Tokenomics",
-  "hero": "/rehber-gorseller/tokenomics.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/emisyon-ve-enflasyon-kripto-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/token-kilit-acilimlari/",
     "label": "Token Kilit Açılım Takvimi"
   },
-  "intro": "Her kripto varlığın bir arz planı vardır: sabit (Bitcoin gibi 21 milyon) veya enflasyonist (staking ödülü, yıllık emisyon). Bu plan uzun vadeli değeri belirleyen en önemli faktörlerden biridir.",
+  "intro": "Kripto emisyonu yeni birimlerin üretilmesini, arz enflasyonu ise belirli dönemde arzın büyümesini ifade eder. Dolaşıma giren token, yeni basılan token ve fiyat enflasyonu aynı kavramlar değildir.",
   "sections": [
     {
-      "heading": "Sabit arz vs enflasyonist arz",
+      "heading": "Toplam, dolaşımdaki ve azami arz",
       "paragraphs": [
-        "Bitcoin ve bazı coinler sabit arza sahiptir: 21 milyon adet son limite kadar ve halving ile azalan emisyon. Staking odaklı ağlarda (Ethereum, Cardano) emisyon devam eder — ama işlem ücretleri ve burn mekanizması ile dengelenebilir."
+        "Azami arz protokolün tanımladığı üst sınır olabilir; bütün tokenlarda sabit üst sınır bulunmaz. Toplam arz ve dolaşımdaki arz sağlayıcının sınıflandırmasına göre ayrılabilir. Kilitli tokenların dolaşıma geçmesi yeni basım olmadan dolaşım arzını artırabilir. Verilerde hangi arz türünün ölçüldüğü belirtilmelidir."
       ],
-      "bullets": [
-        "Sabit arz: enflasyon yok — ama talep yoksa değer de yükselmez",
-        "Enflasyonist arz: kullanıcı ödüllendirilir ama dağıtım şeffaf değilse seyreltilir",
-        "Deflasyonist: emisyon + burn, dolaşımdaki arz azaltır — ancak ağ kullanımı buna yetmeli"
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "burn",
+        "method"
       ]
     },
     {
-      "heading": "Dolaşımdaki arz vs toplam arz",
+      "heading": "Net arz değişimi",
       "paragraphs": [
-        "Dolaşımdaki arz (circulating supply), piyasada aktif olan token sayısıdır. Toplam arz (total supply) kilitli olanları da içerir. FDV, toplam arz ile fiyat çarpımıdır — yüksek FDV/dolaşan arz oranı, gelecekte ciddi arz artışı geleceği anlamına gelir."
+        "Yeni üretim ve yakım birlikte varsa net değişim basılan miktar eksi yakılan miktardır. Varsayımsal olarak başlangıç arzı 100 milyon, yeni üretim 4 milyon ve yakım 1 milyon ise net artış yüzde 3’tür. Bu oran fiyatın yüzde 3 düşeceğini söylemez; talep ve diğer etkenleri içermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "burn",
+        "method"
       ]
     },
     {
-      "heading": "Emisyon değerlendirmesi",
+      "heading": "Bitcoin ve Ethereum örneği",
       "paragraphs": [
-        "Emisyonu değerlendirirken üç şey bakılır: (1) kime dağıtılıyor (madenci, staking, hazine), (2) emisyonun ne kadarı gerçek kullanıcıya gidiyor, (3) emisyon oranı talep büyümesinden hızlı mı. Üçüncüsü uzun vadeli seyreltmeye yol açar."
+        "Bitcoin’de blok sübvansiyonu protokol takvimine göre azalır; azami arz olması mevcut dönemde hiç yeni üretim olmadığı anlamına gelmez. Ethereum’da EIP-1559 baz ücretin yakılmasını tanımlar. Yakım ile doğrulayıcı üretiminin dengesi değişebildiğinden Ethereum’un her dönemde mutlaka deflasyonist olduğu söylenemez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "burn",
+        "method"
+      ]
+    },
+    {
+      "heading": "Arz verisini kontrol etmek",
+      "paragraphs": [
+        "Dönem başı ve sonu arzın aynı yöntemle ölçülmesi gerekir. Sağlayıcının token kapsamını değiştirmesi ekonomik üretimden bağımsız bir seri kırılması yaratabilir. Arz değişimi kendi başına satın alma veya satma gerekçesi değil, token ekonomisinin bir bileşenidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "burn",
+        "method"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Sabit arz her zaman iyi midir?",
-      "answer": "Hayır — talep olmazsa sabit arz değer artırmaz. Kullanıcısız bir ağda sabit arz, talep büyümesinden çok daha az anlamlıdır."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Kripto emisyonu yeni birimlerin üretilmesini, arz enflasyonu ise belirli dönemde arzın büyümesini ifade eder. Dolaşıma giren token, yeni basılan token ve fiyat enflasyonu aynı kavramlar değildir."
     },
     {
-      "question": "Staking ödülleri enflasyon mu sayılıyor?",
-      "answer": "Teknik olarak evet — yeni token dolaşıma girer. Ama ağ güvenliği ve kullanım büyümesi bunu dengeliyorsa net enflasyon negatif olabilir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Dönem başı ve sonu arzın aynı yöntemle ölçülmesi gerekir. Sağlayıcının token kapsamını değiştirmesi ekonomik üretimden bağımsız bir seri kırılması yaratabilir. Arz değişimi kendi başına satın alma veya satma gerekçesi değil, token ekonomisinin bir bileşenidir."
     }
   ],
   "publishedAt": "2025-09-28",
-  "updatedAt": "2025-10-10",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "bitcoin",
+      "title": "Bitcoin.org — Protokol ve işlem soruları",
+      "url": "https://bitcoin.org/en/faq",
+      "organization": "Bitcoin.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "burn",
+      "title": "EIP-1559 — Baz ücret yakımı",
+      "url": "https://eips.ethereum.org/EIPS/eip-1559",
+      "organization": "Ethereum EIPs",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kripto emisyonu ve arz enflasyonu: Basım, dolaşım ve net arz — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "tokenomics",
+  "status": "published",
+  "keywords": [
+    "Emisyon ve Enflasyon",
+    "emisyon ve enflasyon kripto"
+  ],
+  "summary": "Kripto emisyonu yeni birimlerin üretilmesini, arz enflasyonu ise belirli dönemde arzın büyümesini ifade eder. Dolaşıma giren token, yeni basılan token ve fiyat enflasyonu aynı kavramlar değildir.",
+  "relatedGuides": [
+    "token-burn-yakma-nedir",
+    "token-unlock-vesting-nedir",
+    "acik-pozisyon-oi-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/emisyon-ve-enflasyon-kripto-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/emisyon-ve-enflasyon-kripto-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

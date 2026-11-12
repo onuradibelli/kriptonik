@@ -1,4 +1,5 @@
 'use client';
+import type {LiveTicker} from '../context/TickerContext';
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ import {
 } from 'lucide-react';
 
 interface CryptoMarketHeatmapGridProps {
-  tickers: Record<string, { price: number; change24h: number; flashDirection?: 'UP' | 'DOWN' | null }>;
+  tickers: Record<string, LiveTicker>;
   /** Sayfa bazlı kategori filtresi (veri yerine filtre gönderilir — flight payload küçük kalır) */
   categoryFilter?: string;
 }
@@ -150,10 +151,10 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
           if (cat === 'meme') return coinCat.includes('meme');
           return true;
         });
-    const list = preFiltered.map((c) => {
+    const list = preFiltered.filter(c=>!!tickers[c.binanceSymbol]).map((c) => {
       const liveTick = tickers[c.binanceSymbol];
-      const livePrice = liveTick?.price || c.price;
-      const liveChange = liveTick?.change24h !== undefined ? liveTick.change24h : c.change24h;
+      const livePrice = liveTick?.price ?? 0;
+      const liveChange = liveTick?.change24h !== undefined ? liveTick.change24h : 0;
 
       return {
         ...c,
@@ -317,8 +318,8 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
               onChange={(e) => setWeightMetric(e.target.value as any)}
               className="appearance-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 pr-8 font-bold text-[var(--foreground)] hover:bg-[var(--card-subtle)] transition-colors cursor-pointer focus:outline-none"
             >
-              <option value="MARKET_CAP">Piyasa Değeri ⌄</option>
-              <option value="VOLUME">24s Hacim ⌄</option>
+              <option value="MARKET_CAP">Piyasa Değeri (referans) ⌄</option>
+              <option value="VOLUME">24s Hacim (referans) ⌄</option>
             </select>
             <ChevronDown className="h-3.5 w-3.5 absolute right-2.5 top-2.5 pointer-events-none text-[var(--card-muted)]" />
           </div>
@@ -331,8 +332,6 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
               className="appearance-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 pr-8 font-bold text-[var(--foreground)] hover:bg-[var(--card-subtle)] transition-colors cursor-pointer focus:outline-none"
             >
               <option value="24H">Fiyat Değişimi 24s, % ⌄</option>
-              <option value="1H">Fiyat Değişimi 1s, % ⌄</option>
-              <option value="7D">Fiyat Değişimi 7g, % ⌄</option>
             </select>
             <ChevronDown className="h-3.5 w-3.5 absolute right-2.5 top-2.5 pointer-events-none text-[var(--card-muted)]" />
           </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTickers } from '../context/TickerContext';
 import { formatUsd, formatLargeUsd } from '../lib/format';
 import { ShieldAlert, ArrowRight, Volume2, VolumeX, Copy, Check, ExternalLink, Activity } from 'lucide-react';
@@ -22,14 +22,17 @@ interface DynamicWhaleTx {
 
 export default function WhaleTracker({ }: WhaleTrackerProps) {
   const { tickers } = useTickers();
-  const btcPrice = tickers['BTCUSDT']?.price || 76000;
+  const btcPrice = tickers['BTCUSDT']?.price || 0;
+  const btcPriceRef=useRef(btcPrice);
+  useEffect(()=>{btcPriceRef.current=btcPrice},[btcPrice]);
 
   const [minAmountFilter, setMinAmountFilter] = useState<number>(0);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
 
   // Sadece GERÇEK mempool.space verisi — sahte seed yok (P0-4)
-  const [liveList, setLiveList] = useState<DynamicWhaleTx[]>([]);
+  const [liveList,setLiveList]=useState<DynamicWhaleTx[]>([]);
+  const [checkedAt,setCheckedAt]=useState<number|null>(null),[fetchError,setFetchError]=useState(false);
 
   // Audio synthesizer for large transaction ping
   const playAlert = useCallback(() => {
@@ -61,13 +64,16 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
     const fetchRealMempoolTx = async () => {
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
       try {
-        const res = await fetch('https://mempool.space/api/mempool/recent', {
+        const res = await fetch('/api/mempool?kind=recent', {
           headers: { 'Accept': 'application/json' }
         });
-        if (!res.ok) return;
-        const data = await res.json();
+        if (!res.ok) throw new Error('Mempool kaynağı alınamadı');
+        const payload = await res.json();
+        const data = payload.items;
+        if(!Array.isArray(data))throw new Error('İşlem verisi geçersiz');
+        if(isSubscribed){setCheckedAt(Date.now());setFetchError(false);}
         if (Array.isArray(data) && isSubscribed && data.length > 0) {
-          const currentBtcPrice = btcPrice > 1000 ? btcPrice : null;
+          const currentBtcPrice = btcPriceRef.current > 0 ? btcPriceRef.current : null;
           const newEntries: DynamicWhaleTx[] = [];
           const WHALE_THRESHOLD_BTC = 10; // eşik: ≥10 BTC
 
@@ -103,7 +109,7 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
           }
         }
       } catch {
-        // Fallback gracefully without fake data
+        if(isSubscribed)setFetchError(true);
       }
     };
 
@@ -122,7 +128,7 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
       clearInterval(interval);
       clearInterval(ageTimer);
     };
-  }, [playAlert, btcPrice, soundEnabled]);
+  }, [playAlert, soundEnabled]);
 
   const handleCopyHash = (hash: string) => {
     if (navigator?.clipboard) {
@@ -133,15 +139,16 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
   };
 
   const filtered = liveList.filter((tx) => {
-    if (minAmountFilter > 0 && tx.amountUsd < minAmountFilter) return false;
+    if (minAmountFilter > 0 && tx.amount*btcPrice < minAmountFilter) return false;
     return true;
   });
 
-  const totalVolumeDetected = liveList.reduce((acc, t) => acc + t.amountUsd, 0);
+  const totalVolumeDetected = checkedAt&&!fetchError&&btcPrice>0 ? liveList.reduce((acc,t)=>acc+t.amount*btcPrice,0) : null;
   const totalBtcDetected = liveList.reduce((acc, t) => acc + t.amount, 0);
 
   return (
     <div className="panel-card p-5 sm:p-6 space-y-5">
+      <p role="status" className="text-xs text-[var(--card-muted)]">{fetchError?'Mempool kaynağına erişilemedi; yeniden denenecek.':checkedAt?`Son API kontrolü: ${new Date(checkedAt).toLocaleTimeString('tr-TR')}`:'Mempool kaynağı kontrol ediliyor…'}</p>
       {/* 1. Header with Live Status and Sound */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div>
@@ -154,7 +161,7 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
                 <span>Büyük Transfer Radarı (Zincir Üstü Mempool)</span>
                 <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 text-xs font-mono font-bold flex items-center gap-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#00E699] pulse-bull" />
-                  MEMPOOL CANLI AKIŞ
+                  MEMPOOL GÖZLEMLERİ
                 </span>
               </h2>
             </div>
@@ -184,11 +191,11 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
       {/* 2. Honest Radar KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
         <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
-          <span className="text-[var(--card-muted)] font-mono">İzlenen Büyük Transfer Hacmi</span>
+          <span className="text-[var(--card-muted)] font-mono">İzlenen İşlem Çıktılarının Değeri</span>
           <div className="text-lg font-black font-mono text-[var(--foreground)]">
             {formatLargeUsd(totalVolumeDetected)}
           </div>
-          <div className="text-[12px] text-[var(--card-muted)]">Son 30 işlem toplamı</div>
+          <div className="text-[12px] text-[var(--card-muted)]">Son 30 gözlem · çıktı tutarı; net transfer değildir</div>
         </div>
 
         <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
@@ -276,7 +283,7 @@ export default function WhaleTracker({ }: WhaleTrackerProps) {
                   </div>
                   {tx.amountUsd > 0 && (
                     <div className="text-[12px] text-[var(--card-muted)]">
-                      ≈ {formatLargeUsd(tx.amountUsd)}
+                      ≈ {formatLargeUsd(btcPrice>0?tx.amount*btcPrice:null)}
                     </div>
                   )}
                 </td>

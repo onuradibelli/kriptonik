@@ -1,51 +1,118 @@
 {
   "slug": "token-burn-yakma-nedir",
-  "title": "Token Burn (Yakma) Nedir? Arzı Nasıl Azaltır?",
-  "description": "Token burn (yakma) nedir? Kalıcı arz azaltma mekanizması, deflasyon tokenomics, EIP-1559 eth burn ve topluluk yıkım örnekleri.",
+  "title": "Token burn nedir? Yakım, net arz ve fiyat ilişkisi",
+  "description": "Token yakımı nasıl uygulanır? Ethereum baz ücret yakımı, net arz ve dolaşım farkları. Yakımın neden fiyat garantisi olmadığını öğrenin.",
   "category": "Tokenomics",
-  "hero": "/rehber-gorseller/tokenomics.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/token-burn-yakma-nedir-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
-    "href": "/sozluk/tokenomics/",
+    "href": "/sozluk/coin-ve-token-farki/",
     "label": "Sözlükte: Tokenomics"
   },
-  "intro": "Token burn, blok zincirindeki kalıcı kayıt defterinden tokenları kasten çıkarmaktır — geri getirilemez. Bu mekanizma arz azaltma ve değer koruma için kullanılır.",
+  "intro": "Token yakımı, belirli tokenların harcanabilir arzdan çıkarılmasını amaçlayan mekanizmadır. Yakım eski blokları veya işlem geçmişini silmez. Arzın azalması da talep değişmeden kalacakmış gibi kesin fiyat artışı sonucu üretmez.",
   "sections": [
     {
-      "heading": "Burn nasıl çalışır?",
+      "heading": "Yakım nasıl uygulanır?",
       "paragraphs": [
-        "Tokenlar doğrudan geri getirilemeyen bir adrese (burn address — kimseye ait olmayan özel anahtar) gönderilir. Sonuç: dolaşımdaki arz azalır. Ethereum, EIP-1559 ile her işlemde baz ücreti yakar — bu, ETH emisyonuna karşı doğal bir dengedir."
+        "Bazı sözleşmeler tokenları dolaşımdan düşüren burn fonksiyonu kullanır; bazı uygulamalar erişilemez kabul edilen adreslere gönderim yapar. Bir adrese “burn” etiketi verilmesi tek başına tasarımın doğrulandığı anlamına gelmez. Sözleşme kodu ve arz hesaplaması mekanizmanın etkisini belirler."
       ],
-      "bullets": [
-        "Kalıcı: tokenlar bir daha kullanılamaz — blok zincir kayıt defterinde görünür ama harcanamaz",
-        "Şeffaf: her burn işlemi zincirde herkes tarafından doğrulanabilir",
-        "Mantıklı maliyet: projenin gelirinden ödenirse sürdürülebilir; sıfır gelirle burn sürdürülemez"
+      "bullets": [],
+      "sourceIds": [
+        "burn",
+        "method",
+        "cap"
       ]
     },
     {
-      "heading": "Farklı burn tipleri",
+      "heading": "Ethereum baz ücreti örneği",
       "paragraphs": [
-        "İşlem ücreti burn (Ethereum), token satış geliri burn (proje payı), ödül burn (staking), istemci burn (NFT satışı). Her birinin ekonomik mantığı farklıdır — sadece yüzde rakamına bakmak yanıltıcıdır."
+        "EIP-1559 kapsamındaki baz ücret yakılır; doğrulayıcıya ödenen öncelik ücretiyle aynı şey değildir. Toplam ücretin her parçasının yakıldığı iddiası bu ayrımı kaçırır. Ağdaki yeni üretim de bulunduğundan brüt yakım miktarı net arz azalmasına otomatik olarak eşit değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "burn",
+        "method",
+        "cap"
       ]
     },
     {
-      "heading": "Burn verilerini nasıl değerlendirmeli?",
+      "heading": "Duyuru ile zincir kaydı farkı",
       "paragraphs": [
-        "Yıllık burn miktarı / dolaşan arz oranı en anlamlı metriktr. Yıllık %1 burn, yıllık emisyon %5 olan bir tokenda arz enflasyonunu azaltır ama durdurmaz. Ayrıca burn'ün hangi kaynaktan finanse edildiğine bakmak gerekir — projeksiyonel veya kullanıcıdan zorla alınan tokenlar sürdürülebilir değildir."
+        "Gelecekte yapılacağı açıklanan yakım henüz gerçekleşmiş yakım değildir. İşlem hash’i, ağ, token sözleşmesi, miktar ve tarih birlikte kontrol edilebilir. Yeniden basım yetkisi varsa tek bir yakım işlemi kalıcı toplam arz sınırını kanıtlamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "burn",
+        "method",
+        "cap"
+      ]
+    },
+    {
+      "heading": "Piyasa değerine etkisi neden mekanik değildir?",
+      "paragraphs": [
+        "Piyasa değeri fiyat ile dolaşımdaki arzdan hesaplanır. Yakılan token zaten dolaşım dışında sayılıyorsa sağlayıcının dolaşım verisi değişmeyebilir. Fiyat beklentileri önceden tepki verebilir veya talep azalabilir. Yakım oranı, tek başına getiri veya değerleme modeli değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "burn",
+        "method",
+        "cap"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Burn bir tokenın değerini artırır mı?",
-      "answer": "Arz azalttığı için teorik olarak fiyat baskısı azaltır. Ama talep aynı yönde artmazsa fiyat yükselemez — burn tek başına değer artırma garantisi değildir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Token yakımı, belirli tokenların harcanabilir arzdan çıkarılmasını amaçlayan mekanizmadır. Yakım eski blokları veya işlem geçmişini silmez. Arzın azalması da talep değişmeden kalacakmış gibi kesin fiyat artışı sonucu üretmez."
     },
     {
-      "question": "Burn edilen tokenlar geri alınabilir mi?",
-      "answer": "Hayır — burn adresinin özel anahtarı yoktur. Tokenlar blok zincir kalıcılığı gereği bir daha kullanılamaz."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Piyasa değeri fiyat ile dolaşımdaki arzdan hesaplanır. Yakılan token zaten dolaşım dışında sayılıyorsa sağlayıcının dolaşım verisi değişmeyebilir. Fiyat beklentileri önceden tepki verebilir veya talep azalabilir. Yakım oranı, tek başına getiri veya değerleme modeli değildir."
     }
   ],
   "publishedAt": "2026-09-20",
-  "updatedAt": "2026-09-26",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "burn",
+      "title": "EIP-1559 — Baz ücret yakımı",
+      "url": "https://eips.ethereum.org/EIPS/eip-1559",
+      "organization": "Ethereum EIPs",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "cap",
+      "title": "Coinbase — Piyasa değeri tanımı",
+      "url": "https://www.coinbase.com/learn/crypto-basics/what-is-market-cap",
+      "organization": "Coinbase",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Token burn nedir? Yakım, net arz ve fiyat ilişkisi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "tokenomics",
+  "status": "published",
+  "keywords": [
+    "Token Burn (Yakma) Nedir? Arzı Nasıl Azaltır?",
+    "token burn yakma nedir"
+  ],
+  "summary": "Token yakımı, belirli tokenların harcanabilir arzdan çıkarılmasını amaçlayan mekanizmadır. Yakım eski blokları veya işlem geçmişini silmez. Arzın azalması da talep değişmeden kalacakmış gibi kesin fiyat artışı sonucu üretmez.",
+  "relatedGuides": [
+    "emisyon-ve-enflasyon-kripto",
+    "token-unlock-vesting-nedir",
+    "acik-pozisyon-oi-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/token-burn-yakma-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/token-burn-yakma-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

@@ -12,12 +12,14 @@ const fmt = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD',
 const fmtFull = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
 function fmtC(v: number): string {
-  if (v === 0) return '—';
+  if (v == null || !Number.isFinite(v)) return '—';
+  if(v===0)return '$0';
   return fmt.format(v);
 }
 
 function fmtSigned(v: number): string {
-  if (v === 0) return '—';
+  if (v == null || !Number.isFinite(v)) return '—';
+  if(v===0)return '$0';
   const sign = v >= 0 ? '+' : '−';
   return `${sign}${fmt.format(Math.abs(v))}`;
 }
@@ -36,7 +38,7 @@ function Skeleton({ className = '' }: { className?: string }) {
 }
 
 /* ---------- Akış Grafiği: günlük çubuklar + sıfır çizgisi ---------- */
-function FlowChart({ items }: { items: { symbol: string; netInflow1d: number; netInflow30d: number }[] }) {
+function FlowChart({ items }: { items: { symbol: string; date?:string|null; netInflow1d: number; netInflow30d: number }[] }) {
   // Tüm varlıkların 1d net akışını yatay çubuk grafiği olarak göster (pozitif üst, negatif alt)
   const maxAbs = Math.max(...items.map((i) => Math.abs(i.netInflow1d)), 1);
   const sorted = [...items].sort((a, b) => b.netInflow1d - a.netInflow1d);
@@ -48,7 +50,7 @@ function FlowChart({ items }: { items: { symbol: string; netInflow1d: number; ne
         const isPos = item.netInflow1d >= 0;
         return (
           <div key={item.symbol} className="flex items-center gap-2 text-[11px] sm:text-xs">
-            <span className="w-10 font-mono font-bold text-[var(--foreground)] shrink-0">{item.symbol}</span>
+            <span className="w-10 font-mono font-bold text-[var(--foreground)] shrink-0">{item.symbol}</span><span className="block text-[10px] text-[var(--card-muted)]">{item.date??'Rapor günü yok'}</span>
             <div className="flex-1 h-6 bg-[var(--background)] rounded-md overflow-hidden relative">
               <div
                 className={`absolute top-0 h-full rounded-md transition-all duration-500 ${isPos
@@ -71,7 +73,7 @@ function FlowChart({ items }: { items: { symbol: string; netInflow1d: number; ne
 
 /* ---------- Ana ETF Sayfası Client ---------- */
 export default function EtfClient() {
-  const { items, isLive, updatedAt } = useEtfOverview();
+  const { items, isLive, updatedAt, error, loading } = useEtfOverview();
   const [activeTab, setActiveTab] = useState('TÜMÜ');
   const [showAll, setShowAll] = useState(false);
 
@@ -80,18 +82,20 @@ export default function EtfClient() {
     return items.filter((i) => i.symbol === activeTab);
   }, [items, activeTab]);
 
-  const latest = items[0];
+  const reportDates=[...new Set(items.map(i=>i.date).filter((d):d is string=>!!d))].sort();
+  const reportDay=reportDates.length===1?reportDates[0]:null;
   const totalNetAssets = items.reduce((s, i) => s + i.netAssetsUsd, 0);
   const totalNet1d = items.reduce((s, i) => s + i.netInflow1d, 0);
   const totalNet30d = items.reduce((s, i) => s + i.netInflow30d, 0);
   const cumNetInflow = items.reduce((s, i) => s + i.cumNetInflowUsd, 0);
-  const hasData = items.length > 0 && items.some((i) => i.netInflow1d !== 0);
+  const hasData = items.length > 0;
 
   // loading skeleton state
-  const isLoading = !isLive && items.length === 0;
+  const isLoading = loading;
 
   return (
     <div className="space-y-6">
+      {error && <p role="status" className="rounded-xl border border-[var(--border)] p-4 text-sm">ETF raporuna erişilemedi. SoSoValue anahtarının sunucuda yapılandırılmış olması gerekir. Eksik veriler sıfır akış olarak gösterilmez.</p>}
       {/* Header */}
       <div className="space-y-2">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--card-muted)] font-mono">
@@ -112,10 +116,10 @@ export default function EtfClient() {
         <div className="flex justify-end">
           <DataFreshness updatedAt={updatedAt} isLive={isLive} label="SoSoValue" staleAfterMs={26 * 60 * 60 * 1000} />
         </div>
-        {updatedAt && (
+        {reportDates.length>0 && (
           <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--card-muted)]">
             <span className="rounded-md bg-[var(--card-subtle)] px-2 py-0.5">
-              Son kesinleşen veri: {new Date(updatedAt).toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'short' })}
+              Rapor günü: {reportDay?new Date(reportDay+'T12:00:00Z').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'Varlıklara göre farklı; satırdaki tarihi kontrol edin'}
             </span>
           </div>
         )}
@@ -129,8 +133,9 @@ export default function EtfClient() {
         </div>
       )}
 
+      {!isLoading&&!hasData&&<p role="status" className="panel-card p-5 text-sm">{error?'ETF raporu alınamadı. Yenile düğmesiyle tekrar deneyebilirsiniz.':'Bu kapsamda rapor bulunamadı.'}</p>}
       {/* Main content (skeleton bittikten sonra) */}
-      {!isLoading && (
+      {!isLoading && hasData && (
         <>
           {/* KPI Şeridi */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -142,7 +147,7 @@ export default function EtfClient() {
               <div className="text-[11px] font-mono text-[var(--card-muted)]">{items.length} varlık</div>
             </div>
             <div className="cockpit-card p-4 space-y-1.5">
-              <div className="text-[11px] font-semibold text-[var(--card-muted)]">Günlük Net Akış</div>
+              <div className="text-[11px] font-semibold text-[var(--card-muted)]">{reportDates.length>1?'Varlıkların son raporlarının net akışı':'Günlük Net Akış (rapor günü)'}</div>
               <div className={`text-xl sm:text-2xl font-black font-mono flex items-center gap-1 ${totalNet1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
                 {totalNet1d >= 0 ? <ArrowUpRight className="h-4 w-4" /> : <ArrowDownRight className="h-4 w-4" />}
                 {fmtSigned(totalNet1d)}
@@ -150,7 +155,7 @@ export default function EtfClient() {
               <div className="text-[11px] font-mono text-[var(--card-muted)]">son kesinleşen gün</div>
             </div>
             <div className="cockpit-card p-4 space-y-1.5">
-              <div className="text-[11px] font-semibold text-[var(--card-muted)]">30 Günlük Net Akış</div>
+              <div className="text-[11px] font-semibold text-[var(--card-muted)]">Son rapora kadar 30 takvim günü net akış</div>
               <div className={`text-xl sm:text-2xl font-black font-mono ${totalNet30d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
                 {fmtSigned(totalNet30d)}
               </div>
@@ -168,7 +173,7 @@ export default function EtfClient() {
           {/* Akış Grafiği */}
           <div className="panel-card p-5 space-y-3 rounded-2xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-black text-[var(--foreground)] tracking-tight">Günlük Net Akış — Varlık Bazında</h2>
+              <h2 className="text-base font-black text-[var(--foreground)] tracking-tight">Günlük Net Akış (rapor günü) — Varlık Bazında</h2>
               {hasData && (
                 <span className="rounded-md bg-[#00E699]/10 text-[#00E699] px-2 py-0.5 text-[11px] font-mono font-bold">
                   CANLI · SoSoValue
@@ -222,7 +227,7 @@ export default function EtfClient() {
                         <td className="py-2.5 px-3">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-[var(--foreground)] text-[13px]">{ASSET_NAMES[item.symbol] || item.symbol}</span>
-                            <span className="text-[11px] text-[var(--card-muted)] font-mono">{item.symbol}</span>
+                            <span className="text-[11px] text-[var(--card-muted)] font-mono">{item.symbol}</span><span className="block text-[10px] text-[var(--card-muted)]">{item.date??'Rapor günü yok'}</span>
                           </div>
                         </td>
                         <td className={`py-2.5 px-3 text-right font-bold ${isPos ? 'text-[#00E699]' : 'text-[#FF3B56]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>

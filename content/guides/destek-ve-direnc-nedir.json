@@ -1,52 +1,107 @@
 {
   "slug": "destek-ve-direnc-nedir",
-  "title": "Destek ve Direnç Seviyeleri Nasıl Belirlenir?",
-  "description": "Teknik analizde destek ve direnç seviyeleri nasıl belirlenir: önceki tepeler, hacim bölgeleri, Fibonacci ve psikolojik seviyelerin rolü.",
+  "title": "Destek ve direnç nedir? Teknik seviyelerin sınırları",
+  "description": "Destek ve direnç bölgeleri, zaman aralığı ve seçilim yanlılığı. Teknik seviyelerin neyi açıklayabileceği ve neden garanti olmadığı.",
   "category": "Analiz",
-  "hero": "/rehber-gorseller/analiz.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/destek-ve-direnc-nedir-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/kripto/bitcoin/",
     "label": "BTC Canlı Terminal ile Uygula"
   },
-  "intro": "Destek, fiyatın zor düştüğü seviye; direnç ise zor yükseldiği seviyedir. Doğru belirlenmesi, stop-loss ve take-profit seviyelerini etkileyen temel teknik analiz araçlarıdır.",
+  "intro": "Destek ve direnç, geçmiş fiyat davranışında alım veya satım ilgisinin yoğunlaştığı düşünülen bölgelere verilen teknik analiz adlarıdır. Fiziksel sınır değillerdir; fiyatın durmasını veya dönüş yapmasını garanti etmezler.",
   "sections": [
     {
-      "heading": "Destek ve direnç nasıl oluşur?",
+      "heading": "Bir fiyat çizgisi neden bölge olarak okunur?",
       "paragraphs": [
-        "Destek seviyesi, piyasa katılımcılarının alım ilgisini gösterdiği, alıcıların satıcıları bastırdığı fiyat bölgesidir. Direnç ise tam tersine satıcıların baskın olduğu, alıcıların zorlandığı seviyedir. Seviyeler bir kez dokunulduğunda değil, birden fazla kez test edildiğinde ve geri döndüğünde güçlenir."
+        "İşlemler farklı anlarda ve farklı fiyatlarla gerçekleşir. Önceki tepe veya dip çevresinde tek bir nokta yerine bir aralık görülebilir. Borsalar arası fiyat farkı, spread ve zaman dilimi de seviyeyi değiştirir. Aynı grafiğe bakan iki kişinin farklı bölge çizmesi mümkündür."
       ],
-      "bullets": [
-        "Önceki yüksek ve düşük fiyatlar (swing high/low)",
-        "Hacim yoğunluğu olan bölgeler (çok işlem gören fiyat aralıkları)",
-        "Bollinger bandı ve hareketli ortalamalar gibi teknik göstergelerin geçtiği seviyeler",
-        "50.000 gibi yuvarlak sayılarda psikolojik etkileşim"
+      "bullets": [],
+      "sourceIds": [
+        "volume",
+        "method"
       ]
     },
     {
-      "heading": "Destek-direnç dönüşümü",
+      "heading": "Geçmişten gelecek sonucu çıkarma sorunu",
       "paragraphs": [
-        "Destek kırıldığında genelde direnç olur; direnç kırıldığında destek olur. Bu dönüşüm, trendin devam edip etmeyeceğini değerlendirmek için en kullanışlı teknik araçtır. Kırılım sonrasında geri test (retest) beklemek, sahte kırılımlardan korunmanın yaygın yoludur."
+        "Bir bölgenin geçmişte birçok kez çalışması aynı davranışın tekrarlanacağını kanıtlamaz. Haber, likidite değişimi ve emir iptalleri önceki gözlemi geçersiz kılabilir. “Destek kırılırsa mutlaka direnç olur” ifadesi kesin kural değil, bazı yatırımcıların kullandığı bir yorum çerçevesidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "volume",
+        "method"
       ]
     },
     {
-      "heading": "Sık yapılan hatalar",
+      "heading": "Veri aralığı ve seçilim yanlılığı",
       "paragraphs": [
-        "Seviyeleri tam fiyata oturtmak yerine bölge olarak düşünmek daha sağlıklıdır. Ayrıca her seviye her zaman çalışmaz — yüksek hacim ve haberler ile fiyat seviyeleri kolayca delinir. Tek seviye ile işlem kararı vermek, risk yönetimi olmaksızın spekülatif bahistir."
+        "Bir saatlik grafikle günlük grafik aynı davranışı özetlemez. Sonuca uygun tepe ve dipleri sonradan seçmek, gerçekte olduğundan güçlü bir desen izlenimi verebilir. Mumların hangi borsa ve fiyat türüne dayandığı belirtilmelidir; mark fiyatı ile spot son işlem fiyatı karıştırılmamalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "volume",
+        "method"
+      ]
+    },
+    {
+      "heading": "Rehberin kapsamı",
+      "paragraphs": [
+        "Bu kavramlar geçmiş fiyatları düzenlemeye yarar. Buradan belirli bir giriş, stop veya hedef seviyesi üretilmemektedir. Teknik bir çizim, kullanılan veri ve varsayımlar belirtilirse tartışılabilir bir gözlem haline gelir; kendiliğinden doğrulanmış fiyat öngörüsüne dönüşmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "volume",
+        "method"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Destek seviyesi kaç kez test edilmeli?",
-      "answer": "Birden fazla kez test edilip direnen bölge daha güçlüdür. Ama her test sonrası destek zayıflar — üçüncü veya dördüncü testte kırılma riski artar."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Destek ve direnç, geçmiş fiyat davranışında alım veya satım ilgisinin yoğunlaştığı düşünülen bölgelere verilen teknik analiz adlarıdır. Fiziksel sınır değillerdir; fiyatın durmasını veya dönüş yapmasını garanti etmezler."
     },
     {
-      "question": "Direnç kırıldıktan sonra neden geri test önemli?",
-      "answer": "Kırılımın gerçek olup olmadığını doğrulamak için: fiyat kırılan dirence döner ve oradan yükselirse kırılım sağlamlaşır; dönmüyorsa sahte kırılımdır."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Bu kavramlar geçmiş fiyatları düzenlemeye yarar. Buradan belirli bir giriş, stop veya hedef seviyesi üretilmemektedir. Teknik bir çizim, kullanılan veri ve varsayımlar belirtilirse tartışılabilir bir gözlem haline gelir; kendiliğinden doğrulanmış fiyat öngörüsüne dönüşmez."
     }
   ],
   "publishedAt": "2025-08-25",
-  "updatedAt": "2025-09-04",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "volume",
+      "title": "CME Group — Hacim ve açık pozisyon raporları",
+      "url": "https://www.cmegroup.com/market-data/volume-open-interest.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Destek ve direnç nedir? Teknik seviyelerin sınırları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "status": "published",
+  "keywords": [
+    "Destek ve Direnç Seviyeleri Nasıl Belirlenir?",
+    "destek ve direnc nedir"
+  ],
+  "summary": "Destek ve direnç, geçmiş fiyat davranışında alım veya satım ilgisinin yoğunlaştığı düşünülen bölgelere verilen teknik analiz adlarıdır. Fiziksel sınır değillerdir; fiyatın durmasını veya dönüş yapmasını garanti etmezler.",
+  "relatedGuides": [
+    "hacim-analizi-kripto",
+    "temel-vs-teknik-analiz",
+    "btc-dominansi-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/destek-ve-direnc-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/destek-ve-direnc-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

@@ -1,10 +1,5 @@
-// CLIENT BUNDLE INDEX (P1-5) — sadece sayfa/market metaverisi.
-// faqs + descriptionTr BURADA YOK: bu alanlar ~115KB ve yalnızca server
-// component'lerde (/kripto/[slug] vb.) gereklidir. Tam veri: src/lib/data.ts
-// NOT: Bu dosya elle üretilir; build-coins-data.cjs her yenilemede günceller.
-import { CoinData } from './types';
-
-export const COINS_CLIENT_DATA: CoinData[] = [
+import {CoinData} from './types';
+export const COINS_CLIENT_DATA:CoinData[]=[
   {
     "id": "bitcoin",
     "symbol": "BTC",
@@ -687,11 +682,12 @@ export const COINS_CLIENT_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-20",
       "unlockedTokens": 1670000,
-      "unlockedPercent": 0.41,
-      "unlockValueUsd": 14028000,
+      "unlockedPercent": 0.376003915890149,
+      "unlockValueUsd": 13827599.999999998,
       "unlockType": "CLIFF",
       "targetAudience": "Avalanche Vakfı ve Stratejik Ortaklar",
-      "riskScore": 52
+      "riskScore": 2,
+      "sourceUrl": "https://www.avax.network/"
     }
   },
   {
@@ -727,11 +723,12 @@ export const COINS_CLIENT_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-12-03",
       "unlockedTokens": 64190000,
-      "unlockedPercent": 2.26,
-      "unlockValueUsd": 55845300,
+      "unlockedPercent": 1.5508413795508036,
+      "unlockValueUsd": 55248333.0,
       "unlockType": "CLIFF",
       "targetAudience": "Topluluk Rezervi ve Erken Katkıcılar",
-      "riskScore": 68
+      "riskScore": 8,
+      "sourceUrl": "https://sui.io/"
     }
   },
   {
@@ -1548,11 +1545,12 @@ export const COINS_CLIENT_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-16",
       "unlockedTokens": 92650000,
-      "unlockedPercent": 2.56,
-      "unlockValueUsd": 48641250,
+      "unlockedPercent": 1.3442898091989202,
+      "unlockValueUsd": 15361370.0,
       "unlockType": "CLIFF",
       "targetAudience": "Ekip, Danışmanlar ve Yatırımcılar",
-      "riskScore": 72
+      "riskScore": 7,
+      "sourceUrl": "https://arbitrum.io/"
     }
   },
   {
@@ -2145,11 +2143,12 @@ export const COINS_CLIENT_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-12",
       "unlockedTokens": 11310000,
-      "unlockedPercent": 2.18,
-      "unlockValueUsd": 100885200,
+      "unlockedPercent": 1.2792664905058615,
+      "unlockValueUsd": 6824454.000000001,
       "unlockType": "CLIFF",
       "targetAudience": "Çekirdek Geliştiriciler ve Yatırımcılar",
-      "riskScore": 78
+      "riskScore": 6,
+      "sourceUrl": "https://aptosfoundation.org/"
     }
   },
   {
@@ -2378,11 +2377,12 @@ export const COINS_CLIENT_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-30",
       "unlockedTokens": 175560000,
-      "unlockedPercent": 16.3,
-      "unlockValueUsd": 898867200,
+      "unlockedPercent": 17.74047740068406,
+      "unlockValueUsd": 77579964.0,
       "unlockType": "CLIFF",
       "targetAudience": "Erken Aşama Yatırımcılar ve Ar-Ge",
-      "riskScore": 88
+      "riskScore": 89,
+      "sourceUrl": "https://www.celestia.org/"
     }
   },
   {
@@ -3003,11 +3003,12 @@ export const COINS_CLIENT_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-30",
       "unlockedTokens": 31340000,
-      "unlockedPercent": 2.45,
-      "unlockValueUsd": 50144000,
+      "unlockedPercent": 1.3680982834019024,
+      "unlockValueUsd": 3228020.0,
       "unlockType": "CLIFF",
       "targetAudience": "Çekirdek Katkıcılar ve Ekosistem",
-      "riskScore": 65
+      "riskScore": 7,
+      "sourceUrl": "https://www.optimism.io/"
     }
   },
   {

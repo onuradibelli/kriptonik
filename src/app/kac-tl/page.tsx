@@ -85,7 +85,7 @@ export default function KacTlHubPage() {
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
-          Türkiye'de Google aramalarında en çok sorgulanan "1 Dolar kaç TL?", "1 USDT kaç TL?", "1 Bitcoin kaç TL?" sorularına anlık, gecikmesiz ve üç farklı veri kaynağından (TCMB, Kapalıçarşı ve Binance TR) teyitli yanıtlar.
+          Türkiye'de Google aramalarında en çok sorgulanan "1 Dolar kaç TL?", "1 USDT kaç TL?", "1 Bitcoin kaç TL?" sorularına kaynağına ve yenileme sıklığına bağlı gösterge niteliğinde yanıtlar.
         </p>
       </div>
 

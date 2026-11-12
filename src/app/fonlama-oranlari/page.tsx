@@ -4,12 +4,11 @@ import { Metadata } from 'next';
 import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import FundingMatrix from '../../components/FundingMatrix';
-import FundingArbCalculator from '../../components/FundingArbCalculator';
 import { DollarSign, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Kripto Fonlama Oranları — Binance, Bybit, OKX Canlı Karşılaştırma | Kriptonik',
-  description: '135+ kripto varlığının Binance, Bybit ve OKX vadeli piyasalarındaki canlı fonlama oranları, borsalar arası arbitraj farkları ve yıllıklandırılmış APR karşılaştırması.',
+  description: 'Binance ve Bybit fonlama oranlarını gerçek ödeme dönemleriyle karşılaştırın. OKX ilk 20 türev üründe izlenir; ortak süreye çevrilmiş oranlar ve brüt senaryolar.',
   path: '/fonlama-oranlari/',
 });
 
@@ -31,7 +30,7 @@ export default function FundingHubPage() {
         name: 'Fonlama Arbitrajı (Funding Arbitrage) Nasıl Yapılır?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Farklı borsalarda (örneğin Binance ve Bybit) aynı varlık için farklı fonlama oranları oluştuğunda; yüksek fonlama ödeyen borsada short, düşük olan borsada long açılarak fiyattan bağımsız risksiz faiz geliri elde edilir.'
+          text: 'Farklı borsalarda (örneğin Binance ve Bybit) aynı varlık için farklı fonlama oranları oluştuğunda; yüksek fonlama ödeyen borsada short, düşük olan borsada long açılarak fonlama farkı izlenebilir. Fonlama değişimi, komisyon, slipaj, teminat ve borsa riski nedeniyle getiri garanti değildir.'
         }
       }
     ]
@@ -61,7 +60,7 @@ export default function FundingHubPage() {
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
-          Tüm büyük türev borsalarında (Binance, Bybit, OKX) 8 saatlik fonlama oranlarını canlı kıyaslayın. Pozitif oranlarda boğa primini, negatif oranlarda ayı baskısını ve delta-nötr fonlama arbitraj fırsatlarını keşfedin.
+          Binance ve Bybit fonlama oranlarını, ürünlerin gerçek ödeme aralıklarıyla karşılaştırın. OKX hacim sıralamasındaki ilk 20 üründe izlenir. Oranların işareti tek başına fiyat yönü göstermez; hesaplar sabit oran varsayımına dayanan brüt senaryolardır.
         </p>
       </div>
 
@@ -69,7 +68,7 @@ export default function FundingHubPage() {
       <FundingMatrix  />
 
       {/* P3-4: borsa karşılaştırmalı fonlama arbitraj hesabı */}
-      <FundingArbCalculator />
+
 
       {/* Directory Cards */}
       <div className="panel-card p-6 space-y-4">

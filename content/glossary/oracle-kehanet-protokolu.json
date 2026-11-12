@@ -3,9 +3,9 @@
   "term": "Oracle (Kehanet Protokolü)",
   "en": "Oracle (Chainlink vb.)",
   "category": "Teknoloji",
-  "shortDef": "Bloko dışı (off-chain) gerçek verileri — fiyat, hava durutu vb. — akıllı sözleşmelere taşıyan servisler.",
+  "shortDef": "Blok dışı (off-chain) gerçek verileri — fiyat, hava durumu vb. — akıllı sözleşmelere taşıyan servisler.",
   "body": [
-    "Akıllı sözleşmeler blok zinciri dışındaki dünyayı doğrudan okuyamaz. Oracle'lar (örn. Chainlink) borsa fiyatları, hava durutu gibi zincir dışı verileri güvenilir şekilde zincire taşır — DeFi'nin görünmez altyapısıdır.",
+    "Akıllı sözleşmeler blok zinciri dışındaki dünyayı doğrudan okuyamaz. Oracle'lar (örn. Chainlink) borsa fiyatları, hava durumu gibi zincir dışı verileri güvenilir şekilde zincire taşır — DeFi'nin görünmez altyapısıdır.",
     "Oracle riski ciddidir: veri kaynağı manipüle edilebilirse krediler yanlış tasfiye edilebilir (tarihte oracle manipülasyonuyla gerçekleşen hack'ler vardır). Bu yüzden protokoller çoklu oracle ve TWAP gibi savunmalar kullanır.",
     "Kullanıcı için pratik sonuç: kullandığınız DeFi protokolünün hangi oracle'ı kullandığını bilmek risk değerlendirmesinin parçasıdır; düşük likiditeli çiftlerde fiyat oracles'ı manipüle etmek nispeten kolaydır."
   ],

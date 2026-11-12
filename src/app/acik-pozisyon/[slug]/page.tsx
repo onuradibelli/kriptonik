@@ -1,3 +1,4 @@
+import LiveCoinQuote from '../../../components/LiveCoinQuote';
 import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
@@ -102,7 +103,7 @@ export default async function CoinOpenInterestPage({ params }: { params: Promise
               {coin.name} ({coin.symbol}) Açık Pozisyon (Open Interest)
             </h1>
             <div className="flex items-center gap-3 text-xs text-[var(--card-muted)] mt-0.5 font-mono">
-              <span>Spot Fiyat: ${coin.price.toLocaleString('tr-TR')}</span>
+              <LiveCoinQuote symbol={coin.binanceSymbol}/>
               <span>•</span>
               <span className={`font-bold ${coin.change24h >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
                 {coin.change24h >= 0 ? '+' : ''}{coin.change24h.toFixed(2)}%

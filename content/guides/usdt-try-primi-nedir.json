@@ -1,54 +1,118 @@
 {
   "slug": "usdt-try-primi-nedir",
-  "title": "USDT/TRY Primi Nedir? Serbest Piyasa Farkı Nasıl Okunur?",
-  "description": "USDT/TRY primi nedir, dolar kurundan neden farklılaşır, yüksek prim ne anlama gelir ve TL karşısında kripto alım satımında primi yönetmek ne işe yarar? Sade rehber.",
+  "title": "USDT/TRY primi nedir? Referans kur ve hesaplama örneği",
+  "description": "USDT/TRY primi nasıl hesaplanır? Referans döviz kuru, USDT/USD, zaman farkı ve toplam işlem maliyetinin etkileri.",
   "category": "Kur & Arbitraj",
-  "readMinutes": 4,
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/kac-tl/",
     "label": "Kaç TL? Canlı Çevirici & Prim Takibi"
   },
-  "intro": "Türkiye’de kripto fiyatlarını aslında iki kur belirler: global USD fiyatı ve USDT/TRY serbest piyasa kuru. Bu ikisinin farkı — \"prim\" — yerel piyasada alım satımın gerçek maliyetini gösterir.",
+  "intro": "USDT/TRY primi, yerel USDT fiyatının seçilen dolar/TL referansından ne kadar farklı olduğunu gösteren orandır. Bu farkın tamamı arbitraj getirisi değildir; stablecoinin dolar fiyatı, saat farkı ve gerçekleşme maliyetleri ölçümü etkiler.",
   "sections": [
     {
-      "heading": "Prim nasıl hesaplanır?",
+      "heading": "Basit prim formülü",
       "paragraphs": [
-        "Prim = (USDT/TRY ÷ USD/TRY − 1) × 100. Örneğin dolar 42,00 TL ve USDT 42,80 TL ise prim ≈ %1,9’dur; yani yerel piyasada USDT dolara göre %1,9 pahalıdır.",
-        "Primi yüksekken TL ile USDT almak, global fiyat üzerinden bakıldığında daha pahalıya gelir. Prim düşerken ya da negatifken (iskonto) tablo tersine döner."
-      ]
-    },
-    {
-      "heading": "Prim neden oluşur?",
-      "paragraphs": [
-        "Başlıca nedenler:"
+        "USDT’nin bir dolar olduğu varsayımıyla prim = (USDT/TRY ÷ USD/TRY − 1) × 100 olarak hesaplanır. Tamamen varsayımsal USDT/TRY 42 ve dolar/TL 40 ise yüzde 5 bulunur. USDT/USD değeri 1 değilse daha ayrıntılı referans USD/TRY × USDT/USD olur; hangi formülün kullanıldığı belirtilmelidir."
       ],
-      "bullets": [
-        "Yerel talep/arz dengesi ve yoğun TL çıkışı dönemleri",
-        "Banka transferi ve borsa YTL kanallarındaki sıra/limit kısıtları",
-        "Sermaye kontrolü beklentileri ve güvenlik talebi",
-        "Piyasa stres dönemlerinde artan risk primi"
+      "bullets": [],
+      "sourceIds": [
+        "tether",
+        "method",
+        "impact"
       ]
     },
     {
-      "heading": "Pratik kullanım",
+      "heading": "Aynı zamandaki fiyatlar neden önemlidir?",
       "paragraphs": [
-        "Kripto alım-satımında işlem zamanlaması tek başına fiyat değil, prim de belirler: primli dönemde USDT alıp prim gerileyince bozmak, başlı başına bir getiri kalemidir — buna karşılık kur hareketi riski de taşır.",
-        "Kriptonik’in \"Kaç TL\" aracı, dolar serbest piyasa ve TCMB göstergesini yan yana vererek primi canlı takip eder."
+        "Gecikmeli döviz kuru ile canlı kripto fiyatı karşılaştırıldığında farkın bir kısmı zaman uyumsuzluğudur. Banka alış, banka satış, gösterge kur ve borsa son işlem fiyatı aynı tür kotasyon değildir. Hafta sonu veya likiditenin düşük olduğu dönemlerde bu ayrım daha görünür olabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "tether",
+        "method",
+        "impact"
+      ]
+    },
+    {
+      "heading": "Gösterilen fiyat işlem yapılabilir fiyat mı?",
+      "paragraphs": [
+        "Son işlem fiyatı sonraki emrin aynı fiyattan dolacağını göstermez. Alış-satış farkı, emir büyüklüğü, borsa komisyonu ve transfer masrafı sonucu değiştirebilir. Kâğıt üzerinde yüzde 1 fark olması bütün tutarla yüzde 1 net kazanç elde edileceği anlamına gelmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "tether",
+        "method",
+        "impact"
+      ]
+    },
+    {
+      "heading": "Kriptonik ekranını yorumlamak",
+      "paragraphs": [
+        "Ekrandaki oran seçilmiş veri kaynaklarının karşılaştırmasıdır; bütün bankaları veya bütün borsaları temsil etmez. Referansın güncellenme zamanı ve veri yokluğu açıkça okunmalıdır. Prim yükseldi diye belirli bir para birimine geçiş veya yön tahmini bu orandan tek başına çıkarılamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "tether",
+        "method",
+        "impact"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Prim her zaman pozitif mi olur?",
-      "answer": "Hayır. Arz-talebe göre negatife (iskontoya) da düşebilir; tarihte sert satış dönemlerinde USDT/TRY dolara göre ucuza işlem gördüğü dönemler olmuştur."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "USDT/TRY primi, yerel USDT fiyatının seçilen dolar/TL referansından ne kadar farklı olduğunu gösteren orandır. Bu farkın tamamı arbitraj getirisi değildir; stablecoinin dolar fiyatı, saat farkı ve gerçekleşme maliyetleri ölçümü etkiler."
     },
     {
-      "question": "Hangi kur \"gerçek\" kurdur?",
-      "answer": "Kripto borsalarında işlem gören fiyat USDT/TRY üzerinden oluşur; TCMB göstergesi resmi referanstır. İkisi arasındaki fark prim olarak adlandırılır."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Ekrandaki oran seçilmiş veri kaynaklarının karşılaştırmasıdır; bütün bankaları veya bütün borsaları temsil etmez. Referansın güncellenme zamanı ve veri yokluğu açıkça okunmalıdır. Prim yükseldi diye belirli bir para birimine geçiş veya yön tahmini bu orandan tek başına çıkarılamaz."
     }
   ],
-  "hero": "/rehber-gorseller/kur.jpg",
+  "hero": "/rehber-gorseller/usdt-try-primi-nedir-kapak-v2.webp",
   "publishedAt": "2026-10-24",
-  "updatedAt": "2026-11-01",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "tether",
+      "title": "Tether — Rezerv ve dolaşım açıklamaları",
+      "url": "https://tether.to/en/transparency/",
+      "organization": "Tether",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "impact",
+      "title": "Uniswap — Fiyat etkisi",
+      "url": "https://support.uniswap.org/hc/en-us/articles/8671539602317-What-is-price-impact",
+      "organization": "Uniswap Labs",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "USDT/TRY primi nedir? Referans kur ve hesaplama örneği — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "stablecoin",
+  "status": "published",
+  "keywords": [
+    "USDT/TRY Primi Nedir? Serbest Piyasa Farkı Nasıl Okunur?",
+    "usdt try primi nedir"
+  ],
+  "summary": "USDT/TRY primi, yerel USDT fiyatının seçilen dolar/TL referansından ne kadar farklı olduğunu gösteren orandır. Bu farkın tamamı arbitraj getirisi değildir; stablecoinin dolar fiyatı, saat farkı ve gerçekleşme maliyetleri ölçümü etkiler.",
+  "relatedGuides": [
+    "dolar-stabilize-yontemleri",
+    "stablecoin-usdt-usdc-farki",
+    "borsalar-arasi-transfer-maliyetleri"
+  ],
+  "thumbnail": "/rehber-gorseller/usdt-try-primi-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/usdt-try-primi-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

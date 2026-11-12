@@ -1,5 +1,7 @@
 import { SITE_URL } from '../lib/site-url';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import AdsenseScript from '../components/AdsenseScript';
 import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -15,7 +17,7 @@ import PwaRegister from '../components/PwaRegister';
 export const metadata: Metadata = {
   title: {
     default: 'Kriptonik — Canlı Kripto ve Likidasyon Terminali',
-    template: '%s | Kriptonik'
+    template: '%s'
   },
   description:
     'Sıfır gürültü, maksimum sinyal. Canlı likidasyon ısı haritası, borsalar arası fonlama oranları (funding rate), kurumsal Spot ETF net akışları, balina hareketleri, borsa komisyon ve kaldıraç hesaplayıcı.',
@@ -142,12 +144,7 @@ export default function RootLayout({
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});gtag('js',new Date());`
           }}
         />
-        {GA_MEASUREMENT_ID && (
-          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
-        )}
-        {adsClient && (
-          <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`} crossOrigin="anonymous" />
-        )}
+
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var raw=localStorage.getItem('kriptonik-prefs');var p=null;try{p=raw?JSON.parse(raw):null}catch(e){}
@@ -168,10 +165,15 @@ d.setAttribute('data-blur',p.reduceBlur?'reduced':'full');
         />
       </head>
       <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-[#2962FF] selection:text-white flex flex-col transition-colors duration-200">
+        {adsClient && (
+          <AdsenseScript client={adsClient} />
+        )}
         <TickerProvider>
           <Header announcements={announcements} />
           <main id="main-content" className="flex-1 w-full max-w-7xl mx-auto px-4 py-6 pb-20 md:pb-6">
-            {children}
+            <Suspense fallback={<p role="status">Sayfa yükleniyor…</p>}>
+              {children}
+            </Suspense>
           </main>
           <Footer />
           <CommandPalette />

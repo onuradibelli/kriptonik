@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import worker from '../worker.ts';
+function env(){return {ASSETS:{fetch:async()=>new Response('asset')},LIQ_DB:{prepare:(sql:string)=>({bind(...args:any[]){return this},run:async()=>({}),first:async()=>null,all:async()=>({results:[]})})}}}
+const ctx={waitUntil:()=>{},passThroughOnException:()=>{}};
+test('history rejects invalid symbol before upstream calls',async()=>{const r=await worker.fetch(new Request('https://example.com/api/history?symbol=bad!'),env() as any,ctx as any);assert.equal(r.status,400)});
+test('private inbox requires separate secret and never public cache',async()=>{const r=await worker.fetch(new Request('https://example.com/api/contact'),env() as any,ctx as any);assert.equal(r.status,401);assert.equal(r.headers.get('cache-control'),'private, no-store')});
+test('time windows return coverage and no false freshness when empty',async()=>{const r=await worker.fetch(new Request('https://example.com/api/likidasyon-durumu?hours=1'),env() as any,ctx as any);const j=await r.json() as any;assert.equal(j.hours,1);assert.equal(j.dataUpdatedAt,null);assert.equal(j.total.count,0);assert.match(j.coverage,/eksiksiz/)});

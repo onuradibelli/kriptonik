@@ -124,9 +124,9 @@ export default function CoinPerformanceClient({ symbol: coinSymbol }: { symbol: 
           <span>/</span>
           <span className="text-[var(--foreground)] font-semibold">{coinSymbol.toUpperCase()}</span>
         </nav>
-        <h1 className="text-3xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight">
           {coinSymbol.toUpperCase()} Aylık Getiri Isı Haritası
-        </h1>
+        </h2>
         <p className="text-base text-[var(--card-muted)] max-w-3xl leading-relaxed">
           Her hücre bir ayın getirisi (%). Yeşil = pozitif, kırmızı = negatif. Renk yoğunluğu = getiri büyüklüğü.
         </p>

@@ -8,7 +8,7 @@ import { Compass, TrendingUp } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Açık Pozisyon (Open Interest) Radarı — Canlı Türev Verisi | Kriptonik',
-  description: 'Kripto varlıklarının vadeli piyasalardaki açık pozisyon (OI) büyüklükleri ve fonlama oranları — Binance, Bybit ve OKX gerçek zamanlı API verisiyle.',
+  description: 'Kripto varlıklarının Bybit vadeli piyasasındaki açık pozisyon (OI) büyüklükleri ve fonlama oranları; kaynak ve kapsam açıklamalarıyla.',
   path: '/acik-pozisyon/',
 });
 
@@ -30,7 +30,7 @@ export default function OpenInterestHubPage() {
         name: 'Fiyat Yükselirken Açık Pozisyon Artarsa Ne Anlama Gelir?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Fiyat yükselişine açık pozisyon artışı eşlik ediyorsa piyasaya taze yeni para giriyor demektir. Bu durum boğa trendinin güçlü olduğunu ve yükselişin devam etme olasılığını gösterir.'
+          text: 'Fiyat ve OI birlikte artabilir; ancak OI hem long hem short tarafı olan açık sözleşmeleri ölçer. Tek başına yeni para girişi, kurumsal alım veya yükselişin süreceği sonucunu vermez. Fiyat değişimi de USD cinsinden OI değerini etkiler.'
         }
       }
     ]
@@ -60,7 +60,7 @@ export default function OpenInterestHubPage() {
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
-          Vadeli işlem borsalarında henüz kapatılmamış veya likide olmamış toplam türev kontratlarının parasal büyüklüğü. Fiyat hareketleri ile Open Interest arasındaki pozitif/negatif sapmaları anlık olarak inceleyin.
+          Bybit vadeli piyasasında henüz kapatılmamış türev kontratlarının parasal büyüklüğünü inceleyin. Gösterge tüm borsaları kapsamaz ve tek başına işlem yönünü veya sermaye girişini göstermez.
         </p>
       </div>
 

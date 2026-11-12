@@ -17,12 +17,12 @@ export interface MiniTicker {
  * Global single-instance Binance Ticker Hook.
  * Backed by TickerProvider context so that only 1 WebSocket is ever established.
  */
-export function useBinanceTickers(_initial?: Record<string, any>) {
+export function useBinanceTickers() {
   const { tickers, isConnected, isWsActive } = useTickers();
   return {
     tickers,
     isConnected,
     isWsActive,
-    lastUpdated: Date.now()
+    lastUpdated: Math.max(0,...Object.values(tickers).map(t=>t.lastUpdated||0))
   };
 }

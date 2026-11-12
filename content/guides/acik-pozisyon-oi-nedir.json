@@ -1,64 +1,112 @@
 {
   "slug": "acik-pozisyon-oi-nedir",
-  "title": "Açık Pozisyon (Open Interest) Nedir? Fiyatla Nasıl Okunur?",
-  "description": "Open Interest (OI) nedir, hacimden farkı ne, fiyat+OI kombinasyonları ne anlama gelir ve OI radarı nasıl kullanılır? Sade anlatım ve örnekler.",
+  "title": "Açık pozisyon (OI) nedir? Fiyat ve hacimle nasıl okunur?",
+  "description": "Açık pozisyon ile işlem hacmi farkı, USD cinsinden OI ve fiyat ilişkisi. Veri birimleri ve kaynak kapsamıyla açıklanan rehber.",
   "category": "Türev Piyasası",
-  "readMinutes": 5,
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/acik-pozisyon/",
     "label": "Açık Pozisyon (OI) Radarı"
   },
-  "intro": "Open Interest (OI), henüz kapatılmamış türev kontratların toplam büyüklüğüdür. Piyasada \"ne kadar para çalışıyor\" sorusunun en doğrudan ölçüsüdür — hacimden temel farkı, tekrar eden işlemleri saymamasıdır.",
+  "intro": "Açık pozisyon (Open Interest, OI), henüz kapatılmamış türev sözleşmelerin büyüklüğüdür. Hacimden farklı olarak belirli bir andaki açık kontrat stokunu ölçer. OI artışı tek başına piyasaya net para girdiğini veya yeni longların baskın olduğunu kanıtlamaz.",
   "sections": [
     {
-      "heading": "Hacim ile farkı ne?",
+      "heading": "Açık pozisyon ile işlem hacmi farkı",
       "paragraphs": [
-        "24 saatlik hacim, o süreçte gerçekleşen tüm işlemlerin toplamıdır; aynı pozisyon on kez alınıp satıldığında hacim on kez artar ama OI değişmez.",
-        "OI yalnızca yeni pozisyon açıldığında artar, pozisyon kapatıldığında veya likide olduğunda azalır. Bu yüzden OI, piyasanın \"yeni para girişi / çıkışı\" hakkında hacimden daha net sinyal verir."
+        "Hacim, seçilen sürede gerçekleşen işlemleri sayar; OI açık kalan sözleşmeleri sayar. Yeni bir long ile yeni bir short karşılaştığında açık kontrat sayısı artabilir. İki taraf da mevcut pozisyonunu kapatıyorsa azalabilir. Açan ve kapatan tarafın karşılaşması stok miktarını değiştirmeyebilir.",
+        "Her kontratın iki tarafı bulunduğundan toplam OI yalnızca alıcıların ya da yalnızca satıcıların ölçüsü değildir. Aynı stokun gün içinde birçok kez el değiştirmesi yüksek hacim oluşturabilir; aynı ölçüde yüksek OI oluşturması gerekmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "oi",
+        "byoi"
       ]
     },
     {
-      "heading": "Fiyat + OI kombinasyonları",
+      "heading": "USD cinsinden OI neden fiyatla değişebilir?",
       "paragraphs": [
-        "Dört temel kombinasyon klasik yorum çerçevesi verir:"
+        "Bir borsa OI verisini coin, kontrat veya dolar biriminde yayımlayabilir. Varsayımsal olarak 100 BTC büyüklüğündeki açık pozisyon, BTC fiyatı 50.000 dolarken 5 milyon dolar eder. Coin miktarı aynı kalıp fiyat 55.000 dolara çıktığında dolar karşılığı 5,5 milyon olur. Bu yüzde 10 artışın tamamını yeni kontrat açılması diye yorumlamak hatalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "oi",
+        "byoi"
+      ]
+    },
+    {
+      "heading": "Fiyat ve OI birlikte nasıl okunur?",
+      "paragraphs": [
+        "Fiyat yükselirken OI artması, yükselişle birlikte daha fazla açık risk biriktiğini gösterir; bunun hangi katılımcıdan geldiğini tek başına açıklamaz. OI düşüşü gönüllü kapanış, vade değişimi veya tasfiye gibi farklı süreçlerle ilişkili olabilir. Kesin nedene ulaşmak için işlem, fonlama ve pozisyon verileri gerekir."
       ],
       "bullets": [
-        "Fiyat ↑ + OI ↑: Yeni long girişi baskın — trendin yakıt var; güçlü yükseliş",
-        "Fiyat ↑ + OI ↓: Short kapatma kaynaklı yükseliş — itici yeni para yok; trend zayıf olabilir",
-        "Fiyat ↓ + OI ↑: Yeni short girişi baskın — düşüş trendinin yakıtı var",
-        "Fiyat ↓ + OI ↓: Long kapatma (teslimiyet) kaynaklı düşüş — panik bitmeye yaklaşıyor olabilir"
-      ]
-    },
-    {
-      "heading": "OI radarında nelere bakmalı?",
-      "paragraphs": [
-        "Kriptonik OI radarı, fiyat ve OI değişimini birlikte sınıflandırır:"
+        "Borsa, sözleşme türü ve birim aynı mı?",
+        "USD tutarıyla kontrat miktarı karıştırılıyor mu?",
+        "Zaman aralığı ve veri gecikmesi belirtilmiş mi?"
       ],
-      "bullets": [
-        "OI artışı + fiyat hareketi aynı yönde güçlüyse: \"trend yakıtı\" sinyali",
-        "OI artarken fiyatın dursun/ters yönlesin: \"squeeze\" baskısı — ters yönlü volatilite riski",
-        "OI’nın ani düşüşü: Büyük tasfiye ya da kâr realizasyonu — volatilite genelde sakinleşir"
+      "sourceIds": [
+        "oi",
+        "byoi"
       ]
     },
     {
-      "heading": "Dürüstlük notu",
+      "heading": "Kriptonik ekranının kapsamı",
       "paragraphs": [
-        "Kriptonik’te OI değerleri canlı borsa verisiyle (Bybit) veya borsalar veri vermediğinde hacim/volatilite katsayılarıyla modellenmiş tahminle gösterilir; hangisinin hangisi olduğunu rozetler açıkça işaretler."
+        "Kriptonik OI ekranındaki Bybit verisi bütün borsaların toplamı değildir. Veri eksikliği sıfır açık pozisyon anlamına gelmez. Bir karşılaştırmada aynı borsa ve aynı periyodu korumak, eksik kapsamı piyasaya genellemekten daha anlamlıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "oi",
+        "byoi"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "OI yüksek olması alım sinyali midir?",
-      "answer": "Hayır. Yüksek OI, piyasada çok kontrat olduğunu gösterir; yön sinyali vermez. Fiyat hareketiyle birlikte okunduğunda anlamlıdır."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Açık pozisyon (Open Interest, OI), henüz kapatılmamış türev sözleşmelerin büyüklüğüdür. Hacimden farklı olarak belirli bir andaki açık kontrat stokunu ölçer. OI artışı tek başına piyasaya net para girdiğini veya yeni longların baskın olduğunu kanıtlamaz."
     },
     {
-      "question": "OI hangi aralıklla güncellenir?",
-      "answer": "Borsalar OI verisini gerçek zamanlı veya dakikalık aralıklarla yayınlar. Kriptonik canlı bağlantıda anlık, model modda periyodik günceller."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Kriptonik OI ekranındaki Bybit verisi bütün borsaların toplamı değildir. Veri eksikliği sıfır açık pozisyon anlamına gelmez. Bir karşılaştırmada aynı borsa ve aynı periyodu korumak, eksik kapsamı piyasaya genellemekten daha anlamlıdır."
     }
   ],
-  "hero": "/rehber-gorseller/turev.jpg",
+  "hero": "/rehber-gorseller/acik-pozisyon-oi-nedir-kapak-v2.webp",
   "publishedAt": "2025-06-01",
-  "updatedAt": "2025-06-06",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "oi",
+      "title": "CME Group — Open interest",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/open-interest",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "byoi",
+      "title": "Bybit — Open interest veri birimleri",
+      "url": "https://bybit-exchange.github.io/docs/v5/market/open-interest",
+      "organization": "Bybit",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Açık pozisyon (OI) nedir? Fiyat ve hacimle nasıl okunur? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "funding",
+  "status": "published",
+  "keywords": [
+    "Açık Pozisyon (Open Interest) Nedir? Fiyatla Nasıl Okunur?",
+    "acik pozisyon oi nedir"
+  ],
+  "summary": "Açık pozisyon (Open Interest, OI), henüz kapatılmamış türev sözleşmelerin büyüklüğüdür. Hacimden farklı olarak belirli bir andaki açık kontrat stokunu ölçer. OI artışı tek başına piyasaya net para girdiğini veya yeni longların baskın olduğunu kanıtlamaz.",
+  "relatedGuides": [
+    "fonlama-orani-nedir",
+    "kaldirac-pozisyon-boyutu",
+    "long-short-pozisyon-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/acik-pozisyon-oi-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/acik-pozisyon-oi-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

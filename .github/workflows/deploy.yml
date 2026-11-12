@@ -33,7 +33,7 @@ jobs:
 
   deploy:
     needs: validate
-    if: success()
+    if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -70,12 +70,12 @@ jobs:
         if: success()
         run: |
           curl -s -X POST "https://kriptonik.com/api/deploy-done?status=success&message=deploy-ok" \
-            -H "Authorization: Bearer ${{ secrets.CMS_GITHUB_SECRET }}" > /dev/null || true
+            -H "Authorization: Bearer ${{ secrets.DEPLOY_WEBHOOK_SECRET }}" > /dev/null || true
       - name: Deploy durumunu D1'e yaz (hata)
         if: failure()
         run: |
           curl -s -X POST "https://kriptonik.com/api/deploy-done?status=failure&message=deploy-failed" \
-            -H "Authorization: Bearer ${{ secrets.CMS_GITHUB_SECRET }}" > /dev/null || true
+            -H "Authorization: Bearer ${{ secrets.DEPLOY_WEBHOOK_SECRET }}" > /dev/null || true
 
   deploy-failure-notify:
     needs: validate
@@ -86,4 +86,4 @@ jobs:
         continue-on-error: true
         run: |
           curl -s -X POST "https://kriptonik.com/api/deploy-done?status=failure&message=ci-failed" \
-            -H "Authorization: Bearer ${{ secrets.CMS_GITHUB_SECRET }}" > /dev/null || true
+            -H "Authorization: Bearer ${{ secrets.DEPLOY_WEBHOOK_SECRET }}" > /dev/null || true

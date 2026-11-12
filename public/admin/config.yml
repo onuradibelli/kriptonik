@@ -84,7 +84,26 @@ collections:
         name: hero
         widget: string
         required: false
-        default: "/rehber-gorseller/blokzincir.jpg"
+
+      - { label: "Kapak genişliği", name: heroWidth, widget: number, default: 1200, required: false }
+      - { label: "Kapak yüksekliği", name: heroHeight, widget: number, default: 630, required: false }
+      - { label: "Görsel sürümü", name: imageVersion, widget: string, required: false }
+      - { label: "Görsel alt metni", name: heroAlt, widget: string, required: false }
+      - { label: "Küçük kapak görseli", name: thumbnail, widget: string, required: false }
+      - { label: "Sosyal paylaşım görseli", name: socialImage, widget: string, required: false }
+      - { label: "Kaynak kontrol tarihi", name: reviewedAt, widget: string, required: false }
+      - { label: "İlgili rehber slugları", name: relatedGuides, widget: list, required: false }
+      - { label: "Durum", name: status, widget: select, options: [published, draft], default: published }
+      - label: "Doğrulama kaynakları"
+        name: sources
+        widget: list
+        required: false
+        fields:
+          - { label: "Kaynak kimliği", name: id, widget: string }
+          - { label: "Başlık", name: title, widget: string }
+          - { label: "Bağlantı", name: url, widget: string }
+          - { label: "Kuruluş", name: organization, widget: string }
+          - { label: "Erişim tarihi", name: accessedAt, widget: string }
       - label: "Açıklama (meta)"
         name: description
         widget: text
@@ -111,7 +130,7 @@ collections:
         name: author
         widget: string
         required: false
-        default: "Kriptonik Araştırma"
+        default: "Kriptonik Editoryal"
       - label: "Giriş paragrafı"
         name: intro
         widget: text
@@ -126,6 +145,7 @@ collections:
             name: paragraphs
             widget: list
             hint: "Her satır bir paragraf"
+          - { label: "Bölüm kaynak kimlikleri", name: sourceIds, widget: list, required: false }
           - label: "Madde listesi"
             name: bullets
             widget: list

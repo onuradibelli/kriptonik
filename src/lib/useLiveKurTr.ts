@@ -1,51 +1,40 @@
 'use client';
-
-import { useEffect, useState } from 'react';
-
+import {useSharedResource} from './useSharedResource';
+import {useTickers} from '../context/TickerContext';
 export interface KurTrState {
   usdtTry: number | null;
   usdTry: number | null;
   btcTry: number | null;
   ethTry: number | null;
+  usdtTryChangePct: number | null;
   usdtPremiumPct: number | null;
+  /** Binance !miniTicker@arr canlı USDT/TRY (varsa); yoksa null */
+  binanceUsdtTry: number | null;
+  /** Worker API (BtcTürk) değeri — Binance kapalıyken yedek */
+  btcturkUsdtTry: number | null;
+  /** Bybit TR USDT/TRY (api.bybit.tr — her zaman ayrı kaynak) */
+  bybitTrUsdtTry: number | null;
+  /** TCMB resmî USD/TRY orta kuru (today.xml — günlük bülten) */
+  tcmbUsdTry: number | null;
+  /** Yahoo Finance canlı USD/TRY (TRY=X, 1dk intervalli — birincil) */
+  usdTryYahoo: number | null;
+  /** 5 TR borsası USDT/TRY (worker /api/kur-tr üzerinden) */
+  binanceTrUsdtTry: number | null;
+  okxTrUsdtTry: number | null;
+  paribuUsdtTry: number | null;
   updatedAt: string | null;
   isLive: boolean;
+  usdtSource: string | null;
+  usdSource: string | null;
+  quotes: Record<string,{source:string;dataUpdatedAt:number|string|null;frequency:string}>;
 }
 
-const cache: { data: KurTrState | null; fetchedAt: number } = { data: null, fetchedAt: 0 };
-
-/** Gerçek Türkiye kurları — BtcTürk API + open.er-api (sentetik yok) */
-export function useLiveKurTr(refreshMs: number = 60000): KurTrState {
-  const [state, setState] = useState<KurTrState>(
-    cache.data || { usdtTry: null, usdTry: null, btcTry: null, ethTry: null, usdtPremiumPct: null, updatedAt: null, isLive: false }
-  );
-
-  useEffect(() => {
-    let active = true;
-    const load = async () => {
-      if (Date.now() - cache.fetchedAt < 30000) return;
-      cache.fetchedAt = Date.now();
-      try {
-        const res = await fetch('/api/kur-tr', { headers: { Accept: 'application/json' } });
-        if (!res.ok) return;
-        const j = await res.json();
-        const data: KurTrState = {
-          usdtTry: j.usdtTry ?? null,
-          usdTry: j.usdTry ?? null,
-          btcTry: j.btcTry ?? null,
-          ethTry: j.ethTry ?? null,
-          usdtPremiumPct: j.usdtPremiumPct ?? null,
-          updatedAt: j.updatedAt ?? null,
-          isLive: !!(j.usdtTry || j.usdTry),
-        };
-        cache.data = data;
-        if (active) setState(data);
-      } catch { /* sessiz — '—' gösterilir */ }
-    };
-    load();
-    const t = setInterval(load, refreshMs);
-    return () => { active = false; clearInterval(t); };
-  }, [refreshMs]);
-
-  return state;
+export function useLiveKurTr(refreshMs=30000):KurTrState {
+ const {data:raw,isFresh}=useSharedResource<any>('/api/kur-tr',refreshMs);
+ const j=isFresh?raw:null;
+ const {tickers}=useTickers();const bn=tickers.USDTTRY;
+ const binanceUsdtTry=bn?.lastUpdated && Date.now()-bn.lastUpdated<60000?bn.price:null;
+ const yahooAt=Number(j?.quotes?.usdTryYahoo?.dataUpdatedAt)||0;const yahooFresh=yahooAt>0 && Date.now()-yahooAt<20*60000;
+ const usdtTry=binanceUsdtTry??(isFresh?j?.usdtTry:null)??null;const usdTry=isFresh?(yahooFresh?j?.usdTryYahoo:j?.usdTry??j?.tcmbUsdTry)??null:null;
+ return {usdtTry,usdTry,usdtSource:binanceUsdtTry!==null?'Binance spot':j?.quotes?.usdtTry?.source??null,usdSource:yahooFresh?'Yahoo (gösterge)':j?.quotes?.usdTry?.source??'TCMB',quotes:j?.quotes??{},btcTry:j?.btcTry??null,ethTry:j?.ethTry??null,usdtTryChangePct:j?.usdtTryChangePct??null,usdtPremiumPct:usdtTry&&usdTry?(usdtTry/usdTry-1)*100:null,binanceUsdtTry,btcturkUsdtTry:j?.usdtTry??null,bybitTrUsdtTry:j?.bybitTrUsdtTry??null,tcmbUsdTry:j?.tcmbUsdTry??null,usdTryYahoo:j?.usdTryYahoo??null,binanceTrUsdtTry:j?.binanceTrUsdtTry??null,okxTrUsdtTry:j?.okxTrUsdtTry??null,paribuUsdtTry:j?.paribuUsdtTry??null,updatedAt:j?.updatedAt??null,isLive:isFresh && usdtTry!==null};
 }

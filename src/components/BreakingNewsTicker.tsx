@@ -85,7 +85,7 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
   if (news.length === 0 || !currentNews) return null;
 
   return (
-    <div className="w-full border-b border-[#2962FF]/20 bg-gradient-to-r from-[#2962FF]/6 via-[var(--background)] to-[#00E699]/6 select-none overflow-hidden">
+    <div className="w-full border-b border-[#2962FF]/25 bg-gradient-to-r from-[#2962FF]/12 via-[var(--subtle)] to-[#00E699]/10 select-none overflow-hidden">
       <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 py-2.5 text-xs">
         {/* Sol rozet */}
         <div className="flex items-center gap-2 shrink-0">

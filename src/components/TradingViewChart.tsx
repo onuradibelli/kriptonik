@@ -5,6 +5,7 @@ import { Activity, ExternalLink, Maximize2, RefreshCw } from 'lucide-react';
 
 interface TradingViewChartProps {
   symbol: string;
+  exchange?: 'BINANCE' | 'BYBIT';
   price: number;
   change24h: number;
   high24h?: number;
@@ -13,6 +14,7 @@ interface TradingViewChartProps {
 
 export default function TradingViewChart({
   symbol,
+  exchange='BINANCE',
   price,
   change24h,
   high24h = price * 1.02,
@@ -25,7 +27,7 @@ export default function TradingViewChart({
 
   // Clean symbol to standard format
   const cleanSymbol = symbol.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const tvSymbol = `BINANCE:${cleanSymbol}USDT`;
+  const tvSymbol = `${exchange}:${cleanSymbol.replace(/USDT$/,'')}USDT`;
 
   // Detect current theme (dark/light)
   useEffect(() => {

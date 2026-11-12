@@ -1,54 +1,18 @@
 'use client';
-
-import { useEffect, useState } from 'react';
-
+import {useSharedResource} from './useSharedResource';
 export interface RealLiq24h {
   updatedAt: string | null;
-  symbols: Record<string, { longUsd: number; shortUsd: number; count: number }>;
+  symbols: Record<string, { longUsd: number; shortUsd: number; count: number; source?: string }>;
   total: { longUsd: number; shortUsd: number; count: number };
   hasData: boolean;
+  isLive:boolean;
+  loading:boolean;
+  error:string|null;
 }
 
-let cache: { data: RealLiq24h | null; fetchedAt: number } = { data: null, fetchedAt: 0 };
-
-/**
- * Gerçek 24 saatlik likidasyon toplamı — Cloudflare cron + D1 altyapısından
- * (OKX gerçek tasfiye kayıtları). Coinglass'ın 24s toplamına karşılık gelir.
- */
-export function useRealLiquidation24h(refreshMs: number = 120000): RealLiq24h {
-  const [state, setState] = useState<RealLiq24h>(
-    cache.data || { updatedAt: null, symbols: {}, total: { longUsd: 0, shortUsd: 0, count: 0 }, hasData: false }
-  );
-
-  useEffect(() => {
-    let active = true;
-    const load = async () => {
-      if (Date.now() - cache.fetchedAt < 60000) return;
-      cache.fetchedAt = Date.now();
-      try {
-        const res = await fetch('/api/likidasyon-durumu', { headers: { Accept: 'application/json' } });
-        if (!res.ok) return;
-        const json = await res.json();
-        const total = json.total || { longUsd: 0, shortUsd: 0, count: 0 };
-        const data: RealLiq24h = {
-          updatedAt: json.updatedAt ?? null,
-          symbols: json.symbols ?? {},
-          total,
-          hasData: total.count > 0,
-        };
-        cache.data = data;
-        if (active) setState(data);
-      } catch {
-        // sessizce model/önceki duruma dön
-      }
-    };
-    load();
-    const timer = setInterval(load, refreshMs);
-    return () => {
-      active = false;
-      clearInterval(timer);
-    };
-  }, [refreshMs]);
-
-  return state;
+export function useRealLiquidation24h(refreshMs=120000,hours=24):RealLiq24h {
+ const {data:raw,isFresh,error,loading}=useSharedResource<any>(`/api/likidasyon-durumu?hours=${hours}`,refreshMs);
+ const data=isFresh?raw:null;
+ const isLive=!!data?.dataUpdatedAt&&Date.now()-Date.parse(data.dataUpdatedAt)<5*60000;
+ return {isLive,loading,error,updatedAt:data?.dataUpdatedAt??null,symbols:data?.symbols??{},total:data?.total??{longUsd:0,shortUsd:0,count:0},hasData:!!data?.total?.count};
 }

@@ -1103,13 +1103,12 @@ export const COINS_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-20",
       "unlockedTokens": 1670000,
-      "unlockedPercent": 0.41,
-      "unlockValueUsd": 14028000,
+      "unlockedPercent": 0.376003915890149,
+      "unlockValueUsd": 13827599.999999998,
       "unlockType": "CLIFF",
       "targetAudience": "Avalanche Vakfı ve Stratejik Ortaklar",
-      "riskScore": 52,
-      "sourceUrl": "https://www.avax.network/",
-      "verifiedAt": "2026-11-10"
+      "riskScore": 2,
+      "sourceUrl": "https://www.avax.network/"
     },
     "faqs": [
       {
@@ -1164,13 +1163,12 @@ export const COINS_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-12-03",
       "unlockedTokens": 64190000,
-      "unlockedPercent": 2.26,
-      "unlockValueUsd": 55845300,
+      "unlockedPercent": 1.5508413795508036,
+      "unlockValueUsd": 55248333.0,
       "unlockType": "CLIFF",
       "targetAudience": "Topluluk Rezervi ve Erken Katkıcılar",
-      "riskScore": 68,
-      "sourceUrl": "https://sui.io/",
-      "verifiedAt": "2026-11-10"
+      "riskScore": 8,
+      "sourceUrl": "https://sui.io/"
     },
     "faqs": [
       {
@@ -2538,13 +2536,12 @@ export const COINS_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-16",
       "unlockedTokens": 92650000,
-      "unlockedPercent": 2.56,
-      "unlockValueUsd": 48641250,
+      "unlockedPercent": 1.3442898091989202,
+      "unlockValueUsd": 15361370.0,
       "unlockType": "CLIFF",
       "targetAudience": "Ekip, Danışmanlar ve Yatırımcılar",
-      "riskScore": 72,
-      "sourceUrl": "https://arbitrum.io/",
-      "verifiedAt": "2026-11-10"
+      "riskScore": 7,
+      "sourceUrl": "https://arbitrum.io/"
     },
     "faqs": [
       {
@@ -3536,13 +3533,12 @@ export const COINS_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-12",
       "unlockedTokens": 11310000,
-      "unlockedPercent": 2.18,
-      "unlockValueUsd": 100885200,
+      "unlockedPercent": 1.2792664905058615,
+      "unlockValueUsd": 6824454.000000001,
       "unlockType": "CLIFF",
       "targetAudience": "Çekirdek Geliştiriciler ve Yatırımcılar",
-      "riskScore": 78,
-      "sourceUrl": "https://aptosfoundation.org/",
-      "verifiedAt": "2026-11-10"
+      "riskScore": 6,
+      "sourceUrl": "https://aptosfoundation.org/"
     },
     "faqs": [
       {
@@ -3923,13 +3919,12 @@ export const COINS_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-30",
       "unlockedTokens": 175560000,
-      "unlockedPercent": 16.3,
-      "unlockValueUsd": 898867200,
+      "unlockedPercent": 17.74047740068406,
+      "unlockValueUsd": 77579964.0,
       "unlockType": "CLIFF",
       "targetAudience": "Erken Aşama Yatırımcılar ve Ar-Ge",
-      "riskScore": 88,
-      "sourceUrl": "https://www.celestia.org/",
-      "verifiedAt": "2026-11-10"
+      "riskScore": 89,
+      "sourceUrl": "https://www.celestia.org/"
     },
     "faqs": [
       {
@@ -4968,13 +4963,12 @@ export const COINS_DATA: CoinData[] = [
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-30",
       "unlockedTokens": 31340000,
-      "unlockedPercent": 2.45,
-      "unlockValueUsd": 50144000,
+      "unlockedPercent": 1.3680982834019024,
+      "unlockValueUsd": 3228020.0,
       "unlockType": "CLIFF",
       "targetAudience": "Çekirdek Katkıcılar ve Ekosistem",
-      "riskScore": 65,
-      "sourceUrl": "https://www.optimism.io/",
-      "verifiedAt": "2026-11-10"
+      "riskScore": 7,
+      "sourceUrl": "https://www.optimism.io/"
     },
     "faqs": [
       {
@@ -6517,99 +6511,13 @@ export function getKacTlItems(): KacTlItem[] {
     binanceTrTry: null,
   }));
 }
-export function generateProgrammaticAnalysis(coin: CoinData, type: 'likidasyon' | 'fonlama' | 'unlock' | 'oi') {
-  if (type === 'likidasyon') {
-    return {
-      title: `${coin.name} (${coin.symbol}) Canlı Likidasyon Isı Haritası ve Tasfiye Analizi`,
-      paragraphs: [
-        `${coin.name} (${coin.symbol}) paritesindeki kaldıraçlı pozisyon tasfiyeleri (likidasyon), Binance, Bybit ve OKX borsalarının gerçek zamanlı veri akışlarından izlenir. Aşağıdaki ısı haritası ve tablo, son 24 saatin tasfiye verilerini borsa bazında gösterir.`,
-        `Likidasyon, kaldıraçlı pozisyonun teminatının bakım marjının altına düşmesi durumunda borsa tarafından zorla kapatılmasıdır. Long tasfiyeleri fiyat düşüşlerinde, short tasfiyeleri ise yükselişlerde yoğunlaşır. Kümelenmiş tasfiye bölgeleri, piyasada kısa vadeli volatilite artışının görüldüğü fiyat bölgelerine işaret edebilir.`,
-        `Bu sayfadaki veriler gerçek borsa akışlarından gelir; model tahmini kullanılmaz. Veriler yalnızca bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.`
-      ],
-      faqs: [
-        {
-          q: `Son 24 saatte ${coin.name} için ne kadar tasfiye gerçekleşti?`,
-          a: `Güncel 24 saatlik tasfiye toplamı sayfadaki canlı tabloda borsa bazında (Binance, Bybit, OKX) gösterilir. Veriler gerçek zamanlı veri akışlarından derlenir.`
-        },
-        {
-          q: `Likidasyon ısı haritası nasıl yorumlanır?`,
-          a: `Yoğun kümelenmeler, yüksek kaldıraçlı pozisyonların toplandığı fiyat bölgelerini gösterir. Bu bölgeler fiyatın hızlandığı alanlar olabilir ancak kesin bir yön tahmini sağlamaz.`
-        }
-      ]
-    };
-  }
-
-  if (type === 'fonlama') {
-    return {
-      title: `${coin.name} (${coin.symbol}) Canlı Fonlama Oranları ve Borsa Karşılaştırması`,
-      paragraphs: [
-        `${coin.name} (${coin.symbol}) paritesinin fonlama oranı (funding rate), Binance, Bybit ve OKX vadeli piyasalarında canlı olarak takip edilir. Aşağıdaki tabloda borsalar arası güncel oranlar ve yıllıklandırılmış (APR) karşılıkları gösterilir.`,
-        `Fonlama oranı, vadeli sözleşme fiyatının spot fiyatla uyumlu kalmasını sağlayan periyodik ödemelerdir. Oran pozitifken long pozisyonlar short pozisyonlara ödeme yapar; negatifken tersi geçerlidir. Borsalar arası anlamlı farklar, delta-nötr pozisyon kuran yatırımcılar için arbitraj penceresi yaratabilir; ancak işlem maliyetleri ve fonlama periyodu değişkenliği hesaba katılmalıdır.`,
-        `Veriler gerçek borsa API'lerinden alınır. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.`
-      ],
-      faqs: [
-        {
-          q: `${coin.name} güncel fonlama oranı nedir?`,
-          a: `Güncel fonlama oranı sayfadaki canlı tabloda borsa bazında gösterilir; veriler Binance, Bybit ve OKX API'lerinden gerçek zamanlı çekilir.`
-        },
-        {
-          q: `Pozitif fonlama oranı ne anlama gelir?`,
-          a: `Long (uzun) pozisyon sahipleri short (kısa) pozisyon sahiplerine periyodik ödeme yapar; bu durum genellikle yukarı yönlü talebin baskın olduğuna işaret eder.`
-        }
-      ]
-    };
-  }
-
-  if (type === 'unlock') {
-    const unlock = coin.tokenUnlock;
-    if (!unlock) {
-      return {
-        title: `${coin.name} (${coin.symbol}) Kilit Açılım Takvimi ve Arz Analizi`,
-        paragraphs: [
-          `${coin.name} (${coin.symbol}) için yakın vadede planlanmış bir kilit açılımı (token unlock) bulunmamaktadır. Varlık arzı açık piyasada doğal blokzincir protokol kurallarına göre işlem görmektedir.`,
-          `Toplam arzın dolaşıma dağılımı ve piyasa derinliği Kriptonik Terminal veritabanı üzerinden düzenli olarak takip edilmektedir.`
-        ],
-        faqs: [
-          {
-            q: `${coin.name} için planlanan bir kilit açılımı var mı?`,
-            a: `${coin.name} için yakın vadede takvime alınmış bir kilit açılımı (unlock) etkinliği bulunmamaktadır.`
-          }
-        ]
-      };
-    }
-    return {
-      title: `${coin.name} (${coin.symbol}) Kilit Açılım Takvimi ve Satış Baskısı Analizi`,
-      paragraphs: [
-        `${coin.name} için planlanan en yakın kilit açılımı (token unlock) ${new Date(unlock.nextUnlockDate).toLocaleDateString('tr-TR')} tarihinde gerçekleşecektir. Bu turda toplam ${unlock.unlockedTokens.toLocaleString('tr-TR')} adet ${coin.symbol} serbest kalacaktır.`,
-        `Açılacak token'ların anlık piyasa değeri yaklaşık $${(unlock.unlockValueUsd / 1_000_000).toFixed(1)} milyon olup, dolaşımdaki toplam arzın %${unlock.unlockedPercent} oranına tekabül etmektedir. Dağıtım yapılacak hedef kitle: ${unlock.targetAudience}.`,
-        `Satış Baskısı Risk Skoru ${unlock.riskScore}/100 olarak belirlenmiştir. ${unlock.riskScore > 70 ? 'Yüksek orandaki bu kilit açılımı, spot piyasa tahtasında kısa vadeli arz fazlalığı oluşturabilir.' : 'Orta/düşük risk seviyesi piyasa likiditesi tarafından rahatlıkla absorbe edilebilir niteliktedir.'}`
-      ],
-      faqs: [
-        {
-          q: `${coin.name} bir sonraki kilit açılımı ne zaman?`,
-          a: `${new Date(unlock.nextUnlockDate).toLocaleDateString('tr-TR')} tarihinde gerçekleşecektir.`
-        },
-        {
-          q: `Kilit açılımı fiyatı düşürür mü?`,
-          a: `Büyük hacimli cliff açılımları erken yatırımcı veya ekiplerin kâr realizasyonu yapması halinde kısa vadeli satış baskısı yaratabilir.`
-        }
-      ]
-    };
-  }
-
-  // OI
-  return {
-    title: `${coin.name} (${coin.symbol}) Açık Pozisyon (Open Interest) ve Likidite Raporu`,
-    paragraphs: [
-      `${coin.name} paritesindeki açık pozisyon (Open Interest - OI) verisi, Binance, Bybit ve OKX vadeli piyasalarından canlı olarak izlenir. Aşağıdaki panelde güncel OI büyüklüğü ve 24 saatlik değişimi gösterilir.`,
-      `Açık pozisyonda artış genellikle piyasaya taze sermaye girişine, azalış ise pozisyon kapatmalara işaret eder. Fiyat hareketiyle birlikte yorumlandığında trendin gücü hakkında fikir verebilir; ancak tek başına yön tahmini aracı değildir.`,
-      `Veriler gerçek borsa API'lerinden alınır. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.`
-    ],
-    faqs: [
-      {
-        q: `${coin.name} Açık Pozisyon (OI) ne kadar?`,
-        a: `Güncel açık pozisyon büyüklüğü sayfadaki canlı panelde borsa bazında gösterilir; veriler majör borsa API'lerinden gerçek zamanlı çekilir.`
-      }
-    ]
-  };
+export function generateProgrammaticAnalysis(coin:CoinData,type:'likidasyon'|'fonlama'|'unlock'|'oi') {
+ const name=`${coin.name} (${coin.symbol})`;
+ const data={
+ likidasyon:{title:`${name} Gerçekleşmiş Tasfiye Kayıtları`,paragraphs:[`${name} için izlenen gerçekleşmiş tasfiyeler gösterilir. Kaynaklar OKX kayıtları ve kısa WebSocket örneklemeleridir; tüm piyasanın toplamı değildir.`,`Bu görünüm geçmiş olayları gösterir. Henüz tasfiye olmamış pozisyonların fiyat seviyelerini, emir defterini veya gelecekteki fiyat yönünü göstermez.`],faqs:[{q:'Bu veride boş alan ne demek?',a:'İzlenen kaynakta kayıt bulunmamış veya veri alınamamış olabilir. Sıfır piyasa tasfiyesi olduğu sonucu çıkarılamaz.'}]},
+ fonlama:{title:`${name} Fonlama Oranları`,paragraphs:[`Fonlama oranları erişilebilen borsaların API verileridir. Her oran kendi ödeme dönemine aittir; karşılaştırma için aynı süreye çevrilir. Eksik kaynak çizgiyle gösterilir.`,`Pozitif fonlamada long taraf short tarafa, negatifte short taraf long tarafa ödeme yapar. Oranın işareti tek başına fiyat yönü göstermez. Yıllık karşılık sabit oran varsayımıdır; gelecek getiri değildir.`],faqs:[{q:'Eksik bir borsa varsa karşılaştırma yapılır mı?',a:'Dönemleri doğrulanmış en az iki borsa varsa ortak süre üzerinden karşılaştırma yapılabilir. Tek kaynakla fark hesaplanmaz.'}]},
+ unlock:{title:`${name} Kilit Açılımı ve Arz Bilgisi`,paragraphs:[`${name} için bu sitede doğrulanmış güncel açılım kaydı yayımlanmıyor. Bu durum gelecekte açılım bulunmadığı anlamına gelmez.`,`Tarih, miktar, alıcı grubu ve sözleşme koşulları projenin resmî vesting belgelerinden doğrulanmalıdır. Açılan tokenlar otomatik olarak satılmaz; bir satış riski skoru üretilmez.`],faqs:[{q:'Bir sonraki açılım ne zaman?',a:'Bu sayfada bağımsız olarak doğrulanmış güncel tarih yok. Resmî proje belgelerini kontrol edin.'}]},
+ oi:{title:`${name} Bybit Açık Pozisyonu`,paragraphs:[`Gösterilen açık pozisyon Bybit tarafından bildirilen USD değeridir. Bütün borsaların toplamı değildir; bu kartta tarihsel OI değişimi sunulmaz.`,`Açık pozisyon, kapanmamış kontrat stokudur; işlem hacmi, net sermaye girişi veya kesin fiyat yönü ile aynı anlama gelmez. Geçmiş kayıtlar veri geçmişi sayfasında ayrıca incelenebilir.`],faqs:[{q:'OI artışı her zaman fiyat yükselişi midir?',a:'Hayır. Her kontratın long ve short tarafı vardır. OI tek başına fiyat yönünü veya yatırımcı kimliğini göstermez.'}]}
+ };
+ return data[type];
 }

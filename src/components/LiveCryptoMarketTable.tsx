@@ -1,6 +1,9 @@
 'use client';
+import type {LiveTicker} from '../context/TickerContext';
+import {annualizeFunding,fundingComparison} from '../lib/funding';
+import {useRealLiquidation24h} from '../lib/useRealLiquidation24h';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CoinData } from '../lib/types';
@@ -26,7 +29,7 @@ import {
 } from 'lucide-react';
 
 interface LiveCryptoMarketTableProps {
-  tickers: Record<string, { price: number; change24h: number; flashDirection?: 'UP' | 'DOWN' | null }>;
+  tickers: Record<string, LiveTicker>;
   watchlist: string[];
   onToggleWatchlist: (symbol: string) => void;
 }
@@ -42,13 +45,15 @@ export default function LiveCryptoMarketTable({
 }: LiveCryptoMarketTableProps) {
   const router = useRouter();
   const kur = useLiveKurTr();
-  const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt, liquidations: liveLiqs } = useLiveDerivatives();
+  const realLiq=useRealLiquidation24h();
+  const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt } = useLiveDerivatives();
   const [activeCategory, setActiveCategory] = useState<CategoryType>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortField, setSortField] = useState<SortField>('rank');
   const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(50);
+  const [pageSize, setPageSize] = useState<number>(25);
+  useEffect(()=>setCurrentPage(1),[searchQuery]);
 
   const usdtRate: number | null = kur.usdtTry;
 
@@ -64,11 +69,14 @@ export default function LiveCryptoMarketTable({
   const filteredCoins = useMemo(() => {
     let result = COINS_DATA.map((c) => {
       const liveTick = tickers[c.binanceSymbol];
-      const livePrice = liveTick?.price || c.price;
-      const liveChange = liveTick?.change24h !== undefined ? liveTick.change24h : c.change24h;
+      const livePrice = liveTick?.price ?? 0;
+      const liveChange = liveTick?.change24h !== undefined ? liveTick.change24h : 0;
       return {
         ...c,
         effectivePrice: livePrice,
+        hasQuote:!!liveTick,
+        currentHigh:liveTick?.high24h??0,
+        currentLow:liveTick?.low24h??0,
         effectiveChange: liveChange,
         flash: liveTick?.flashDirection
       };
@@ -96,7 +104,7 @@ export default function LiveCryptoMarketTable({
     } else if (activeCategory === 'LOSERS') {
       result = result.filter((c) => c.effectiveChange < 0).sort((a, b) => a.effectiveChange - b.effectiveChange);
     } else if (activeCategory === 'LIQUIDATION') {
-      result = result.sort((a, b) => ((liveLiqs?.[normalizePair(b.binanceSymbol)]?.longUsd || 0) + (liveLiqs?.[normalizePair(b.binanceSymbol)]?.shortUsd || 0)) - ((liveLiqs?.[normalizePair(a.binanceSymbol)]?.longUsd || 0) + (liveLiqs?.[normalizePair(a.binanceSymbol)]?.shortUsd || 0)));
+      result = result.sort((a, b) => ((realLiq.symbols[normalizePair(b.binanceSymbol)]?.longUsd || 0) + (realLiq.symbols[normalizePair(b.binanceSymbol)]?.shortUsd || 0)) - ((realLiq.symbols[normalizePair(a.binanceSymbol)]?.longUsd || 0) + (realLiq.symbols[normalizePair(a.binanceSymbol)]?.shortUsd || 0)));
     } else if (activeCategory === 'OI') {
       result = result.sort((a, b) => (liveDerivs[normalizePair(b.binanceSymbol)]?.openInterestUsd || 0) - (liveDerivs[normalizePair(a.binanceSymbol)]?.openInterestUsd || 0));
     } else if (activeCategory === 'FAVORITES') {
@@ -110,15 +118,20 @@ export default function LiveCryptoMarketTable({
         if (sortField === 'rank') diff = a.marketCapRank - b.marketCapRank;
         else if (sortField === 'price') diff = a.effectivePrice - b.effectivePrice;
         else if (sortField === 'change') diff = a.effectiveChange - b.effectiveChange;
-        else if (sortField === 'liquidation') { const la = liveLiqs?.[normalizePair(a.binanceSymbol)]; const lb = liveLiqs?.[normalizePair(b.binanceSymbol)]; diff = ((la ? la.longUsd + la.shortUsd : 0) - (lb ? lb.longUsd + lb.shortUsd : 0)); }
-        else if (sortField === 'funding') diff = (liveDerivs[normalizePair(a.binanceSymbol)]?.funding.binance ?? 0) - (liveDerivs[normalizePair(b.binanceSymbol)]?.funding.binance ?? 0);
+        else if (sortField === 'liquidation') { const la = realLiq.symbols[normalizePair(a.binanceSymbol)]; const lb = realLiq.symbols[normalizePair(b.binanceSymbol)]; diff = ((la ? la.longUsd + la.shortUsd : 0) - (lb ? lb.longUsd + lb.shortUsd : 0)); }
+        else if (sortField === 'funding') {
+          const apr=(coin: typeof a)=>{const q=fundingComparison(liveDerivs[normalizePair(coin.binanceSymbol)]).quotes.find(q=>q.rate!==null);return annualizeFunding(q?.raw,q?.hours)};
+          const left=apr(a),right=apr(b);
+          if(left===null||right===null)return left===right?0:left===null?1:-1;
+          diff=left-right;
+        }
         else if (sortField === 'oi') diff = (liveDerivs[normalizePair(a.binanceSymbol)]?.openInterestUsd || 0) - (liveDerivs[normalizePair(b.binanceSymbol)]?.openInterestUsd || 0);
         return sortOrder === 'asc' ? diff : -diff;
       });
     }
 
     return result;
-  }, [tickers, searchQuery, activeCategory, sortField, sortOrder, watchlist, liveDerivs, liveLiqs]);
+  }, [tickers, searchQuery, activeCategory, sortField, sortOrder, watchlist, liveDerivs, realLiq.symbols]);
 
   const totalPages = pageSize === -1 ? 1 : Math.ceil(filteredCoins.length / pageSize);
   const displayedCoins = useMemo(() => {
@@ -126,6 +139,32 @@ export default function LiveCryptoMarketTable({
     const start = (currentPage - 1) * pageSize;
     return filteredCoins.slice(start, start + pageSize);
   }, [filteredCoins, currentPage, pageSize]);
+
+  // P2-1: Skeleton loading state
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (Object.keys(tickers).length > 0) {
+      setIsLoading(false);
+    } else {
+      const timer = setTimeout(() => setIsLoading(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [tickers]);
+
+  // Skeleton state
+  if (isLoading) {
+    return (
+      <div className="space-y-6 p-6 bg-[var(--background)] rounded-2xl text-[var(--card-muted)]">
+        <div className="h-64 w-full bg-[var(--card-subtle)] rounded-lg mb-4 animate-pulse" />
+        <div className="grid grid-cols-2 gap-4">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="h-8 w-full bg-[var(--card-subtle)] rounded animate-pulse" />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="panel-card p-5 sm:p-6 space-y-5">
@@ -144,7 +183,7 @@ export default function LiveCryptoMarketTable({
             </span>
           </div>
           <p className="mt-1 text-xs text-[var(--card-muted)]">
-            Binance vadeli tahta derinliği, tasfiye seviyeleri ve borsalar arası fonlama oranlarıyla anlık güncellenen pazar tarayıcısı ({COINS_DATA.length} Varlık).
+            Spot fiyat, izlenen gerçekleşmiş tasfiyeler ve mevcut fonlama oranlarıyla pazar tablosu ({COINS_DATA.length} Varlık).
           </p>
         </div>
 
@@ -155,7 +194,7 @@ export default function LiveCryptoMarketTable({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Coin veya sembol ara..."
+            placeholder="Coin veya sembol ara..." aria-label="Pazar tablosunda coin veya sembol ara"
             className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] pl-9 pr-4 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--card-muted)] focus:border-[#2962FF] focus:outline-hidden transition-colors"
           />
           {searchQuery && (
@@ -205,32 +244,32 @@ export default function LiveCryptoMarketTable({
         <table className="w-full text-left text-xs font-mono">
           <thead>
             <tr className="border-b border-[var(--border)] bg-[var(--card-subtle)] text-xs text-[var(--card-muted)] select-none">
-              <th aria-sort={sortField === 'rank' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('rank')}>
+              <th aria-sort={sortField === 'rank' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('rank')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('rank')}}}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span># Varlık</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th aria-sort={sortField === 'price' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('price')}>
+              <th aria-sort={sortField === 'price' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('price')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('price')}}}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Canlı Fiyat ($ / ₺)</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th aria-sort={sortField === 'change' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('change')}>
+              <th aria-sort={sortField === 'change' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('change')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('change')}}}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>24s Değişim</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
               <th scope="col" className="py-3 px-3 hidden lg:table-cell">24s Fiyat Aralığı</th>
-              <th aria-sort={sortField === 'liquidation' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden md:table-cell" onClick={() => handleSort('liquidation')}>
+              <th aria-sort={sortField === 'liquidation' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden md:table-cell" onClick={() => handleSort('liquidation')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('liquidation')}}}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>24s Likidasyon</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th aria-sort={sortField === 'funding' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} title={derivsLive ? 'Binance borsa API\u2019sinin gerçek 8s fonlama oranı' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
+              <th aria-sort={sortField === 'funding' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('funding')}}} title={derivsLive ? 'Dönemi doğrulanmış borsa fonlama oranının yıllık karşılığı' : 'Doğrulanmış fonlama verisi bekleniyor'}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Fonlama (APR)</span>
                   {derivsLive ? (
@@ -241,7 +280,7 @@ export default function LiveCryptoMarketTable({
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th aria-sort={sortField === 'oi' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} title={derivsLive ? 'Bybit borsa API\u2019sinin gerçek açık pozisyon verisi' : 'Hacim ve volatilite katsayılarıyla modellenmiş tahmin — canlı borsa verisi değildir'}>
+              <th aria-sort={sortField === 'oi' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('oi')}}} title={derivsLive ? 'Bybit borsa API\u2019sinin gerçek açık pozisyon verisi' : 'Doğrulanmış fonlama verisi bekleniyor'}>
                 <div className="flex items-center gap-1 font-semibold">
                   <span>Açık Pozisyon (OI)</span>
                   {derivsLive ? (
@@ -262,14 +301,15 @@ export default function LiveCryptoMarketTable({
               const tryPrice = usdtRate !== null ? coin.effectivePrice * usdtRate : null;
               const isFav = watchlist.includes(coin.symbol);
 
-              const high24 = coin.high24h || coin.effectivePrice * 1.025;
-              const low24 = coin.low24h || coin.effectivePrice * 0.975;
-              const rangePercent = Math.min(100, Math.max(0, ((coin.effectivePrice - low24) / (high24 - low24)) * 100));
+              const high24 = coin.currentHigh;
+              const low24 = coin.currentLow;
+              const rangePercent = high24>low24?Math.min(100, Math.max(0, ((coin.effectivePrice - low24) / (high24 - low24)) * 100)):0;
 
               // Canlı türev verisi (worker) — gerçek veri; yoksa '—' gösterilir
               const liveDeriv = liveDerivs[normalizePair(coin.binanceSymbol)];
-              const fundingRate: number | null = liveDeriv?.funding.binance ?? null;
-              const fundingApr = fundingRate !== null ? (fundingRate * 3 * 365 * 100).toFixed(2) : null;
+              const fundingQuote=fundingComparison(liveDeriv).quotes.find(q=>q.rate!==null);
+              const fundingRate=fundingQuote?.raw??null;
+              const fundingApr = annualizeFunding(fundingRate,fundingQuote?.hours)?.toFixed(2)??null;
               const isFundingPos = (fundingRate ?? 0) >= 0;
               const oiUsd: number | null = liveDeriv?.openInterestUsd ?? null;
               const liqTotal = liveDeriv ? null : null;
@@ -334,7 +374,7 @@ export default function LiveCryptoMarketTable({
                       isPos ? 'bg-[#00E699]/15 text-[#00E699]' : 'bg-[#FF3B56]/15 text-[#FF3B56]'
                     }`}>
                       {isPos ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
-                      {isPos ? '+' : ''}{coin.effectiveChange.toFixed(2)}%
+                      {coin.hasQuote?`${isPos?'+':''}${coin.effectiveChange.toFixed(2)}%`:'—'}
                     </span>
                   </td>
 
@@ -357,7 +397,7 @@ export default function LiveCryptoMarketTable({
                   {/* 24h Liquidation Pool — gerçek veri (Bybit/Binance WS + OKX) */}
                   <td className="py-3 px-3 hidden md:table-cell">
                     {(() => {
-                      const bucket = liveLiqs ? liveLiqs[normalizePair(coin.binanceSymbol)] : undefined;
+                      const bucket = realLiq.symbols[normalizePair(coin.binanceSymbol)];
                       if (!bucket || (!bucket.longUsd && !bucket.shortUsd)) {
                         return <span className="font-mono text-[var(--card-muted)]">—</span>;
                       }
@@ -366,7 +406,7 @@ export default function LiveCryptoMarketTable({
                       return (
                         <div className="space-y-1">
                           <div className="font-mono font-bold text-[var(--foreground)]">
-                            ${(total / 1_000_000).toFixed(1)}M
+                            {formatUsd(total)}
                           </div>
                           <div className="flex items-center gap-1 text-[11px] font-mono">
                             <span className="text-[#FF3B56]">S:%{shortPct.toFixed(0)}</span>
@@ -386,7 +426,7 @@ export default function LiveCryptoMarketTable({
                       {fundingApr !== null ? `${isFundingPos ? '+' : ''}${fundingApr}%` : '—'}
                     </span>
                     <div className="text-[11px] text-[var(--card-muted)] font-mono">
-                      {isFundingPos ? 'Long Öder' : 'Short Öder'}
+                      {fundingRate===null?'Veri yok':`${fundingQuote?.name} · ${fundingQuote?.hours}s · ${isFundingPos?'Long öder':'Short öder'}`}
                     </div>
                   </td>
 

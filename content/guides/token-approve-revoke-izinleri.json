@@ -1,0 +1,130 @@
+{
+  "slug": "token-approve-revoke-izinleri",
+  "title": "Token approve ve revoke nedir? Cüzdan izinleri nasıl çalışır?",
+  "description": "Token harcama izni, sınırsız approve, revoke ve cüzdan bağlantısı farkı. Gazsız imzalar ve izin iptalinin sınırları için kaynaklı rehber.",
+  "category": "Güvenlik",
+  "intro": "Token approve, belirli bir sözleşmeye belirli bir tokenı harcama yetkisi veren işlemdir. Revoke bu yetkiyi kaldırmayı veya sınırını değiştirmeyi anlatır. Bir site bağlantısını kesmek, zincir üstünde verilmiş bütün izinleri kendiliğinden kaldırmaz.",
+  "sections": [
+    {
+      "heading": "Approve işlemi neyi yetkilendirir?",
+      "paragraphs": [
+        "ERC-20 benzeri tokenlarda harcama izni bir spender adresi ve miktarla ilişkilidir. Swap gibi işlemler için bir uygulama bu yetkiyi kullanabilir. Sınırsız izin, gelecekte de daha geniş token miktarını kapsayabilir. Alıcıya tek seferlik transfer ile sözleşmeye harcama yetkisi farklı işlemlerdir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "approve",
+        "security",
+        "wallet"
+      ]
+    },
+    {
+      "heading": "Bağlantıyı kesmek neden yeterli değildir?",
+      "paragraphs": [
+        "Cüzdan bağlantısı uygulamanın adresi görmesi veya işlem isteği göndermesiyle ilgilidir. Daha önce zincire kaydedilmiş allowance farklı bir kayıttır. Tarayıcı sekmesini kapatmak veya uygulamayı silmek bu kaydı değiştirmez. Ağlar arasında izinler de ayrı olabilir; Ethereum’daki iptal başka ağdaki kaydı otomatik değiştirmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "approve",
+        "security",
+        "wallet"
+      ]
+    },
+    {
+      "heading": "Gazsız imza zararsız mıdır?",
+      "paragraphs": [
+        "Bazı imza standartları izinleri bir mesaj imzasıyla yetkilendirebilir; imza daha sonra zincirde kullanılabilir. Bu yüzden ücret istenmemesi imzanın ekonomik yetki taşımadığını göstermez. Ekrandaki kapsam, sözleşme ve süre gibi bilgiler kullanılan standarda göre değişir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "approve",
+        "security",
+        "wallet"
+      ]
+    },
+    {
+      "heading": "Revoke neyi geri almaz?",
+      "paragraphs": [
+        "İzin iptali normalde yeni bir zincir işlemi gerektirebilir ve ağ ücreti oluşturabilir. Daha önce gerçekleşmiş transferleri geri çevirmez. Seed sızmışsa saldırgan anahtarın verdiği başka yetkileri kullanabilir; sadece approve kaydını silmek anahtar gizliliğini yeniden sağlamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "approve",
+        "security",
+        "wallet"
+      ]
+    },
+    {
+      "heading": "İzin listesini doğru okumak",
+      "paragraphs": [
+        "Ağ, token sözleşmesi, spender ve izin miktarı birlikte incelenir. Tanıdık ad veya ikon gerçek sözleşmeyi tek başına doğrulamaz. Bu kavramsal rehber belirli bir izin yönetimi sitesine cüzdan bağlama önerisi vermez; MetaMask ve ağ belgeleri hangi kaydın ne anlama geldiğini açıklamak için kaynak gösterilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "approve",
+        "security",
+        "wallet"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Cüzdan bağlantısını kesmek token izinlerini siler mi?",
+      "answer": "Önceden verilmiş zincir üstü harcama izinlerini otomatik olarak kaldırmayabilir. Bağlantı ve allowance farklı kayıtlardır."
+    },
+    {
+      "question": "Revoke, sızan seed’i güvenli hale getirir mi?",
+      "answer": "Hayır. İzin iptali geçmiş transferleri geri almaz ve özel anahtarın gizliliğini yeniden sağlamaz."
+    }
+  ],
+  "author": "Kriptonik Editoryal",
+  "updatedAt": "2026-11-12",
+  "publishedAt": "2026-11-12",
+  "reviewedAt": "2026-11-12",
+  "hero": "/rehber-gorseller/token-approve-revoke-izinleri-kapak-v2.webp",
+  "heroAlt": "Token approve ve revoke nedir? Cüzdan izinleri nasıl çalışır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "security",
+  "sources": [
+    {
+      "id": "approve",
+      "title": "MetaMask — Token harcama izinlerini iptal etme",
+      "url": "https://support.metamask.io/more-web3/learn/how-to-revoke-smart-contract-allowances-token-approvals",
+      "organization": "MetaMask",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "security",
+      "title": "Ethereum — Cüzdan güvenliği ve dolandırıcılıklar",
+      "url": "https://ethereum.org/security/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "wallet",
+      "title": "Ethereum — Cüzdan, hesap ve anahtar farkı",
+      "url": "https://ethereum.org/wallets/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer kripto rehberleri"
+  },
+  "readMinutes": 2,
+  "keywords": [
+    "Token approve ve revoke nedir? Cüzdan izinleri nasıl çalışır?",
+    "token approve revoke izinleri"
+  ],
+  "summary": "Token approve, belirli bir sözleşmeye belirli bir tokenı harcama yetkisi veren işlemdir. Revoke bu yetkiyi kaldırmayı veya sınırını değiştirmeyi anlatır. Bir site bağlantısını kesmek, zincir üstünde verilmiş bütün izinleri kendiliğinden kaldırmaz.",
+  "relatedGuides": [
+    "kripto-cuzdan-guvenligi",
+    "kripto-hesap-guvenligi-2fa-rehberi",
+    "borsa-ve-cuzdan-guvenlik-karsilastirmasi"
+  ],
+  "thumbnail": "/rehber-gorseller/token-approve-revoke-izinleri-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/token-approve-revoke-izinleri-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
+}

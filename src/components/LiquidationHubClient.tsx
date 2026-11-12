@@ -1,22 +1,32 @@
 'use client';
+import {useTickers} from '../context/TickerContext';
+import {formatUsd} from '../lib/format';
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import LiquidationHeatmap from './LiquidationHeatmap';
+import LiveLiquidationFeed from './LiveLiquidationFeed';
 import { Flame, ArrowRight, Search, Layers, HelpCircle, ArrowUpRight } from 'lucide-react';
-import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
+import { normalizePair } from '../lib/useLiveDerivatives';
+import { useLiquidationUnified } from '../lib/useLiquidationUnified';
 import DataFreshness from './DataFreshness';
 
 interface LiquidationHubClientProps {
 }
 
 export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
-  const { liquidations: liveLiqs, updatedAt: derivUpdatedAt, isLive: derivIsLive } = useLiveDerivatives(120000);
+  // Anasayfa ile aynı kaynak (tutarlılık): /api/likidasyon-durumu — OKX gerçek
+  // tasfiye kayıtları + tarayıcı WS katkısı, kayan 24 saat penceresi (D1).
+  // TEK KAYNAK: anasayfa ile aynı hook — D1 gerçek 24s + canlı WS oturumu
+  const liq = useLiquidationUnified();
+  const {getTicker}=useTickers();
+  const real24 = liq.real24;
+  const getLiq24 = (c: CoinData) => real24.symbols[normalizePair(c.binanceSymbol)] || null;
   const getLiqTotal = (c: CoinData) => {
-    const b = liveLiqs ? liveLiqs[normalizePair(c.binanceSymbol)] : undefined;
-    return b ? b.longUsd + b.shortUsd : null;
+    const s = getLiq24(c);
+    return s ? s.longUsd + s.shortUsd : null;
   };
   const [selectedSlug, setSelectedSlug] = useState('bitcoin');
   const [searchQuery, setSearchQuery] = useState('');
@@ -37,7 +47,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
   return (
     <div className="space-y-8">
       <div className="flex justify-end">
-        <DataFreshness updatedAt={derivUpdatedAt} isLive={derivIsLive} label="Binance+Bybit+OKX" />
+        <DataFreshness updatedAt={real24.updatedAt} isLive={real24.hasData} label="OKX gerçek kayıt + WS katkısı" />
       </div>
       {/* Search & Quick Chips Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -75,6 +85,9 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
       {/* Featured Heatmap */}
       <LiquidationHeatmap coin={selectedCoin} />
 
+      {/* Canlı Likidasyon Akışı — gerçek WS olayları, büyüklük sıralı */}
+      <LiveLiquidationFeed />
+
       {/* Grid of All Coins for Direct Navigation */}
       <div className="panel-card p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
@@ -83,7 +96,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
               Tüm Kripto Varlıklar İçin Tasfiye Kümeleri ({filteredCoins.length})
             </h2>
             <p className="text-xs text-[var(--card-muted)] mt-0.5">
-              Coinglass modelinde hesaplanan 10x - 100x kaldıraç likidasyon duvarları ve açık pozisyon tasfiye haritaları.
+              İzlenen varlıkların gerçekleşmiş tasfiye kayıtları. Olası tasfiye fiyatı tahmini sunulmaz.
             </p>
           </div>
 
@@ -125,13 +138,13 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
                     </span>
                   </div>
                   <span className="font-mono text-xs font-bold text-[var(--foreground)]">
-                    ${coin.price > 10 ? coin.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : coin.price.toFixed(4)}
+                    {formatUsd(getTicker(coin.binanceSymbol)?.price)}
                   </span>
                 </div>
 
                 <div className="mt-3 space-y-1.5 text-xs font-mono">
                   {(() => {
-                    const b = liveLiqs ? liveLiqs[normalizePair(coin.binanceSymbol)] : undefined;
+                    const b = getLiq24(coin);
                     if (!b || (!b.longUsd && !b.shortUsd)) {
                       return (
                         <div className="flex justify-between text-[var(--card-muted)]">
@@ -154,7 +167,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
                             %{shortPct.toFixed(0)} Short · %{(100 - shortPct).toFixed(0)} Long
                           </strong>
                         </div>
-                        <div className="text-[11px] text-[var(--card-muted)]">Kaynak: Binance + Bybit WS + OKX · canlı</div>
+                        <div className="text-[11px] text-[var(--card-muted)]">Kaynak: OKX tasfiye kayıtları{b.source === 'okx+binance' ? ' + Binance WS' : ''} · gerçek 24 saat</div>
                       </>
                     );
                   })()}
@@ -162,7 +175,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
               </div>
 
               <div className="mt-4 pt-3 border-t border-[var(--border)] text-xs font-semibold text-[#FF3B56] flex items-center justify-between">
-                <span>Derinlik Haritasını Aç</span>
+                <span>Tasfiye Kayıtlarını Aç</span>
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>

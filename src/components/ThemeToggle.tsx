@@ -22,8 +22,10 @@ export default function ThemeToggle() {
       const prefs = loadPrefs();
       if (prefs.theme === 'system') setEffTheme(effectiveTheme(prefs));
     };
-    media.addEventListener('change', onSystemChange);
-    return () => media.removeEventListener('change', onSystemChange);
+    const sync=()=>setEffTheme(effectiveTheme(loadPrefs()));
+    window.addEventListener('kriptonik:prefs',sync);
+    media.addEventListener('change',onSystemChange);
+    return()=>{media.removeEventListener('change',onSystemChange);window.removeEventListener('kriptonik:prefs',sync)};
   }, []);
 
   const toggleTheme = () => {

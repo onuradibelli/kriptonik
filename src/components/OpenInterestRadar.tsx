@@ -1,4 +1,6 @@
 'use client';
+import {useTickers} from '../context/TickerContext';
+import {formatUsd,formatPercent,formatLargeUsd} from '../lib/format';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -11,14 +13,15 @@ interface OpenInterestRadarProps {
 }
 
 export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
-  const { data: liveDerivs } = useLiveDerivatives(120000);
+  const { data: liveDerivs,loading,error } = useLiveDerivatives(120000);
+  const {getTicker}=useTickers();
   const [searchTerm, setSearchTerm] = useState('');
   const [viewLimit, setViewLimit] = useState<number>(9);
 
   // Canlı veriye göre sinyal: OI yoksa '—' göster
   const getLiveO = (coin: CoinData) => {
     const l = liveDerivs[normalizePair(coin.binanceSymbol)];
-    return { oi: l?.openInterestUsd ?? null, funding: l?.funding.binance ?? null };
+    return { oi: l?.openInterestUsd ?? null, funding: l?.funding.bybit ?? null,hours:l?.bybitFundingIntervalHours };
   };
 
   const filteredCoins = COINS_DATA.filter((coin) => {
@@ -38,6 +41,7 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
 
   return (
     <div className="panel-card p-5 sm:p-6 space-y-5">
+      {(loading||error)&&<p role="status" className="text-sm">{loading?'Açık pozisyon verisi yükleniyor…':'Kaynağa erişilemedi; yeniden denenecek.'}</p>}
       {/* 1. Header */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div>
@@ -49,11 +53,11 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
               <h2 className="text-base sm:text-lg font-black text-[var(--foreground)] flex items-center gap-2">
                 <span>Açık Pozisyon (Open Interest - OI) & Trend Gücü Radarı</span>
                 <span className="rounded bg-[#2962FF]/15 text-[#2962FF] px-2 py-0.5 text-xs font-mono font-bold">
-                  KURUMSAL POZİSYON ANOMALİSİ
+                  BYBIT AÇIK POZİSYON
                 </span>
               </h2>
               <p className="mt-0.5 text-xs text-[var(--card-muted)]">
-                Tüm vadeli borsalardaki aktif sözleşme büyüklüğü, sermaye girişleri ve fiyat sapmaları.
+                Bybit açık pozisyon büyüklüğü. Tüm borsaların toplamı değildir; tarihsel OI değişimi bu görünümde sunulmaz.
               </p>
             </div>
           </div>
@@ -63,7 +67,7 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
         <div className="flex items-center gap-2 font-mono text-xs rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2">
           <span className="text-[var(--card-muted)]">İzlenen Toplam OI:</span>
           <strong className="text-sm font-black text-[#2962FF]">
-            ${(totalOiSum / 1_000_000_000).toFixed(2)}B USD
+            {filteredCoins.length?'$'+(totalOiSum/1_000_000_000).toFixed(2)+'B USD':'Veri bekleniyor'}
           </strong>
         </div>
       </div>
@@ -119,10 +123,10 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
                   </Link>
                   <div className="text-right">
                     <div className="font-bold text-[var(--foreground)]">
-                      ${coin.price > 10 ? coin.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : coin.price.toFixed(4)}
+                      {formatUsd(getTicker(coin.binanceSymbol)?.price)}
                     </div>
                     <div className={`text-[11px] font-bold ${isPriceUp ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
-                      {isPriceUp ? '+' : ''}{coin.change24h.toFixed(2)}%
+                      {formatPercent(getTicker(coin.binanceSymbol)?.change24h)}
                     </div>
                   </div>
                 </div>
@@ -137,7 +141,7 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
                   </div>
 
                   <div className="flex justify-between items-center">
-                    <span className="text-[var(--card-muted)]">Fonlama Oranı (Binance):</span>
+                    <span className="text-[var(--card-muted)]">Fonlama (Bybit · {live.hours??'—'}s):</span>
                     <span className={`font-bold flex items-center gap-1 ${funding === null ? 'text-[var(--card-muted)]' : funding >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
                       {funding !== null ? (
                         <>{funding >= 0 ? '+' : ''}{(funding * 100).toFixed(4)}%</>
@@ -147,12 +151,12 @@ export default function OpenInterestRadar({ }: OpenInterestRadarProps) {
 
                   {/* Kaynak satırı */}
                   <div className="text-[11px] text-[var(--card-muted)] font-mono">
-                    Kaynak: Binance + Bybit + OKX API · canlı
+                    OI ve fonlama: Bybit · spot fiyat: etkin borsa kaynağı
                   </div>
 
                   {/* OI / Market Cap Ratio */}
                   <div className="flex justify-between items-center pt-1 text-[12px] text-[var(--card-muted)]">
-                    <span>Kaldıraç Doygunluğu (OI/MCap):</span>
+                    <span>Bybit OI / referans piyasa değeri:</span>
                     <span className={`font-bold ${isLeverageHeavy ? 'text-[#FF8A00]' : 'text-[var(--foreground)]'}`}>
                       %{oiRatioPercent.toFixed(2)} {isLeverageHeavy && '⚠️ Yüksek'}
                     </span>

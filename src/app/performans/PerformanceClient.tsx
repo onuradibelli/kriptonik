@@ -88,6 +88,7 @@ export default function PerformanceClient() {
 
   return (
     <div className="space-y-8">
+      <p className="text-xs text-[var(--card-muted)]">1 saat ve 24 saat getirisi Bybit ticker referanslarıdır. 7 gün ve üzeri dönemler UTC günlük mum kapanışlarına göre yaklaşık hesaplanır; kısa dönemle aynı gözlem saati varsayılmaz.</p>
       {/* Üst başlık */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-2">
@@ -142,7 +143,7 @@ export default function PerformanceClient() {
           <div className="text-[11px] font-mono">
             {summary?.btc ? (
               <span className={summary.btc.athDist >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
-                ATH'den {fmtPct(summary.btc.athDist)}
+                Son 370 gün zirvesinden {fmtPct(summary.btc.athDist)}
               </span>
             ) : 'Bybit'}
           </div>

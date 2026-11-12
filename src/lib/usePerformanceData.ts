@@ -30,7 +30,7 @@ interface PerfState {
   refresh?: () => void;
 }
 
-const cache: { data: PerfState | null; fetchedAt: number } = { data: null, fetchedAt: 0 };
+const cache=new Map<string,{data:PerfState;at:number}>();
 
 const PERIODS = [
   { key: '1h', label: '1 Saat' },
@@ -47,33 +47,34 @@ function fmtPct(v: number | null): string {
 
 /** CoinGecko çoklu dönem getiri performansı — ücretsiz API. */
 export function usePerformanceData(symbols?: string, refreshMs = 300000): PerfState {
-  const [state, setState] = useState<PerfState>(cache.data || { items: [], isLive: false });
+  const [state, setState] = useState<PerfState>(cache.get(symbols||'')?.data || { items: [], isLive: false });
   const symList = symbols || '';
+  const [refreshKey,setRefreshKey]=useState(0);
 
   useEffect(() => {
     let active = true;
     const load = async () => {
-      if (Date.now() - cache.fetchedAt < 60000) return;
-      cache.fetchedAt = Date.now();
+      const cached=cache.get(symList);
+      if(cached && Date.now()-cached.at<60000){if(active)setState(cached.data);return;}
       try {
         const res = await fetch(`/api/performance${symList ? `?symbols=${symList}` : ''}`, { headers: { Accept: 'application/json' } });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error('Performans kaynağı erişilemiyor');
         const json = await res.json();
         if (json.items && Array.isArray(json.items)) {
           const data: PerfState = { items: json.items, isLive: json.source === 'bybit-klines-live' };
-          cache.data = data;
+          cache.set(symList,{data,at:Date.now()});
           if (active) setState(data);
         }
-      } catch { /* sessizce */ }
+      } catch { if(active)setState({items:[],isLive:false}); }
     };
     load();
     const timer = setInterval(load, refreshMs);
     return () => { active = false; clearInterval(timer); };
-  }, [symList, refreshMs]);
+  }, [symList, refreshMs,refreshKey]);
 
   return {
     ...state,
-    refresh: () => { cache.fetchedAt = 0; },
+    refresh: () => { cache.delete(symList);setRefreshKey(n=>n+1); },
   };
 }
 

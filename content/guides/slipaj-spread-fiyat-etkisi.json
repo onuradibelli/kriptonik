@@ -1,0 +1,142 @@
+{
+  "slug": "slipaj-spread-fiyat-etkisi",
+  "title": "Slipaj, spread ve fiyat etkisi nedir? İşlem maliyetlerinin farkı",
+  "description": "Slipaj toleransı, alış-satış farkı ve fiyat etkisi örneklerle açıklanıyor. Kripto işlem maliyetlerini doğru ayırmak için kaynaklı rehber.",
+  "category": "Piyasa Verileri",
+  "intro": "Spread, slipaj ve fiyat etkisi bir işlemin maliyetini anlatırken sık karıştırılır. Spread alış-satış kotasyonları arasındaki farktır; slipaj beklenen ve gerçekleşen fiyat farkıdır; fiyat etkisi emrin kendisinin likidite üzerinde oluşturduğu değişimdir.",
+  "sections": [
+    {
+      "heading": "Spread nasıl ölçülür?",
+      "paragraphs": [
+        "En iyi alış 99, en iyi satış 101 olan varsayımsal emir defterinde mutlak fark 2’dir. Oranı orta fiyat 100’e bölersek yüzde 2 bulunur. Farklı siteler paydayı farklı tanımlayabilir; yüzdeyi karşılaştırırken yöntem belirtilmelidir. Bu örnek gerçek bir varlık fiyatı değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "slip",
+        "impact",
+        "method",
+        "gas"
+      ]
+    },
+    {
+      "heading": "Fiyat etkisi neden emir büyüklüğüne bağlıdır?",
+      "paragraphs": [
+        "Bir emir yalnızca en iyi kotasyondaki miktardan daha büyükse sonraki fiyat seviyelerine ilerleyebilir. Merkeziyetsiz havuzlarda da işlem, havuz bakiyelerinin oranını değiştirir. Düşük likiditede aynı nominal işlem daha büyük etki doğurabilir. Raporlanmış yüksek günlük hacim, belirli anda derinlik garantisi değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "slip",
+        "impact",
+        "method",
+        "gas"
+      ]
+    },
+    {
+      "heading": "Slipaj her zaman kötü müdür?",
+      "paragraphs": [
+        "Beklenen fiyatla gerçekleşen fiyat arasındaki fark lehte veya aleyhte olabilir. Piyasanın teklif alındıktan sonra değişmesi ve işlemin kendi fiyat etkisi birlikte rol oynayabilir. Arayüzlerin gösterim tanımları farklı olabilir; “slipaj” başlığı altındaki oranın hangi bileşeni ölçtüğü kontrol edilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "slip",
+        "impact",
+        "method",
+        "gas"
+      ]
+    },
+    {
+      "heading": "Slipaj toleransı bir ücret midir?",
+      "paragraphs": [
+        "Bir swap arayüzünde tolerans, kabul edilebilecek fiyat değişimi koşulunu ifade eder; her durumda ayrıca tahsil edilen sabit bir komisyon değildir. Eşiğin aşılması işlemi başarısız bırakabilir. Çok geniş tolerans daha olumsuz gerçekleşmeye izin verebilir; belirli bir yüzde bütün işlemler için güvenli ilan edilemez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "slip",
+        "impact",
+        "method",
+        "gas"
+      ]
+    },
+    {
+      "heading": "Toplam maliyet neden ayrı kalemlerle yazılır?",
+      "paragraphs": [
+        "İşlem komisyonu, ağ ücreti, spread ve fiyat etkisi farklı mekanizmalardır. Kullanılan teklif zaten bazı bileşenleri içeriyorsa aynı bedel ikinci kez toplanmamalıdır. Piyasa emrinin kesin fiyatı, limit emrinin de kesin gerçekleşmesi garanti değildir. Rehber belirli emir türünü veya işlem stratejisini önermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "slip",
+        "impact",
+        "method",
+        "gas"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Slipaj toleransı ayrıca alınan komisyon mu?",
+      "answer": "Genellikle kabul edilen fiyat değişimi koşuludur; her işlemde tahsil edilen sabit komisyon değildir. Arayüzün tanımı ayrıca okunmalıdır."
+    },
+    {
+      "question": "Yüksek hacim düşük fiyat etkisi garantiler mi?",
+      "answer": "Hayır. Hacim geçmiş işlemleri ölçer; o andaki emir derinliği veya havuz likiditesi farklı olabilir."
+    }
+  ],
+  "author": "Kriptonik Editoryal",
+  "updatedAt": "2026-11-12",
+  "publishedAt": "2026-11-12",
+  "reviewedAt": "2026-11-12",
+  "hero": "/rehber-gorseller/slipaj-spread-fiyat-etkisi-kapak-v2.webp",
+  "heroAlt": "Slipaj, spread ve fiyat etkisi nedir? İşlem maliyetlerinin farkı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "sources": [
+    {
+      "id": "slip",
+      "title": "Uniswap — Slipaj ayarı ve gerçekleşme farkı",
+      "url": "https://support.uniswap.org/hc/en-us/articles/8643879653261-How-to-change-slippage-on-the-Uniswap-Web-app",
+      "organization": "Uniswap Labs",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "impact",
+      "title": "Uniswap — Fiyat etkisi",
+      "url": "https://support.uniswap.org/hc/en-us/articles/8671539602317-What-is-price-impact",
+      "organization": "Uniswap Labs",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "gas",
+      "title": "Ethereum — Gas ücretleri",
+      "url": "https://ethereum.org/gas/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer kripto rehberleri"
+  },
+  "readMinutes": 2,
+  "keywords": [
+    "Slipaj, spread ve fiyat etkisi nedir? İşlem maliyetlerinin farkı",
+    "slipaj spread fiyat etkisi"
+  ],
+  "summary": "Spread, slipaj ve fiyat etkisi bir işlemin maliyetini anlatırken sık karıştırılır. Spread alış-satış kotasyonları arasındaki farktır; slipaj beklenen ve gerçekleşen fiyat farkıdır; fiyat etkisi emrin kendisinin likidite üzerinde oluşturduğu değişimdir.",
+  "relatedGuides": [
+    "btc-dominansi-nedir",
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto"
+  ],
+  "thumbnail": "/rehber-gorseller/slipaj-spread-fiyat-etkisi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/slipaj-spread-fiyat-etkisi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
+}

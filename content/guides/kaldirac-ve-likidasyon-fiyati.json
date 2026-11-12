@@ -1,53 +1,107 @@
 {
   "slug": "kaldirac-ve-likidasyon-fiyati",
-  "title": "Kaldıraç ve Likidasyon Fiyatı Nasıl Hesaplanır?",
-  "description": "Kaldıraçlı işlemlerde likidasyon fiyatı nasıl hesaplanır, izole ve çapraz teminat farkı ne, bakım teminat oranı (MMR) neden önemlidir? Örnek hesaplamalarla rehber.",
+  "title": "Kaldıraç ve likidasyon fiyatı: Yaklaşık hesap ve sınırları",
+  "description": "Likidasyon fiyatının yaklaşık hesabı, bakım teminatı, mark fiyatı ve hesap modu. Borsa risk motoruyla basit formülün farkları.",
   "category": "Risk Yönetimi",
-  "readMinutes": 5,
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/hesaplayici/",
     "label": "Kaldıraç & Likidasyon Hesaplayıcı"
   },
-  "intro": "Kaldıraç, küçük teminatla büyük pozisyon açmanı sağlar; bedeli ise likidasyonun çok daha yakın olmasıdır. Likidasyon fiyatını önceden bilmek, pozisyon boyutlandırmanın ilk şartıdır.",
+  "intro": "Likidasyon fiyatı, pozisyonun bakım teminatı koşulunu artık karşılamayabileceği yaklaşık fiyat seviyesidir. Borsanın risk motoru, mark fiyatı, teminat biçimi ve hesap modu belirleyicidir; tek bir evrensel formül yoktur.",
   "sections": [
     {
-      "heading": "Temel formül (yaklaşık)",
+      "heading": "Kaldıraç ile nominal büyüklük",
       "paragraphs": [
-        "Basitleştirilmiş uzun (long) pozisyon için: Likidasyon fiyatı ≈ Giriş fiyatı × (1 − 1/kaldıraç + bakım oranı). 10x kaldıraçla 75.000 $’dan açılan long pozisyonda, bakım oranı ihmal edilirse likidasyon yaklaşık 67.500 $ civarındadır.",
-        "Kısa (short) pozisyonda hesap ters yönde çalışır: Likidasyon fiyatı ≈ Giriş fiyatı × (1 + 1/kaldıraç − bakım oranı).",
-        "Gerçek hesapta borsanın Bakım Teminat Oranı (MMR) ve fonlama maliyetleri devreye girer; formül yaklaşıktır, kesin değeri borsa paneliniz gösterir."
-      ]
-    },
-    {
-      "heading": "İzole vs çapraz teminat",
-      "paragraphs": [
-        "Teminat modu, riskin nerede sınırlı olduğunu belirler:"
+        "Basitleştirilmiş doğrusal örnekte 1.000 dolar teminat ve 10 kat kaldıraç, 10.000 dolarlık nominal pozisyon oluşturur. Fiyatın yüzde 1 hareketi maliyetler öncesi yaklaşık 100 dolarlık fark üretir. Aynı hareketin teminata oranı yüzde 10 olur. Kaldıraç varlığın fiyat hareketini değil, teminata göre sonucu büyütür."
       ],
-      "bullets": [
-        "İzole (Isolated): Sadece o pozisyonun teminatı riskte. Hata payı düşük deneyler için uygundur",
-        "Çapraz (Cross): Hesaptaki bakiye tamamı garantidir — pozisyon daha zor likide olur ama tüm bakiye risk altındadır"
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "fund"
       ]
     },
     {
-      "heading": "Pozisyon boyutu için pratik kural",
+      "heading": "Yaklaşık formülün sınırı",
       "paragraphs": [
-        "Deneyimli traderların çoğu, tek bir pozisyonun toplam sermayenin %1-2’sinden fazla zarar vermemesini hedefler. Kaldıracı büyütmek yerine pozisyon boyutunu kontrol etmek, likidasyona mesafeyi asıl koruyan değişkendir.",
-        "Likidasyon fiyatı ile giriş fiyatı arasındaki mesafe, volatiliteye göre kıyaslanmalıdır: BTC %5 günlük oynaklıkla hareket ediyorsa, %1 mesafedeki likidasyon neredeyse anında tetiklenir."
+        "İzole long için giriş × (1 − 1/kaldıraç + bakım teminat oranı), short için giriş × (1 + 1/kaldıraç − bakım teminat oranı) sık kullanılan kaba yaklaşımlardır. Gerçek formülde risk kademeleri, bakım indirimi, komisyon ve teminat türü bulunabilir. Formülün verdiği seviyenin borsa ekranıyla aynı olması garanti değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "fund"
+      ]
+    },
+    {
+      "heading": "Çapraz ve izole teminat farkı",
+      "paragraphs": [
+        "İzole mod belirli pozisyona ayrılan teminatı, çapraz mod ise hesabın ortak kullanılabilir teminatını esas alabilir. Başka pozisyonlar, açık emirler ve teminatın kendi fiyatı çapraz hesabın durumunu etkileyebilir. Eşit giriş fiyatı ve eşit kaldıraç, iki farklı hesapta aynı tasfiye seviyesi anlamına gelmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "fund"
+      ]
+    },
+    {
+      "heading": "Mark fiyatı ve stop emri",
+      "paragraphs": [
+        "Bazı borsalar tasfiye eşiğinde son işlem fiyatı yerine mark fiyatını kullanır. Stop emrinin tetiklenmesi de istenen fiyattan dolmasını garanti etmez. Boşluklu piyasa, yetersiz likidite veya kesinti gerçekleşme fiyatını değiştirebilir. Kriptonik hesaplayıcısı kavramsal yaklaşık senaryodur; borsanın risk motorunun kopyası değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "fund"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "100x kaldıraçta likidasyon mesafesi ne kadardır?",
-      "answer": "Yaklaşık %1 (bakım oranıyla birlikte biraz daha az). Yani BTC’de günlük oynaklığın altında bir hareket, pozisyonu anında likide edebilir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Likidasyon fiyatı, pozisyonun bakım teminatı koşulunu artık karşılamayabileceği yaklaşık fiyat seviyesidir. Borsanın risk motoru, mark fiyatı, teminat biçimi ve hesap modu belirleyicidir; tek bir evrensel formül yoktur."
     },
     {
-      "question": "Likidasyon fiyatı neden hesaplayıcıyla uyuşmuyor?",
-      "answer": "Borsalar fonlama ücretleri, bakım teminat katmanları ve teminat bakiyesi değişimlerini de hesaba katar. Hesaplayıcı yaklaşık değer verir; kesin değer borsa panelinizdedir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Bazı borsalar tasfiye eşiğinde son işlem fiyatı yerine mark fiyatını kullanır. Stop emrinin tetiklenmesi de istenen fiyattan dolmasını garanti etmez. Boşluklu piyasa, yetersiz likidite veya kesinti gerçekleşme fiyatını değiştirebilir. Kriptonik hesaplayıcısı kavramsal yaklaşık senaryodur; borsanın risk motorunun kopyası değildir."
     }
   ],
-  "hero": "/rehber-gorseller/blokzincir.jpg",
+  "hero": "/rehber-gorseller/kaldirac-ve-likidasyon-fiyati-kapak-v2.webp",
   "publishedAt": "2025-12-22",
-  "updatedAt": "2025-12-30",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "margin",
+      "title": "CME Group — Başlangıç ve bakım teminatı",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "fund",
+      "title": "Bybit — Ürün özellikleri ve fundingInterval",
+      "url": "https://bybit-exchange.github.io/docs/v5/market/instrument",
+      "organization": "Bybit",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kaldıraç ve likidasyon fiyatı: Yaklaşık hesap ve sınırları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "funding",
+  "status": "published",
+  "keywords": [
+    "Kaldıraç ve Likidasyon Fiyatı Nasıl Hesaplanır?",
+    "kaldirac ve likidasyon fiyati"
+  ],
+  "summary": "Likidasyon fiyatı, pozisyonun bakım teminatı koşulunu artık karşılamayabileceği yaklaşık fiyat seviyesidir. Borsanın risk motoru, mark fiyatı, teminat biçimi ve hesap modu belirleyicidir; tek bir evrensel formül yoktur.",
+  "relatedGuides": [
+    "acik-pozisyon-oi-nedir",
+    "fonlama-orani-nedir",
+    "kaldirac-pozisyon-boyutu"
+  ],
+  "thumbnail": "/rehber-gorseller/kaldirac-ve-likidasyon-fiyati-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kaldirac-ve-likidasyon-fiyati-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

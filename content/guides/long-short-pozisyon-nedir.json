@@ -1,51 +1,107 @@
 {
   "slug": "long-short-pozisyon-nedir",
-  "title": "Long ve Short Pozisyon Nedir? Mantığı ve Riskleri",
-  "description": "Kripto piyasasında long ve short pozisyon mantığı, açılış-kapanış mekaniği, spot farkları ve her iki tarafın risk profili.",
+  "title": "Long ve short pozisyon nedir? İşleyişi ve riskleri",
+  "description": "Long ve short pozisyonların mantığı, teminat, fonlama ve zarar yapısı. Fiyat yönü önerisi içermeyen türev piyasası rehberi.",
   "category": "Türev Piyasası",
-  "hero": "/rehber-gorseller/turev.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/long-short-pozisyon-nedir-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/spot-islem/",
     "label": "Sözlükte: Spot İşlem"
   },
-  "intro": "Long, varlığın yükseleceğine; short, düşeceğine bahis yapmaktır. Kripto dünyasında ikisi de vadeli işlemlerle (perpetual) gerçekleştirilir ve kaldıraçla birleştirilebilir.",
+  "intro": "Long pozisyon, fiyat yükselişinden; short pozisyon ise fiyat düşüşünden olumlu etkilenen sözleşme yönünü anlatır. Bunlar piyasa hakkında kesin bilgi değil, fiyat duyarlılığı tanımlarıdır. Kaldıraç ve maliyetler sonucu ayrıca değiştirir.",
   "sections": [
     {
-      "heading": "Long (yükseliş) pozisyonu",
+      "heading": "Basit bir yön örneği",
       "paragraphs": [
-        "Long pozisyon açmak, vadeli piyasada varlığı satın almaya benzer: fiyat yükseleceğini tahmin edersiniz. Fiyat yükselirse kâr, düşerse zarar. Pozisyon kapanışında spot piyasadan kapanış hesabı yapılır."
-      ]
-    },
-    {
-      "heading": "Short (düşüş) pozisyonu",
-      "paragraphs": [
-        "Short pozisyon, varlığı kiralayıp satıp daha ucuza geri almak mantığına dayanır. Vadeli piyasada bunu kolayca yapabilirsiniz — fiziksel varlığa ihtiyaç yoktur."
+        "Varsayımsal doğrusal sözleşmede 100 birim fiyatla bir adet long açılıp 110 birimde kapanırsa maliyet öncesi fark +10 birimdir. Aynı büyüklükte short için sonuç −10 olur. Fiyat 90 olduğunda işaretler tersine döner. Bu örnek ters sözleşme, opsiyon veya farklı teminat türlerine doğrudan uygulanamaz."
       ],
-      "bullets": [
-        "Short pozisyonda potansiyel zarar teorik olarak sınırsızdır — fiyat sonsuza kadar yükselse bile",
-        "Fonlama oranı pozitifse short pozisyon size ödeme yapar",
-        "Fiyat çok yüksek hissiyatının otomatik olarak karlı olduğu anlamına gelmez"
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "fund"
       ]
     },
     {
-      "heading": "Her iki tarafın ortak riski",
+      "heading": "Short ile spot satış aynı mı?",
       "paragraphs": [
-        "Kaldıraçlı long ve short pozisyonda ortak risk likidasyondur: aleyhte fiyat hareketi teminatınızı bitirince pozisyon kapanır. Fonlama oranı her 8 saatte bir ödeme yaptığından uzun süre açık pozisyonda tutmak maliyet yaratır."
+        "Elinde bulunan varlığı spot piyasada satmak, tek başına short pozisyon açmak değildir. Spotta açığa satış için ödünç varlık gibi ek bir mekanizma gerekir. Türev sözleşmede ise dayanak coinin mülkiyetini almadan yönlü sözleşme riski taşınabilir. Ürünün hukuki ve teknik yapısı sonucu belirler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "fund"
+      ]
+    },
+    {
+      "heading": "Kaldıraç yönü değil hassasiyeti değiştirir",
+      "paragraphs": [
+        "Kaldıraç, belirli teminatla daha büyük nominal pozisyon taşınmasına imkân verir. Pozisyonun fiyat başına kâr/zararı büyür; bakım teminatı eşiği ihlal edildiğinde tasfiye riski oluşur. Bir long ile shortun aynı platformda görünmesi de bütün hesap riskinin sıfırlandığını göstermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "fund"
+      ]
+    },
+    {
+      "heading": "Sonucu etkileyen diğer kalemler",
+      "paragraphs": [
+        "İşlem komisyonu, spread, gerçekleşme fiyatı ve vadesiz sözleşmelerde fonlama ödemesi maliyet hesabına girer. Pozisyonun açık kalabilmesi teminat kurallarına bağlıdır. Long/short etiketi bu bilgilerin yerine geçmez; yalnızca fiyat yönüne duyarlılığı özetler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "margin",
+        "fund"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Short pozisyon nasıl kapatılır?",
-      "answer": "Açtığınız short kontratını satın alarak (buy to close) kapatırsınız. Borsalar bunu otomatik halleder — pozisyonunuzu ters yönüyle kapatmanız yeterlidir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Long pozisyon, fiyat yükselişinden; short pozisyon ise fiyat düşüşünden olumlu etkilenen sözleşme yönünü anlatır. Bunlar piyasa hakkında kesin bilgi değil, fiyat duyarlılığı tanımlarıdır. Kaldıraç ve maliyetler sonucu ayrıca değiştirir."
     },
     {
-      "question": "Kripto piyasasında long ve short arasındaki fark borsadan borsaya değişir mi?",
-      "answer": "Mantık aynıdır ama fonlama oranı, likidasyon eşiği ve komisyonlar borsadan borsaya farklılık gösterebilir. Aynı pozisyonu bir borsada tutmak maliyet açısından daha avantajlı olabilir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "İşlem komisyonu, spread, gerçekleşme fiyatı ve vadesiz sözleşmelerde fonlama ödemesi maliyet hesabına girer. Pozisyonun açık kalabilmesi teminat kurallarına bağlıdır. Long/short etiketi bu bilgilerin yerine geçmez; yalnızca fiyat yönüne duyarlılığı özetler."
     }
   ],
   "publishedAt": "2026-04-20",
-  "updatedAt": "2026-04-26",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "margin",
+      "title": "CME Group — Başlangıç ve bakım teminatı",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "fund",
+      "title": "Bybit — Ürün özellikleri ve fundingInterval",
+      "url": "https://bybit-exchange.github.io/docs/v5/market/instrument",
+      "organization": "Bybit",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Long ve short pozisyon nedir? İşleyişi ve riskleri — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "funding",
+  "status": "published",
+  "keywords": [
+    "Long ve Short Pozisyon Nedir? Mantığı ve Riskleri",
+    "long short pozisyon nedir"
+  ],
+  "summary": "Long pozisyon, fiyat yükselişinden; short pozisyon ise fiyat düşüşünden olumlu etkilenen sözleşme yönünü anlatır. Bunlar piyasa hakkında kesin bilgi değil, fiyat duyarlılığı tanımlarıdır. Kaldıraç ve maliyetler sonucu ayrıca değiştirir.",
+  "relatedGuides": [
+    "acik-pozisyon-oi-nedir",
+    "fonlama-orani-nedir",
+    "kaldirac-pozisyon-boyutu"
+  ],
+  "thumbnail": "/rehber-gorseller/long-short-pozisyon-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/long-short-pozisyon-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

@@ -1,6 +1,9 @@
 'use client';
+import type {LiveTicker} from '../context/TickerContext';
+import {fundingComparison} from '../lib/funding';
+import {formatUsd,formatPercent,formatTry} from '../lib/format';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLiveDerivatives, normalizePair } from '../lib/useLiveDerivatives';
 import { CoinData } from '../lib/types';
@@ -11,7 +14,7 @@ import CoinIcon from './CoinIcon';
 import { TrendingUp, TrendingDown, ArrowUpRight, Zap, Flame, BarChart3, ShieldCheck } from 'lucide-react';
 
 interface MajorAssetsPulseBarProps {
-  tickers: Record<string, { price: number; change24h: number; flashDirection?: 'UP' | 'DOWN' | null }>;
+  tickers: Record<string, LiveTicker>;
 }
 
 export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProps) {
@@ -19,6 +22,36 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
   const kur = useLiveKurTr();
   const usdtRate: number | null = kur.usdtTry;
   const majorSymbols = ['BTC', 'ETH', 'SOL', 'BNB'];
+
+  // P2-1: Skeleton loading state
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Skeleton loading: clear after initial render/tickers available
+  useEffect(() => {
+    if (Object.keys(tickers).length > 0) {
+      setIsLoading(false);
+    } else {
+      const timer = setTimeout(() => setIsLoading(false), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [tickers]);
+
+  // Skeleton state
+  if (isLoading) {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="panel-card p-4 sm:p-6 animate-pulse">
+            <div className="h-64 bg-[var(--background)] rounded-lg mb-4 animate-pulse" />
+            <div className="h-24 bg-[var(--background)] rounded-lg mb-2 animate-pulse" />
+            <div className="h-16 bg-[var(--background)] rounded-lg mb-2 animate-pulse" />
+            <div className="h-12 bg-[var(--background)] rounded-lg mb-2 animate-pulse" />
+            <div className="h-8 bg-[var(--background)] rounded-lg mb-2 animate-pulse" />
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   const majorCoins = majorSymbols
     .map((sym) => COINS_DATA.find((c) => c.symbol === sym))
@@ -49,22 +82,22 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {majorCoins.map((coin) => {
           const liveTick = tickers[coin.binanceSymbol];
-          const price = liveTick?.price || coin.price;
-          const change = liveTick?.change24h !== undefined ? liveTick.change24h : coin.change24h;
+          const price = liveTick?.price ?? 0;
+          const change = liveTick?.change24h !== undefined ? liveTick.change24h : 0;
           const flash = liveTick?.flashDirection;
           const isPos = change >= 0;
           const tryPrice = usdtRate !== null ? price * usdtRate : null;
 
           // High / Low 24h
-          const high24 = price * 1.028;
-          const low24 = price * 0.972;
-          const rangePct = Math.min(100, Math.max(0, ((price - low24) / (high24 - low24)) * 100));
+          const high24 = (liveTick as any)?.high24h ?? 0;
+          const low24 = (liveTick as any)?.low24h ?? 0;
+          const rangePct = high24>low24?Math.min(100, Math.max(0, ((price - low24) / (high24 - low24)) * 100)):0;
 
           return (
             <Link
               key={coin.symbol}
               href={`/kripto/${coin.slug}/`}
-              className={`panel-card p-4 transition-all duration-200 hover:-translate-y-1 block relative overflow-hidden group border ${
+              className={`panel-card p-3 transition-all duration-200 hover:-translate-y-1 block relative overflow-hidden group border ${
                 flash === 'UP'
                   ? 'border-[#00E699]/70 shadow-[0_0_20px_rgba(0,230,153,0.2)]'
                   : flash === 'DOWN'
@@ -101,7 +134,7 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
                   isPos ? 'bg-[#00E699]/15 text-[#00E699]' : 'bg-[#FF3B56]/15 text-[#FF3B56]'
                 }`}>
                   {isPos ? <TrendingUp className="h-3.5 w-3.5" /> : <TrendingDown className="h-3.5 w-3.5" />}
-                  <span>{isPos ? '+' : ''}{change.toFixed(2)}%</span>
+                  <span>{liveTick?formatPercent(change):'—'}</span>
                 </div>
               </div>
 
@@ -111,7 +144,7 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
                   <div className={`font-mono text-2xl font-black transition-colors rounded px-1 -ml-1 ${
                     flash === 'UP' ? 'tick-flash-up text-[#00E699]' : flash === 'DOWN' ? 'tick-flash-down text-[#FF3B56]' : 'text-[var(--foreground)]'
                   }`}>
-                    ${price > 10 ? price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : price.toFixed(4)}
+                    {formatUsd(price)}
                   </div>
                   <div className="font-mono text-xs font-semibold text-[var(--card-muted)] mt-0.5">
                     {tryPrice !== null ? `₺${tryPrice > 10 ? tryPrice.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : tryPrice.toFixed(2)}` : '₺—'}
@@ -132,8 +165,8 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
               {/* 24h High / Low Range Slider */}
               <div className="mt-3.5 space-y-1">
                 <div className="flex items-center justify-between text-[12px] font-mono text-[var(--card-muted)]">
-                  <span>En Düşük: ${low24 > 10 ? low24.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : low24.toFixed(2)}</span>
-                  <span>En Yüksek: ${high24 > 10 ? high24.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) : high24.toFixed(2)}</span>
+                  <span>En Düşük: {formatUsd(low24)}</span>
+                  <span>En Yüksek: {formatUsd(high24)}</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-[var(--background)] overflow-hidden">
                   <div
@@ -147,9 +180,10 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
               <div className="mt-3.5 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
                 <div className="text-[var(--card-muted)]">
                   {(() => {
-                    const fr = liveDerivs[normalizePair(coin.binanceSymbol)]?.funding.binance;
+                    const q=fundingComparison(liveDerivs[normalizePair(coin.binanceSymbol)]).quotes.find(q=>q.rate!==null);
+                    const fr=q?.raw;
                     if (fr === null || fr === undefined) return <><span>Fonlama: </span><strong className="text-[var(--card-muted)]">—</strong></>;
-                    return <><span>Fonlama: </span><strong className={fr >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>{(fr * 100).toFixed(3)}%</strong></>;
+                    return <><span>{q?.name} · {q?.hours}s: </span><strong className={fr >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>{(fr * 100).toFixed(3)}%</strong></>;
                   })()}
                 </div>
                 <div className="flex items-center gap-1 text-[#2962FF] font-bold group-hover:underline">

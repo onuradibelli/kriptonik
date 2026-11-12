@@ -2,6 +2,10 @@
 
 > Sıfır Gürültü, Maksimum Sinyal — Canlı Kripto Para Veri, Likidasyon Isı Haritası ve On-Chain Türev Analiz Terminali.
 
+## 12 Kasım 2026 düzeltmesi
+
+Fonlama dönemleri ortak süreye çevrilir; arbitraj yıllık getirisi iki eşit pozisyonun toplam sermayesi üzerinden hesaplanır. Eksik borsa ve eski fiyatlar sıfır veya canlı veri sayılmaz. Kilit açılımlarında doğrulanmamış tarih ve risk skorları kaldırılmış, resmi kaynaklar ve arz etkisi hesaplayıcısı eklenmiştir. PnL, kaldıraç, DCA ve komisyon araçları geçersiz girdileri reddeder. Global piyasa kaynağı CoinGecko → CoinPaprika → CoinLore zincirini ve etiketli son geçerli kayıt önbelleğini kullanır. Ayrıntılar: `TAM-DUZELTME-NOTLARI.md`.
+
 ## Mimari
 
 ```
@@ -11,7 +15,7 @@ Kullanıcı → kriptonik.com → Worker (API proxy'leri, D1) + statik HTML (Clo
 ```
 
 - **Ön yüz**: Next.js 15 App Router, `output: 'export'` (statik HTML), Tailwind, React 19.
-- **API katmanı**: `worker.js` — tek Worker dosyası; borsa API proxy'leri, D1 şeması ve cron işleri.
+- **API katmanı**: `worker.ts` — tek Worker dosyası; borsa API proxy'leri, D1 şeması ve cron işleri.
 - **Veri**: canlı fiyat/fonlama/likidasyon tarayıcıda borsa WebSocket + Worker API'lerinden; D1 OKX likidasyon geçmişi ve CMS içerik tutar.
 - **İçerik yönetimi**: `/admin` paneli → GitHub OAuth (worker) → `content/` klasörüne commit.
 
@@ -32,10 +36,10 @@ npm run deploy       # wrangler deploy (manuel; normal akış GitHub Actions)
 
 ## API uçları (Worker)
 
-- `/api/derivatives` — Binance + Bybit + OKX gerçek fonlama ve açık pozisyon
+- `/api/derivatives` — Binance + Bybit + OKX gerçek fonlama; Bybit kapsamlı açık pozisyon
 - `/api/likidasyon-durumu` — OKX gerçek 24s likidasyon (D1)
 - `/api/etf-flows`, `/api/etf-overview` — SoSoValue ETF akışları
-- `/api/kur-tr` — BtcTürk USDT/TRY + prim
+- `/api/kur-tr` — Borsa USDT/TRY fiyatları + günlük USD/TRY göstergesi + prim
 - `/api/performance`, `/api/performance-detail` — Bybit klines tabanlı getiri
 - `/api/csp-report` — CSP ihlal raporları
 - `/api/deploy-done` — deploy durumu (Bearer auth zorunlu)

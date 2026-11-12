@@ -1,52 +1,129 @@
 {
   "slug": "gas-ucreti-optimizasyonu",
-  "title": "Gas Ücreti Optimizasyonu: Ethereum İşlem Maliyetini Düşürmek",
-  "description": "Ethereum gas ücreti optimizasyonu: zamanlama, priority fee ayarı, batch işlem, Layer 2 ağları ve gas tahmini araçları.",
+  "title": "Gas ücreti nedir? İşlem maliyeti ve optimizasyonun sınırları",
+  "description": "Gas limiti, baz ücret, öncelik ücreti ve başarısız işlem maliyeti. Ethereum ve L2 ücret karşılaştırmalarını bağlamıyla okuyun.",
   "category": "Teknoloji",
-  "hero": "/rehber-gorseller/blokzincir.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/gas-ucreti-optimizasyonu-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/gas-ucreti/",
     "label": "Sözlükte: Gas Ücreti"
   },
-  "intro": "Ethereum'da işlem ücreti, ağ yoğunluğuna göre dakikadan dakikaya değişebilir. Basit birkaç optimizasyonla maliyeti kat kat düşürmek mümkündür.",
+  "intro": "Gas, akıllı sözleşmeli ağlarda işlemin hesaplama kaynaklarını ölçer. Kullanıcıya yansıyan ücret ağın fiyatlama kuralları ve işlem karmaşıklığına bağlıdır. Düşük ücret seçmek her koşulda hızlı onay veya başarılı işlem sağlamaz.",
   "sections": [
     {
-      "heading": "Zamanlama ve priority fee",
+      "heading": "Ethereum işlem ücretinin bileşenleri",
       "paragraphs": [
-        "Ethereum'da baz ücret ağ yoğunluğuna göre otomatik değişir — hafta sonu ve gece saatlerinde genelde düşüktür. İşlem öncelik ücreti (priority fee), sıraya girme hızınızı belirler: çok düşük ayarlarsanız işlem yavaş, çok yüksek ayarlarsanız gereksiz maliyet ödersiniz."
+        "Ethereum’da işlem ücreti genel olarak kullanılan gas ile birim gas fiyatına bağlıdır; baz ücret ve öncelik ücreti farklı işlev taşır. Gas limiti işlemin kullanabileceği üst kaynak sınırıdır; limitin yüksek yazılması her durumda tamamının harcanacağı anlamına gelmez. Karmaşık sözleşme çağrısı basit transferden farklı kaynak kullanabilir."
       ],
-      "bullets": [
-        "Hafta sonu ve Asya saatlerinde işlem — genelde daha ucuz",
-        "Priority fee'yi sıfıra yakın tutun — ister istemez beklersiniz ama maliyet düşer",
-        "NFT mint ve büyük işlemlerden kaçının — bu dönemlerde gas patlar"
+      "bullets": [],
+      "sourceIds": [
+        "gas",
+        "burn",
+        "fees",
+        "bridge"
       ]
     },
     {
-      "heading": "Layer 2 ağları",
+      "heading": "Başarısız işlem ücretsiz midir?",
       "paragraphs": [
-        "Arbitrum, Base, Optimism gibi Layer 2 ağları aynı işlemi Ethereum'dan kat kat ucuza yapar. L2'de işlem ücreti birkaç senttir — aynı güvenlik modelini kullanır.",
-        "Değişiklik: L2'ye geçiş bir kez köprü (bridge) işlemi gerektirir — bu maliyet de vardır. Uzun vadeli kullanım için L2 mantıklıdır; tek seferlik küçük işlem için aynı ağda kalmak daha pratik olabilir."
+        "Ağa dahil olup çalıştırılan ancak başarısız olan işlem kaynak tüketmiş olabilir. Bu yüzden token aktarımı gerçekleşmese de ücret oluşabilir. Ağda henüz onaylanmayan işlem ile zincirde başarısız işlem farklı durumlardır. Cüzdanın tahmini nihai bedel veya başarı garantisi değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "gas",
+        "burn",
+        "fees",
+        "bridge"
       ]
     },
     {
-      "heading": "Batch işlem ve multisig optimizasyonu",
+      "heading": "Saat ve ağ karşılaştırması",
       "paragraphs": [
-        "Birden fazla işlemi tek bir akıllı sözleşme çağrısıyla (multicall) yapmak, gas maliyetini azaltır. Ayrıca gereksiz approve çağrıları yapmamak ve cüzdanınızda uzun zamandır kullanılmayan izinleri iptal etmek de maliyeti düşürür."
+        "Yoğunluk zamanla değişir; sabit bir gece saati her zaman en ucuz dönem değildir. L2 kullanımı farklı maliyet yapısı sunabilir, fakat köprü, çıkış ve uygulama desteği de toplamı etkiler. Borsanın çekim ücreti ise ağ gas hesabından ayrı tarifeye dayanabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "gas",
+        "burn",
+        "fees",
+        "bridge"
+      ]
+    },
+    {
+      "heading": "Ücret verisi nasıl okunur?",
+      "paragraphs": [
+        "Ağ, tarih, para birimi ve işlem türü aynı tutulduğunda karşılaştırma anlam kazanır. Bitcoin sat/vB ile Ethereum gwei doğrudan aynı ölçü değildir. Amaç ücretin neden oluştuğunu açıklamaktır; belirli bir ağı veya işlem zamanını herkes için uygun ilan etmek değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "gas",
+        "burn",
+        "fees",
+        "bridge"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Gas ücreti neden zaman zaman patlar?",
-      "answer": "Ağ doluluk oranı aniden arttığında (NFT mint, panik satışı) baz ücret otomatik yükselir — bu EIP-1559'ın tasarımıdır ve ağın sağlığını korur."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Gas, akıllı sözleşmeli ağlarda işlemin hesaplama kaynaklarını ölçer. Kullanıcıya yansıyan ücret ağın fiyatlama kuralları ve işlem karmaşıklığına bağlıdır. Düşük ücret seçmek her koşulda hızlı onay veya başarılı işlem sağlamaz."
     },
     {
-      "question": "Layer 2 kullanımı güvenli mi?",
-      "answer": "Genelde evet — ana zincirin güvenliğini miras alır. Ama köprü (bridge) işlemi ekstra risk taşır: resmi köprüleri ve küçük test transferleri kullanın."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Ağ, tarih, para birimi ve işlem türü aynı tutulduğunda karşılaştırma anlam kazanır. Bitcoin sat/vB ile Ethereum gwei doğrudan aynı ölçü değildir. Amaç ücretin neden oluştuğunu açıklamaktır; belirli bir ağı veya işlem zamanını herkes için uygun ilan etmek değildir."
     }
   ],
   "publishedAt": "2025-11-01",
-  "updatedAt": "2025-11-06",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "gas",
+      "title": "Ethereum — Gas ücretleri",
+      "url": "https://ethereum.org/gas/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "burn",
+      "title": "EIP-1559 — Baz ücret yakımı",
+      "url": "https://eips.ethereum.org/EIPS/eip-1559",
+      "organization": "Ethereum EIPs",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "fees",
+      "title": "Bitcoin.org — İşlem ücreti ve sat/vB",
+      "url": "https://bitcoin.org/fees/",
+      "organization": "Bitcoin.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "bridge",
+      "title": "Ethereum — Blokzincir köprüleri",
+      "url": "https://ethereum.org/bridges/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Gas ücreti nedir? İşlem maliyeti ve optimizasyonun sınırları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "networks",
+  "status": "published",
+  "keywords": [
+    "Gas Ücreti Optimizasyonu",
+    "gas ucreti optimizasyonu"
+  ],
+  "summary": "Gas, akıllı sözleşmeli ağlarda işlemin hesaplama kaynaklarını ölçer. Kullanıcıya yansıyan ücret ağın fiyatlama kuralları ve işlem karmaşıklığına bağlıdır. Düşük ücret seçmek her koşulda hızlı onay veya başarılı işlem sağlamaz.",
+  "relatedGuides": [
+    "katman-2-aglari-karsilastirma",
+    "borsalar-arasi-transfer-maliyetleri",
+    "coklu-zincir-cuzdan-yonetimi"
+  ],
+  "thumbnail": "/rehber-gorseller/gas-ucreti-optimizasyonu-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/gas-ucreti-optimizasyonu-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

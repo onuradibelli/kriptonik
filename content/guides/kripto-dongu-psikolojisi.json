@@ -1,52 +1,118 @@
 {
   "slug": "kripto-dongu-psikolojisi",
-  "title": "Kripto Döngü Psikolojisi: Kaç Aşamadan Geçer?",
-  "description": "Kripto döngüsünün psikolojik aşamaları: dip umutsuzluğu, yükseliş şüphesi, Euforia ve teslimiyet — her aşamada yatırımcı davranışı nasıl değişir?",
+  "title": "Kripto döngü psikolojisi: FOMO, sürü davranışı ve veri yanlılığı",
+  "description": "FOMO, sürü davranışı, geriye bakış ve seçilmiş sosyal medya örnekleri. Döngü şemalarının fiyat tahmini yapmadığını açıklayan rehber.",
   "category": "Piyasa Döngüsü",
-  "hero": "/rehber-gorseller/piyasa.jpg",
-  "readMinutes": 6,
+  "hero": "/rehber-gorseller/kripto-dongu-psikolojisi-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/bulten/",
     "label": "Günlük Piyasa Bülteni"
   },
-  "intro": "Kripto döngüsü sadece fiyattan oluşmaz — katılımcıların duygusal aşamaları da döngünün bir parçasıdır. Aşamaları tanımak, kendi duygusal kararlarınızı yönetmenize yardımcı olur.",
+  "intro": "Kripto döngü psikolojisi, fiyat değişimleriyle birlikte görülen korku, aşırı güven ve sürü davranışını anlatan bir çerçevedir. Duyguların bir şemada sıralanması, piyasanın bir sonraki aşamasını takvimle tahmin etmeyi sağlamaz.",
   "sections": [
     {
-      "heading": "Döngünün klasik aşamaları",
+      "heading": "FOMO ve sürü davranışı",
       "paragraphs": [
-        "Piyasa psikolojisi döngüsü, klasik modele göre şu sırayla ilerler: umutsuzluk (dip), inanç (yavaş yükseliş), şüphe (ilk sıçrama), kabul (geniş katılım), euforia (tepe), teslimiyet (düşüş)."
+        "Başkalarının kazançlarını görerek fırsatı kaçırma korkusu yaşamak FOMO olarak adlandırılır. Sosyal medyada seçilmiş başarı örnekleri başarısız işlemleri görünmez kılabilir. Bir içeriğin sık paylaşılması, iddiasının bağımsız kaynaklarla doğrulandığı anlamına gelmez."
       ],
-      "bullets": [
-        "Dip umutsuzluk: fiyat dibe vurmuştur, kimse konuşmaz — en iyi alım zamanı ama en zor psikolojik an",
-        "Şüphe ve ilk sıçrama: fiyat yükselmiş ama kimse inanmıyor — hâlâ fırsat ama risk de var",
-        "Euforia: herkes konuşuyor, sosyal medya dolu — genelde tepeye yakın",
-        "Teslimiyet: fiyat düşerken bile satış — döngünün en kötü anı"
+      "bullets": [],
+      "sourceIds": [
+        "crowd",
+        "fraud",
+        "method"
       ]
     },
     {
-      "heading": "Aşamaları tanımak kendi kararlarınızı etkiler",
+      "heading": "Geçmişteki kazanca bakarak karar verme",
       "paragraphs": [
-        "Duygusal aşamaları tanıyıp kendi kararlarınızı ne zaman etkileyeceğini bilebilirsiniz. Örnek: 'herkes konuşuyor' aşamasında yeni pozisyon açmak yerine, var olan pozisyonunuzu korumak daha sağlıklı olabilir. Bu, kural tabanlı işlemin temelidir."
+        "Fiyat yükseldikten sonra bunun baştan açık olduğu düşüncesi geriye bakış yanlılığına örnektir. Yakın dönemdeki olaylara aşırı ağırlık vermek de uzun dönem verisini gölgeleyebilir. Aynı grafik üzerinde farklı başlangıç tarihi seçmek farklı bir döngü anlatısı üretebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "crowd",
+        "fraud",
+        "method"
       ]
     },
     {
-      "heading": "Duygusal döngüye karşı disiplin",
+      "heading": "Döngü şemasının sınırı",
       "paragraphs": [
-        "En pratik panzehir: işlem planınızı önceden yazın ve duyguyla değiştirmeyin. Stop-loss, pozisyon boyutu ve giriş fiyatı planın parçasıdır. Duyguyla değiştirilen planlar, döngünün tam ters yönünde zarar verir."
+        "“İnkâr, coşku, panik” gibi aşamalar gözlemleri düzenleyebilir, ancak herkesi aynı anda aynı duyguya yerleştirmez. Piyasa katılımcıları farklı maliyet, vade ve bilgiyle hareket eder. Duygu anketi veya korku endeksi de gelecekteki getiriyi kesinleştirmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "crowd",
+        "fraud",
+        "method"
+      ]
+    },
+    {
+      "heading": "Bilgi ile yorum nasıl ayrılır?",
+      "paragraphs": [
+        "Bir haberin özgün kaynağı, tarihi ve ölçülen verisi ayrı; paylaşanın geleceğe ilişkin çıkarımı ayrıdır. Garanti kazanç veya kayıpsız yapay zekâ iddiaları sayısal ekran görüntüsüyle doğrulanmış olmaz. Bu metin alım/satım zamanlaması veya kişisel psikolojik tanı üretmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "crowd",
+        "fraud",
+        "method"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Döngü her zaman aynı uzunlukta mı?",
-      "answer": "Hayır — halving döngüsü yaklaşık 4 yıl ama makro ekonomik koşullar döngünün uzunluğunu değiştirebilir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Kripto döngü psikolojisi, fiyat değişimleriyle birlikte görülen korku, aşırı güven ve sürü davranışını anlatan bir çerçevedir. Duyguların bir şemada sıralanması, piyasanın bir sonraki aşamasını takvimle tahmin etmeyi sağlamaz."
     },
     {
-      "question": "Döngü aşamasını nasıl ölçebilirim?",
-      "answer": "Fear & Greed index, MVRV değeri, social media volume, uzun vadeli tutucu davranışı gibi veriler — farklı ölçütlerin birlikte kullanımı daha sağlıklıdır."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Bir haberin özgün kaynağı, tarihi ve ölçülen verisi ayrı; paylaşanın geleceğe ilişkin çıkarımı ayrıdır. Garanti kazanç veya kayıpsız yapay zekâ iddiaları sayısal ekran görüntüsüyle doğrulanmış olmaz. Bu metin alım/satım zamanlaması veya kişisel psikolojik tanı üretmez."
     }
   ],
   "publishedAt": "2026-02-28",
-  "updatedAt": "2026-03-12",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "crowd",
+      "title": "FINRA — Sosyal medya ve sürü davranışı",
+      "url": "https://syndication.finra.org/content/following-crowd-investing-and-social-media",
+      "organization": "FINRA",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "fraud",
+      "title": "FINRA / SEC / NASAA — Yapay zekâ ve yatırım dolandırıcılığı",
+      "url": "https://syndication.finra.org/content/artificial-intelligence-ai-and-investment-fraud",
+      "organization": "FINRA / SEC / NASAA",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kripto döngü psikolojisi: FOMO, sürü davranışı ve veri yanlılığı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "status": "published",
+  "keywords": [
+    "Kripto Döngü Psikolojisi",
+    "kripto dongu psikolojisi"
+  ],
+  "summary": "Kripto döngü psikolojisi, fiyat değişimleriyle birlikte görülen korku, aşırı güven ve sürü davranışını anlatan bir çerçevedir. Duyguların bir şemada sıralanması, piyasanın bir sonraki aşamasını takvimle tahmin etmeyi sağlamaz.",
+  "relatedGuides": [
+    "btc-dominansi-nedir",
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto"
+  ],
+  "thumbnail": "/rehber-gorseller/kripto-dongu-psikolojisi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kripto-dongu-psikolojisi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

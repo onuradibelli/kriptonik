@@ -1,49 +1,129 @@
 {
   "slug": "dolar-stabilize-yontemleri",
-  "title": "Dolar Stabilize Yöntemleri: Kripto Portföyünde USD Koruma",
-  "description": "Kripto portföyünde dolar değerini koruma: stablecoin pas tutma, kur koruma, USD peg ve Türkiye'de prim etkisi.",
+  "title": "Kriptoda dolar referansı: Stablecoin, kur ve koruma sınırları",
+  "description": "Stablecoin ile dolar referansı, itfa koşulları, TL fiyatı ve fonlama stratejilerinin sınırları. Risksiz koruma iddiası içermeyen rehber.",
   "category": "Kur & Arbitraj",
-  "hero": "/rehber-gorseller/kur.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/dolar-stabilize-yontemleri-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/kac-tl/",
     "label": "Kaç TL? Canlı Çevirici"
   },
-  "intro": "Kripto piyasasında fiyat düşüşlerinden korunmanın en yaygın yolu USDT veya USDC gibi stablecoin'e geçmektir — ama 'stable' olmak her zaman 'dolar değerini korumak' demek değildir.",
+  "intro": "Kriptoda dolar karşılığına geçmek, fiyat dalgalanmasının bütün biçimlerini ortadan kaldırmaz. Stablecoin tutmak, banka doları veya sigortalı mevduatla aynı hak ve korumaları sağlamayabilir. Bu rehber ürün önerisi yerine farklı mekanizmaları karşılaştırır.",
   "sections": [
     {
-      "heading": "Stablecoin seçimi ve pas etkisi",
+      "heading": "Stablecoin neyi hedefler?",
       "paragraphs": [
-        "USDT ve USDC, en likit stablecoinlerdir — ama ikisinin de rezerv riski vardır. USDC düzenli denetim sunar; USDT rezerv şeffaflığı tartışmalıdır ama likiditesi çok yüksektir.",
-        "Türkiye'de ikinci katman vardır: USDT/TRY primi. Siz USDT'yi dolardan değil TL'den alıyorsunuz — prim yüksekse maliyet de yüksektir."
+        "Dolar stablecoinleri genellikle bir dolar çevresinde değer hedefler. Nakit benzeri rezerv, kripto teminatı veya başka mekanizmalar kullanılabilir. Piyasadaki işlem fiyatı hedefin altına ya da üstüne çıkabilir. Her ürünün teminat, saklama, yönetim ve itfa yapısı farklıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "fund"
       ]
     },
     {
-      "heading": "Türkiye'de dolar koruma stratejisi",
+      "heading": "Doğrudan itfa ile borsada satış",
       "paragraphs": [
-        "Kripto piyasasında 'dolar korunması' iki katmandır: (1) USD/TRY kur artışı — TL değer kaybından korunma, (2) USDT/TRY primi — yerel piyasa şartlarından etkilenen faktör.",
-        "Strateji: prim düşükken USDT alıp prim yüksekken harcamak, başlı başına bir getiri kalemidir — ama kur riski de taşır."
+        "İhraççıdan doğrudan itfa hakkı uygunluk şartları, ülke ve hesap koşullarına bağlı olabilir. Borsada token satmak ise o piyasadaki likidite ve fiyatla gerçekleşir. İhraççının bir dolar hedefi, her kullanıcının her anda bir dolardan satış yapacağını garanti etmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "fund"
       ]
     },
     {
-      "heading": "Depeg (sabitliğini kaybetme) riski",
+      "heading": "TL karşılığı neden ayrıca değişir?",
       "paragraphs": [
-        "Stablecoinler nadiren de olsa sabitliğini kaybedebilir: 2022'de UST/USD çöküşü, 2023'te USDC'nin geçici depeg'i örneklerdir. Depeg riski, rezerv şeffaflığı ve düzenleme statüsüyle ilgilidir.",
-        "Korunma: stablecoin portföyünü tek tip değil çeşitlendirin, rezerv şeffaflığı yüksek olanları tercih edin ve ani depeg durumunda çıkış likiditesini önceden bilin."
+        "Stablecoin dolar çevresinde kalsa bile USD/TRY ve yerel piyasa primi nedeniyle TL fiyatı değişebilir. USDT/TRY fiyatını doğrudan dolar kuru gibi kullanmak bu farkları gizler. Alım ve satım arasındaki spread, komisyon ve transfer maliyeti de sonuca dahildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "fund"
+      ]
+    },
+    {
+      "heading": "Fonlama stratejisi nakit eşdeğeri değildir",
+      "paragraphs": [
+        "Spot ve türev pozisyonlarını eşlemek bazı fiyat duyarlılıklarını azaltabilir, ancak fonlama değişimi, teminat, tasfiye ve karşı taraf risklerini ekler. Bu nedenle “dolar stabilize” ifadesi risksiz getiri sözü olarak kullanılmamalıdır. Hangi mekanizmanın hangi riski taşıdığı ayrı açıklanmalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "fund"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "USDT mi USDC mi daha güvenli?",
-      "answer": "İkisinin de avantajı var: USDT daha likit ve yaygın; USDC daha şeffaf ve düzenleme açısından daha güçlü. İkisini de biriktirmek risk dağılımı sağlar."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Kriptoda dolar karşılığına geçmek, fiyat dalgalanmasının bütün biçimlerini ortadan kaldırmaz. Stablecoin tutmak, banka doları veya sigortalı mevduatla aynı hak ve korumaları sağlamayabilir. Bu rehber ürün önerisi yerine farklı mekanizmaları karşılaştırır."
     },
     {
-      "question": "Depeg olduğunda ne yapmalıyım?",
-      "answer": "Önce nedeni doğrulayın — geçici panik mi, yapısal sorun mu? Geçici panik ise bekleyebilirsiniz; yapısal sorunsa erken çıkış daha az zarar getirir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Spot ve türev pozisyonlarını eşlemek bazı fiyat duyarlılıklarını azaltabilir, ancak fonlama değişimi, teminat, tasfiye ve karşı taraf risklerini ekler. Bu nedenle “dolar stabilize” ifadesi risksiz getiri sözü olarak kullanılmamalıdır. Hangi mekanizmanın hangi riski taşıdığı ayrı açıklanmalıdır."
     }
   ],
   "publishedAt": "2025-09-11",
-  "updatedAt": "2025-09-22",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "stable",
+      "title": "Ethereum — Stablecoin tasarımları",
+      "url": "https://ethereum.org/stablecoins/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "circle",
+      "title": "Circle — USDC rezerv açıklamaları",
+      "url": "https://www.circle.com/transparency",
+      "organization": "Circle",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "tether",
+      "title": "Tether — Rezerv ve dolaşım açıklamaları",
+      "url": "https://tether.to/en/transparency/",
+      "organization": "Tether",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "fund",
+      "title": "Bybit — Ürün özellikleri ve fundingInterval",
+      "url": "https://bybit-exchange.github.io/docs/v5/market/instrument",
+      "organization": "Bybit",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kriptoda dolar referansı: Stablecoin, kur ve koruma sınırları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "stablecoin",
+  "status": "published",
+  "keywords": [
+    "Dolar Stabilize Yöntemleri",
+    "dolar stabilize yontemleri"
+  ],
+  "summary": "Kriptoda dolar karşılığına geçmek, fiyat dalgalanmasının bütün biçimlerini ortadan kaldırmaz. Stablecoin tutmak, banka doları veya sigortalı mevduatla aynı hak ve korumaları sağlamayabilir. Bu rehber ürün önerisi yerine farklı mekanizmaları karşılaştırır.",
+  "relatedGuides": [
+    "usdt-try-primi-nedir",
+    "stablecoin-usdt-usdc-farki",
+    "borsalar-arasi-transfer-maliyetleri"
+  ],
+  "thumbnail": "/rehber-gorseller/dolar-stabilize-yontemleri-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/dolar-stabilize-yontemleri-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

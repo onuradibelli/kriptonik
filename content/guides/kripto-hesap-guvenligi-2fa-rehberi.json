@@ -1,56 +1,118 @@
 {
   "slug": "kripto-hesap-guvenligi-2fa-rehberi",
-  "title": "Kripto Hesap Güvenliği: 2FA, Whitelist ve Anti-Phishing Kodu",
-  "description": "Borsa hesabınızı güvenceye alma adımları: 2FA kurulumu, çekim adresi beyaz listesi, anti-phishing kodu, oturum kontrolü ve şüpheli durumda yapılacaklar.",
+  "title": "Kripto hesap güvenliği: 2FA türleri, kurtarma ve sınırları",
+  "description": "SMS, doğrulama uygulaması, güvenlik anahtarı ve kurtarma kodları. 2FA ile cüzdan anahtarı güvenliğinin farkını öğrenin.",
   "category": "Güvenlik",
-  "hero": "/rehber-gorseller/guvenlik.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/kripto-hesap-guvenligi-2fa-rehberi-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/iki-adimli-dogrulama-2fa/",
     "label": "Sözlükte: 2FA"
   },
-  "intro": "Borsa hesabınızın güvenliği, cüzdanınızdan bağımsız ayrı bir katmandır. Çoğu borsa güçlü güvenlik araçları sunar ama kullanıcı bunları aktif etmezse işe yaramaz.",
+  "intro": "İki faktörlü doğrulama, parolanın yanına ayrı bir doğrulama unsuru ekler. Merkezi borsa ve e-posta hesaplarında hesap ele geçirmeyi zorlaştırabilir. Zincir üstü özel anahtarın sızmasını veya kullanıcının yanlış işlem imzalamasını tek başına önlemez.",
   "sections": [
     {
-      "heading": "Etkinleştirilmesi gereken temel katmanlar",
+      "heading": "SMS, doğrulama uygulaması ve güvenlik anahtarı",
       "paragraphs": [
-        "Çoğu borsada şu araçlar hazır ama kapalı gelir — ilk gün aktifleştirin:"
+        "SMS kodları telefon numarası kontrolüne bağlıdır. Doğrulama uygulamaları zaman tabanlı kod üretebilir; donanım güvenlik anahtarları farklı bir mekanizma kullanır. Hizmetlerin sunduğu seçenekler ve kurtarma koşulları farklıdır. Her yöntemi yalnızca “2FA açık” etiketiyle eşdeğer kabul etmek önemli farkları gizleyebilir."
       ],
-      "bullets": [
-        "Authenticator uygulaması tabanlı 2FA (SMS değil)",
-        "Çekim adresi beyaz listesi (whitelist) — yeni adres ekleme 24 saat kilit",
-        "Anti-phishing kodu — borsanın gönderdiği e-postalarda kod görünmezse mail sahtedir",
-        "Oturum kontrolü — tanımadığınız cihazlardan çıkış yapın",
-        "IP bildirimi ve yeni cihaz uyarısı e-postalarını açık bırakın"
+      "bullets": [],
+      "sourceIds": [
+        "mfa",
+        "sim",
+        "security"
       ]
     },
     {
-      "heading": "Şüpheli durumda ne yapılmalı?",
+      "heading": "Kurtarma kodlarının rolü",
       "paragraphs": [
-        "2FA kodu gelmeden hesabınıza girişildiyse veya beklenmeyen çekim bildirimi geldiysse: hemen borsanın destek hattına güvenlik bildirimi yapın, şifreleri sıfırlayın, varlıkları başka bir borsa veya cüzdana transfer edin, bilgisayarınızı zararlı yazılım taramasından geçirin."
+        "İkinci faktör kaybedildiğinde yedek kod veya hizmetin kurtarma süreci gerekebilir. Yedek kodlar da hesaba erişim sağlayabilen hassas bilgidir. E-posta hesabının ele geçirilmesi parola sıfırlama süreçlerini etkileyebilir; güvenlik yalnızca borsa giriş ekranına indirgenemez."
       ],
-      "bullets": [
-        "Çekim adresi beyaz listesinde beklenmeyen bir adres varsa bu iç sızma işareti olabilir — borsaya gecikmeden haber verin."
+      "bullets": [],
+      "sourceIds": [
+        "mfa",
+        "sim",
+        "security"
       ]
     },
     {
-      "heading": "Anti-phishing kodu nasıl çalışır?",
+      "heading": "SIM swap ile ilişki",
       "paragraphs": [
-        "Borsanızın size ayarladığı kişisel kod, borsanın gönderdiği gerçek e-posta altında görünür. Kod e-postada yoksa o mail sahtedir — tıklamayın. Bu kod borsanızın güvenlik ayarları bölümünden seçilir."
+        "Saldırgan telefon numarasını kendi SIM veya eSIM’ine taşıtabilirse bazı SMS kodlarını alabilir. Bunun için cüzdan anahtarını bilmesi gerekmez. Telefonun mobil hizmeti aniden kaybetmesi farklı teknik nedenlerle de oluşabilir; tek başına kesin saldırı kanıtı değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "mfa",
+        "sim",
+        "security"
+      ]
+    },
+    {
+      "heading": "2FA hangi yetkiyi durdurmaz?",
+      "paragraphs": [
+        "Cüzdan seed’iyle farklı bir cihazda yapılan imza borsa hesabının 2FA ekranından geçmez. API anahtarları veya açık oturumlar da hizmete göre ayrı izinlere sahip olabilir. Giriş güvenliği, para çekme ayarları ve cüzdan anahtarı güvenliği ayrı kontrol alanlarıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "mfa",
+        "sim",
+        "security"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "2FA'yı kaybedersem hesabımı kurtarabilir miyim?",
-      "answer": "Evet, borsaların kimlik doğrulama süreci (KYC) ile hesap kurtarma prosedürü vardır — bu süreç 1-7 gün sürebilir ve beklemeyi gerektirir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "İki faktörlü doğrulama, parolanın yanına ayrı bir doğrulama unsuru ekler. Merkezi borsa ve e-posta hesaplarında hesap ele geçirmeyi zorlaştırabilir. Zincir üstü özel anahtarın sızmasını veya kullanıcının yanlış işlem imzalamasını tek başına önlemez."
     },
     {
-      "question": "2FA uygulamasını telefonda mı, bilgisayarda mı kullanmalıyım?",
-      "answer": "En güvenli seçenek donanım anahtarıdır (YubiKey). Telefonda uygulama, bilgisayarda tarayıcı eklentisi gibi üçüncü taraf çözümlerden daha güçlüdür."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Cüzdan seed’iyle farklı bir cihazda yapılan imza borsa hesabının 2FA ekranından geçmez. API anahtarları veya açık oturumlar da hizmete göre ayrı izinlere sahip olabilir. Giriş güvenliği, para çekme ayarları ve cüzdan anahtarı güvenliği ayrı kontrol alanlarıdır."
     }
   ],
   "publishedAt": "2026-03-17",
-  "updatedAt": "2026-03-30",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "mfa",
+      "title": "FTC — İki faktörlü doğrulama",
+      "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+      "organization": "FTC",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "sim",
+      "title": "FTC — SIM swap dolandırıcılığı",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself",
+      "organization": "FTC",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "security",
+      "title": "Ethereum — Cüzdan güvenliği ve dolandırıcılıklar",
+      "url": "https://ethereum.org/security/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kripto hesap güvenliği: 2FA türleri, kurtarma ve sınırları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "security",
+  "status": "published",
+  "keywords": [
+    "Kripto Hesap Güvenliği",
+    "kripto hesap guvenligi 2fa rehberi"
+  ],
+  "summary": "İki faktörlü doğrulama, parolanın yanına ayrı bir doğrulama unsuru ekler. Merkezi borsa ve e-posta hesaplarında hesap ele geçirmeyi zorlaştırabilir. Zincir üstü özel anahtarın sızmasını veya kullanıcının yanlış işlem imzalamasını tek başına önlemez.",
+  "relatedGuides": [
+    "kripto-cuzdan-guvenligi",
+    "token-approve-revoke-izinleri",
+    "borsa-ve-cuzdan-guvenlik-karsilastirmasi"
+  ],
+  "thumbnail": "/rehber-gorseller/kripto-hesap-guvenligi-2fa-rehberi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kripto-hesap-guvenligi-2fa-rehberi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

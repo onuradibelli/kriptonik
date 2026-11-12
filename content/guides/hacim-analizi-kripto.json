@@ -1,51 +1,107 @@
 {
   "slug": "hacim-analizi-kripto",
-  "title": "Kripto Hacim Analizi: Fiyat Hareketini Destekleyen Veri",
-  "description": "Kripto hacim analizi: gerçek hacim ile sahte hacim farkı, fiyat-hacim ilişkisi, OBV göstergesi ve likidite yönü okuma yöntemleri.",
+  "title": "Kripto hacim analizi: Likidite, fiyat ve veri kalitesi",
+  "description": "İşlem hacmi, likidite ve derinlik arasındaki farklar. Veri birimi, kapsam ve teknik göstergelerin sınırlarıyla kripto hacim analizi.",
   "category": "Analiz",
-  "hero": "/rehber-gorseller/analiz.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/hacim-analizi-kripto-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/kripto/bitcoin/",
     "label": "BTC Hacim Verilerini İzle"
   },
-  "intro": "Hacim, fiyat hareketinin kaç oyuncu tarafından desteklendiğini gösterir. Yükseliş ama hacimsiz — bu, güçsüzlük belirtisidir ve genelde geri dönüş olur.",
+  "intro": "İşlem hacmi belirli bir sürede el değiştiren miktarı veya parasal tutarı ölçer. Kaç farklı kişinin işlem yaptığını göstermez. Yüksek hacim tek başına gerçek likiditeyi, kurumsal katılımı veya fiyat hareketinin devamını kanıtlamaz.",
   "sections": [
     {
-      "heading": "Fiyat ve hacim ilişkisi",
+      "heading": "Hacmin birimi ve kapsamı",
       "paragraphs": [
-        "Sağlıklı yükseliş: fiyat artışı ve hacim artışı birlikte. Sağlıksız yükseliş: fiyat artışı, hacim düşüşü — bu, katılımcı azlığına işaret eder ve momentum kırılgandır."
+        "BTC miktarı, dolar karşılığı ve kontrat sayısı farklı hacim gösterimleridir. Spot hacim ile perpetual hacim aynı tabloya açıklamasız eklenmemelidir. Aynı varlığın yalnızca bir borsadaki hacmi küresel hacim değildir. Süre ve saat dilimi değiştiğinde karşılaştırılan aralık da değişebilir."
       ],
-      "bullets": [
-        "Düşüş ve yüksek hacim: panik satışı veya büyük kurumsal çıkış",
-        "Düşüş ve düşük hacim: güçlü bir satış baskısı yok — trend yorgunluğu",
-        "Yatay hareket ve düşük hacim: sıkışma, büyük hareket öncesi bekleme"
+      "bullets": [],
+      "sourceIds": [
+        "volume",
+        "method"
       ]
     },
     {
-      "heading": "Sahte hacim nasıl tespit edilir?",
+      "heading": "Fiyat artışı ile hacim artışı ne söyler?",
       "paragraphs": [
-        "Düşük likiditeli coinlerde wash trading (aynı hesaplar arası döndürme) yaygındır: hacim yüksek görünür ama emir defterinde gerçek likidite yoktur. Hacim ile emir defteri derinliğini karşılaştırın — ikisi orantılı değilse hacim güvenilir değildir. Borsaların ücretli hacim raporlarını izleyin: bazı borsalar gerçek hacim ile sahte hacim ayrımını kendi panelinde gösterir."
+        "İki serinin birlikte artması hareket sırasında daha fazla işlem yapıldığını gösterir. Her işlemde alıcı ve satıcı bulunduğundan bu bilgi tek başına yeni alıcıların gücünü ölçmez. Aynı katılımcının tekrar işlemleri hacmi artırabilir. Hacimden kesin trend devamı veya dönüş sonucu çıkarılamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "volume",
+        "method"
       ]
     },
     {
-      "heading": "OBV (On-Balance Volume) göstergesi",
+      "heading": "Likidite, derinlik ve sahte hacim",
       "paragraphs": [
-        "OBV, hacmi yönlü olarak toplayan basit bir gösterge: kapanış bir öncekinden yüksekse hacim pozitif, düşükse negatif toplanır. Fiyat OBV'den ayrılıyorsa momentum kırılganlığından şüphelenilir."
+        "Likidite işlem büyüklüğünün fiyata etkisiyle ilişkilidir; yüksek raporlanmış hacim dar spread veya derin emir defteri garantisi değildir. Sağlayıcıların yöntemleri farklı kalite kontrolleri kullanabilir. Bir hacim/derinlik uyumsuzluğu araştırma sorusudur; tek başına wash trading kanıtı sayılmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "volume",
+        "method"
+      ]
+    },
+    {
+      "heading": "OBV gibi göstergelerin sınırı",
+      "paragraphs": [
+        "OBV, kapanışın yönüne göre dönem hacmini toplar veya çıkarır. Seçilen borsanın ve mum aralığının hatalarını da devralır. Fiyatla ayrışması bir gözlemdir; geleceğin kesin işareti değildir. Veri kaynağı ve hesaplama dönemi belirtilmeden göstergeyi karşılaştırmak yanıltıcı olabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "volume",
+        "method"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Hangi borsadan hacim almalıyım?",
-      "answer": "Likidite en yüksek borsalardan (Binance, Bybit, OKX) — düşük likiditeli borsalardaki hacim gerçek piyasa katılımcısını yansıtmayabilir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "İşlem hacmi belirli bir sürede el değiştiren miktarı veya parasal tutarı ölçer. Kaç farklı kişinin işlem yaptığını göstermez. Yüksek hacim tek başına gerçek likiditeyi, kurumsal katılımı veya fiyat hareketinin devamını kanıtlamaz."
     },
     {
-      "question": "Yükselişte hacim düşükse pozisyonumu kapatmalı mıyım?",
-      "answer": "Tek başına hayır — ama stop-loss seviyenizi ve pozisyon boyutunu gözden geçirmek için sağlıklı bir uyumdur. Hacim momentum sinyalidir; kesin çıkış kararı değildir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "OBV, kapanışın yönüne göre dönem hacmini toplar veya çıkarır. Seçilen borsanın ve mum aralığının hatalarını da devralır. Fiyatla ayrışması bir gözlemdir; geleceğin kesin işareti değildir. Veri kaynağı ve hesaplama dönemi belirtilmeden göstergeyi karşılaştırmak yanıltıcı olabilir."
     }
   ],
   "publishedAt": "2025-11-18",
-  "updatedAt": "2025-11-24",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "volume",
+      "title": "CME Group — Hacim ve açık pozisyon raporları",
+      "url": "https://www.cmegroup.com/market-data/volume-open-interest.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kripto hacim analizi: Likidite, fiyat ve veri kalitesi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "status": "published",
+  "keywords": [
+    "Kripto Hacim Analizi",
+    "hacim analizi kripto"
+  ],
+  "summary": "İşlem hacmi belirli bir sürede el değiştiren miktarı veya parasal tutarı ölçer. Kaç farklı kişinin işlem yaptığını göstermez. Yüksek hacim tek başına gerçek likiditeyi, kurumsal katılımı veya fiyat hareketinin devamını kanıtlamaz.",
+  "relatedGuides": [
+    "destek-ve-direnc-nedir",
+    "temel-vs-teknik-analiz",
+    "btc-dominansi-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/hacim-analizi-kripto-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/hacim-analizi-kripto-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

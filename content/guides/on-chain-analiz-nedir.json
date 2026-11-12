@@ -1,52 +1,107 @@
 {
   "slug": "on-chain-analiz-nedir",
-  "title": "On-Chain Analiz Nedir? Hangi Veriler Anlamlıdır?",
-  "description": "On-chain (zincir üstü) analiz nedir? Aktif adres, işlem hacmi, borsa akışları, uzun vadeli tutucu davranışı ve whale hareketleri nasıl okunur?",
+  "title": "On-chain analiz nedir? Adres, transfer ve etiketlerin sınırları",
+  "description": "Aktif adres, büyük transfer, UTXO ve borsa etiketleri nasıl yorumlanır? Zincir üstü verinin gösterdiği ve göstermediği bilgiler.",
   "category": "Analiz",
-  "hero": "/rehber-gorseller/analiz.jpg",
-  "readMinutes": 6,
+  "hero": "/rehber-gorseller/on-chain-analiz-nedir-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/balina-takibi/",
     "label": "Kriptonik Balina Takibi"
   },
-  "intro": "On-chain analiz, blok zincirine yazılan her işlemin kamu defterinden okunmasıdır. Kripto piyasasının geleneksel finansta olmayan en büyük avantajıdır — ama yanlış okunması çok kolaydır.",
+  "intro": "On-chain analiz, blokzincirde kaydedilen işlemleri, bakiyeleri ve sözleşme etkinliğini inceler. Verinin herkese açık olması, adres sahibinin kimliğinin veya işlemin ekonomik amacının kesin olarak bilindiği anlamına gelmez.",
   "sections": [
     {
-      "heading": "Anlamlı metrikler",
+      "heading": "Adres sayısı ile kişi sayısı aynı değildir",
       "paragraphs": [
-        "Tüm zincir üstü verileri aynı değeri taşımaz. İstatistiksel olarak en güçlü olanlar:"
+        "Bir kişi çok sayıda adres kullanabilir; tek bir borsa adresi çok sayıda müşteriyi temsil edebilir. Aktif adres veya benzersiz cüzdan artışı doğrudan aynı sayıda yeni kullanıcı demek değildir. Bot işlemleri, sözleşme mimarisi ve ağ ücretleri de ölçümü etkileyebilir."
       ],
-      "bullets": [
-        "Aktif adres sayısı: gerçek kullanıcı aktivitesi göstergesi",
-        "Exchange net akışı: borsaya giriş (satış baskısı olasılığı) ve çıkış (uzun vadeli tutma)",
-        "Uzun vadeli tutucu davranışı: 1 yıl ve üzeri tutan adreslerin dağıtımı — döngü tepe ve dip göstergesi",
-        "MVRV değeri: piyasa değeri ile gerçekleştirilmiş piyasa değeri oranı"
+      "bullets": [],
+      "sourceIds": [
+        "btcdev",
+        "method"
       ]
     },
     {
-      "heading": "Zayıf ve yanıltıcı metrikler",
+      "heading": "Büyük transfer neden satış kanıtı değildir?",
       "paragraphs": [
-        "Her zincir üstü verisi anlamlı değildir: işlem sayısı ve hacim kolayca şişirilebilir (aynı para birkaç cüzdan arasında dolaştırılabilir), aktif adres birden fazla kez sayılabilir. Yüksek işlem sayısı gerçek kullanım demek değildir."
+        "Bitcoin işlemleri birden fazla girdi ve çıktı içerebilir. Çıktılardan biri gönderene dönen para üstü olabilir. Büyük görünen bir işlem iç cüzdan düzenlemesi veya saklama değişimi de olabilir. İşlem hash’i aktarımı doğrular; alım/satım niyetini doğrulamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "btcdev",
+        "method"
       ]
     },
     {
-      "heading": "Pratik okuma çerçevesi",
+      "heading": "Etiketlerin güvenilirliği",
       "paragraphs": [
-        "On-chain veriyi tek başına değil, fiyat ve türev verileriyle birlikte okuyun. Tek bir metrik ile kesin sinyal almak yanlıştır; farklı metriklerin aynı yönü göstermesi, olasılığı artırır. Kriptonik balina takibi ve OI radarı, bu verileri gerçek zamanlı sunar — borsa akışı ve uzun vadeli davranış ayrı ayrı işaretlenir."
+        "Borsa giriş/çıkışı gibi göstergeler adres etiketlerine bağlıdır. Etiketler sağlayıcı tahmini olabilir, zamanla güncellenebilir ve eksik kalabilir. Aynı etiket kümesini kullanan iki sitenin uyumlu olması bağımsız kanıt sayılmaz. Sözleşme ve ağ bağlamı olmadan tek bir transferden kimlik çıkarımı yapılamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "btcdev",
+        "method"
+      ]
+    },
+    {
+      "heading": "Kriptonik büyük işlem ekranı",
+      "paragraphs": [
+        "Mempool ekranı henüz onaylanmamış Bitcoin işlemlerini izler. Kesinleşmiş ağ verisi, net ekonomik transfer veya tanımlanmış kurumsal borsa akışı sunmaz. İnceleme için ağ, işlem durumu, girdi/çıktı yapısı ve zaman damgası birlikte okunmalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "btcdev",
+        "method"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "On-chain analiz geleceği öngörür mü?",
-      "answer": "Hayır — davranış kalıplarını gösterir, gelecek garantisi vermez. Tek metrikle işlem kararı vermek borsada zarar ihtimalini artırır."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "On-chain analiz, blokzincirde kaydedilen işlemleri, bakiyeleri ve sözleşme etkinliğini inceler. Verinin herkese açık olması, adres sahibinin kimliğinin veya işlemin ekonomik amacının kesin olarak bilindiği anlamına gelmez."
     },
     {
-      "question": "Balina hareketi her zaman fiyat etkiler mi?",
-      "answer": "Hayır — borsaya transfer OTC işlemi veya güvenlik dağıtımı olabilir. Kümülatif eğilim daha anlamlıdır."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Mempool ekranı henüz onaylanmamış Bitcoin işlemlerini izler. Kesinleşmiş ağ verisi, net ekonomik transfer veya tanımlanmış kurumsal borsa akışı sunmaz. İnceleme için ağ, işlem durumu, girdi/çıktı yapısı ve zaman damgası birlikte okunmalıdır."
     }
   ],
   "publishedAt": "2026-06-10",
-  "updatedAt": "2026-06-19",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "btcdev",
+      "title": "Bitcoin Developer — Blokzincir ve UTXO",
+      "url": "https://developer.bitcoin.org/devguide/block_chain.html",
+      "organization": "Bitcoin Developer",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "On-chain analiz nedir? Adres, transfer ve etiketlerin sınırları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "bitcoin",
+  "status": "published",
+  "keywords": [
+    "On-Chain Analiz Nedir? Hangi Veriler Anlamlıdır?",
+    "on chain analiz nedir"
+  ],
+  "summary": "On-chain analiz, blokzincirde kaydedilen işlemleri, bakiyeleri ve sözleşme etkinliğini inceler. Verinin herkese açık olması, adres sahibinin kimliğinin veya işlemin ekonomik amacının kesin olarak bilindiği anlamına gelmez.",
+  "relatedGuides": [
+    "bitcoin-nedir-nasil-calisir",
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto"
+  ],
+  "thumbnail": "/rehber-gorseller/on-chain-analiz-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/on-chain-analiz-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

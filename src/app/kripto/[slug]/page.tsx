@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: `${coin.symbol} Canlı Fiyatı ve Analizi`,
-    description: `${coin.name} (${coin.symbol}) anlık canlı fiyatı, TL karşılığı, ATH (${ath}), 24s likidasyon ısı haritası derinliği, fonlama arbitrajı ve teknik analiz göstergeleri.`,
+    description: `${coin.name} (${coin.symbol}) anlık canlı fiyatı, TL karşılığı, ATH (${ath}), izlenen gerçekleşmiş tasfiye kayıtları, fonlama arbitrajı ve teknik analiz göstergeleri.`,
     keywords: [
       `${coin.name.toLowerCase()} canlı fiyat`,
       `${coin.symbol.toLowerCase()} kaç tl`,
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     robots: isIndexable ? undefined : { index: false, follow: true },
     openGraph: {
       title: `${coin.symbol} Canlı Fiyatı ve Terminali`,
-      description: `${coin.name} için anlık fiyat, ₺ çevirici, ATH verileri ve Coinglass standartlarında likidasyon derinlik haritası.`,
+      description: `${coin.name} için anlık fiyat, ₺ çevirici, ATH verileri ve izlenen gerçekleşmiş tasfiye kayıtları.`,
       url: `${SITE_URL}/kripto/${coin.slug}/`,
       type: 'website'
     },
@@ -72,11 +72,11 @@ export default async function CoinTerminalPage({ params }: { params: Promise<{ s
   const faqs = coin.faqs || [
     {
       question: `1 ${coin.name} (${coin.symbol}) Kaç TL?`,
-      answer: `1 ${coin.name} (${coin.symbol}) anlık serbest piyasa ve Binance TR canlı kurlarıyla hesaplanmaktadır.`
+      answer: `1 ${coin.name} (${coin.symbol}) etkin spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanmaktadır.`
     },
     {
       question: `${coin.name} En Yüksek Kaç Doları (ATH) Gördü?`,
-      answer: `${coin.name} (${coin.symbol}) tüm zamanların en yüksek fiyatına (ATH) $${coin.athUsd ? coin.athUsd.toLocaleString('tr-TR') : coin.price} seviyesinde ulaşmıştır.`
+      answer: coin.athUsd?`${coin.name} için veri setindeki tarihsel ATH referansı $${coin.athUsd.toLocaleString('tr-TR')} olarak kayıtlıdır.`:'Bu varlık için doğrulanmış ATH verisi bulunmuyor.'
     }
   ];
 

@@ -1,51 +1,118 @@
 {
   "slug": "soguk-cuzdan-kurulum-adimlari",
-  "title": "Soğuk Cüzdan Kurulumu: Adım Adım Rehber",
-  "description": "Donanım cüzdanı (Ledger, Trezor) kurulumu: resmi satıcıdan alma, PIN ve seed oluşturma, fiziksel doğrulama ve ilk transfer adımları.",
+  "title": "Soğuk cüzdan kurulumu: Yedek, anahtar ve işlem doğrulama",
+  "description": "Soğuk cüzdan kurulumunda yeni yedek, PIN, alım adresi ve imza kontrolü. Donanım cihazının çözdüğü ve çözmediği riskler.",
   "category": "Cüzdan & Güvenlik",
-  "hero": "/rehber-gorseller/cuzdan.jpg",
-  "readMinutes": 6,
+  "hero": "/rehber-gorseller/soguk-cuzdan-kurulum-adimlari-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/soguk-cuzdan/",
     "label": "Sözlükte: Soğuk Cüzdan"
   },
-  "intro": "Donanım cüzdanı kurulumu, büyük varlık için son savunma hattıdır. Adımları doğru sırada yapmak, tek bir hata ile tüm varlığı kaybetmemenin tek yoludur.",
+  "intro": "Soğuk cüzdan, özel anahtarın sürekli çevrim içi ortama maruz kalmasını azaltan saklama yaklaşımıdır. Donanım cüzdanı bunun yaygın araçlarından biridir. Kurulum süreci marka ve modele bağlıdır; bu yazı evrensel düğme sırası yerine güvenlik mantığını açıklar.",
   "sections": [
     {
-      "heading": "Adım 1-3: Doğru cihazı almak",
+      "heading": "Başlangıç durumunun anlamı",
       "paragraphs": [
-        "Donanım cüzdanı alırken en kritik kural: resmi satıcıdan (üreticinin kendi sitesi veya yetkili dağıtıcı) almak. İkinci el cihaz veya uygun fiyatlı ürünler kurcalanmış olabilir ve seed ifadesi saldırganda olabilir."
+        "Yeni bir cüzdan oluşturmak ile mevcut yedeği geri yüklemek farklı işlemlerdir. Başkası tarafından verilmiş hazır seed üzerinde yalnızca kullanıcı kontrolü olduğu varsayılamaz. Cihazın görünümü veya kutusundaki mühür tek başına bütünlüğün kesin kanıtı değildir; üreticinin doğrulama süreci ayrıca önem taşır."
       ],
-      "bullets": [
-        "Cihaz plastik bandıyla gelmezse veya test edilmiş görünüyorsa kullanmayın",
-        "Cihazın seri numarası ile üretici sitesinde doğrulama yapın — Ledger ve Trezor bunu destekler",
-        "Cihaz ekranı, sizi kandırmak isteyen sahte yazılımlara karşı savunmanızdır — her işlem cihaz ekranında görüntülenir"
+      "bullets": [],
+      "sourceIds": [
+        "backup",
+        "keys",
+        "security"
       ]
     },
     {
-      "heading": "Adım 4-6: Kurulum ve yedekleme",
+      "heading": "Yedek ve yerel PIN",
       "paragraphs": [
-        "Cihazı kendi bilgisayarınızda resmi uygulama ile kurun. PIN kodu ayarlayın ve seed ifadesi 12-24 kelime sırayla ekranda okunur — bunları kalemle kağıda yazın. Yedekleme sonrasında gerçekten geri yüklenebiliyor mu? Küçük bir transferle (örn 0,0001 BTC) deneyin: cihazı sıfırlayın, seed ile geri yükleyin ve varlığın göründüğünü doğrulayın."
+        "Yedek anahtarlara yeniden erişim sağlarken PIN yerel cihaz kullanımını sınırlar. PIN değişikliği seed’i değiştirmez. Yedeğin fotoğrafını almak veya destek görevlisine iletmek cihazın çevrim dışı tasarımını anlamsızlaştırabilir; sır farklı bir kanaldan açığa çıkmış olur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "backup",
+        "keys",
+        "security"
       ]
     },
     {
-      "heading": "Adım 7-10: İlk transfer ve günlük kullanım",
+      "heading": "Alım adresi ve işlem ekranı",
       "paragraphs": [
-        "İlk transferi küçük tutarla yapın — yanlış adres veya ağ seçimi tüm varlığı kaybetmenize yol açabilir. BTC mi, ETH mi, hangi ağ üzerinden — mutlaka cihaz ekranında doğrulayın. Günlük kullanım için sıcak cüzdanınızı soğuk cüzdandan ayırın: sıcak cüzdana sadece harcayabileceğiniz miktarı tutun."
+        "Bilgisayardaki adres ile cihaz ekranındaki adresin tutarlı olması işlem doğrulamanın parçasıdır. Doğru ağ ve varlık desteği de gerekir. Küçük tutarlı deneme bir işlem akışını test edebilir, fakat sonraki bütün sözleşme imzalarının güvenli olacağını garanti etmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "backup",
+        "keys",
+        "security"
+      ]
+    },
+    {
+      "heading": "Çevrim dışı anahtar neyi çözmez?",
+      "paragraphs": [
+        "Yanlış adrese gönderim, zararlı izin imzalama ve cihaz dışında ifşa edilen yedek ayrı risklerdir. İşlem geçmişi blokzincirdedir; cihaz bozulduğunda varlıklar fiziksel olarak cihazın içinde kaybolmaz. Kurtarma ise geçerli yedek, uygun standart ve varsa ek parola bilgisine bağlıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "backup",
+        "keys",
+        "security"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Donanım cüzdanı yine de hacklenebilir mi?",
-      "answer": "Seed ifadesi ele geçirilmediği sürece pratikte hacklenemez. En zayıf nokta: seed ifadesi ve kullanıcının imza atarken okumaması."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Soğuk cüzdan, özel anahtarın sürekli çevrim içi ortama maruz kalmasını azaltan saklama yaklaşımıdır. Donanım cüzdanı bunun yaygın araçlarından biridir. Kurulum süreci marka ve modele bağlıdır; bu yazı evrensel düğme sırası yerine güvenlik mantığını açıklar."
     },
     {
-      "question": "Birden fazla cüzdan kullanmak mantıklı mı?",
-      "answer": "Evet — kullanım amacına göre ayrılmış cüzdanlar tek noktadan kayıp riskini azaltır. Örnek: günlük harcama sıcak, uzun vadeli birikim soğuk cüzdan."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Yanlış adrese gönderim, zararlı izin imzalama ve cihaz dışında ifşa edilen yedek ayrı risklerdir. İşlem geçmişi blokzincirdedir; cihaz bozulduğunda varlıklar fiziksel olarak cihazın içinde kaybolmaz. Kurtarma ise geçerli yedek, uygun standart ve varsa ek parola bilgisine bağlıdır."
     }
   ],
   "publishedAt": "2026-07-31",
-  "updatedAt": "2026-08-12",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "backup",
+      "title": "Trezor — Cüzdan yedeğini koruma",
+      "url": "https://trezor.io/guides/backups-recovery/general-standards/keeping-your-wallet-backup-safe",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "keys",
+      "title": "Trezor — Açık ve özel anahtarlar",
+      "url": "https://trezor.io/learn/basics/public-and-private-keys-explained",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "security",
+      "title": "Ethereum — Cüzdan güvenliği ve dolandırıcılıklar",
+      "url": "https://ethereum.org/security/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Soğuk cüzdan kurulumu: Yedek, anahtar ve işlem doğrulama — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "wallet",
+  "status": "published",
+  "keywords": [
+    "Soğuk Cüzdan Kurulumu",
+    "soguk cuzdan kurulum adimlari"
+  ],
+  "summary": "Soğuk cüzdan, özel anahtarın sürekli çevrim içi ortama maruz kalmasını azaltan saklama yaklaşımıdır. Donanım cüzdanı bunun yaygın araçlarından biridir. Kurulum süreci marka ve modele bağlıdır; bu yazı evrensel düğme sırası yerine güvenlik mantığını açıklar.",
+  "relatedGuides": [
+    "mobil-cuzdan-guvenligi",
+    "borsa-ve-cuzdan-guvenlik-karsilastirmasi",
+    "seed-yedekleme-yontemleri"
+  ],
+  "thumbnail": "/rehber-gorseller/soguk-cuzdan-kurulum-adimlari-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/soguk-cuzdan-kurulum-adimlari-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

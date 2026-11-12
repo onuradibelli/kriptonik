@@ -6,33 +6,19 @@ import { useEffect, useState } from 'react';
  * Shared Binance klines fetcher with module-level cache + in-flight dedupe.
  * Used by real RSI computation and real sparklines (replaces synthetic data).
  */
-const cache = new Map<string, number[]>();
+const cache = new Map<string, {closes:number[]; at:number}>();
 const inflight = new Map<string, Promise<number[]>>();
 
 async function fetchCloses(symbol: string, limit: number): Promise<number[]> {
   const key = `${symbol}:${limit}`;
   const cached = cache.get(key);
-  if (cached) return cached;
+  if (cached && Date.now()-cached.at < 60000) return cached.closes;
 
   const pending = inflight.get(key);
   if (pending) return pending;
 
-  const promise = fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(symbol)}&interval=1h&limit=${limit}`, {
-    cache: 'no-store',
-    headers: { Accept: 'application/json' },
-  })
-    .then((res) => {
-      if (!res.ok) throw new Error(`klines HTTP ${res.status}`);
-      return res.json();
-    })
-    .then((rows: unknown[]) => {
-      const closes = rows
-        .map((row) => parseFloat((row as unknown[])[4] as string))
-        .filter((n) => !isNaN(n));
-      if (closes.length < 2) throw new Error('insufficient klines data');
-      cache.set(key, closes);
-      return closes;
-    })
+  const promise = fetch(`/api/klines?symbol=${encodeURIComponent(symbol)}&limit=${limit}`, { cache:'no-store',headers:{Accept:'application/json'},signal:AbortSignal.timeout(15000) })
+    .then(async(res)=>{if(!res.ok)throw new Error('Mum kaynağı erişilemiyor');const j=await res.json();if(!Array.isArray(j.closes)||j.closes.length<2||j.closes.some((v:unknown)=>typeof v!=='number'||!Number.isFinite(v)||v<=0))throw new Error('Geçersiz mum verisi');cache.set(key,{closes:j.closes,at:Date.now()});return j.closes as number[];})
     .finally(() => {
       inflight.delete(key);
     });
@@ -43,23 +29,25 @@ async function fetchCloses(symbol: string, limit: number): Promise<number[]> {
 
 export function useKlines(symbol?: string, limit = 100) {
   const [closes, setCloses] = useState<number[] | undefined>(() =>
-    symbol ? cache.get(`${symbol}:${limit}`) : undefined
+    symbol ? cache.get(`${symbol}:${limit}`)?.closes : undefined
   );
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!symbol) return;
+    if (!symbol) {setCloses(undefined);return;}
     let active = true;
-    setFailed(false);
+    setCloses(undefined);
+    const load=()=>{setFailed(false);
     fetchCloses(symbol, limit)
       .then((c) => {
         if (active) setCloses(c);
       })
       .catch(() => {
-        if (active) setFailed(true);
-      });
+        if (active) {setFailed(true);setCloses(undefined);}
+      });};
+    load();const timer=setInterval(load,60000);
     return () => {
-      active = false;
+      active = false;clearInterval(timer);
     };
   }, [symbol, limit]);
 

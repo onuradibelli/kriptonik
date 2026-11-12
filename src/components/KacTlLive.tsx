@@ -26,10 +26,10 @@ export function KacTlLivePrices({ symbol }: { symbol: string }) {
       <div className="mt-3 font-mono text-lg font-black text-[var(--foreground)]">
         {try_ !== null
           ? `${try_ >= 10 ? try_.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : try_.toFixed(4)} ₺`
-          : <span className="text-[var(--card-muted)] animate-pulse">yükleniyor…</span>}
+          : <span className="text-[var(--card-muted)] ">veri bekleniyor</span>}
       </div>
       <div className="mt-1 text-[12px] font-mono text-[var(--card-muted)]">
-        {usd !== null ? `$${usd.toLocaleString('tr-TR')} USD` : symbol === 'USD' || symbol === 'USDT' ? 'canlı API' : '—'}
+        {usd !== null ? `$${usd.toLocaleString('tr-TR')} USD` : symbol === 'USD' || symbol === 'USDT' ? 'kaynaklı kur' : '—'}
       </div>
     </>
   );
@@ -47,7 +47,7 @@ export function KacTlLiveChange({ symbol }: { symbol: string }) {
     ch = t?.change24h != null ? t.change24h : null;
   }
 
-  if (ch === null) return <span className="font-mono text-xs text-[var(--card-muted)]">canlı</span>;
+  if (ch === null) return <span className="font-mono text-xs text-[var(--card-muted)]">—</span>;
   return (
     <span className={`font-mono text-xs font-bold ${ch >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
       {ch >= 0 ? '+' : ''}{ch.toFixed(2)}%

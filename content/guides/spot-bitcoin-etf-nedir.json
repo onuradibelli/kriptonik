@@ -1,0 +1,143 @@
+{
+  "slug": "spot-bitcoin-etf-nedir",
+  "title": "Spot Bitcoin ETF nedir? Fon akışı, hacim ve BTC sahipliği farkı",
+  "description": "Spot Bitcoin ETF ve ETP yapısı, doğrudan BTC sahipliği, fon akışı ile hacim farkı. Resmî kaynaklarla açıklanan temel kavramlar.",
+  "category": "Piyasa Verileri",
+  "intro": "Spot Bitcoin ETF adıyla anılan borsada işlem gören ürünler, payları üzerinden Bitcoin fiyatına maruziyet sağlamayı amaçlar. Bir pay satın almak, kişisel cüzdanda BTC tutmakla aynı işlem veya hak yapısı değildir. Ürün belgesi belirleyicidir.",
+  "sections": [
+    {
+      "heading": "ETF ve ETP terimleri neden ayrılır?",
+      "paragraphs": [
+        "ETP borsada işlem gören ürünler için geniş bir terimdir. ABD’de spot Bitcoin ve Ether ürünlerinin bir bölümü tröst yapısındadır; adında ETF geçse de 1940 Yatırım Şirketleri Kanunu kapsamında kayıtlı geleneksel fonlarla aynı çerçeveye tabi olmayabilir. Bu açıklama belirli ABD ürün yapısını anlatır; bütün ülkelerin kurallarına genellenmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "etf",
+        "secetp",
+        "ibit",
+        "cap"
+      ]
+    },
+    {
+      "heading": "Spot ürün ile vadeli ürün farkı",
+      "paragraphs": [
+        "Spot ürün dayanak kripto varlığı saklama düzeni üzerinden tutmayı hedefleyebilir; vadeli ürün ise fiyat maruziyetini türevlerle oluşturabilir. Sözleşme yenileme, teminat ve izleme farkları bu iki yapıda değişir. İsimde Bitcoin bulunması iki ürünün aynı stratejide olduğunu kanıtlamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "etf",
+        "secetp",
+        "ibit",
+        "cap"
+      ]
+    },
+    {
+      "heading": "Pay fiyatı neden BTC fiyatına eşit değildir?",
+      "paragraphs": [
+        "Bir payın temsil ettiği varlık miktarı ürünün pay yapısına bağlıdır. Net varlık değeri ile borsada işlem gören fiyat geçici olarak ayrışabilir. Ücret ve giderler, işlem saatleri ve kullanılan referans endeks de sonucu etkiler. Bir payın fiyatının düşük olması BTC’nin ucuz olduğu anlamına gelmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "etf",
+        "secetp",
+        "ibit",
+        "cap"
+      ]
+    },
+    {
+      "heading": "Hacim, fon akışı ve varlık büyüklüğü",
+      "paragraphs": [
+        "Borsa hacmi payların el değiştirmesini ölçer. Net akış pay yaratımı ve itfasıyla ilişkili farklı bir metriktir. Yönetilen varlık değeri hem akış hem de dayanak fiyat değişimi nedeniyle hareket edebilir. Fonun büyüklüğündeki her artışı yeni para girişi diye yazmak hatalıdır.",
+        "Varsayımsal olarak aynı BTC miktarı fiyat artışıyla daha yüksek dolar değere ulaşabilir. Bu durumda varlık değeri artarken yeni pay yaratılmamış olabilir. Kriptonik ETF ekranındaki kaynak ve tarih bu ayrımı değerlendirmek için birlikte okunmalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "etf",
+        "secetp",
+        "ibit",
+        "cap"
+      ]
+    },
+    {
+      "heading": "Resmî belge neyi doğrular?",
+      "paragraphs": [
+        "İzahname, ücret, saklayıcı, referans endeks ve risk koşullarını incelemeye yarar. Bir düzenleyici kurumun belirli ürünün işlem görmesine izin vermesi Bitcoin fiyatını veya yatırımın güvenliğini onayladığı anlamına gelmez. Burada belirli fon, aracı kurum veya işlem önerilmemektedir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "etf",
+        "secetp",
+        "ibit",
+        "cap"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Spot Bitcoin ETF payı almak BTC sahibi olmakla aynı mı?",
+      "answer": "Kişisel cüzdanda anahtar kontrolüyle BTC tutmak ile ürün payına sahip olmak farklı hak ve saklama yapılarıdır."
+    },
+    {
+      "question": "ETF işlem hacmi net fon akışı mı demektir?",
+      "answer": "Hayır. Hacim payların el değiştirmesidir; net akış pay yaratımı ve itfasıyla ilişkili farklı bir ölçümdür. Varlık değeri fiyatla da değişebilir."
+    }
+  ],
+  "author": "Kriptonik Editoryal",
+  "updatedAt": "2026-11-12",
+  "publishedAt": "2026-11-12",
+  "reviewedAt": "2026-11-12",
+  "hero": "/rehber-gorseller/spot-bitcoin-etf-nedir-kapak-v2.webp",
+  "heroAlt": "Spot Bitcoin ETF nedir? Fon akışı, hacim ve BTC sahipliği farkı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "etf",
+  "sources": [
+    {
+      "id": "etf",
+      "title": "SEC Investor.gov — Bitcoin ve Ether ETP bülteni",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/ETPBulletinSeptember2024",
+      "organization": "SEC Investor.gov",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "secetp",
+      "title": "SEC — Kripto ETP açıklama başlıkları",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/cf-crypto-asset-exchange-traded-products-070125",
+      "organization": "SEC",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "ibit",
+      "title": "iShares — Bitcoin Trust ürün yapısı",
+      "url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
+      "organization": "BlackRock / iShares",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "cap",
+      "title": "Coinbase — Piyasa değeri tanımı",
+      "url": "https://www.coinbase.com/learn/crypto-basics/what-is-market-cap",
+      "organization": "Coinbase",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer kripto rehberleri"
+  },
+  "readMinutes": 2,
+  "keywords": [
+    "Spot Bitcoin ETF nedir? Fon akışı, hacim ve BTC sahipliği farkı",
+    "spot bitcoin etf nedir"
+  ],
+  "summary": "Spot Bitcoin ETF adıyla anılan borsada işlem gören ürünler, payları üzerinden Bitcoin fiyatına maruziyet sağlamayı amaçlar. Bir pay satın almak, kişisel cüzdanda BTC tutmakla aynı işlem veya hak yapısı değildir. Ürün belgesi belirleyicidir.",
+  "relatedGuides": [
+    "slipaj-spread-fiyat-etkisi",
+    "acik-pozisyon-oi-nedir",
+    "bitcoin-nedir-nasil-calisir"
+  ],
+  "thumbnail": "/rehber-gorseller/spot-bitcoin-etf-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/spot-bitcoin-etf-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
+}

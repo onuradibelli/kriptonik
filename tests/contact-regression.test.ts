@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import worker from '../worker.ts';
+const context={waitUntil:()=>{},passThroughOnException:()=>{}};
+function environment(){const writes:any[]=[];const db={prepare(sql:string){return{bind(...args:any[]){if(sql.includes('INSERT INTO contact_messages'))writes.push(args);return this},run:async()=>({}),all:async()=>({results:[]}),first:async()=>({n:0,cnt:0})}}};return{env:{LIQ_DB:db,ASSETS:{fetch:async()=>new Response('asset')},TURNSTILE_SECRET_KEY:'local-test-secret'},writes};}
+const message={name:'Yerel Test',email:'qa@example.invalid',message:'Bu yalnızca bellek içi otomatik doğrulama testidir.',turnstileToken:'local-test-token'};
+test('contact rejects missing human verification before saving any message',async()=>{const {env,writes}=environment();const r=await worker.fetch(new Request('https://kriptonik.com/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...message,turnstileToken:''})}),env as any,context);assert.equal(r.status,400);assert.equal(writes.length,0)});
+test('contact saves only after a successful verification for the expected hostname',async()=>{const original=globalThis.fetch;try{
+ globalThis.fetch=async(url:any)=>{assert.equal(String(url),'https://challenges.cloudflare.com/turnstile/v0/siteverify');return Response.json({success:true,hostname:'kriptonik.com'})};
+ const {env,writes}=environment();const r=await worker.fetch(new Request('https://kriptonik.com/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(message)}),env as any,context);assert.equal(r.status,200);assert.equal(writes.length,1);
+ globalThis.fetch=async()=>Response.json({success:true,hostname:'other.example.invalid'});const next=environment();const denied=await worker.fetch(new Request('https://kriptonik.com/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(message)}),next.env as any,context);assert.equal(denied.status,403);assert.equal(next.writes.length,0);
+ }finally{globalThis.fetch=original}});

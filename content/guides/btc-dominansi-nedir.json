@@ -1,51 +1,111 @@
 {
   "slug": "btc-dominansi-nedir",
-  "title": "BTC Dominansı Nedir? Altcoin Sezonunu Nasıl Okurum?",
-  "description": "BTC dominansı nedir, altcoin sezonu nasıl belirlenir, dominans düşüşü ne anlama gelir ve döngü okuma pratikleri.",
+  "title": "BTC dominansı nedir? Piyasa payı neyi gösterir, neyi göstermez?",
+  "description": "Bitcoin dominansının hesaplanması, veri sağlayıcıları arasındaki farklar ve altcoin sezonu yorumunun sınırları. Kaynaklı piyasa verisi rehberi.",
   "category": "Piyasa Döngüsü",
-  "hero": "/rehber-gorseller/piyasa.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/btc-dominansi-nedir-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/kripto/bitcoin/",
     "label": "BTC Canlı Terminal"
   },
-  "intro": "BTC dominansı, toplam kripto piyasa değerinde Bitcoin'in payıdır. Yükseldiğinde sermaye Bitcoin'e akar; düştüğünde sermaye altcoinlere yayılır — buna 'altcoin sezonu' denir.",
+  "intro": "Bitcoin dominansı, belirli bir veri sağlayıcısının izlediği toplam kripto piyasa değeri içinde Bitcoin’in payıdır. Bir oran değişimidir; tek başına gerçek para akışını ölçmez ve altcoin sezonunun başladığını kanıtlamaz.",
   "sections": [
     {
-      "heading": "Dominans nasıl hesaplanır?",
+      "heading": "BTC dominansı nasıl hesaplanır?",
       "paragraphs": [
-        "BTC market cap ÷ toplam kripto market cap × 100. 2021 peak'te %70'e yakın, bazı düşüş dönemlerinde %40'ın altına inmiştir. Düşüş, sermayenin altcoinlere geçtiğinin göstergesidir — ama bu her zaman altcoinlerin yükselmesi anlamına gelmez, genel piyasa da düşüşte olabilir."
+        "Formül Bitcoin piyasa değeri / kapsanan toplam piyasa değeri × 100 şeklindedir. Varsayımsal olarak BTC değeri 1 trilyon, kapsanan piyasa 2 trilyon dolar ise oran yüzde 50 olur. Bitcoin sabit kalırken diğer varlıkların toplamı büyürse dominans düşebilir. Bu, Bitcoin’den mutlaka para çıktığı anlamına gelmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "method",
+        "cap"
+      ]
+    },
+    {
+      "heading": "Sağlayıcılar neden farklı oran gösterir?",
+      "paragraphs": [
+        "Piyasa değeri fiyat ile dolaşımdaki arzdan hesaplanır. Dahil edilen tokenlar, stablecoinler, wrapped varlıklar ve arz tahminleri sağlayıcıya göre farklı olabilir. Çift sayım veya güncellenme zamanları da paydayı etkileyebilir. Bu nedenle iki kaynağın dominansını karşılaştırırken yalnızca yüzdeye bakmak yeterli değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "method",
+        "cap"
+      ]
+    },
+    {
+      "heading": "Altcoin sezonu yorumu neden sınırlıdır?",
+      "paragraphs": [
+        "Dominansın düşmesi bütün altcoinlerin yükseldiğini göstermez. Birkaç büyük varlığın ağırlığı, yeni arz veya stablecoin piyasa değeri oranı değiştirebilir. Bitcoin ve diğer varlıklar aynı anda değer kaybederken de BTC payı azalabilir. Toplam orandan tek bir coin için sonuç çıkarmak metodolojik hatadır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "method",
+        "cap"
+      ]
+    },
+    {
+      "heading": "Nesnel takip için kontrol listesi",
+      "paragraphs": [
+        "Aynı sağlayıcının aynı kapsamını zaman içinde izlemek daha tutarlı bir karşılaştırma sağlar. Piyasa değeri, fiyat ve hacim ayrı metrikler olarak ele alınmalıdır. Bu gösterge portföy ağırlığı veya alım/satım zamanlaması önermez."
       ],
       "bullets": [
-        "Dominans ↑ + fiyat↑: kalabalık Bitcoin'e sığınmış — güvenli liman etkisi",
-        "Dominans ↓ + altcoin fiyatı↑: sermaye riske yayılıyor — altcoin sezonu",
-        "Dominans ↑ + altcoin fiyatı↓: altcoinlerde para çıkışı — boğa piyasasında bile olabilir"
-      ]
-    },
-    {
-      "heading": "Dominans düşüşü neden olur?",
-      "paragraphs": [
-        "Altcoin piyasasının hızlı büyümesi, kurumsal yatırımcıların Ethereum veya L2'lere geçişi, yeni token arzı (airdrop, DeFi sezonu) ve ETF gibi kurumsal ürünler — hepsi dominansı etkiler. Dominans düşüşü otomatik olarak her altcoin yükselişi demek değildir."
-      ]
-    },
-    {
-      "heading": "Pratik kullanımı",
-      "paragraphs": [
-        "Dominansı, portföy dağılımınıza karar vermek için kullanın: dominans düşüş trendindeyse altcoin payı artırılabilir, yükseliş trendindeyse Bitcoin payı korunur. Ayrıca stablecoin bakiyesi de göstergeye eklenebilir — sermayenin çıkışta mı birikimde mi olduğunu netleştirir."
+        "Paydaya hangi varlıklar dahil?",
+        "Arz verisi hangi tarihten?",
+        "Dönem boyunca kapsam değişti mi?"
+      ],
+      "sourceIds": [
+        "method",
+        "cap"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Dominans düşüşü her zaman altcoin sezonu mu demektir?",
-      "answer": "Hayır — tüm kripto piyasası düşüşte de dominans değişebilir. Altcoin fiyatlarının BTC'ye göre performansı daha anlamlıdır."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Bitcoin dominansı, belirli bir veri sağlayıcısının izlediği toplam kripto piyasa değeri içinde Bitcoin’in payıdır. Bir oran değişimidir; tek başına gerçek para akışını ölçmez ve altcoin sezonunun başladığını kanıtlamaz."
     },
     {
-      "question": "Dominans verisi nereden alınır?",
-      "answer": "CoinGecko ve TradingView gibi veri sağlayıcılar canlı dominans grafikleri sunar. Kriptonik de ana sayfada BTC market cap yüzdesini gerçek zamanlı göstermektedir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Aynı sağlayıcının aynı kapsamını zaman içinde izlemek daha tutarlı bir karşılaştırma sağlar. Piyasa değeri, fiyat ve hacim ayrı metrikler olarak ele alınmalıdır. Bu gösterge portföy ağırlığı veya alım/satım zamanlaması önermez."
     }
   ],
   "publishedAt": "2025-07-22",
-  "updatedAt": "2025-07-30",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "cap",
+      "title": "Coinbase — Piyasa değeri tanımı",
+      "url": "https://www.coinbase.com/learn/crypto-basics/what-is-market-cap",
+      "organization": "Coinbase",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "BTC dominansı nedir? Piyasa payı neyi gösterir, neyi göstermez? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "status": "published",
+  "keywords": [
+    "BTC Dominansı Nedir? Altcoin Sezonunu Nasıl Okurum?",
+    "btc dominansi nedir"
+  ],
+  "summary": "Bitcoin dominansı, belirli bir veri sağlayıcısının izlediği toplam kripto piyasa değeri içinde Bitcoin’in payıdır. Bir oran değişimidir; tek başına gerçek para akışını ölçmez ve altcoin sezonunun başladığını kanıtlamaz.",
+  "relatedGuides": [
+    "kripto-dongu-psikolojisi",
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto"
+  ],
+  "thumbnail": "/rehber-gorseller/btc-dominansi-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/btc-dominansi-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

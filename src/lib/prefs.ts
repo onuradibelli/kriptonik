@@ -31,7 +31,7 @@ export function loadPrefs(): KriptonikPrefs {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return { ...DEFAULT_PREFS, ...parsed };
+      return {theme:['system','light','dark','oled'].includes(parsed?.theme)?parsed.theme:DEFAULT_PREFS.theme,accent:['blue','teal','purple','orange'].includes(parsed?.accent)?parsed.accent:DEFAULT_PREFS.accent,palette:['default','colorblind','inverted'].includes(parsed?.palette)?parsed.palette:DEFAULT_PREFS.palette,fontSize:['sm','md','lg'].includes(parsed?.fontSize)?parsed.fontSize:DEFAULT_PREFS.fontSize,reduceMotion:parsed?.reduceMotion===true,reduceBlur:parsed?.reduceBlur===true};
     }
     // Eski tek-anahtar temasını migrasyonla devral
     const legacy = window.localStorage.getItem(LEGACY_THEME_KEY);
@@ -49,6 +49,7 @@ export function savePrefs(prefs: KriptonikPrefs): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     window.localStorage.removeItem(LEGACY_THEME_KEY);
+    window.dispatchEvent(new Event('kriptonik:prefs'));
   } catch {
     // localStorage dolu/kapalı olabilir — sessizce geç
   }

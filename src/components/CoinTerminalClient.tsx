@@ -10,6 +10,8 @@ import { useLiveDerivatives, normalizePair, LiveDerivativeItem } from '../lib/us
 import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { formatUsd, formatTry } from '../lib/format';
 import TradingViewChart from './TradingViewChart';
+import FundingVenueCards from './FundingVenueCards';
+import CoinMarketQuotes from './CoinMarketQuotes';
 import LiquidationHeatmap from './LiquidationHeatmap';
 import Sparkline from './Sparkline';
 import CoinIcon from './CoinIcon';
@@ -64,17 +66,17 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
 
   // Live dynamic price from WebSocket engine
   const liveTick = tickers[coin.binanceSymbol];
-  const price = liveTick?.price || coin.price;
-  const change = liveTick?.change24h !== undefined ? liveTick.change24h : coin.change24h;
+  const price = liveTick?.price ?? 0;
+  const change = liveTick?.change24h !== undefined ? liveTick.change24h : 0;
   const isPos = change >= 0;
 
   const usdtRate: number | null = kur.usdtTry;
-  const tryPrice = usdtRate !== null ? price * usdtRate : null;
+  const tryPrice = usdtRate !== null && liveTick ? price * usdtRate : null;
 
   // High & Low 24h calculations
-  const high24 = liveTick?.high24h || coin.high24h || price * 1.028;
-  const low24 = liveTick?.low24h || coin.low24h || price * 0.972;
-  const rangePct = Math.min(100, Math.max(0, ((price - low24) / (high24 - low24)) * 100));
+  const high24 = liveTick?.high24h ?? 0;
+  const low24 = liveTick?.low24h ?? 0;
+  const rangePct = high24>low24?Math.min(100, Math.max(0, ((price - low24) / (high24 - low24)) * 100)):0;
 
   // Real technical indicator: Wilder RSI-14 computed from live 1h Binance klines.
   // Informational zones only — deliberately NO buy/sell signals.
@@ -86,19 +88,20 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
 
 
   // Gerçek türev verileri (worker /api/derivatives). Yoksa model tahminine düşer.
-  const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt } = useLiveDerivatives();
+  const { data: liveDerivs, isLive: derivsLive, updatedAt: derivsUpdatedAt } = useLiveDerivatives(120000,coin.binanceSymbol);
   const liveDeriv: LiveDerivativeItem | undefined = liveDerivs[normalizePair(coin.binanceSymbol)];
 
   // Key Statistics
-  const ath = coin.athUsd || (coin.symbol === 'BTC' ? 108900 : coin.symbol === 'ETH' ? 4891 : price * 1.5);
-  const athChange = coin.athChangePercent || ((price - ath) / ath) * 100;
-  const athDate = coin.athDate || '2024-03-14';
+  const ath = coin.athUsd ?? null;
+  const athChange = ath ? ((price-ath)/ath)*100 : 0;
+  const athDate = coin.athDate || 'tarih yok';
 
-  const atl = coin.atlUsd || (price * 0.05);
-  const atlChange = coin.atlChangePercent || ((price - atl) / atl) * 100;
-  const atlDate = coin.atlDate || '2020-03-13';
+  const atl = coin.atlUsd ?? null;
+  const atlChange = atl ? ((price-atl)/atl)*100 : 0;
+  const atlDate = coin.atlDate || 'tarih yok';
 
-  const fdv = coin.fdvUsd || (coin.maxSupply ? coin.maxSupply * price : coin.marketCapUsd);
+  // P0-3: FDV = fiyat × maksimum arz (snapshot yoksa canlı fiyat × maxSupply). MarketCap fallback'i FDV'yi yanlış etiketler — kaldırıldı.
+  const fdv: number | null = coin.fdvUsd ?? (coin.maxSupply && price > 0 ? coin.maxSupply * price : null);
   const volToMcapRatio = (coin.volume24hUsd / coin.marketCapUsd) * 100;
   const supplyProgress = coin.maxSupply ? Math.min(100, (coin.circulatingSupply / coin.maxSupply) * 100) : 100;
 
@@ -122,27 +125,6 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
   };
 
   // Verified Cross-Exchange Market Pairs with Smart Listing Intelligence
-  const TURKISH_LOCAL_LISTED = new Set([
-    'BTC', 'ETH', 'SOL', 'XRP', 'BNB', 'DOGE', 'ADA', 'AVAX', 'LINK', 'DOT',
-    'NEAR', 'SUI', 'APT', 'POL', 'ARB', 'OP', 'PEPE', 'SHIB', 'ATOM', 'UNI',
-    'LTC', 'BCH', 'TRX', 'TON', 'RENDER', 'INJ', 'TIA', 'FET', 'ICP', 'FIL',
-    'ALGO', 'SAND', 'MANA', 'GALA', 'CHZ', 'HOT', 'ENJ', 'APE', 'AXS', 'FLOKI', 'BONK'
-  ]);
-
-  const isTurkishExchangeListed = TURKISH_LOCAL_LISTED.has(coin.symbol.toUpperCase());
-
-  // Borsa karşılaştırma tablosu: SADECE gerçek veri (P0-4)
-  // Borsa bazında gerçek fiyat/hacim API'leri entegre edilene kadar sentetik satır gösterilmez.
-  const marketPairs: Array<{
-    exchange: string; pair: string; priceUsd: number | null; priceTry: number | null;
-    spreadPct: number | null; volume24hUsd: number | null; trust: string; link: string;
-  }> = [
-    ...(tryPrice !== null && isTurkishExchangeListed ? [{
-      exchange: 'BtcTürk', pair: `${coin.symbol}/TRY`, priceUsd: null, priceTry: tryPrice,
-      spreadPct: null, volume24hUsd: null, trust: 'Hesaplanan: küresel USD fiyatı × BtcTürk USDT/TRY (canlı)', link: 'https://www.btcturk.com'
-    }] : []),
-  ];
-
   // Default FAQs
   const faqs = coin.faqs || [
     {
@@ -151,7 +133,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
     },
     {
       question: `${coin.name} En Yüksek Kaç Doları (ATH) Gördü?`,
-      answer: `${coin.name} (${coin.symbol}) tüm zamanların en yüksek fiyatına (ATH) ${athDate} tarihinde $${ath.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} seviyesinde ulaşmıştır. Mevcut fiyat bu zirvenin %${Math.abs(athChange).toFixed(1)} altındadır.`
+      answer: `${coin.name} (${coin.symbol}) tüm zamanların en yüksek fiyatına (ATH) ${athDate} tarihinde $${ath?.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) ?? 'veri yok'} seviyesinde ulaşmıştır. Mevcut fiyat bu zirvenin %${Math.abs(athChange).toFixed(1)} altındadır.`
     },
     {
       question: `${coin.name} Toplam ve Dolaşımdaki Arzı Ne Kadar?`,
@@ -200,15 +182,15 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
               </span>
               <span className="rounded-lg bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 text-xs font-mono font-bold flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#00E699]" />
-                CANLI WS
+                {liveTick?`${liveTick.source==='bybit'?'Bybit':'Binance'} spot`:'Fiyat bekleniyor'}
               </span>
             </div>
             <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--card-muted)]">
-              <span>Binance Vadeli: <strong className="text-[var(--foreground)]">{coin.binanceSymbol}</strong></span>
+              <span>Spot parite: <strong className="text-[var(--foreground)]">{coin.binanceSymbol}</strong></span>
               <span>•</span>
-              <span>Piyasa Değeri: <strong className="text-[var(--foreground)]">${(coin.marketCapUsd / 1_000_000_000).toFixed(2)}B</strong></span>
+              <span>Piyasa değeri (referans): <strong className="text-[var(--foreground)]">${(coin.marketCapUsd / 1_000_000_000).toFixed(2)}B</strong></span>
               <span>•</span>
-              <span>24s Hacim: <strong className="text-[var(--foreground)]">${(coin.volume24hUsd / 1_000_000).toFixed(1)}M</strong></span>
+              <span>24s hacim (referans): <strong className="text-[var(--foreground)]">${(coin.volume24hUsd / 1_000_000).toFixed(1)}M</strong></span>
             </div>
           </div>
         </div>
@@ -217,7 +199,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
         <div className="flex items-center gap-6 w-full lg:w-auto justify-between lg:justify-end border-t lg:border-t-0 pt-4 lg:pt-0 border-[var(--border)]">
           <div className="hidden sm:block w-28 h-10 shrink-0">
             <Sparkline
-              change24h={coin.change24h}
+              change24h={change}
               width={112}
               height={40}
               data={sparklineCloses}
@@ -233,7 +215,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
             </div>
             <div className={`text-xs sm:text-sm font-mono font-bold flex items-center justify-end gap-1 mt-1 ${isPos ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
               {isPos ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
-              <span>{isPos ? '+' : ''}{change.toFixed(2)}% (24s)</span>
+              <span>{liveTick?`${isPos?'+':''}${change.toFixed(2)}% (24s)`:'Veri alınamadı'}</span>
             </div>
           </div>
         </div>
@@ -265,12 +247,12 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
 
         {/* Card 3: Fully Diluted Valuation (FDV) */}
         <div className="panel-card p-4 space-y-1">
-          <span className="text-[var(--card-muted)] block text-[12px] font-sans font-medium">Tam Seyreltilmiş (FDV)</span>
+          <span className="text-[var(--card-muted)] block text-[12px] font-sans font-medium">Tam Seyreltilmiş (referans FDV)</span>
           <div className="text-base font-black text-[var(--foreground)]">
-            ${(fdv / 1_000_000_000).toFixed(2)}B
+            {fdv !== null ? `$${(fdv / 1_000_000_000).toFixed(2)}B` : '—'}
           </div>
           <div className="text-[12px] text-[var(--card-muted)]">
-            Hakimiyet: %{coin.dominancePercent ? coin.dominancePercent.toFixed(2) : '—'}
+            Hakimiyet (referans): %{coin.dominancePercent ? coin.dominancePercent.toFixed(2) : '—'}
           </div>
         </div>
 
@@ -295,7 +277,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
             {formatUsd(ath)}
           </div>
           <div className="text-[12px] text-[#FF3B56] font-semibold">
-            {athChange.toFixed(1)}% ({athDate})
+            {ath ? athChange.toFixed(1)+"%" : "—"} ({athDate})
           </div>
         </div>
 
@@ -306,7 +288,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
             {formatUsd(atl)}
           </div>
           <div className="text-[12px] text-[#00E699] font-semibold">
-            +{atlChange.toFixed(0)}% ({atlDate})
+            {atl ? "+"+atlChange.toFixed(0)+"%" : "—"} ({atlDate})
           </div>
         </div>
       </div>
@@ -317,7 +299,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
           <div className="flex items-center justify-between text-[var(--card-muted)]">
             <span className="flex items-center gap-1.5 font-bold font-sans">
               <SlidersHorizontal className="h-4 w-4 text-[#2962FF]" />
-              24 Saatlik Fiyat Koridoru (Binance)
+              24 Saatlik Spot Fiyat Koridoru
             </span>
             <span>Mevcut Konum: %{rangePct.toFixed(0)}</span>
           </div>
@@ -339,7 +321,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
           <div className="flex items-center justify-between text-[var(--card-muted)]">
             <span className="flex items-center gap-1.5 font-bold font-sans">
               <Gauge className="h-4 w-4 text-[#00E699]" />
-              Teknik Gösterge (RSI 14 · 1s)
+              Teknik Gösterge (RSI 14 · 1 saat)
             </span>
             {rsi !== undefined && <span className="font-bold">RSI: {rsi.toFixed(0)}</span>}
           </div>
@@ -355,7 +337,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                 <span className="text-[12px] text-[var(--card-muted)]">Aşırı Alış</span>
               </div>
               <div className="mt-2 text-[12px] text-[var(--card-muted)] text-center font-sans">
-                Binance 1 saatlik kapanış verisinden Wilder yöntemiyle hesaplanmıştır. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.
+                Borsa 1 saatlik kapanış verisinden Wilder yöntemiyle hesaplanmıştır. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.
               </div>
             </>
           )}
@@ -374,7 +356,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
             </h3>
           </div>
           <div className="text-xs font-mono text-[var(--card-muted)]">
-            {usdtRate !== null ? `1 USDT = ₺${usdtRate.toFixed(2)} (BtcTürk, canlı)` : '1 USDT = ₺— (kur yükleniyor)'}
+            {usdtRate !== null ? `1 USDT = ₺${usdtRate.toFixed(2)} (${kur.usdtSource||'borsa kaynağı'})` : '1 USDT = ₺— (kur yükleniyor)'}
           </div>
         </div>
 
@@ -410,7 +392,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
 
           {/* USD Output */}
           <div className="space-y-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
-            <div className="text-xs font-semibold text-[var(--card-muted)]">Amerikan Doları (USD) Karşılığı</div>
+            <div className="text-xs font-semibold text-[var(--card-muted)]">USDT Karşılığı</div>
             <div className="font-mono text-xl sm:text-2xl font-black text-[var(--foreground)]">
               {formatUsd(convertedUsd)}
             </div>
@@ -479,7 +461,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                 activeTab === 'markets' ? 'bg-amber-500 text-black shadow-xs' : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
               }`}
             >
-              Borsa Tahta Fiyatları
+              Spot Borsa Fiyatları
             </button>
           </div>
 
@@ -507,6 +489,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
           <TradingViewChart
             symbol={coin.symbol}
             price={price}
+            exchange={liveTick?.source==='bybit'?'BYBIT':'BINANCE'}
             change24h={change}
             high24h={high24}
             low24h={low24}
@@ -522,155 +505,9 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
           />
         )}
 
-        {activeTab === 'arbitrage' && (
-          <div className="panel-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <div>
-                <h3 className="text-base font-bold text-[var(--foreground)] flex items-center flex-wrap gap-2">
-                  {coin.symbol}/USDT Borsalar Arası Fonlama Oranı (Funding Rate) Arbitrajı
-                  {liveDeriv?.funding.binance != null || liveDeriv?.funding.bybit != null ? (
-                    <span className="rounded bg-[#00E699]/15 px-1.5 py-0.5 text-[11px] font-black text-[#00E699] border border-[#00E699]/30 tracking-wider">CANLI</span>
-                  ) : (
-                    <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-black text-amber-500 border border-amber-400/30 tracking-wider">MODEL</span>
-                  )}
-                </h3>
-                <p className="text-xs text-[var(--card-muted)] mt-0.5">
-                  Farklı borsalardaki fonlama farklarından risksiz arbitraj getirisi fırsatları
-                </p>
-              </div>
-              <span className="rounded-lg bg-[#00E699]/15 text-[#00E699] px-2.5 py-1 text-xs font-mono font-bold">
-                8 SAATLİK DÖNGÜ
-              </span>
-            </div>
+        {activeTab === 'arbitrage' && <FundingVenueCards item={liveDeriv} symbol={coin.symbol} updatedAt={derivsUpdatedAt} />}
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
-                <div className="text-[var(--card-muted)] flex items-center justify-between">
-                  <span>Binance Futures</span>
-                  {liveDeriv?.funding.binance != null ? (
-                    <span className="text-[11px] text-[#00E699]">Canlı</span>
-                  ) : (
-                    <span className="text-[11px] text-amber-500">Model</span>
-                  )}
-                </div>
-                <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{((liveDeriv?.funding.binance ?? coin.fundingRates?.binance) * 100).toFixed(4)}
-                </div>
-                <div className="text-[12px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{((liveDeriv?.funding.binance ?? coin.fundingRates?.binance) * 3 * 365 * 100).toFixed(2)}
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
-                <div className="text-[var(--card-muted)] flex items-center justify-between">
-                  <span>Bybit Vadeli</span>
-                  {liveDeriv?.funding.bybit != null ? (
-                    <span className="text-[11px] text-[#00E699]">Canlı</span>
-                  ) : (
-                    <span className="text-[11px] text-amber-500">Model</span>
-                  )}
-                </div>
-                <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{((liveDeriv?.funding.bybit ?? coin.fundingRates?.bybit) * 100).toFixed(4)}
-                </div>
-                <div className="text-[12px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{((liveDeriv?.funding.bybit ?? coin.fundingRates?.bybit) * 3 * 365 * 100).toFixed(2)}
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
-                <div className="text-[var(--card-muted)] flex items-center justify-between">
-                  <span>OKX Futures</span>
-                  {liveDeriv?.funding.okx != null ? (
-                    <span className="text-[11px] text-[#00E699]">Canlı</span>
-                  ) : (
-                    <span className="text-[11px] text-amber-500">Model</span>
-                  )}
-                </div>
-                <div className="mt-2 text-xl font-bold text-[#00E699]">
-                  %{((liveDeriv?.funding.okx ?? coin.fundingRates?.okx) * 100).toFixed(4)}
-                </div>
-                <div className="text-[12px] text-[var(--card-muted)] mt-1">
-                  Yıllık APR: %{((liveDeriv?.funding.okx ?? coin.fundingRates?.okx) * 3 * 365 * 100).toFixed(2)}
-                </div>
-              </div>
-            </div>
-            {liveDeriv?.funding.binance != null || liveDeriv?.funding.bybit != null ? (
-              <p className="text-[12px] text-[var(--card-muted)] border-t border-[var(--border)] pt-3">
-                ✓ Canlı etiketli borsa değerleri borsa API'lerinden <strong>gerçek zamanlı</strong> alınmaktadır{derivsUpdatedAt ? ` (son güncelleme: ${new Date(derivsUpdatedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })})` : ''}. OKX değeri canlı akışa dahil değilse model tahminidir.
-              </p>
-            ) : (
-              <p className="text-[12px] text-[var(--card-muted)] border-t border-[var(--border)] pt-3">
-                ⓘ Bu değerler hacim ve volatilite katsayılarıyla modellenmiş tahminlerdir; borsaların canlı fonlama API'sinden alınmamıştır. Karar vermeden önce güncel oranları borsadan teyit edin.
-              </p>
-            )}
-          </div>
-        )}
-
-        {activeTab === 'markets' && (
-          <div className="panel-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <div>
-                <h3 className="text-base font-bold text-[var(--foreground)]">
-                  {coin.symbol} Canlı Borsa Tahta Fiyatları & Arbitraj Makası
-                </h3>
-                <p className="text-xs text-[var(--card-muted)] mt-0.5">
-                  Türkiye'deki ve küresel kripto borsalarında anlık alış/satış derinliği
-                </p>
-              </div>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs">
-                <thead>
-                  <tr className="border-b border-[var(--border)] text-[var(--card-muted)]">
-                    <th scope="col" className="pb-3 font-semibold">Borsa</th>
-                    <th scope="col" className="pb-3 font-semibold">Parite</th>
-                    <th scope="col" className="pb-3 font-semibold text-right">Fiyat (USD)</th>
-                    <th scope="col" className="pb-3 font-semibold text-right">Fiyat (TL)</th>
-                    <th scope="col" className="pb-3 font-semibold text-right">Fark (%)</th>
-                    <th scope="col" className="pb-3 font-semibold text-right">24s Hacim</th>
-                    <th scope="col" className="pb-3 font-semibold text-center">İşlem</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border)]">
-                  {marketPairs.map((mp, idx) => (
-                    <tr key={idx} className="hover:bg-[var(--card-hover)] transition-colors">
-                      <td className="py-3 font-bold text-[var(--foreground)] flex items-center gap-2">
-                        <Building2 className="h-4 w-4 text-[#2962FF]" />
-                        <span>{mp.exchange}</span>
-                      </td>
-                      <td className="py-3 text-[var(--card-muted)]">{mp.pair}</td>
-                      <td className="py-3 text-right font-bold text-[var(--foreground)]">
-                        {mp.priceUsd !== null ? formatUsd(mp.priceUsd) : '—'}
-                      </td>
-                      <td className="py-3 text-right text-[var(--foreground)]">
-                        {mp.priceTry !== null ? formatTry(mp.priceTry) : '—'}
-                      </td>
-                      <td className="py-3 text-right text-[var(--card-muted)]">
-                        {mp.spreadPct !== null ? `+${mp.spreadPct.toFixed(2)}%` : '—'}
-                      </td>
-                      <td className="py-3 text-right text-[var(--card-muted)]">
-                        {mp.volume24hUsd !== null ? `$${(mp.volume24hUsd / 1_000_000).toFixed(1)}M` : '—'}
-                      </td>
-                      <td className="py-3 text-center">
-                        <a
-                          href={mp.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#2962FF]/15 px-2.5 py-1 text-[12px] font-bold text-[#2962FF] hover:bg-[#2962FF] hover:text-white transition-all"
-                        >
-                          <span>İşlem</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
+        {activeTab === 'markets' && <CoinMarketQuotes symbol={coin.symbol} binanceSymbol={coin.binanceSymbol}/>}
       </div>
 
       {/* 7. Deep Fundamental Intelligence & Project Guide (Rich SEO Content) */}
@@ -730,6 +567,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
         </div>
       </div>
 
+      <p className="text-xs text-[var(--card-muted)]">Piyasa değeri, arz, hacim ve tarihsel kayıtlar derleme referansıdır; canlı spot fiyatla aynı anda güncellenmez. Kaynağın kapsamadığı canlı değerler gösterilmez.</p>
       {/* 8. Frequently Asked Questions (SSS / FAQ Accordion) for Top Google Ranking */}
       <div className="panel-card p-5 sm:p-7 space-y-4">
         <div className="flex items-center gap-2 border-b border-[var(--border)] pb-3">

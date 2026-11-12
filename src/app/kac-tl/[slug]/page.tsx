@@ -216,7 +216,7 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
           <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4 text-xs">
             <h4 className="font-bold text-[var(--foreground)] text-sm">Fiyatlar nereden çekilmektedir?</h4>
             <p className="mt-1.5 text-[var(--card-muted)] leading-relaxed">
-              Fiyatlar doğrudan Binance global spot API'leri, Binance TR tahtası ve uluslararası döviz kurları üzerinden saniyelik teyit edilmektedir.
+              Fiyatlar doğrudan Binance global spot API'leri, Binance TR tahtası ve uluslararası döviz kurları üzerinden kaynak sıklığına göre güncellenmektedir.
             </p>
           </div>
           <div className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4 text-xs">

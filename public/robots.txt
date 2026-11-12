@@ -7,3 +7,4 @@ Sitemap: https://kriptonik.com/sitemap.xml
 
 # RSS
 # https://kriptonik.com/rss.xml
+Disallow: /embed/

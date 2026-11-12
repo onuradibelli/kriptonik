@@ -48,8 +48,10 @@ export default function PreferencesPanel() {
       const current = loadPrefs();
       if (current.theme === 'system') applyPrefsToRoot(current);
     };
+    const sync=()=>{const p=loadPrefs();setPrefs(p);applyPrefsToRoot(p)};
+    window.addEventListener('kriptonik:prefs',sync);
     media.addEventListener('change', onSystemChange);
-    return () => media.removeEventListener('change', onSystemChange);
+    return () => {media.removeEventListener('change',onSystemChange);window.removeEventListener('kriptonik:prefs',sync)};
   }, []);
 
   useEffect(() => {

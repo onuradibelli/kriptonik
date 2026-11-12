@@ -16,7 +16,8 @@
     "deploy": "wrangler deploy",
     "lint": "eslint src --ext .ts,.tsx --max-warnings=200",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "logos:webp": "python3 scripts/convert-logos.py"
+    "logos:webp": "python3 scripts/convert-logos.py",
+    "test:integration": "node scripts/check-api-integration.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",

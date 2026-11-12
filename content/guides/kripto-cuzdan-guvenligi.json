@@ -1,63 +1,118 @@
 {
   "slug": "kripto-cuzdan-guvenligi",
-  "title": "Kripto Cüzdan Güvenliği: Seed’ten Soğuk Cüzdana 10 Altın Kural",
-  "description": "Kripto cüzdan güvenliği nasıl sağlanır? Seed ifadesi saklama, soğuk cüzdan seçimi, phishing korunması ve borsa güvenliği için uygulamalı 10 kural.",
+  "title": "Kripto cüzdan güvenliği: Seed, imza ve harcama izinleri",
+  "description": "Seed, özel anahtar, uygulama şifresi ve token harcama izinleri. Cüzdan güvenliğinin katmanlarını ve korumaların sınırlarını öğrenin.",
   "category": "Güvenlik",
-  "readMinutes": 7,
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/seed-phrase-kurtarma-ifadesi/",
     "label": "Sözlükte: Kurtarma İfadesi"
   },
-  "intro": "Kriptoda en sık duyulan kayıp hikâyeleri tek bir kökten çıkar: anahtarların yanlış saklanması. Blockchain teknolojisi mükemmel korur — ama yalnızca doğru anahtarı doğru şekilde saklayanları. Bu rehber, deneyim farkı gözetmeksizin uygulanabilir 10 güvenlik kuralını toplar.",
+  "intro": "Kripto cüzdan güvenliği; anahtarın korunması, doğru işlemin imzalanması ve kurtarma bilgisinin yönetilmesinden oluşur. Uygulamanın kilitli olması, zincir üstü varlıkların her türlü saldırıya karşı korunduğunu göstermez.",
   "sections": [
     {
-      "heading": "1-3: Temel savunma hattı",
+      "heading": "Seed, özel anahtar ve uygulama şifresi",
       "paragraphs": [
-        "İlk üç kural, varlığınızın %90’ını korur:"
+        "Seed veya kurtarma yedeği birçok cüzdanda anahtarların yeniden türetilmesini sağlar. Uygulama şifresi ise yerel erişimi korur. Uygulamayı silmek ya da şifresini değiştirmek, saldırganın eline geçmiş seed’i geçersiz kılmaz. Yedek biçimleri ürünlere göre değiştiği için her yedeğin mutlaka 12 kelime olduğu da varsayılamaz."
       ],
-      "bullets": [
-        "Seed ifadesini asla dijital ortamda saklamayın — fotoğraf, bulut notu, e-posta ve mesaj uygulamaları yasaktır; kağıt veya metal yedek kullanın",
-        "Seed’inizi asla kimseyle paylaşmayın — borsa desteği, cüzdan desteği, airdrop doğrulaması isteyen herkes dolandırıcıdır; gerçek kurumlar asla istemez",
-        "Borsanızda 2FA’yı authenticator uygulamasıyla kurun — SMS 2FA SIM swap saldırısına açıktır"
+      "bullets": [],
+      "sourceIds": [
+        "security",
+        "backup",
+        "approve"
       ]
     },
     {
-      "heading": "4-7: Altyapı ve cihaz disiplini",
+      "heading": "Bağlanmak ve izin vermek aynı şey değildir",
       "paragraphs": [
-        "Günlük kullanım disiplini uzun vadede fark yaratır:"
+        "Bir dApp’e bağlanmak adres bilgisini paylaşabilir; token harcama izni vermek başka bir yetkidir. Bağlantıyı kesmek önceden verilmiş sözleşme izinlerini otomatik olarak iptal etmeyebilir. Gazsız imzalar da yetki verebildiği için yalnızca işlem ücreti çıkmaması güvenlik göstergesi değildir."
       ],
-      "bullets": [
-        "Borsanıza her seferinde yer iminden girin — arama motoru reklamlarındaki sahte borsa siteleri en yaygın phishing yöntemidir",
-        "Cüzdan cihazınızda/telefonunuzda kullanmadığınız tarayıcı eklentilerini kaldırın; eklenti izinlerini düzenli gözden geçirin",
-        "Kullandığınız akıllı sözleşme izinlerini (approve) dönemsel olarak iptal edin — eski onaylar kalıcı risk demektir",
-        "Kripto alım-satım cihazınızı diğer işlemlerinizden (banka, e-posta) ayırın; her uygulamada aynı şifreyi kullanmayın"
+      "bullets": [],
+      "sourceIds": [
+        "security",
+        "backup",
+        "approve"
       ]
     },
     {
-      "heading": "8-10: Soğuk cüzdana geçiş",
+      "heading": "İmza ekranının önemi",
       "paragraphs": [
-        "Belirli bir birikim eşiğinin üzerinde (kişisel risk toleransına göre) soğuk cüzdana geçiş standart öneridir. Donanım cüzdanını yalnızca resmi satıcıdan alın — ikinci el ve \"indirimli\" cihazlar kurcalanmış olabilir. Cihaz pin korumasını açın ve seed yedeğini fiziksel olarak iki farklı lokasyonda saklayın.",
-        "Varlık dağıtımını katmanlandırın: günlük işlem için sıcak cüzdan, orta vadeli için borsa, uzun vadeli için soğuk cüzdan. Tek nokta arızası (tek cüzdan, tek borsa, tek anahtar) en yaygın yapısal hatadır.",
-        "Yedek planınızı test edin: küçük bir miktarla cüzdanı sıfırdan seed ile geri yükleme provası yapın — kurtarma ifadesinin gerçekten çalıştığını canlı olarak doğrulamadan büyük varlık taşımayın."
+        "İşlemde ağ, alıcı, varlık, miktar ve izin kapsamı incelenebilir. Donanım cüzdanı anahtarı cihazda tutabilir ama onaylanan kötü niyetli yetkiyi iptal etmez. Arayüzde görünen bir simge veya tanıdık token adı sözleşmenin güvenilirliğini tek başına kanıtlamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "security",
+        "backup",
+        "approve"
+      ]
+    },
+    {
+      "heading": "Kurtarma bilgisi ile destek ilişkisi",
+      "paragraphs": [
+        "Gerçek destek süreçleri cüzdanı kurtarmak için seed’in bir görevliye verilmesini gerektirmez. Sahte destek ve arama reklamları bu bilgiyi çalmayı hedefleyebilir. Anahtar ifşası ile yalnızca zararlı token izni verilmesi farklı olaylardır; izin iptali anahtar ifşasını gidermiş sayılmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "security",
+        "backup",
+        "approve"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Borsada tutmak güvenli mi?",
-      "answer": "İşlem kolaylığı için gereken miktar borsada tutulabilir; ancak \"custody\" riski her zaman vardır — borsa iflas ederse bakiyeniz kredi alacağına dönüşür. Uzun vadeli birikim için self-custody (kendi cüzdanı) standart öneridir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Kripto cüzdan güvenliği; anahtarın korunması, doğru işlemin imzalanması ve kurtarma bilgisinin yönetilmesinden oluşur. Uygulamanın kilitli olması, zincir üstü varlıkların her türlü saldırıya karşı korunduğunu göstermez."
     },
     {
-      "question": "Seed ifadem çalırsa ne yapmalıyım?",
-      "answer": "Hemen yeni bir cüzdan oluşturup varlıklarınızı yeni seed’e taşıyın. Eski seed güvenli sayılamaz. Hızlı hareket, saldırganın boşaltmasından önce varlıkları kurtarmanın tek yoludur."
-    },
-    {
-      "question": "Donanım cüzdanı gerçekten gerekli mi?",
-      "answer": "Küçük miktarlar için şart değildir. Ancak birikim büyüdükçe phishing ve cihaz zararlısı riski, donanım cüzdanının maliyetinden kat kat ağır basar."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Gerçek destek süreçleri cüzdanı kurtarmak için seed’in bir görevliye verilmesini gerektirmez. Sahte destek ve arama reklamları bu bilgiyi çalmayı hedefleyebilir. Anahtar ifşası ile yalnızca zararlı token izni verilmesi farklı olaylardır; izin iptali anahtar ifşasını gidermiş sayılmaz."
     }
   ],
-  "hero": "/rehber-gorseller/guvenlik.jpg",
+  "hero": "/rehber-gorseller/kripto-cuzdan-guvenligi-kapak-v2.webp",
   "publishedAt": "2026-01-25",
-  "updatedAt": "2026-02-04",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "security",
+      "title": "Ethereum — Cüzdan güvenliği ve dolandırıcılıklar",
+      "url": "https://ethereum.org/security/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "backup",
+      "title": "Trezor — Cüzdan yedeğini koruma",
+      "url": "https://trezor.io/guides/backups-recovery/general-standards/keeping-your-wallet-backup-safe",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "approve",
+      "title": "MetaMask — Token harcama izinlerini iptal etme",
+      "url": "https://support.metamask.io/more-web3/learn/how-to-revoke-smart-contract-allowances-token-approvals",
+      "organization": "MetaMask",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kripto cüzdan güvenliği: Seed, imza ve harcama izinleri — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "security",
+  "status": "published",
+  "keywords": [
+    "Kripto Cüzdan Güvenliği",
+    "kripto cuzdan guvenligi"
+  ],
+  "summary": "Kripto cüzdan güvenliği; anahtarın korunması, doğru işlemin imzalanması ve kurtarma bilgisinin yönetilmesinden oluşur. Uygulamanın kilitli olması, zincir üstü varlıkların her türlü saldırıya karşı korunduğunu göstermez.",
+  "relatedGuides": [
+    "kripto-hesap-guvenligi-2fa-rehberi",
+    "token-approve-revoke-izinleri",
+    "borsa-ve-cuzdan-guvenlik-karsilastirmasi"
+  ],
+  "thumbnail": "/rehber-gorseller/kripto-cuzdan-guvenligi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kripto-cuzdan-guvenligi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

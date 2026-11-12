@@ -1,51 +1,118 @@
 {
   "slug": "mobil-cuzdan-guvenligi",
-  "title": "Mobil Cüzdan Güvenliği: Telefonunuzda Kripto Tutmanın Riskleri",
-  "description": "Mobil kripto cüzdan güvenliği: zararlı uygulamalar, klon cüzdanlar, kopyala-yapıştır saldırıları ve güvenli mobil kullanım kuralları.",
+  "title": "Mobil cüzdan güvenliği: Cihaz, imza ve yedek katmanları",
+  "description": "Telefonda cüzdan kullanırken cihaz kilidi, uygulama kaynağı, adres doğrulama ve yedek ayrımı. Kaynaklı mobil güvenlik rehberi.",
   "category": "Cüzdan & Güvenlik",
-  "hero": "/rehber-gorseller/cuzdan.jpg",
-  "readMinutes": 5,
+  "hero": "/rehber-gorseller/mobil-cuzdan-guvenligi-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/sicak-cuzdan/",
     "label": "Sözlükte: Sıcak Cüzdan"
   },
-  "intro": "Mobil cüzdanlar pratik ama cihaz düzeyinde risklere açıktır. Telefonunuzu kaybetmeniz, zararlı uygulama indirmeniz veya yanlış izin vermeniz en yaygın kayıp senaryolarındandır.",
+  "intro": "Mobil cüzdan, anahtarları ve işlem imzalarını telefon üzerinden yönetir. Telefonun biyometrik kilidi, uygulama güvenliği ve zincir üstü izinler farklı katmanlardır. Bir katmanın güçlü olması diğerindeki hatayı otomatik olarak telafi etmez.",
   "sections": [
     {
-      "heading": "Mobil cüzdan riskleri",
+      "heading": "Cihaz erişimi ve zincir imzası",
       "paragraphs": [
-        "Telefonunuz günlük hayatta en fazla saldırıya açık cihazınızdır: kötücül uygulama, phishing SMS, klavye uygulaması, ekran kopyalama uygulaması — hepsi seed ifadesi veya özel anahtara erişim sağlayabilir."
+        "Parmak izi veya yüz tanıma yerel uygulamaya erişimi sınırlayabilir. Ancak anahtar başka bir yerde ele geçirilmişse saldırganın aynı telefon kilidinden geçmesi gerekmez. Cüzdan uygulamasını yeniden yüklemek için gereken kurtarma bilgisi bu nedenle cihaz parolasından farklı bir sırdır."
       ],
-      "bullets": [
-        "Cüzdan uygulamalarını yalnızca resmi mağazadan (App Store / Google Play) indirin — APK dosyası olarak değil",
-        "Klavye uygulamalarına güvenilmeyen izinler vermeyin — klavye üzerinden veri sızdırılabilir",
-        "Kopyalanan adresi mutlaka cihaz ekranında doğrulayın — bazı kötücül yazılımlar panoyu değiştirir"
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "security",
+        "backup"
       ]
     },
     {
-      "heading": "Mobil güvenlik en iyi uygulamalar",
+      "heading": "Uygulamanın kaynağı",
       "paragraphs": [
-        "Telefonunuzu güncel tutun — işletim sistemi güvenlik yamaları yüklenmezse zararlı yazılımlar erişim alabilir. Cüzdan uygulamasına biyometrik, PIN ve 2FA üç katmanı birden ekleyin. Mobil cüzdanınızda büyük miktar tutmayın — günlük harcamanız kadar bakiye yeterlidir. Ekran kaydedici ve izin verilen uygulama erişimlerini gözden geçirin."
+        "Taklit uygulama, benzer isim veya sahte destek bağlantısı kullanıcıyı yanıltabilir. Mağazada bulunmak tek başına sözleşme güvenliği veya gerçek yayıncı kanıtı değildir. Resmî projenin bağlantılarıyla yayıncı ve alan adının karşılaştırılması kimlik doğrulamanın bir parçasıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "security",
+        "backup"
       ]
     },
     {
-      "heading": "Cihaz kaybı ve yedekleme",
+      "heading": "Panoya kopyalanan adres ve QR",
       "paragraphs": [
-        "Telefonunuz kaybolursa veya bozulursa: seed ifadeniz fiziksel ortamdaysa cüzdanı sıfırlayıp yeni cihazda geri yükleyebilirsiniz. Bu yüzden seed ifadesi asla telefonun fotoğrafında veya bulut notunda olmamalıdır. Yedek kodlarınızı da fiziksel ortamda saklayın — telefon kaybı tüm 2FA kodlarınızı da kaybetmenize neden olabilir."
+        "Kopyalanan adresin değişmesi veya QR kodunun farklı ağ içermesi yanlış transfer oluşturabilir. Görseldeki tanıdık simge yeterli değildir; işlem ekranındaki ağ, alıcı ve miktar belirleyicidir. İlk ve son birkaç karakteri karşılaştırmak yararlı olsa da adres zehirleme gibi benzerlik saldırılarına karşı tam doğrulama sayılmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "security",
+        "backup"
+      ]
+    },
+    {
+      "heading": "Telefon kaybı ve yedek",
+      "paragraphs": [
+        "Telefonun kaybolması her durumda varlık kaybı demek değildir; geçerli kurtarma yedeği farklı bir uyumlu cüzdanda erişimi sağlayabilir. Bunun tersine yedek sızmışsa telefon elde olsa bile anahtar gizliliği bozulabilir. Yedekleme düzeni kullanılan cüzdanın desteklediği standarda bağlıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wallet",
+        "security",
+        "backup"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Mobil cüzdan hacklenebilir mi?",
-      "answer": "Cüzdan uygulaması hacklenebilir ama en büyük risk telefona yüklenen zararlı yazılımlar ve kullanıcının verdiği aşırı izinlerdir. Bu riskler azaltılabilmektedir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Mobil cüzdan, anahtarları ve işlem imzalarını telefon üzerinden yönetir. Telefonun biyometrik kilidi, uygulama güvenliği ve zincir üstü izinler farklı katmanlardır. Bir katmanın güçlü olması diğerindeki hatayı otomatik olarak telafi etmez."
     },
     {
-      "question": "Mobil cüzdanla hangi işlemleri yapmalıyım?",
-      "answer": "Günlük harcama ve küçük transferler mobil cüzdan için idealdir. Büyük tutarlar ve uzun vadeli varlıklar için donanım cüzdanı önerilir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Telefonun kaybolması her durumda varlık kaybı demek değildir; geçerli kurtarma yedeği farklı bir uyumlu cüzdanda erişimi sağlayabilir. Bunun tersine yedek sızmışsa telefon elde olsa bile anahtar gizliliği bozulabilir. Yedekleme düzeni kullanılan cüzdanın desteklediği standarda bağlıdır."
     }
   ],
   "publishedAt": "2026-05-24",
-  "updatedAt": "2026-06-01",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "wallet",
+      "title": "Ethereum — Cüzdan, hesap ve anahtar farkı",
+      "url": "https://ethereum.org/wallets/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "security",
+      "title": "Ethereum — Cüzdan güvenliği ve dolandırıcılıklar",
+      "url": "https://ethereum.org/security/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "backup",
+      "title": "Trezor — Cüzdan yedeğini koruma",
+      "url": "https://trezor.io/guides/backups-recovery/general-standards/keeping-your-wallet-backup-safe",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Mobil cüzdan güvenliği: Cihaz, imza ve yedek katmanları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "wallet",
+  "status": "published",
+  "keywords": [
+    "Mobil Cüzdan Güvenliği",
+    "mobil cuzdan guvenligi"
+  ],
+  "summary": "Mobil cüzdan, anahtarları ve işlem imzalarını telefon üzerinden yönetir. Telefonun biyometrik kilidi, uygulama güvenliği ve zincir üstü izinler farklı katmanlardır. Bir katmanın güçlü olması diğerindeki hatayı otomatik olarak telafi etmez.",
+  "relatedGuides": [
+    "soguk-cuzdan-kurulum-adimlari",
+    "borsa-ve-cuzdan-guvenlik-karsilastirmasi",
+    "seed-yedekleme-yontemleri"
+  ],
+  "thumbnail": "/rehber-gorseller/mobil-cuzdan-guvenligi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/mobil-cuzdan-guvenligi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

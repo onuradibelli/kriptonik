@@ -7,28 +7,7 @@ import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import { Calculator, ArrowRightLeft, DollarSign, Building, TrendingUp } from 'lucide-react';
 
-/** Canlı USD/TRY kuru — open.er-api.com'dan çekilir (ücretsiz) */
-function useLiveUsdTry(): number {
-  const [rate, setRate] = useState<number>(0);
-  useEffect(() => {
-    let active = true;
-    const load = async () => {
-      try {
-        const res = await fetch('https://open.er-api.com/v6/latest/USD');
-        const json = await res.json();
-        const tryRate = json?.rates?.TRY;
-        if (tryRate && active) setRate(tryRate);
-      } catch { /* sessizce statik kal */ }
-    };
-    load();
-    const timer = setInterval(load, 120000);
-    return () => { active = false; clearInterval(timer); };
-  }, []);
-  return rate;
-}
-
 export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { initialSlug?: string }) {
-  const liveUsdTry = useLiveUsdTry();
   const kur = useLiveKurTr();
   const items = getKacTlItems();
   const currentItem = items.find((it) => it.slug === initialSlug) || items[0];
@@ -62,16 +41,16 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
             </div>
             <h2 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
               <span>Canlı Türk Lirası (TL) Hesaplama & Çevirici</span>
-              <span className="rounded bg-[#2962FF]/15 text-[#2962FF] px-2 py-0.5 text-[11px] font-mono font-bold">GERÇEK ZAMANLI KUR</span>
+              <span className="rounded bg-[#2962FF]/15 text-[#2962FF] px-2 py-0.5 text-[11px] font-mono font-bold">KAYNAKLI KUR</span>
             </h2>
           </div>
           <p className="mt-1 text-xs text-[var(--card-muted)]">
-            Dolar, Tether, Bitcoin ve altcoinlerin serbest piyasa, TCMB ve kripto borsaları anlık TL karşılıkları.
+            Dolar, Tether, Bitcoin ve altcoinlerin kaynaklarına göre gösterge kur, TCMB günlük bülteni ve borsa fiyatlarıyla TL karşılıkları.
           </p>
         </div>
 
         <div className="text-right text-[12px] font-mono text-[var(--card-muted)]">
-          <span>Canlı USD/TRY: <strong className="text-[var(--foreground)]">{(liveUsdTry || kur.usdTry) ? ((liveUsdTry || kur.usdTry)).toFixed(2) : '—'} ₺</strong></span>
+          <span>USD/TRY gösterge: <strong className="text-[var(--foreground)]">{kur.usdTry !== null ? kur.usdTry.toFixed(2) : '—'} ₺</strong></span>
           <span className="mx-2">•</span>
           <span>USDT/TRY: <strong className="text-[#00C087]">{kur.usdtTry !== null ? kur.usdtTry.toFixed(2) + ' ₺' : '—'}</strong></span>
         </div>
@@ -134,19 +113,19 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
 
       {/* Kur Primi Bilgisi — gerçek veri */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-          <div className="text-[12px] text-[var(--card-muted)]">USD/TRY (open.er-api, canlı)</div>
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3" title="Serbest piyasa (banka dışı) dolar kuru — open.er-api canlı verisi">
+          <div className="text-[12px] text-[var(--card-muted)]">USD/TRY (gösterge / referans)</div>
           <div className="mt-1 text-base font-bold text-[var(--foreground)]">
             {kur.usdTry !== null ? `${kur.usdTry.toFixed(2)} ₺` : '—'}
           </div>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3">
-          <div className="text-[12px] text-[var(--card-muted)]">USDT/TRY (BtcTürk, canlı)</div>
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3" title="BtcTürk borsasındaki USDT/TRY işlem fiyatı — gerçek borsa verisi">
+          <div className="text-[12px] text-[var(--card-muted)]">USDT/TRY (borsa fiyatı)</div>
           <div className="mt-1 text-base font-bold text-[#00C087]">
             {kur.usdtTry !== null ? `${kur.usdtTry.toFixed(2)} ₺` : '—'}
           </div>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] p-3" title="USDT/TRY = BtcTürk işlem fiyatı, USD/TRY = serbest piyasa kuru. Fark pozitifse kripto dolar primli, negatifse iskontolu işliyor.">
           <div className="text-[12px] text-[var(--card-muted)]">Kripto Dolar Primi</div>
           <div className="mt-1 text-base font-bold text-[#2962FF]">
             {kur.usdtPremiumPct !== null ? `${kur.usdtPremiumPct >= 0 ? '+' : ''}${kur.usdtPremiumPct.toFixed(2)}%` : '—'}

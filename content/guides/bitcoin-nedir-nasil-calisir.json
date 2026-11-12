@@ -1,0 +1,145 @@
+{
+  "slug": "bitcoin-nedir-nasil-calisir",
+  "title": "Bitcoin nedir, nasıl çalışır? İşlem, onay ve ücret rehberi",
+  "description": "Bitcoin’in çalışma mantığı, UTXO, madencilik, onay sayısı ve sat/vB transfer ücretleri. Fiyat tahmini içermeyen, kaynaklı başlangıç rehberi.",
+  "category": "Temeller",
+  "intro": "Bitcoin, işlemleri merkezi bir hesap yöneticisi yerine dağıtık ağ kurallarıyla doğrulayan dijital bir para sistemidir. BTC bu sistemin yerel birimidir. Teknolojinin nasıl çalıştığını anlamak, fiyatının gelecekte ne olacağını bilmekten farklıdır.",
+  "sections": [
+    {
+      "heading": "Bitcoin işlemi aslında neyi değiştirir?",
+      "paragraphs": [
+        "Bitcoin’de cüzdan bakiyesi, harcanmamış işlem çıktılarıyla (UTXO) ilişkilidir. İşlem eski çıktıları kullanır ve yeni çıktılar oluşturur. Cüzdan yazılımı bu yapıyı kullanıcıya daha basit bir bakiye görünümüyle sunar. Gönderilen miktarın tamamının tek bir kişiye gittiği varsayılmamalıdır; para üstü çıktısı gönderene dönebilir.",
+        "Özel anahtar harcama yetkisini sağlayan imzayı üretir. Alım adresi paylaşılabilirken özel anahtar veya kurtarma yedeği bu yetkiyi başka birine verebilir. Bitcoinler fiziksel olarak telefonun veya donanım cihazının içinde tutulmaz; kayıtlar ağda, imza yetkisi anahtarlardadır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "btcdev",
+        "fees",
+        "btcgov"
+      ]
+    },
+    {
+      "heading": "Madencilik ve onay sayısı",
+      "paragraphs": [
+        "Madenciler geçerli işlemleri bloklara dahil etmek için iş ispatı üretir. Düğümler blokların protokol kurallarını karşılayıp karşılamadığını kontrol eder; madencinin blok üretmesi tek başına bütün kuralları değiştirme yetkisi vermez. Yaklaşık on dakikalık blok aralığı bir ortalamadır, her işlem için kesin bekleme süresi değildir.",
+        "Bir işlemin blokta yer alması ilk onayını oluşturur. Sonraki bloklarla onay sayısı artar. Alıcı hizmetin istediği sayı değişebilir; borsaya yansıma süresi yalnızca ağın blok süresinden ibaret değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "btcdev",
+        "fees",
+        "btcgov"
+      ]
+    },
+    {
+      "heading": "Bitcoin transfer ücreti nasıl hesaplanır?",
+      "paragraphs": [
+        "Ücret tercihi genellikle sat/vB ile, yani işlemin sanal boyutu başına satoshi olarak ifade edilir. Daha çok girdi ve çıktı daha büyük işlem oluşturabilir. Bu nedenle aynı BTC tutarı farklı işlem boyutlarıyla farklı ücret gerektirebilir. Mempool yoğunluğu da dahil edilme rekabetini etkiler.",
+        "Varsayımsal 140 vB işlem ve 10 sat/vB ücret oranı 1.400 satoshi eder. Bu örnek güncel ücret önerisi değildir. Borsanın çekim tarifesi ağın sat/vB hesabından farklı olabilir; aynı bedeli iki kez saymamak gerekir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "btcdev",
+        "fees",
+        "btcgov"
+      ]
+    },
+    {
+      "heading": "Arz sınırı, halving ve fiyat ilişkisi",
+      "paragraphs": [
+        "Bitcoin’in arz takvimi blok sübvansiyonunu belirli aralıklarla azaltır. Sınırlı arz, fiyatın artacağı veya hiç düşmeyeceği anlamına gelmez. Talep, likidite ve piyasa koşulları fiyatı etkiler. Halving de otomatik bir takvimsel kazanç garantisi değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "btcdev",
+        "fees",
+        "btcgov"
+      ]
+    },
+    {
+      "heading": "Yeni başlayanlar için kavram ayrımı",
+      "paragraphs": [
+        "Bitcoin ağı, BTC birimi, borsa hesabı ve cüzdan uygulaması farklı şeylerdir. İşlem hash’i aktarımı incelemek için kullanılabilir; kullanıcı kimliğini veya transferin ticari amacını tek başına kanıtlamaz. Bu rehber teknoloji ve veri okuryazarlığı içindir; satın alma veya saklama ürünü seçimi önermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin",
+        "btcdev",
+        "fees",
+        "btcgov"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Bitcoin işlemi her zaman 10 dakikada onaylanır mı?",
+      "answer": "Hayır. Yaklaşık on dakika blok üretimi için ortalamadır. Ağ yoğunluğu, ücret ve alıcının istediği onay sayısı beklemeyi etkiler."
+    },
+    {
+      "question": "Bitcoin transfer ücreti gönderilen tutarın yüzdesi midir?",
+      "answer": "Zincir üstü ücret esas olarak işlemin sanal boyutu ve seçilen sat/vB oranıyla ilişkilidir. Borsanın çekim tarifesi ayrı bir ücret yapısı kullanabilir."
+    }
+  ],
+  "author": "Kriptonik Editoryal",
+  "updatedAt": "2026-11-12",
+  "publishedAt": "2026-11-12",
+  "reviewedAt": "2026-11-12",
+  "hero": "/rehber-gorseller/bitcoin-nedir-nasil-calisir-kapak-v2.webp",
+  "heroAlt": "Bitcoin nedir, nasıl çalışır? İşlem, onay ve ücret rehberi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "bitcoin",
+  "sources": [
+    {
+      "id": "bitcoin",
+      "title": "Bitcoin.org — Protokol ve işlem soruları",
+      "url": "https://bitcoin.org/en/faq",
+      "organization": "Bitcoin.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "btcdev",
+      "title": "Bitcoin Developer — Blokzincir ve UTXO",
+      "url": "https://developer.bitcoin.org/devguide/block_chain.html",
+      "organization": "Bitcoin Developer",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "fees",
+      "title": "Bitcoin.org — İşlem ücreti ve sat/vB",
+      "url": "https://bitcoin.org/fees/",
+      "organization": "Bitcoin.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "btcgov",
+      "title": "Finansal Okuryazarlık Platformu — Bitcoin",
+      "url": "https://finansalokuryazarlik.gov.tr/i/bitcoin",
+      "organization": "Finansal Okuryazarlık Platformu",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer kripto rehberleri"
+  },
+  "readMinutes": 2,
+  "keywords": [
+    "Bitcoin nedir, nasıl çalışır? İşlem, onay ve ücret rehberi",
+    "bitcoin nedir nasil calisir"
+  ],
+  "summary": "Bitcoin, işlemleri merkezi bir hesap yöneticisi yerine dağıtık ağ kurallarıyla doğrulayan dijital bir para sistemidir. BTC bu sistemin yerel birimidir. Teknolojinin nasıl çalıştığını anlamak, fiyatının gelecekte ne olacağını bilmekten farklıdır.",
+  "relatedGuides": [
+    "on-chain-analiz-nedir",
+    "stablecoin-usdt-usdc-farki",
+    "staking-likit-staking-restaking"
+  ],
+  "thumbnail": "/rehber-gorseller/bitcoin-nedir-nasil-calisir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/bitcoin-nedir-nasil-calisir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
+}

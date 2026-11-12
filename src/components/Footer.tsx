@@ -1,3 +1,4 @@
+import CookiePreferences from './CookiePreferences';
 import React from 'react';
 import Link from 'next/link';
 import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
@@ -46,7 +47,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-xs leading-relaxed max-w-sm text-[var(--card-muted)]">
-              Türev ve on-chain dünyasının sinyallerini (Likidasyon Isı Haritası, Fonlama Oranları, Spot ETF Akışları, Balina Hareketleri, Token Kilit Açılımları) sadeleştirilmiş, estetik ve saniyelik çalışan bileşenlerle sunan bağımsız veri terminali.
+              Türev ve on-chain dünyasının sinyallerini (Likidasyon Isı Haritası, Fonlama Oranları, Spot ETF Akışları, Balina Hareketleri, Token Kilit Açılımları) sadeleştirilmiş, kaynak ve güncelleme aralığı belirtilen bileşenlerle sunan bağımsız veri terminali.
             </p>
             <div className="text-[12px] font-mono text-[var(--foreground)] bg-[var(--background)] border border-[var(--border)] rounded-md p-2.5 max-w-sm">
               💡 <strong>Sıfır Gürültü Prensibi:</strong> Kriptonik seed phrase veya cüzdan özel anahtarı (private key) ASLA talep etmez.
@@ -132,6 +133,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+    <div className="flex justify-center gap-4 py-4"><CookiePreferences/><Link href="/durum/" className="underline text-sm py-2">Veri durumu</Link><Link href="/gecmis/" className="underline text-sm py-2">Veri geçmişi</Link></div></footer>
   );
 }

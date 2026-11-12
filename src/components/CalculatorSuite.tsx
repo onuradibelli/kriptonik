@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import LeverageCalculator from './LeverageCalculator';
 import DcaCalculator from './DcaCalculator';
 import ExchangeFeeCalculator from './ExchangeFeeCalculator';
@@ -10,12 +10,14 @@ import { Calculator, Layers, Zap, ArrowRightLeft, TrendingUp } from 'lucide-reac
 export default function CalculatorSuite() {
   const [activeTab, setActiveTab] = useState<'profit' | 'leverage' | 'dca' | 'fees'>('profit');
 
+  useEffect(()=>{const read=()=>{const t=new URLSearchParams(location.search).get('arac');if(['profit','leverage','dca','fees'].includes(t||''))setActiveTab(t as any)};read();window.addEventListener('popstate',read);return()=>window.removeEventListener('popstate',read)},[]);
+  const select=(t:typeof activeTab)=>{setActiveTab(t);const u=new URL(location.href);u.searchParams.set('arac',t);history.replaceState(null,'',u)};
   return (
     <div className="space-y-6">
       {/* Tab Switcher */}
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 w-fit">
         <button
-          onClick={() => setActiveTab('profit')}
+          onClick={() => select('profit')}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'profit'
               ? 'bg-gradient-to-r from-[#2962FF] to-[#00E699] text-white shadow-xs'
@@ -28,7 +30,7 @@ export default function CalculatorSuite() {
         </button>
 
         <button
-          onClick={() => setActiveTab('leverage')}
+          onClick={() => select('leverage')}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'leverage'
               ? 'bg-[#2962FF] text-white shadow-xs'
@@ -40,7 +42,7 @@ export default function CalculatorSuite() {
         </button>
 
         <button
-          onClick={() => setActiveTab('dca')}
+          onClick={() => select('dca')}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'dca'
               ? 'bg-[#00E699] text-black shadow-xs'
@@ -52,7 +54,7 @@ export default function CalculatorSuite() {
         </button>
 
         <button
-          onClick={() => setActiveTab('fees')}
+          onClick={() => select('fees')}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'fees'
               ? 'bg-[#2962FF] text-white shadow-xs'

@@ -2,40 +2,34 @@
 
 import { useEffect } from 'react';
 
-/** P3-9: Servis çalışanı kaydı — yalnızca üretimde, install önerisi de event ile verilebilir. */
+/** PWA servis çalışanı kaldırıldı (cache-first önbelleği bayat HTML + 404 chunk
+ * sorunlarına yol açıyordu). Bu bileşen, daha önce kayıt olmuş istemcilerdeki
+ * eski SW'yi ve Cache API önbelleklerini temizler. */
 export default function PwaRegister() {
   useEffect(() => {
-    if (process.env.NODE_ENV !== 'production') return;
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
 
-    let registration: ServiceWorkerRegistration | undefined;
-
-    const register = async () => {
+    let cancelled = false;
+    const cleanup = async () => {
       try {
-        registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+        const regs = await navigator.serviceWorker.getRegistrations();
+        if (cancelled) return;
+        await Promise.all(regs.map((r) => r.unregister()));
       } catch {
-        // Service worker kaydı başarısız — uygulama normal çalışır
+        /* sessiz geç */
+      }
+      try {
+        const keys = await caches.keys();
+        if (cancelled) return;
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      } catch {
+        /* sessiz geç */
       }
     };
-
-    // Install önerisi (A2HS): kullanıcı az önce açtıysa yeniden sorulmasın
-    let deferredPrompt: (Event & { prompt?: () => void }) | null = null;
-    const onBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      try {
-        const raw = localStorage.getItem('kriptonik-prefs');
-        const seen = raw ? JSON.parse(raw).a2hsDismissed : false;
-        if (!seen && deferredPrompt?.prompt) deferredPrompt.prompt();
-      } catch {
-        /* tercih okunamadı — sessiz geç */
-      }
-    };
-    window.addEventListener('beforeinstallprompt', onBeforeInstall);
-    register();
+    cleanup();
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      cancelled = true;
     };
   }, []);
 

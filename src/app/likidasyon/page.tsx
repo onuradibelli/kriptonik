@@ -60,11 +60,11 @@ export default function LiquidationHubPage() {
             <Flame className="h-5 w-5" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
-            Canlı Likidasyon Isı Haritası & Tasfiye Havuzları
+            Gerçekleşmiş Tasfiye Kayıtları
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
-          Kaldıraçlı vadeli işlem piyasalarında yüksek yoğunluklu tasfiye seviyeleri (10x, 25x, 50x, 100x kaldıraç duvarları), emir defteri derinliği ve zincirleme tasfiye tetiklenme noktalarını canlı izleyin.
+          İzlenen gerçekleşmiş tasfiye kayıtlarını seçili dönemde görüntüleyin. Olası tasfiye seviyesi veya emir defteri tahmini yapılmaz.
         </p>
       </div>
 

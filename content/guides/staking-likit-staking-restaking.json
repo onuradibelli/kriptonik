@@ -1,0 +1,143 @@
+{
+  "slug": "staking-likit-staking-restaking",
+  "title": "Staking, likit staking ve restaking nedir? Farklar ve riskler",
+  "description": "Staking ödülleri, LST, restaking, slashing ve çekim süreleri nasıl çalışır? Sabit getiri iddiası içermeyen karşılaştırmalı rehber.",
+  "category": "Temeller",
+  "intro": "Staking, proof-of-stake ağlarında doğrulama güvenliğine katılım için varlıkların protokol koşullarına bağlanmasıdır. Likit staking bu katılımın temsil tokenını, restaking ise bazı tasarımlarda ek hizmetlerin güvenliğine uzanan yeni koşulları içerir. Üçü aynı risk yapısı değildir.",
+  "sections": [
+    {
+      "heading": "Staking ödülü nereden gelir?",
+      "paragraphs": [
+        "Protokol üretimi, işlem ücretleri ve ağın tasarımına bağlı başka bileşenler ödülün kaynağı olabilir. Gösterilen oran geçmiş gözlemlerden hesaplanmış olabilir; gelecekte sabit kalacağı garanti değildir. Token miktarı artsa bile piyasa fiyatı düşerse itibari para karşılığı azalabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stake",
+        "pool",
+        "restake",
+        "cbstake"
+      ]
+    },
+    {
+      "heading": "Solo doğrulayıcı, havuz ve hizmet sağlayıcı",
+      "paragraphs": [
+        "Ethereum’da solo doğrulayıcı işletmek teknik donanım, yazılım ve protokol koşullarına bağlıdır. Havuzlar daha küçük tutarları bir araya getirebilir. Merkezi hizmette saklama ve hizmet koşulları, akıllı sözleşmeli havuzda ise kod ve yönetim bağımlılıkları eklenebilir. Aynı “staking” adı her hizmetin zincir üstünde aynı faaliyeti yürüttüğünü kanıtlamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stake",
+        "pool",
+        "restake",
+        "cbstake"
+      ]
+    },
+    {
+      "heading": "Likit staking tokenı neyi temsil eder?",
+      "paragraphs": [
+        "LST, stake edilmiş varlık ve ödüllerle ilişkili bir temsil olabilir. Bakiye artırma veya dönüşüm oranı değiştirme gibi farklı muhasebe modelleri bulunur. LST’yi piyasada satmak ile protokolden çekmek aynı fiyatı ve süreyi sağlamayabilir. İkincil piyasada temsil tokenı dayanak değerden sapabilir.",
+        "Likit sözcüğü, her piyasa koşulunda sınırsız ve kayıpsız çıkış anlamına gelmez. Düşük derinlikte büyük emir fiyat etkisi yaratabilir; protokol çekiminde de kuyruk veya bekleme bulunabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stake",
+        "pool",
+        "restake",
+        "cbstake"
+      ]
+    },
+    {
+      "heading": "Restaking ne ekler?",
+      "paragraphs": [
+        "Restaking tasarımları, stake edilmiş güvenceyi ek hizmetlerin doğrulanmasına bağlayabilir. Hizmetin kuralları ve operatörün davranışı ek ceza veya çekim koşulları doğurabilir. Sadece LST’yi borç verme protokolüne yatırmak ile ek doğrulama hizmeti güvenliğine katılmak aynı mekanizma değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stake",
+        "pool",
+        "restake",
+        "cbstake"
+      ]
+    },
+    {
+      "heading": "Slashing, bekleme ve gösterilen oran",
+      "paragraphs": [
+        "Bazı protokol ihlalleri stake miktarının azaltılmasına yol açabilir; bu slashing olarak adlandırılır. Sıradan çevrim dışı kalma cezası ile her slashing olayının aynı şey olduğu varsayılmamalıdır. Çekim kuyruğu ve hizmet komisyonu brüt ödülü etkiler. APR ile bileşik APY karşılaştırılırken dönem ve yeniden yatırım varsayımı açık olmalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stake",
+        "pool",
+        "restake",
+        "cbstake"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Likit staking tokenı hemen ve kayıpsız çıkış sağlar mı?",
+      "answer": "Böyle bir garanti yoktur. İkincil piyasa fiyatı dayanak değerden ayrışabilir; protokolden çekim ise kuyruk veya bekleme koşullarına bağlı olabilir."
+    },
+    {
+      "question": "Restaking ile staking aynı mı?",
+      "answer": "Hayır. Restaking ek hizmetlerin güvenliğine katılım koşulları ve ilave riskler ekleyebilir. Yalnızca LST üzerinden borç verme ile de eş anlamlı değildir."
+    }
+  ],
+  "author": "Kriptonik Editoryal",
+  "updatedAt": "2026-11-12",
+  "publishedAt": "2026-11-12",
+  "reviewedAt": "2026-11-12",
+  "hero": "/rehber-gorseller/staking-likit-staking-restaking-kapak-v2.webp",
+  "heroAlt": "Staking, likit staking ve restaking nedir? Farklar ve riskler — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "staking",
+  "sources": [
+    {
+      "id": "stake",
+      "title": "Ethereum — Staking seçenekleri ve riskler",
+      "url": "https://ethereum.org/staking/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "pool",
+      "title": "Ethereum — Likit ve havuz staking",
+      "url": "https://ethereum.org/staking/pools/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "restake",
+      "title": "Ethereum — Restaking ve ek riskler",
+      "url": "https://ethereum.org/restaking/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "cbstake",
+      "title": "Coinbase — Staking riskleri",
+      "url": "https://help.coinbase.com/en/coinbase/coinbase-staking/staking/staking-risks",
+      "organization": "Coinbase",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer kripto rehberleri"
+  },
+  "readMinutes": 2,
+  "keywords": [
+    "Staking, likit staking ve restaking nedir? Farklar ve riskler",
+    "staking likit staking restaking"
+  ],
+  "summary": "Staking, proof-of-stake ağlarında doğrulama güvenliğine katılım için varlıkların protokol koşullarına bağlanmasıdır. Likit staking bu katılımın temsil tokenını, restaking ise bazı tasarımlarda ek hizmetlerin güvenliğine uzanan yeni koşulları içerir. Üçü aynı risk yapısı değildir.",
+  "relatedGuides": [
+    "bitcoin-nedir-nasil-calisir",
+    "stablecoin-usdt-usdc-farki",
+    "acik-pozisyon-oi-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/staking-likit-staking-restaking-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/staking-likit-staking-restaking-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
+}

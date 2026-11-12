@@ -1,3 +1,4 @@
+import LiveCoinQuote from '../../../components/LiveCoinQuote';
 import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
@@ -104,15 +105,11 @@ export default async function CoinLiquidationPage({ params }: { params: Promise<
                 {coin.name} ({coin.symbol}) Canlı Likidasyon Isı Haritası
               </h1>
               <div className="flex items-center gap-3 text-xs text-[var(--card-muted)] mt-0.5">
-                <span>Piyasa Değeri Sırası: #{coin.marketCapRank}</span>
+                <span>Piyasa sırası (referans): #{coin.marketCapRank}</span>
                 <span>•</span>
-                <span className="font-mono text-[var(--foreground)] font-semibold">
-                  Spot: ${coin.price > 10 ? coin.price.toLocaleString('tr-TR') : coin.price.toFixed(4)}
-                </span>
+                <LiveCoinQuote symbol={coin.binanceSymbol}/>
                 <span>•</span>
-                <span className={`font-mono font-bold ${coin.change24h >= 0 ? 'text-[#00C087]' : 'text-[#F6465D]'}`}>
-                  {coin.change24h >= 0 ? '+' : ''}{coin.change24h.toFixed(2)}%
-                </span>
+
               </div>
             </div>
           </div>

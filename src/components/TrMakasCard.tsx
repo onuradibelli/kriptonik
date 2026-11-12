@@ -5,7 +5,7 @@ import { TrendingUp, TrendingDown, RefreshCw, Info } from 'lucide-react';
 import CoinIcon from './CoinIcon';
 
 /**
- * P3-1: TR borsa makası — BtcTürk gerçek TRY fiyatı vs Binance global USD × BtcTürk USDT/TRY.
+ * P3-1: TR borsa makası — BtcTürk gerçek TRY fiyatı vs etkin küresel spot USDT × BtcTürk USDT/TRY.
  * Kaynak: /api/tr-makas (Worker). Veri yoksa "—" gösterilir (uydurma yok).
  */
 
@@ -74,7 +74,7 @@ export function TrMakasCard() {
             TR Borsa Makası — BtcTürk vs Global × USDT/TRY
           </h2>
           <p className="text-xs text-[var(--card-muted)] mt-1">
-            BtcTürk gerçek TRY fiyatı ile Binance global USD fiyatının BtcTürk USDT/TRY kuruyla çarpımı arasındaki fark (makas). Pozitif makas: TR'de prim var.
+            BtcTürk gerçek TRY fiyatı ile etkin küresel spot USDT fiyatının BtcTürk USDT/TRY kuruyla çarpımı arasındaki fark (makas). Pozitif makas: TR'de prim var.
           </p>
         </div>
         <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--card-muted)]">
@@ -142,7 +142,7 @@ export function TrMakasCard() {
       <div className="flex items-start gap-1.5 text-[11px] text-[var(--card-muted)]">
         <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
         <span>
-          Kaynak: BtcTürk + Bybit · Son güncelleme: {state.updatedAt ? new Date(state.updatedAt).toLocaleTimeString('tr-TR') : '—'} ·
+          Kaynak: BtcTürk + etkin spot sağlayıcısı · Son güncelleme: {state.updatedAt ? new Date(state.updatedAt).toLocaleTimeString('tr-TR') : '—'} ·
           Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Makas borsa derinliği ve transfer maliyetlerini içerir.
         </span>
       </div>

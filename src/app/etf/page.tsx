@@ -1,3 +1,4 @@
+import EtfHistory from '../../components/EtfHistory';
 import React from 'react';
 import { Metadata } from 'next';
 import { buildPageMetadata } from '../../lib/seo';
@@ -10,5 +11,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function EtfPage() {
-  return <EtfClient />;
+  return <><EtfClient /><EtfHistory /></>;
 }

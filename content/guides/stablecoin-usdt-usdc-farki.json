@@ -1,0 +1,155 @@
+{
+  "slug": "stablecoin-usdt-usdc-farki",
+  "title": "Stablecoin nedir? USDT ve USDC farkları nasıl karşılaştırılır?",
+  "description": "USDT ve USDC’nin rezerv, itfa, ağ ve depeg farkları. Stablecoin raporlarını ve risklerini nesnel biçimde okumak için kaynaklı rehber.",
+  "category": "Temeller",
+  "intro": "Stablecoin, belirli bir referans değeri izlemeyi hedefleyen kripto varlık türüdür. USDT ve USDC dolar referanslı iki yaygın örnektir. Hedefin bir dolar olması, piyasa fiyatının her an tam bir dolar kalacağı veya banka mevduatıyla aynı korumayı sağlayacağı anlamına gelmez.",
+  "sections": [
+    {
+      "heading": "USDT ve USDC hangi açılardan karşılaştırılır?",
+      "paragraphs": [
+        "İhraççı, rezerv bileşimi, raporlama dönemi, doğrudan itfa koşulları ve desteklenen ağlar ayrı karşılaştırma başlıklarıdır. Tether ve Circle kendi şeffaflık sayfalarında açıklamalar yayımlar. Bunlar ihraççının birincil belgeleridir; bağımsız değerlendirme yerine tek başlarına güvenlik derecesi olarak kullanılmamalıdır.",
+        "Rezervin bir bölümünün nakit benzeri araçlarda bulunması, her bireysel kullanıcının o rezerv varlıkları üzerinde doğrudan mülkiyet hakkı olduğunu göstermez. Kullanıcının hakları ilgili ihraç ve hizmet koşullarına bağlıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "por",
+        "bridge"
+      ]
+    },
+    {
+      "heading": "Rezerv tasdiki tam denetim midir?",
+      "paragraphs": [
+        "Bir tarihteki rezerv ve dolaşım tutarını karşılaştıran tasdik, bütün şirket finansallarının denetimiyle aynı kapsamda olmayabilir. Belgenin hangi kuruluş tarafından, hangi standart ve döneme göre hazırlandığı okunmalıdır. Başlıkta “rapor” yazması bütün borçların ve operasyonel risklerin incelendiğini kanıtlamaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "por",
+        "bridge"
+      ]
+    },
+    {
+      "heading": "Depeg neden görülebilir?",
+      "paragraphs": [
+        "Borsadaki arz-talep dengesi, itfa erişimi, likidite veya rezervlere ilişkin belirsizlik fiyatı hedeften uzaklaştırabilir. Kısa süreli sapma ile kalıcı ödeme sorunu aynı olay değildir; neden ayrıca araştırılır. Piyasa fiyatı ve ihraççının itfa koşulları farklı veri kaynaklarıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "por",
+        "bridge"
+      ]
+    },
+    {
+      "heading": "Aynı sembol farklı ağda aynı varlık mı?",
+      "paragraphs": [
+        "Bir stablecoin birden fazla ağda resmî olarak ihraç edilebilir; ayrıca köprülenmiş temsilleri bulunabilir. Köprülenmiş token ek sözleşme veya köprü riskine bağlı olabilir. Sembol yerine ağ ve sözleşme adresiyle kimlik doğrulanır. Alıcı borsanın desteklediği ağ da ayrıca kontrol edilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "por",
+        "bridge"
+      ]
+    },
+    {
+      "heading": "TL fiyatı ve karşılaştırmanın sınırı",
+      "paragraphs": [
+        "Stablecoin dolar civarında işlem görse bile TL değeri kur ve yerel primle değişir. Daha büyük piyasa değeri, daha dar spread veya sık raporlama tek başına bütün risklerde üstünlük anlamına gelmez. Bu yazı USDT veya USDC satın alma önerisi ve kesin güvenlik sıralaması içermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "stable",
+        "circle",
+        "tether",
+        "por",
+        "bridge"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "USDT ve USDC her zaman tam 1 dolar mıdır?",
+      "answer": "Hayır. Dolar değerini hedeflerler; borsa fiyatı arz-talep, itfa erişimi ve likidite nedeniyle hedeften sapabilir."
+    },
+    {
+      "question": "Rezerv raporu banka mevduat güvencesi sağlar mı?",
+      "answer": "Hayır. Raporun kapsamı sınırlı olabilir ve stablecoin hakları banka mevduatıyla aynı değildir. İhraç ve itfa koşulları ayrıca incelenir."
+    }
+  ],
+  "author": "Kriptonik Editoryal",
+  "updatedAt": "2026-11-12",
+  "publishedAt": "2026-11-12",
+  "reviewedAt": "2026-11-12",
+  "hero": "/rehber-gorseller/stablecoin-usdt-usdc-farki-kapak-v2.webp",
+  "heroAlt": "Stablecoin nedir? USDT ve USDC farkları nasıl karşılaştırılır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "stablecoin",
+  "sources": [
+    {
+      "id": "stable",
+      "title": "Ethereum — Stablecoin tasarımları",
+      "url": "https://ethereum.org/stablecoins/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "circle",
+      "title": "Circle — USDC rezerv açıklamaları",
+      "url": "https://www.circle.com/transparency",
+      "organization": "Circle",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "tether",
+      "title": "Tether — Rezerv ve dolaşım açıklamaları",
+      "url": "https://tether.to/en/transparency/",
+      "organization": "Tether",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "por",
+      "title": "PCAOB — Rezerv kanıtı raporlarının sınırları",
+      "url": "https://pcaobus.org/news-events/news-releases/news-release-detail/investor-advisory-exercise-caution-with-third-party-verification-proof-of-reserve-reports",
+      "organization": "PCAOB",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "bridge",
+      "title": "Ethereum — Blokzincir köprüleri",
+      "url": "https://ethereum.org/bridges/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer kripto rehberleri"
+  },
+  "readMinutes": 2,
+  "keywords": [
+    "Stablecoin nedir? USDT ve USDC farkları nasıl karşılaştırılır?",
+    "stablecoin usdt usdc farki"
+  ],
+  "summary": "Stablecoin, belirli bir referans değeri izlemeyi hedefleyen kripto varlık türüdür. USDT ve USDC dolar referanslı iki yaygın örnektir. Hedefin bir dolar olması, piyasa fiyatının her an tam bir dolar kalacağı veya banka mevduatıyla aynı korumayı sağlayacağı anlamına gelmez.",
+  "relatedGuides": [
+    "dolar-stabilize-yontemleri",
+    "usdt-try-primi-nedir",
+    "bitcoin-nedir-nasil-calisir"
+  ],
+  "thumbnail": "/rehber-gorseller/stablecoin-usdt-usdc-farki-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/stablecoin-usdt-usdc-farki-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
+}

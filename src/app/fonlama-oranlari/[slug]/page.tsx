@@ -1,3 +1,4 @@
+import LiveCoinQuote from '../../../components/LiveCoinQuote';
 import { SITE_URL } from '../../../lib/site-url';
 import React from 'react';
 import Link from 'next/link';
@@ -104,7 +105,7 @@ export default async function CoinFundingPage({ params }: { params: Promise<{ sl
               {coin.name} ({coin.symbol}) Fonlama Oranı (Funding Rate)
             </h1>
             <div className="flex items-center gap-3 text-xs text-[var(--card-muted)] mt-0.5 font-mono">
-              <span>Spot: ${coin.price.toLocaleString('tr-TR')}</span>
+              <LiveCoinQuote symbol={coin.binanceSymbol}/>
               <span>•</span>
               <span>Canlı fonlama verisi — Binance · Bybit · OKX</span>
             </div>

@@ -47,11 +47,11 @@ export default function WhaleTrackerPage() {
             <ShieldAlert className="h-5 w-5" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)]">
-            Canlı Balina Takibi & Kurumsal Cüzdan Akışları
+            Bitcoin Büyük Mempool İşlemleri
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
-          Piyasa yapıcıların, madencilerin ve balinaların borsalara yatırdığı (Inflow) ve soğuk cüzdanlara çektiği (Outflow) büyük hacimli on-chain transferleri saniyelik olarak yakalayın.
+          Bitcoin mempool içindeki büyük işlemleri izleyin. Adres sahipleri tanımlanmaz; işlem çıktıları para üstünü içerebilir ve borsa giriş/çıkışı anlamına gelmez.
         </p>
       </div>
 

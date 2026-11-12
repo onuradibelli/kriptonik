@@ -1,71 +1,111 @@
 {
   "slug": "fonlama-orani-nedir",
-  "title": "Fonlama Oranı (Funding Rate) Nedir? Nasıl Okunur?",
-  "description": "Kripto vadeli işlemlerdeki fonlama oranı nedir, pozitif ve negatif fonlama ne anlama gelir, 8 saatlik döngü nasıl çalışır ve fonlama arbitrajı nasıl değerlendirilir? Örneklerle sade anlatım.",
+  "title": "Fonlama oranı nedir? Ödeme aralığı ve hesaplama örneği",
+  "description": "Fonlama ödemesi nasıl hesaplanır? Ödeme aralığı, nominal büyüklük, yıllıklandırma ve borsalar arası farkların sınırları.",
   "category": "Türev Piyasası",
-  "readMinutes": 6,
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/fonlama-oranlari/",
     "label": "Canlı Fonlama Oranları Tablosu"
   },
-  "intro": "Fonlama oranı, kripto vadeli (perpetual) piyasasının nabzıdır. Kalabalığın hangi tarafa sıkıştığını, kaldıraçlı alımın aşırı ısınıp ısınmadığını tek bir sayıyla gösterir. Bu rehberde fonlamanın mantığını, okuma hatalarını ve arbitraj bakışını sade örneklerle ele alıyoruz.",
+  "intro": "Fonlama oranı, vadesiz vadeli sözleşmelerde long ve short taraflar arasında belirli zamanlarda hesaplanan ödemeyi ifade eder. Oran pozitifken genellikle long taraf short tarafa, negatifken ters yönde ödeme yapar. Bu oran fiyatın gelecekteki yönünü garanti etmez.",
   "sections": [
     {
-      "heading": "Fonlama oranı nasıl çalışır?",
+      "heading": "Fonlama ödemesi nasıl hesaplanır?",
       "paragraphs": [
-        "Perpetual vadeli sözleşmelerin vade tarihi yoktur; spot fiyatla arasındaki farkı kapatmak için borsalar periyodik \"fonlama\" ödemesi uygular. Çoğu borsada bu döngü 8 saatte birdir.",
-        "Oran pozitifse (örn. %0,01) kalabalık long tarafındadır ve longlar shortlara ödeme yapar. Oran negatifse shortlar longlara ödeme yapar; bu genelde aşırı karamsarlığa işaret eder.",
-        "Ödeme oranı küçük görünse de etkisi büyüktür: %0,01 oran, yıllıklandırıldığında yaklaşık %11 faize karşılık gelir (0,0001 × 3 × 365). Yüksek kaldıraçla tutulan pozisyonlarda bu maliyet kâr/zararı belirleyebilir."
+        "Basitleştirilmiş hesap pozisyonun nominal büyüklüğü × dönemsel fonlama oranıdır. Varsayımsal 10.000 dolarlık bir pozisyonda yüzde 0,01 oran, bir dönem için 1 dolar eder. Hesap teminat tutarından değil pozisyon büyüklüğünden yapılır. Gerçek ürünün ödeme anı, kullanılan fiyat ve uygunluk koşulları ayrıca kontrol edilmelidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "fund",
+        "margin"
       ]
     },
     {
-      "heading": "Fonlama oranı hangi sorulara cevap verir?",
+      "heading": "Her ürün sekiz saatte bir mi ödeme yapar?",
       "paragraphs": [
-        "Tek başına \"al\" ya da \"sat\" sinyali değildir; bağlamla birlikte okunmalıdır:"
+        "Hayır. Periyot ürün ve borsaya göre değişebilir; bazı sözleşmelerde bir, iki, dört veya sekiz saat gibi farklı dönemler bulunur. Bu nedenle yüzde 0,01 değerini hangi süreye ait olduğunu bilmeden karşılaştırmak anlamlı değildir. Bybit ürün özelliklerinde fundingInterval alanı dakika cinsinden bu ayrımı taşır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "fund",
+        "margin"
+      ]
+    },
+    {
+      "heading": "Yıllıklandırma neden getiri vaadi değildir?",
+      "paragraphs": [
+        "Yüzde 0,01 oranı sekiz saatte bir sabit kalsaydı basit yıllık karşılık yüzde 10,95 olurdu. Bu, oranı 3 × 365 ile çarpan matematiksel bir senaryodur; gelecekteki oranı tahmin etmez. Komisyon, fiyat farkı, teminat ve transfer maliyeti de bu brüt hesaptan ayrı değerlendirilir. APR ile bileşik APY aynı kavram değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "fund",
+        "margin"
+      ]
+    },
+    {
+      "heading": "Borsalar arası fark nasıl değerlendirilir?",
+      "paragraphs": [
+        "Aynı varlığın iki piyasasındaki farklı ödeme oranları delta nötr senaryoların temelidir. Eşit nominal pozisyonlar fiyat duyarlılığını azaltabilir, ancak iki ayrı borsadaki teminatlar otomatik olarak birbirini korumaz. Fonlamanın değişmesi, pozisyonlardan birinin tasfiye olması veya erişim kesintisi sonucu değiştirebilir. Bu yüzden risksiz gelir ifadesi doğru değildir."
       ],
       "bullets": [
-        "Yükselişte aşırı pozitif fonlama: Trend yorgunluğu ve uzun tasfiye (long squeeze) riski",
-        "Düşüşte aşırı negatif fonlama: Panik short baskısı — kısa sıkışma (short squeeze) riski",
-        "Dengeli fonlama: Sağlıklı, kaldıraç yükü düşük piyasa",
-        "Borsalar arası büyük fark: Arbitraj ilgisini çeken, verimliliği bozulmuş fiyat"
-      ]
-    },
-    {
-      "heading": "Fonlama arbitrajı (delta-nötr) mantığı",
-      "paragraphs": [
-        "Aynı varlık için Binance ve Bybit arasında belirgin fonlama farkı oluştuğunda, yüksek fonlama ödeyen tarafta short, diğer borsada eşit büyüklükte long açılarak fiyat riski nötrlenir; kazanç fonlama farkından gelir.",
-        "Bu strateji \"risksiz\" değildir: likidite, borsa kesintisi, transfer süreleri, komisyonlar ve fonlamanın yön değiştirmesi gibi riskler içerir. Hesap makinesi çıktıları brüt tahmindir; net getiriyi komisyon ve fonlama değişkenliği belirler."
-      ]
-    },
-    {
-      "heading": "Sık yapılan okuma hataları",
-      "paragraphs": [
-        "Fonlamayı yorumlarken şu tuzaklara dikkat edin:"
+        "Oran, dönem ve sonraki ödeme zamanı birlikte okunur.",
+        "Fonlamanın işareti tek başına kalabalığın bütün pozisyonlarını göstermez.",
+        "Brüt ödeme ile toplam sermaye getirisi birbirine karıştırılmaz."
       ],
-      "bullets": [
-        "Fonlamayı tek başına trend sinyali sanmak — fiyat + açık pozisyon + fonlama birlikte okunmalı",
-        "Tarihsel zirve oranların her zaman tersine dönüş sinyali olduğunu varsaymak",
-        "APR hesabını komisyon ve slipaj olmadan \"garanti kazanç\" gibi yorumlamak",
-        "Düşük likiditeli coinlerde tek seferlik ani fonlama spike’larını kalıcı eğilim sanmak"
+      "sourceIds": [
+        "fund",
+        "margin"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Fonlama oranı ne sıklıkla güncellenir?",
-      "answer": "Ödeme 8 saatte bir gerçekleşir (bazı borsalarda 1 veya 4 saat). Oran ise ödeme anına kadar sürekli değişir; Kriptonik tabloları borsa API’lerinden canlı takip eder."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Fonlama oranı, vadesiz vadeli sözleşmelerde long ve short taraflar arasında belirli zamanlarda hesaplanan ödemeyi ifade eder. Oran pozitifken genellikle long taraf short tarafa, negatifken ters yönde ödeme yapar. Bu oran fiyatın gelecekteki yönünü garanti etmez."
     },
     {
-      "question": "Negatif fonlama al sinyali midir?",
-      "answer": "Hayır. Negatif fonlama kalabalığın short tarafında sıkıştığını gösterir; bu, güçlü bir kısa sıkışma potansiyeli yaratır ama trendin yönünü tek başına belirlemez."
-    },
-    {
-      "question": "Fonlama ödemeleri kimden kime yapılır?",
-      "answer": "Borsaya değil, traderlar arasında yapılır. Pozitif oranda long pozisyon sahipleri short pozisyon sahiplerine, negatif oranda tersi yönde ödeme yapılır."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Aynı varlığın iki piyasasındaki farklı ödeme oranları delta nötr senaryoların temelidir. Eşit nominal pozisyonlar fiyat duyarlılığını azaltabilir, ancak iki ayrı borsadaki teminatlar otomatik olarak birbirini korumaz. Fonlamanın değişmesi, pozisyonlardan birinin tasfiye olması veya erişim kesintisi sonucu değiştirebilir. Bu yüzden risksiz gelir ifadesi doğru değildir."
     }
   ],
-  "hero": "/rehber-gorseller/turev.jpg",
+  "hero": "/rehber-gorseller/fonlama-orani-nedir-kapak-v2.webp",
   "publishedAt": "2025-10-15",
-  "updatedAt": "2025-10-28",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "fund",
+      "title": "Bybit — Ürün özellikleri ve fundingInterval",
+      "url": "https://bybit-exchange.github.io/docs/v5/market/instrument",
+      "organization": "Bybit",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "margin",
+      "title": "CME Group — Başlangıç ve bakım teminatı",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Fonlama oranı nedir? Ödeme aralığı ve hesaplama örneği — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "funding",
+  "status": "published",
+  "keywords": [
+    "Fonlama Oranı (Funding Rate) Nedir? Nasıl Okunur?",
+    "fonlama orani nedir"
+  ],
+  "summary": "Fonlama oranı, vadesiz vadeli sözleşmelerde long ve short taraflar arasında belirli zamanlarda hesaplanan ödemeyi ifade eder. Oran pozitifken genellikle long taraf short tarafa, negatifken ters yönde ödeme yapar. Bu oran fiyatın gelecekteki yönünü garanti etmez.",
+  "relatedGuides": [
+    "acik-pozisyon-oi-nedir",
+    "kaldirac-pozisyon-boyutu",
+    "long-short-pozisyon-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/fonlama-orani-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/fonlama-orani-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

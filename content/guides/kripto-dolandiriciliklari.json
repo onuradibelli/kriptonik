@@ -1,60 +1,118 @@
 {
   "slug": "kripto-dolandiriciliklari",
-  "title": "Kripto Dolandırıcılık Türleri ve Korunma Yolları",
-  "description": "Kripto dolandırıcılıkları: phishing, rug pull, sahte airdrop, pig butchering, SIM swap ve approve tuzağı — her birinin tanınması ve korunma yöntemleri.",
+  "title": "Kripto dolandırıcılıkları: Sahte destek, airdrop ve getiri iddiaları",
+  "description": "Sahte destek, token taklidi, zararlı izin ve garantili getiri iddiaları. Kripto dolandırıcılıklarını doğrulama kaynaklarıyla inceleyin.",
   "category": "Güvenlik",
-  "readMinutes": 7,
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/phishing-dolandiricilik/",
     "label": "Sözlükte: Phishing ve Dolandırıcılık Türleri"
   },
-  "intro": "Kriptoda işlem geri alınamadığı için dolandırıcılar için ideal ortamdır: bir kez çalınan fon geri gelmez. İyi haber şu ki yaygın dolandırıcılık kalıpları tanınabilir ve birkaç alışkanlıkla büyük ölçüde önlenir. Bu rehber en yaygın tuzakları ve her biri için somut savunmayı toplar.",
+  "intro": "Kripto dolandırıcılıklarında teknik terimler, sahte destek ve gerçekçi görünen arayüzler güven kazanmak için kullanılabilir. Bir projenin kripto veya yapay zekâ kullanması, iddialarının doğrulandığını ya da kazancın garanti olduğunu göstermez.",
   "sections": [
     {
-      "heading": "En yaygın beş tuzak",
+      "heading": "Sahte destek ve kurtarma hizmeti",
       "paragraphs": [
-        "Her birinin imzası vardır — tanımak yarı savunmadır:"
+        "Dolandırıcılar sorun yaşayan kullanıcılara destek görevlisi gibi ulaşabilir. Seed istemek, ekran paylaşımında cüzdan açtırmak veya kaybı kurtarmak için ön ödeme talep etmek sık görülen yöntemlerdir. Gönderilmiş paranın kesin geri alınacağı iddiası ayrıca doğrulanmalıdır; bir işlem hash’i böyle bir garanti oluşturmaz."
       ],
-      "bullets": [
-        "Phishing: Gerçek borsa/cüzdan sitesinin birebir kopyası; arama reklamlarında veya e-postadaki linkten gelir. Adres çubuğu her zaman kontrol edilir",
-        "Sahte destek: Telegram/WhatsApp’ta \"destek ekibi\" rolü yapan hesaplar seed veya şifre ister — gerçek destek bunları asla istemez",
-        "Approve tuzağı: Sahte airdrop/mint siteleri cüzdanınıza token harcama yetkisi (approve) verdirtir; imza sonrası bakiye izinsiz boşaltılır",
-        "Pig butchering: Uzun süre güven kuran (genelde sosyal medya/ilişki üzerinden) sonra \"yatırım platformuna\" yönlendiren organizasyonlar — platformdaki kâr sahtedir, çekim isteyince komisyon isterler",
-        "SIM swap: Telefon numaranız ele geçirilerek SMS 2FA ve e-posta sıfırlamaları aşılır"
+      "bullets": [],
+      "sourceIds": [
+        "scam",
+        "security",
+        "fraud"
       ]
     },
     {
-      "heading": "Koruma seti",
+      "heading": "Airdrop, token taklidi ve harcama izni",
       "paragraphs": [
-        "Savunma katmanları basit ama disiplin ister:"
+        "Beklenmedik tokenın adı veya açıklamasındaki bağlantı zararlı bir siteye yönlendirebilir. Aynı sembolle farklı token sözleşmeleri oluşturulabilir. Tokenı satma veya ödül alma bahanesiyle sınırsız izin ya da imza istenebilir. Cüzdanda bir tokenın görünmesi onun resmî veya değerli olduğuna kanıt değildir."
       ],
-      "bullets": [
-        "Seed ifadesi asla dijital ortamda değil, asla kimseyle paylaşılmaz",
-        "Borsa ve cüzdan girişleri yalnızca yer imlerinden; arama motoru reklamlarından asla",
-        "Cüzdan imzalarında hangi sözleşmeye hangi yetki verildiğini okumadan imza atılmaz",
-        "2FA authenticator uygulamasıyla; SMS 2FA mümkünse kaldırılır",
-        "Yüksek getiri \"garantisi\", aciliyet baskısı ve \"kaçırma\" anlatısı — üçü birlikte görünse dolandırıcılık varsayılır"
+      "bullets": [],
+      "sourceIds": [
+        "scam",
+        "security",
+        "fraud"
       ]
     },
     {
-      "heading": "Zarar gerçekleştiyse",
+      "heading": "Getiri iddiaları ve yapay zekâ",
       "paragraphs": [
-        "Fonlar zincirden çıktıysa teknik olarak geri getirilemez; bu yüzden \"kurtarma ekipleri\" de ikinci dalga dolandırıcılıktır. Yapılabilecekler: borsayı derhal bilgilendirmek (giden fonlar borsa adresine ulaştıysa dondurma talebi), diğer cüzdanları/izinleri güvene almak, cihaz temizliği ve Cumhuriyet Savcılığına/CGM’e şikâyet. Hız, hasarı sınırlar."
+        "Sabit yüksek kazanç, kayıpsız bot ve yalnızca bugün geçerli fırsat ifadeleri kanıt yerine baskı oluşturabilir. Sahte ünlü videoları ve yapay zekâ sesleri de kullanılabilir. Ekran görüntüleri, takipçi sayısı ve yorumlar bağımsız performans doğrulaması değildir; bunlar taklit edilebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "scam",
+        "security",
+        "fraud"
+      ]
+    },
+    {
+      "heading": "Doğrulama kaydında ne bulunur?",
+      "paragraphs": [
+        "Alan adı, işlem veya sözleşme adresi, mesaj tarihi ve iddianın özgün kaynağı olay incelemesine yardımcı olur. Şüpheli bağlantıyı açmadan resmî uygulama üzerinden iletişim kanalını kontrol etmek başka bir bilgi kaynağı sağlar. Bu rehber bir suç isnadı listesi veya kurtarma hizmeti tanıtımı içermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "scam",
+        "security",
+        "fraud"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Destek ekibi benden seed istedi, ne yapmalıyım?",
-      "answer": "Kesinlikle dolandırıcılıktır. Hiçbir gerçek borsa veya cüzdan sağlayıcı seed ifadesi istemez. Hesabınızı derhal güvenceye alın: şifre değiştirin, 2FA’yı kontrol edin, varlıkları yeni cüzdana taşıyın."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Kripto dolandırıcılıklarında teknik terimler, sahte destek ve gerçekçi görünen arayüzler güven kazanmak için kullanılabilir. Bir projenin kripto veya yapay zekâ kullanması, iddialarının doğrulandığını ya da kazancın garanti olduğunu göstermez."
     },
     {
-      "question": "Cüzdanım onay verdiğim site tarafından boşaltıldı, geri alabilir miyim?",
-      "answer": "Zincir işlemi geri alınamaz. Öncelik: kalan varlıkları derhal güvenli cüzdana taşıyın (aynı seed’i kullanan tüm adresler risk altındadır), approve izinlerini iptal edin, sonra ihbar sürecini başlatın."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Alan adı, işlem veya sözleşme adresi, mesaj tarihi ve iddianın özgün kaynağı olay incelemesine yardımcı olur. Şüpheli bağlantıyı açmadan resmî uygulama üzerinden iletişim kanalını kontrol etmek başka bir bilgi kaynağı sağlar. Bu rehber bir suç isnadı listesi veya kurtarma hizmeti tanıtımı içermez."
     }
   ],
-  "hero": "/rehber-gorseller/guvenlik.jpg",
+  "hero": "/rehber-gorseller/kripto-dolandiriciliklari-kapak-v2.webp",
   "publishedAt": "2026-02-11",
-  "updatedAt": "2026-02-22",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "scam",
+      "title": "Trezor — Yaygın dolandırıcılık ve phishing",
+      "url": "https://trezor.io/learn/security-privacy/personal-security-standards/scams-and-phishing",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "security",
+      "title": "Ethereum — Cüzdan güvenliği ve dolandırıcılıklar",
+      "url": "https://ethereum.org/security/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "fraud",
+      "title": "FINRA / SEC / NASAA — Yapay zekâ ve yatırım dolandırıcılığı",
+      "url": "https://syndication.finra.org/content/artificial-intelligence-ai-and-investment-fraud",
+      "organization": "FINRA / SEC / NASAA",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Kripto dolandırıcılıkları: Sahte destek, airdrop ve getiri iddiaları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "fraud",
+  "status": "published",
+  "keywords": [
+    "Kripto Dolandırıcılık Türleri ve Korunma Yolları",
+    "kripto dolandiriciliklari"
+  ],
+  "summary": "Kripto dolandırıcılıklarında teknik terimler, sahte destek ve gerçekçi görünen arayüzler güven kazanmak için kullanılabilir. Bir projenin kripto veya yapay zekâ kullanması, iddialarının doğrulandığını ya da kazancın garanti olduğunu göstermez.",
+  "relatedGuides": [
+    "sim-swap-saldirisi",
+    "borsa-ve-cuzdan-guvenlik-karsilastirmasi",
+    "kripto-cuzdan-guvenligi"
+  ],
+  "thumbnail": "/rehber-gorseller/kripto-dolandiriciliklari-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kripto-dolandiriciliklari-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

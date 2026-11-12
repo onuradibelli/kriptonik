@@ -72,7 +72,7 @@ export default function LiquidationHistoryChart() {
   const max = Math.max(...items.map((b) => b.longUsd + b.shortUsd), 1);
   const totalLong = items.reduce((s, b) => s + b.longUsd, 0);
   const totalShort = items.reduce((s, b) => s + b.shortUsd, 0);
-  const shown = items.slice(-96); // son 8 saatte 5dk'lık ~96 kova; öncekiler seyrekse yine tam seriyi gösterir
+  const shown = items; // son 8 saatte 5dk'lık ~96 kova; öncekiler seyrekse yine tam seriyi gösterir
 
   return (
     <div className="panel-card p-5 space-y-3">

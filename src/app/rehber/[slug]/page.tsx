@@ -22,11 +22,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: {
       canonical: `${SITE_URL}/rehber/${guide.slug}/`
     },
+    twitter: { card: 'summary_large_image', title: guide.title, description: guide.description, images: guide.socialImage ? [SITE_URL + guide.socialImage] : undefined },
     openGraph: {
       title: guide.title,
       description: guide.description,
       url: `${SITE_URL}/rehber/${guide.slug}/`,
       type: 'article',
+      locale: 'tr_TR',
+      publishedTime: guide.publishedAt,
+      modifiedTime: guide.updatedAt,
+      images: guide.socialImage ? [{ url: SITE_URL + guide.socialImage, width: 1200, height: 630, alt: guide.title }] : undefined,
     },
   };
 }
@@ -36,7 +41,9 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   const guide = getGuide(slug);
   if (!guide) notFound();
 
-  const others = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const related = guide.relatedGuides?.map((id) => getGuide(id)).filter((g): g is NonNullable<typeof g> => Boolean(g)) || [];
+  const others = related.length ? related : GUIDES.filter((g) => g.slug !== guide.slug && g.category === guide.category).slice(0, 3);
+  const date = (value: string) => new Date(value).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -45,6 +52,9 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
     description: guide.description,
     url: `${SITE_URL}/rehber/${guide.slug}/`,
     inLanguage: 'tr-TR',
+    image: guide.hero ? [SITE_URL + guide.hero] : undefined,
+    mainEntityOfPage: `${SITE_URL}/rehber/${guide.slug}/`,
+    citation: guide.sources?.map((source) => source.url),
     author: { '@type': 'Organization', name: guide.author || 'Kriptonik Araştırma', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'Kriptonik', url: SITE_URL },
     ...(guide.publishedAt ? { datePublished: guide.publishedAt } : {}),
@@ -57,7 +67,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Kriptonik', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Rehber', item: SITE_URL + '/rehber/' },
-      { '@type': 'ListItem', position: 3, name: guide.category },
+      { '@type': 'ListItem', position: 3, name: guide.title, item: `${SITE_URL}/rehber/${guide.slug}/` },
     ],
   };
 
@@ -74,7 +84,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   const ads = getAdsConfig();
 
   return (
-    <div className="space-y-8 max-w-3xl">
+    <div className="space-y-8 max-w-3xl mx-auto">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
@@ -87,31 +97,39 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
           <span aria-hidden="true">/</span>
           <span className="text-[var(--foreground)] font-semibold">{guide.category}</span>
         </nav>
-        {guide.hero && (
-          <img src={guide.hero} alt={guide.title} className="rounded-2xl w-full object-cover" />
-        )}
+
         <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight leading-snug mt-2">
           {guide.title}
         </h1>
-        <div className="flex items-center gap-3 text-xs text-[var(--card-muted)]">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--card-muted)]">
           <span className="rounded-md bg-[#2962FF]/10 text-[#2962FF] px-2 py-0.5 font-bold">{guide.category}</span>
           <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {guide.readMinutes} dk okuma</span>
           {guide.publishedAt && (
             <span className="font-mono">
-              Yayın: {new Date(guide.publishedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}
+              Yayın: <time dateTime={guide.publishedAt}>{date(guide.publishedAt)}</time>
               {guide.updatedAt && guide.updatedAt !== guide.publishedAt && (
-                <> · Güncelleme: {new Date(guide.updatedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}</>
+                <> · Güncelleme: <time dateTime={guide.updatedAt}>{date(guide.updatedAt)}</time></>
               )}
             </span>
           )}
         </div>
       </div>
 
+      <p className="text-xs text-[var(--card-muted)]">{guide.author || 'Kriptonik Editoryal'}{guide.reviewedAt && <> · Kaynak kontrolü: <time dateTime={guide.reviewedAt}>{date(guide.reviewedAt)}</time></>}</p>
+
       <p className="text-[17px] text-[var(--foreground)] leading-relaxed font-medium">{guide.intro}</p>
 
+        {guide.hero && (
+          <figure><img src={guide.hero} srcSet={guide.thumbnail ? `${guide.thumbnail} 600w, ${guide.hero} 1200w` : undefined} sizes="(max-width: 768px) 100vw, 768px" alt={guide.heroAlt || guide.title} width={1200} height={630} fetchPriority="high" className="rounded-2xl w-full aspect-[40/21] object-cover" /><figcaption className="mt-2 text-[11px] text-[var(--card-muted)]">Temsili editoryal illüstrasyon · Canlı veri veya gerçek işlem ekranı değildir.</figcaption></figure>
+        )}
+      <nav aria-label="Bu rehberde" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+        <p className="text-sm font-bold mb-3">Bu rehberde</p>
+        <ol className="space-y-2 text-sm text-[var(--card-muted)]">{guide.sections.map((section, index) => <li key={section.heading}><a className="underline underline-offset-4 hover:text-[var(--foreground)]" href={`#bolum-${index + 1}`}>{section.heading}</a></li>)}</ol>
+      </nav>
+
       <article className="space-y-8">
-        {guide.sections.map((section) => (
-          <section key={section.heading} className="space-y-3">
+        {guide.sections.map((section, index) => (
+          <section id={`bolum-${index + 1}`} key={section.heading} className="space-y-3 scroll-mt-24">
             <h2 className="text-lg sm:text-xl font-black text-[var(--foreground)] tracking-tight">
               {section.heading}
             </h2>
@@ -128,11 +146,25 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                 ))}
               </ul>
             )}
+            {!!section.sourceIds?.length && <p className="text-xs text-[var(--card-muted)]">İlgili kaynaklar: {section.sourceIds.map((id, i) => <React.Fragment key={id}>{i > 0 && ' · '}<a href={`#kaynak-${id}`} className="underline underline-offset-2">[{(guide.sources?.findIndex((source) => source.id === id) ?? -1) + 1}]</a></React.Fragment>)}</p>}
           </section>
         ))}
       </article>
 
       <AdSlot adClient={ads.client} slotId={ads.guideInContent} className="my-6" />
+
+      {/* Kaynaklar */}
+      {guide.sources && guide.sources.length > 0 && (
+        <section className="rounded-2xl border border-[var(--border)] bg-[var(--card-subtle)] p-5 space-y-2">
+          <h2 className="text-base font-bold text-[var(--foreground)]">Kaynaklar ve doğrulama notu</h2>
+          <p className="text-sm text-[var(--card-muted)] leading-relaxed">Tanımlar için resmî protokol belgeleri, kamu kurumları ve hizmet sağlayıcıların birincil açıklamaları karşılaştırılmıştır. Kuruluşların kendi ürün açıklamaları bağımsız güvenlik garantisi değildir. Örnek sayılar varsayımsaldır; kaynaklar değişebilir.</p>
+          <ol className="space-y-3 text-sm text-[var(--card-muted)]">
+            {guide.sources.map((src, index) => (
+              <li id={`kaynak-${src.id}`} key={src.id} className="scroll-mt-24 break-words">[{index + 1}] <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)]">{src.title}</a><span className="block mt-1 text-xs">{src.organization} · Erişim: {date(src.accessedAt)}</span></li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-3">
         <h2 className="text-base font-black text-[var(--foreground)] flex items-center gap-2">
@@ -153,7 +185,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         href={guide.relatedTool.href}
         className="block rounded-2xl border border-[#2962FF]/30 bg-[#2962FF]/5 p-5 hover:bg-[#2962FF]/10 transition-colors"
       >
-        <span className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider">İlgili Canlı Araç</span>
+        <span className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider">İlgili sayfa</span>
         <span className="mt-1 flex items-center justify-between text-base font-black text-[#2962FF]">
           {guide.relatedTool.label}
           <ArrowRight className="h-4 w-4" />
@@ -167,10 +199,11 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
             <Link
               key={g.slug}
               href={`/rehber/${g.slug}/`}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-[var(--tab-active-bg)] transition-all"
+              className="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--card)] hover:border-[var(--tab-active-bg)] transition-all"
             >
-              <span className="text-[11px] text-[#2962FF] font-bold">{g.category}</span>
-              <p className="mt-1 text-sm font-bold text-[var(--foreground)] leading-snug">{g.title}</p>
+              {g.hero && <img src={g.thumbnail || g.hero} alt={g.heroAlt || g.title} width={600} height={315} loading="lazy" className="w-full aspect-[40/21] object-cover" />}
+              <div className="p-4"><span className="text-[11px] text-[#2962FF] font-bold">{g.category}</span>
+              <p className="mt-1 text-sm font-bold text-[var(--foreground)] leading-snug">{g.title}</p></div>
             </Link>
           ))}
         </div>

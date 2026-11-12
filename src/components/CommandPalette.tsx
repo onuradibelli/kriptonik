@@ -1,4 +1,6 @@
 'use client';
+import {useTickers} from '../context/TickerContext';
+import {formatUsd,formatPercent} from '../lib/format';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -17,6 +19,7 @@ interface PaletteItem {
 }
 
 export default function CommandPalette() {
+  const {getTicker}=useTickers();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -47,7 +50,7 @@ export default function CommandPalette() {
       id: 'tool-likidasyon',
       category: 'ARAÇLAR',
       title: 'Canlı Likidasyon Isı Haritası',
-      subtitle: 'Borsalar arası tasfiye seviyeleri ve Squeeze Radarı',
+      subtitle: 'İzlenen gerçekleşmiş tasfiye kayıtları',
       href: '/likidasyon/',
       icon: Flame,
       badge: 'RADAR'
@@ -66,7 +69,7 @@ export default function CommandPalette() {
       category: 'ARAÇLAR',
       title: 'DCA & Ortalama Maliyet Hesaplayıcı',
       subtitle: 'Kademeli alım, başabaş fiyatı ve maliyet düşürme simülatörü',
-      href: '/hesaplayici/',
+      href: '/hesaplayici/?arac=dca',
       icon: Layers,
       badge: 'YENİ'
     },
@@ -82,7 +85,7 @@ export default function CommandPalette() {
       id: 'tool-etf',
       category: 'ARAÇLAR',
       title: 'Spot Bitcoin & Ethereum ETF Akışları',
-      subtitle: 'BlackRock, Fidelity net sermaye girişleri',
+      subtitle: 'Spot ETF toplam net akışları ve rapor geçmişi',
       href: '/etf/',
       icon: BarChart3
     },
@@ -98,7 +101,7 @@ export default function CommandPalette() {
       id: 'tool-kilit',
       category: 'ARAÇLAR',
       title: 'Token Kilit Açılım Takvimi',
-      subtitle: 'Cliff & Linear kilit açılımları ve satış baskısı takibi',
+      subtitle: 'Token arz etkisi hesaplama ve resmi proje kaynakları',
       href: '/token-kilit-acilimlari/',
       icon: Calendar
     },
@@ -106,7 +109,7 @@ export default function CommandPalette() {
       id: 'tool-oi',
       category: 'ARAÇLAR',
       title: 'Açık Pozisyon (Open Interest) Radarı',
-      subtitle: 'Türev piyasalarındaki toplam kontrat hacimleri',
+      subtitle: 'Bybit vadeli piyasası açık sözleşme büyüklükleri',
       href: '/acik-pozisyon/',
       icon: Compass
     },
@@ -114,7 +117,7 @@ export default function CommandPalette() {
       id: 'tool-balina',
       category: 'ARAÇLAR',
       title: 'Balina Cüzdan Transferleri',
-      subtitle: 'Borsalara giren ve çıkan yüklü on-chain işlemler',
+      subtitle: 'Büyük Bitcoin mempool işlemleri; adres sahipleri belirlenmez',
       href: '/balina-takibi/',
       icon: ShieldAlert
     },
@@ -122,7 +125,7 @@ export default function CommandPalette() {
       id: 'tool-bulten',
       category: 'ARAÇLAR',
       title: 'Kriptonik Piyasa Bülteni',
-      subtitle: 'Canlı verilerle derlenen yapay zeka analiz raporları',
+      subtitle: 'Kaynaklı verilerle oluşturulan algoritmik piyasa özeti',
       href: '/bulten/',
       icon: Newspaper
     }
@@ -133,7 +136,7 @@ export default function CommandPalette() {
     id: `coin-${coin.slug}`,
     category: 'VARLIKLAR',
     title: `${coin.name} (${coin.symbol})`,
-    subtitle: `Fiyat: $${coin.price > 10 ? coin.price.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : coin.price.toFixed(4)} • 24s: ${coin.change24h >= 0 ? '+' : ''}${coin.change24h.toFixed(2)}% • Sıra #${coin.marketCapRank}`,
+    subtitle: getTicker(coin.binanceSymbol)?`Fiyat: ${formatUsd(getTicker(coin.binanceSymbol)?.price)} · 24s: ${formatPercent(getTicker(coin.binanceSymbol)?.change24h)}`:'Güncel fiyat terminalde yüklenir',
     href: `/kripto/${coin.slug}/`,
     badge: coin.symbol
   }));
@@ -144,7 +147,7 @@ export default function CommandPalette() {
       id: 'conv-1-dolar',
       category: 'KAÇ TL? ÇEVİRİ',
       title: '1 Dolar Kaç TL?',
-      subtitle: 'Serbest Piyasa, TCMB ve Kapalıçarşı Dolar Kuru',
+      subtitle: 'Kaynaklı gösterge kuru ve TCMB günlük referansı',
       href: '/kac-tl/1-dolar-kac-tl/',
       badge: 'USD'
     },
@@ -152,7 +155,7 @@ export default function CommandPalette() {
       id: 'conv-1-usdt',
       category: 'KAÇ TL? ÇEVİRİ',
       title: '1 USDT Kaç TL?',
-      subtitle: 'Binance TR Tether alış/satış canlı kuru',
+      subtitle: 'Borsa USDT/TRY fiyatı; alış/satış makası değildir',
       href: '/kac-tl/1-usdt-kac-tl/',
       badge: 'USDT'
     },

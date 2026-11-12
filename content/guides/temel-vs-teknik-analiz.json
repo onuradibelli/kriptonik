@@ -1,54 +1,118 @@
 {
   "slug": "temel-vs-teknik-analiz",
-  "title": "Kriptoda Temel Analiz ve Teknik Analiz: Ne Zaman Hangisi?",
-  "description": "Kripto analizinde temel analiz ve teknik analiz farkları: tokenomics, on-chain veri, zincir metrikleri ve grafik okuma — hangi araç hangi soruya cevap verir?",
+  "title": "Temel ve teknik analiz farkı: Veri, varsayım ve yorum",
+  "description": "Temel ve teknik analizin kullandığı veri, varsayım ve yorumlar. Kaynak kalitesi ile geçmiş sonuçların sınırlarını açıklayan rehber.",
   "category": "Analiz",
-  "readMinutes": 6,
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/kripto/bitcoin/",
     "label": "Örnek: BTC Canlı Terminali"
   },
-  "intro": "\"Ne alsam?\" sorusu iki farklı soruyu içerir: \"ne değerli?\" (temel analiz) ve \"ne zaman?\" (teknik analiz). İkisi birbirinin alternatifi değil, tamamlayıcısıdır. Bu rehber her birinin kriptoya özgü araçlarını ve sınırlarını açıklar.",
+  "intro": "Temel analiz bir kripto ağının veya tokenın kullanım, arz ve ekonomik yapısını inceler. Teknik analiz fiyat ve hacim geçmişini özetler. İki yaklaşım farklı sorular sorar; hiçbirinin sonucu otomatik olarak fiyat tahmini değildir.",
   "sections": [
     {
-      "heading": "Temel analiz: değer sorusuna cevap",
+      "heading": "Temel analizde hangi veri incelenir?",
       "paragraphs": [
-        "Kriptoda temel analiz geleneksel finanstan farklı araçlar kullanır:"
+        "Token dağıtımı, kilit açılımı, ağ kullanımı, yönetişim ve ücret mekanizması incelenebilecek başlıklardır. Bir protokolün kullanılması token sahiplerine ekonomik hak sağlandığı anlamına gelmez. Gelir, işlem ücreti ve tokena aktarılan değer birbirinden ayrılmalıdır. Açık kaynakta çok commit görünmesi de tek başına ürün başarısı değildir."
       ],
-      "bullets": [
-        "Tokenomics: toplam arz, emisyon planı, FDV/market cap oranı, ekip-investisyoner kilit süreleri",
-        "Zincir üstü veri: aktif adres sayısı, gerçek işlem hacmi, uzun vadeli tutucu davranışı, borsa akışları",
-        "Ürün gerçekliği: protokol kullanıcısı var mı (TVL, benzersiz cüzdan), GitHub aktivitesi, ekibin teslim geçmişi",
-        "Yapısal konum: kategori rekabeti, regülasyon riski, likidite ve borsa listing kalitesi"
+      "bullets": [],
+      "sourceIds": [
+        "method",
+        "cap",
+        "volume"
       ]
     },
     {
-      "heading": "Teknik analiz: zamanlama sorusuna cevap",
+      "heading": "Teknik analiz hangi bilgiyi kullanır?",
       "paragraphs": [
-        "Teknik analiz, fiyat ve hacim geçmişinden kalıp okuma disiplinidir. Destek/direnç, trend kanalları, hacim teyidi ve volatilite ölçüleri (ATR, bollinger) temel araçlardır. Amaç geleceği bilmek değil, olasılıklı senaryolara göre riski konumlandırmaktır.",
-        "Teknik analizin zayıf yanı: kriptoda haber şokları ve likidasyon zincirleri grafik dilini bir saniyede geçersiz kılabilir. Bu yüzden teknik analiz stop-loss ve pozisyon boyutu olmadan tek başına kullanılmaz."
+        "Teknik göstergeler fiyat ve hacim serilerinin matematiksel dönüşümleridir. Farklı dönem veya borsa seçimi farklı sonuç oluşturabilir. Geçmişte uyumlu görünen bir desen yeni veri geldiğinde devam etmeyebilir. Geriye dönük olarak seçilen başarılı örnekler yöntemin bütün performansını göstermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "method",
+        "cap",
+        "volume"
       ]
     },
     {
-      "heading": "Pratik birleşim",
+      "heading": "Ortak sorun: yanlış veya eksik veri",
       "paragraphs": [
-        "Sağlıklı akış: temel analizle bir aday havuzu belirleyin (değerli görünen projeler) → teknik analizle giriş/çıkış zamanlaması yapın → zincir üstü veriyle tezin bozulup bozulmadığını periyodik kontrol edin → risk yönetimi tüm süreci sarar.",
-        "Dürüst not: hiçbir analiz yöntemi garantili getirinin yoktur; kripto volatilitesinde pozisyon boyutu kontrolü, analiz kalitesinden bile daha belirleyici bir değişkendir."
+        "Dolaşımdaki arz tahmini piyasa değerini, hacim kalitesi de göstergeleri etkiler. Birden fazla sitede aynı sayı görülmesi her zaman bağımsız doğrulama değildir; siteler aynı veri sağlayıcısını kullanıyor olabilir. Metodoloji, tarih ve birincil belgeyi karşılaştırmak bu nedenle önemlidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "method",
+        "cap",
+        "volume"
+      ]
+    },
+    {
+      "heading": "Nesnel inceleme nasıl belgelenir?",
+      "paragraphs": [
+        "Bir değerlendirmede gözlem, hesap ve yorum ayrı tutulabilir. Örneğin “dolaşım 100 milyon” kaynaklı gözlem; fiyatla çarpılması hesap; gelecekte talep artacağı beklentisi ise yorumdur. Bu ayrım okuyucunun iddiayı tekrar kontrol edebilmesini sağlar ve kişisel işlem önerisi üretmeyi gerektirmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "method",
+        "cap",
+        "volume"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Teknik analiz gerçekten çalışıyor mu?",
-      "answer": "Kalıp ve seviyeler istatistiksel eğilim verir, garanti vermez. Etkili kullanımı, risk yönetimiyle (stop, pozisyon boyutu) birleştirmekten geçer."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Temel analiz bir kripto ağının veya tokenın kullanım, arz ve ekonomik yapısını inceler. Teknik analiz fiyat ve hacim geçmişini özetler. İki yaklaşım farklı sorular sorar; hiçbirinin sonucu otomatik olarak fiyat tahmini değildir."
     },
     {
-      "question": "On-chain veri nereden bakılır?",
-      "answer": "Blok gezginleri (mempool.space gibi) ve zincir analitiği platformları; Kriptonik balina takibi ve OI radarı da zincir üstü/türev verileriyle bağlam sağlar."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Bir değerlendirmede gözlem, hesap ve yorum ayrı tutulabilir. Örneğin “dolaşım 100 milyon” kaynaklı gözlem; fiyatla çarpılması hesap; gelecekte talep artacağı beklentisi ise yorumdur. Bu ayrım okuyucunun iddiayı tekrar kontrol edebilmesini sağlar ve kişisel işlem önerisi üretmeyi gerektirmez."
     }
   ],
-  "hero": "/rehber-gorseller/analiz.jpg",
+  "hero": "/rehber-gorseller/temel-vs-teknik-analiz-kapak-v2.webp",
   "publishedAt": "2026-09-03",
-  "updatedAt": "2026-09-08",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "method",
+      "title": "CoinGecko — Veri ve piyasa değeri metodolojisi",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "cap",
+      "title": "Coinbase — Piyasa değeri tanımı",
+      "url": "https://www.coinbase.com/learn/crypto-basics/what-is-market-cap",
+      "organization": "Coinbase",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "volume",
+      "title": "CME Group — Hacim ve açık pozisyon raporları",
+      "url": "https://www.cmegroup.com/market-data/volume-open-interest.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Temel ve teknik analiz farkı: Veri, varsayım ve yorum — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "status": "published",
+  "keywords": [
+    "Kriptoda Temel Analiz ve Teknik Analiz",
+    "temel vs teknik analiz"
+  ],
+  "summary": "Temel analiz bir kripto ağının veya tokenın kullanım, arz ve ekonomik yapısını inceler. Teknik analiz fiyat ve hacim geçmişini özetler. İki yaklaşım farklı sorular sorar; hiçbirinin sonucu otomatik olarak fiyat tahmini değildir.",
+  "relatedGuides": [
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto",
+    "btc-dominansi-nedir"
+  ],
+  "thumbnail": "/rehber-gorseller/temel-vs-teknik-analiz-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/temel-vs-teknik-analiz-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

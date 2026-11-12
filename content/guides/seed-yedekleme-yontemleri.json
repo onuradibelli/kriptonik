@@ -1,60 +1,118 @@
 {
   "slug": "seed-yedekleme-yontemleri",
-  "title": "Seed İfadesi Yedekleme Yöntemleri: Kağıttan Metale",
-  "description": "Kurtarma ifadesini saklamanın güvenli yolları: kağıt yedek, metal plaka, çelik kapsül, şifreli dijital yedek ve çoklu lokasyon stratejileri.",
+  "title": "Seed yedekleme yöntemleri: Standart, malzeme ve ek parola",
+  "description": "Seed yedeğinin biçimi, fiziksel ve dijital kopya riskleri, ek parola ve PIN farkları. Resmî standartlarla kurtarma kavramları.",
   "category": "Güvenlik",
-  "hero": "/rehber-gorseller/guvenlik.jpg",
-  "readMinutes": 6,
+  "hero": "/rehber-gorseller/seed-yedekleme-yontemleri-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/seed-phrase-kurtarma-ifadesi/",
     "label": "Sözlükte: Kurtarma İfadesi"
   },
-  "intro": "Seed ifadesi kaybolursa varlıklar geri getirilemez, çalınırsa da transfer edilebilir. Bu yüzden yedekleme yöntemi seçimi, cüzdan seçimi kadar önemlidir.",
+  "intro": "Cüzdan yedeği, cihaz kaybında anahtarlara yeniden erişim sağlayabilir. Aynı bilgiye sahip başka biri de varlıklar üzerinde yetki kazanabilir. Yedekleme, yalnızca bir kelime listesini kopyalamak değil erişim ve ifşa riskini birlikte yönetmektir.",
   "sections": [
     {
-      "heading": "Yaygın yöntemler ve zayıf noktaları",
+      "heading": "Yedek biçimleri neden farklıdır?",
       "paragraphs": [
-        "Her yöntemin bir saldırı yüzeyi vardır; hedef, el yazmasının okunabilirliğini fiziksel dayanıklılıkla birleştirmektir."
+        "BIP-39 kelime listeleri, farklı kelime uzunlukları ve paylara bölünmüş standartlar bulunur. Her cüzdan her standardı veya ek parola özelliğini desteklemez. Rastgele kelimeleri ikiye bölmek standart bir çoklu paylaşım sistemiyle aynı değildir; eksik veya yanlış sıradaki kayıt kurtarmayı engelleyebilir."
       ],
-      "bullets": [
-        "Kağıt: kolay ve ücretsiz; su, yangın ve solarma (mürekkep solması) riski taşır",
-        "Metal plaka/çelik kapsül: yangın ve suda dayanıklı; yaklaşık 20-100 dolar maliyet",
-        "Şifreli dijital yedek: parola ile şifrelenmiş dosya (age, Kleopatra) — parola kaybı varlık kaybıdır",
-        "Kesik parça yöntemi: 12 kelimeyi iki ayrı lokasyona bölerek tek başına anlamsız hale getirir"
+      "bullets": [],
+      "sourceIds": [
+        "backup",
+        "keys",
+        "security"
       ]
     },
     {
-      "heading": "Çoklu lokasyon kuralı",
+      "heading": "Fiziksel ve dijital kopyanın riskleri",
       "paragraphs": [
-        "Tek noktada saklanan seed, yangın, hırsızlık veya kayıp gibi tek başarısızlığa açıktır. En az iki farklı fiziksel lokasyon ve bir felaket kurtarma senaryosu önerilir."
+        "Kâğıt su veya yangından, metal fiziksel kayıp veya okunabilirlik sorunundan etkilenebilir. Fotoğraf ve bulut kopyası uzaktan erişim veya hesap ele geçirme riski taşır. Hiçbir malzeme kendi başına gizlilik garantisi vermez. Konum ve erişebilen kişiler kullanılan malzeme kadar önemlidir."
       ],
-      "bullets": [
-        "Her lokasyonda tam yedek olmalı — yarım seed, tam seed kadar tehlikelidir",
-        "Aile planı: erişim + yasal miras düzenlemesi için kurtarma prosedürü belirleyin",
-        "Yedeklerin yanına açık talimat yazmayın — üçüncü bir kişinin anlayamayacağı kadar soyut tutun"
+      "bullets": [],
+      "sourceIds": [
+        "backup",
+        "keys",
+        "security"
       ]
     },
     {
-      "heading": "Yapılmaması gerekenler",
+      "heading": "Ek parola ile kurtarma şifresi farkı",
       "paragraphs": [
-        "Seed ifadesini ekran görüntüsü olarak almak, bulut notuna yazmak, e-posta ile kendine göndermek, mesaj uygulamasında saklamak ve seed kelime sırasını telefon notunda tutmak — bunların hepsi en sık görülen kayıp senaryolarının kaynağıdır."
+        "Bazı sistemlerde ek parola farklı bir cüzdan türetir; yanlış parola hata mesajı yerine farklı boş cüzdan açabilir. Cihaz PIN’i ve uygulama şifresiyle karıştırılmamalıdır. Ek parolanın unutulması, seed kelimeleri doğru olsa bile beklenen hesaba erişilememesine yol açabilir."
       ],
-      "bullets": [
-        "Seed ifadesi tarayıcıda ve telefonda hiç kalmaz — yalnızca fiziksel ortamda ve cüzdan kurulumunda"
+      "bullets": [],
+      "sourceIds": [
+        "backup",
+        "keys",
+        "security"
+      ]
+    },
+    {
+      "heading": "Kontrol ve destek süreçleri",
+      "paragraphs": [
+        "Üreticinin cihaz içi yedek kontrolü ile bir internet formuna seed girmek aynı işlem değildir. Sıradan bir destek görüşmesinde yedeğin paylaşılması anahtar gizliliğini bozabilir. Bu yazı genel kavramları açıklar; kullanılan cüzdanın resmî kurtarma standardı ve sürüm dokümanı işlem ayrıntısını belirler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "backup",
+        "keys",
+        "security"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Metal plaka gerçekten gerekli mi?",
-      "answer": "Büyük varlıklar için evet. Yangın senaryosunda kağıt yanar; metal 1000°C'ye kadar dayanıklıdır. Küçük miktarlarda kalın kağıt da yeterli olabilir."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Cüzdan yedeği, cihaz kaybında anahtarlara yeniden erişim sağlayabilir. Aynı bilgiye sahip başka biri de varlıklar üzerinde yetki kazanabilir. Yedekleme, yalnızca bir kelime listesini kopyalamak değil erişim ve ifşa riskini birlikte yönetmektir."
     },
     {
-      "question": "Seed ifadesini banka kasasında saklamak mantıklı mı?",
-      "answer": "Tek lokasyon olarak evet, ama tek başına yeterli değil. Aynı seed'in ikinci bir kopyası farklı bir lokasyonda olmalı; banka kasası erişiminiz kesilirse felaket senaryosu oluşur."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Üreticinin cihaz içi yedek kontrolü ile bir internet formuna seed girmek aynı işlem değildir. Sıradan bir destek görüşmesinde yedeğin paylaşılması anahtar gizliliğini bozabilir. Bu yazı genel kavramları açıklar; kullanılan cüzdanın resmî kurtarma standardı ve sürüm dokümanı işlem ayrıntısını belirler."
     }
   ],
   "publishedAt": "2026-06-27",
-  "updatedAt": "2026-07-07",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "backup",
+      "title": "Trezor — Cüzdan yedeğini koruma",
+      "url": "https://trezor.io/guides/backups-recovery/general-standards/keeping-your-wallet-backup-safe",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "keys",
+      "title": "Trezor — Açık ve özel anahtarlar",
+      "url": "https://trezor.io/learn/basics/public-and-private-keys-explained",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "security",
+      "title": "Ethereum — Cüzdan güvenliği ve dolandırıcılıklar",
+      "url": "https://ethereum.org/security/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Seed yedekleme yöntemleri: Standart, malzeme ve ek parola — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "wallet",
+  "status": "published",
+  "keywords": [
+    "Seed İfadesi Yedekleme Yöntemleri",
+    "seed yedekleme yontemleri"
+  ],
+  "summary": "Cüzdan yedeği, cihaz kaybında anahtarlara yeniden erişim sağlayabilir. Aynı bilgiye sahip başka biri de varlıklar üzerinde yetki kazanabilir. Yedekleme, yalnızca bir kelime listesini kopyalamak değil erişim ve ifşa riskini birlikte yönetmektir.",
+  "relatedGuides": [
+    "borsa-ve-cuzdan-guvenlik-karsilastirmasi",
+    "mobil-cuzdan-guvenligi",
+    "soguk-cuzdan-kurulum-adimlari"
+  ],
+  "thumbnail": "/rehber-gorseller/seed-yedekleme-yontemleri-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/seed-yedekleme-yontemleri-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }

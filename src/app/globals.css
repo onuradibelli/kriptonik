@@ -464,3 +464,7 @@ html[data-palette='inverted'] {
 .text-\[\#2962FF\] {
   color: var(--primary);
 }
+
+/* Data terminal readability and keyboard interaction */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid #2962ff;outline-offset:3px}
+@media(max-width:640px){main{overflow-wrap:anywhere}.text-\[11px\]{font-size:12px}button{min-height:36px}table{font-size:12px}}

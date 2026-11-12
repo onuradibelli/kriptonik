@@ -1,0 +1,142 @@
+{
+  "slug": "yanlis-ag-kripto-transferi",
+  "title": "Yanlış ağda kripto transferi: Ne zaman kurtarma mümkün olabilir?",
+  "description": "Yanlış ağ, yanlış adres ve eksik memo farkı; kişisel cüzdan ile borsaya gönderimde kurtarma sınırları ve doğrulama adımları.",
+  "category": "Güvenlik",
+  "intro": "Yanlış ağda kripto transferi her durumda kalıcı kayıp demek değildir; her durumda kurtarılabilir de değildir. Sonuç, alıcı adresinin kimin kontrolünde olduğuna, ağların uyumuna ve hizmetin desteklediği varlıklara bağlıdır.",
+  "sections": [
+    {
+      "heading": "Önce işlem hangi ağda gerçekleşti?",
+      "paragraphs": [
+        "İşlem hash’i yalnızca ait olduğu ağın gezgininde doğru bağlamla incelenir. Başarılı işlem, hedeflenen hizmetin bakiyeyi tanıdığını göstermez. Adres, token sözleşmesi, miktar ve durum birlikte değerlendirilir. Cüzdanda görünmemesi ile zincirde başarısız olması farklı problemlerdir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wrong",
+        "wallet",
+        "bridge",
+        "scam"
+      ]
+    },
+    {
+      "heading": "Kişisel cüzdanda aynı adres durumu",
+      "paragraphs": [
+        "Bazı EVM uyumlu ağlarda aynı özel anahtar aynı adresi kontrol edebilir. Böyle bir durumda doğru ağa bağlanmak ve doğru tokenı görünür hale getirmek bakiyeyi gösterebilir. Bu ihtimal bütün ağ çiftleri için geçerli değildir. Tokenı taşımak için ilgili ağın ücret varlığı ve uygun transfer mekanizması da gerekebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wrong",
+        "wallet",
+        "bridge",
+        "scam"
+      ]
+    },
+    {
+      "heading": "Borsaya yanlış ağ yatırma",
+      "paragraphs": [
+        "Merkezi borsadaki yatırma adresinin anahtarı kullanıcıda olmayabilir. Kullanıcının kendi uygulamasına ağ eklemesi borsa içi bakiyeyi düzeltmez. Kurtarma, hizmetin teknik ve operasyonel koşullarına bağlıdır; ücretli, sınırlı veya imkânsız olabilir. Kimse adına kesin kurtarma sözü verilemez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wrong",
+        "wallet",
+        "bridge",
+        "scam"
+      ]
+    },
+    {
+      "heading": "Yanlış ağ ile yanlış adres farkı",
+      "paragraphs": [
+        "Doğru ağa yanlış alıcıya gönderim ayrı bir olaydır. Geçerli ve tamamlanmış işlem merkezi bir geri al düğmesine sahip olmayabilir. Memo/tag eksikliği de başka tür bir hesap eşleştirme sorunudur. Bu olayların hepsine aynı çözümü uygulamak yeni maliyet veya kayıp yaratabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wrong",
+        "wallet",
+        "bridge",
+        "scam"
+      ]
+    },
+    {
+      "heading": "Kurtarma dolandırıcılığı riski",
+      "paragraphs": [
+        "Seed veya özel anahtarı isteyerek yardımcı olacağını söyleyen kişiler kontrolü ele geçirebilir. Bir blok gezgini incelemesi için özel anahtar gerekmez. Doğrulanmış hizmet kanalı, işlem kaydı ve ağ bilgisi esas alınır; bu rehber özel anahtarı bir siteye girme ya da bilinmeyen kurtarma aracı çalıştırma talimatı vermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "wrong",
+        "wallet",
+        "bridge",
+        "scam"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Yanlış ağ transferi her zaman geri alınabilir mi?",
+      "answer": "Hayır. Anahtar kontrolü, ağ uyumu, alıcı hizmetin desteği ve teknik koşullar sonucu belirler."
+    },
+    {
+      "question": "Borsaya yanlış ağda yatırımı cüzdana ağ ekleyerek düzeltebilir miyim?",
+      "answer": "Borsanın anahtarı kullanıcıda değilse kişisel cüzdan arayüzüne ağ eklemek borsanın iç bakiyesini değiştirmez. Kurtarma hizmetin koşullarına bağlıdır."
+    }
+  ],
+  "author": "Kriptonik Editoryal",
+  "updatedAt": "2026-11-12",
+  "publishedAt": "2026-11-12",
+  "reviewedAt": "2026-11-12",
+  "hero": "/rehber-gorseller/yanlis-ag-kripto-transferi-kapak-v2.webp",
+  "heroAlt": "Yanlış ağda kripto transferi: Ne zaman kurtarma mümkün olabilir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "networks",
+  "sources": [
+    {
+      "id": "wrong",
+      "title": "MetaMask — Yanlış ağ veya adrese gönderim",
+      "url": "https://support.metamask.io/manage-crypto/move-crypto/send/funds-sent-on-wrong-network/",
+      "organization": "MetaMask",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "wallet",
+      "title": "Ethereum — Cüzdan, hesap ve anahtar farkı",
+      "url": "https://ethereum.org/wallets/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "bridge",
+      "title": "Ethereum — Blokzincir köprüleri",
+      "url": "https://ethereum.org/bridges/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "scam",
+      "title": "Trezor — Yaygın dolandırıcılık ve phishing",
+      "url": "https://trezor.io/learn/security-privacy/personal-security-standards/scams-and-phishing",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer kripto rehberleri"
+  },
+  "readMinutes": 2,
+  "keywords": [
+    "Yanlış ağda kripto transferi",
+    "yanlis ag kripto transferi"
+  ],
+  "summary": "Yanlış ağda kripto transferi her durumda kalıcı kayıp demek değildir; her durumda kurtarılabilir de değildir. Sonuç, alıcı adresinin kimin kontrolünde olduğuna, ağların uyumuna ve hizmetin desteklediği varlıklara bağlıdır.",
+  "relatedGuides": [
+    "borsalar-arasi-transfer-maliyetleri",
+    "coklu-zincir-cuzdan-yonetimi",
+    "gas-ucreti-optimizasyonu"
+  ],
+  "thumbnail": "/rehber-gorseller/yanlis-ag-kripto-transferi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/yanlis-ag-kripto-transferi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
+}

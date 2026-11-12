@@ -57,7 +57,7 @@ export default function CookiePolicyPage() {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-[var(--foreground)]">3. Çerezleri Nasıl Yönetebilirsiniz?</h2>
           <p>
-            Ekranın altında görebileceğiniz çerez onay banner'ından dilediğiniz zaman tercihinizi değiştirebilirsiniz; tercih tarayıcınızda saklanır. Banner'ı görmüyorsanız tarayıcı belleğini temizleyerek tekrar seçim yapabilirsiniz.
+            Ekranın altında görebileceğiniz çerez onay banner'ından dilediğiniz zaman tercihinizi değiştirebilirsiniz; tercih tarayıcınızda saklanır. Banner'ı görmüyorsanız alt bilgideki Çerez tercihleri düğmesiyle tekrar seçim yapabilirsiniz.
           </p>
           <p>
             Tarayıcınızın ayarlar menüsünden dilediğiniz zaman tüm çerezleri silebilir veya engelleyebilirsiniz. Ancak zorunlu çerezlerin kapatılması sitenin bazı görsel temalarının sıfırlanmasına sebep olabilir.

@@ -1,0 +1,134 @@
+{
+  "slug": "proof-of-reserves-rezerv-kaniti",
+  "title": "Proof of Reserves nedir? Rezerv kanıtı neyi kanıtlamaz?",
+  "description": "Rezerv kanıtı, Merkle dahil edilme kontrolü, yükümlülükler ve finansal denetim farkı. PoR raporlarını kapsamıyla değerlendirme rehberi.",
+  "category": "Güvenlik",
+  "intro": "Proof of Reserves (PoR), bir hizmetin belirli varlıklara sahip olduğunu ve bazı tasarımlarda müşteri bakiyelerinin kapsama dahil edildiğini doğrulamaya çalışan yöntemler bütünüdür. Tek başına tam finansal denetim veya gelecekte ödeme gücü garantisi değildir.",
+  "sections": [
+    {
+      "heading": "Varlık kontrolü nasıl gösterilebilir?",
+      "paragraphs": [
+        "Bir adresin bakiyesi zincir üzerinde görülebilir; adresin kontrolünü gösteren imza ayrı bir kanıttır. Adres listesi toplam varlık fotoğrafı sunabilir. Bununla birlikte varlıkların ödünç olup olmadığı, başka bir borca teminat verilip verilmediği veya platformun bütün yükümlülüklerini karşılayıp karşılamadığı yalnızca bakiye listesinden anlaşılamayabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "por",
+        "krakenpor",
+        "btcdev"
+      ]
+    },
+    {
+      "heading": "Merkle ağacı neyi kanıtlar?",
+      "paragraphs": [
+        "Bazı sistemlerde müşteri bakiyeleri bir kriptografik ağaçta özetlenir. Kullanıcı kendi kaydının belirli bir toplama dahil olduğunu doğrulayabilir. Bu dahil edilme kanıtı, bütün müşterilerin eksiksiz dahil edildiğini veya şirketin tüm borçlarının listelendiğini tek başına kanıtlamaz. Kullanılan yöntem ve kapsam önemlidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "por",
+        "krakenpor",
+        "btcdev"
+      ]
+    },
+    {
+      "heading": "Anlık görüntü ile sürekli güvence farkı",
+      "paragraphs": [
+        "Rapor belirli bir tarih ve belirli varlıkları kapsayabilir. Sonrasında bakiyeler ve yükümlülükler değişebilir. Bir platformun belirli coinlerde yüzde 100 üzerinde oran göstermesi başka varlıkların veya bilanço dışı yükümlülüklerin de aynı biçimde karşılandığını otomatik olarak göstermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "por",
+        "krakenpor",
+        "btcdev"
+      ]
+    },
+    {
+      "heading": "PCAOB uyarısı nasıl okunur?",
+      "paragraphs": [
+        "PCAOB, PoR raporlarının finansal tablo denetimi olmadığını ve ciddi kapsam sınırlamaları bulunabileceğini açıklar. Raporun muhasebeci tarafından hazırlanmış olması her iddianın denetlendiği anlamına gelmez. Sağlayıcının kendi tanıtımı ile raporun yöntem ve kapsam metni ayrı değerlendirilmelidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "por",
+        "krakenpor",
+        "btcdev"
+      ]
+    },
+    {
+      "heading": "Bir raporun kontrol listesi",
+      "paragraphs": [
+        "Tarih, dahil edilen varlıklar, borç kapsamı, kullanılan yöntem ve bağımsız tarafın rolü açıkça bulunmalıdır. Kullanıcının kendi dahil edilme kaydını doğrulaması faydalı bir teknik kontroldür; tek başına borsa seçimi sıralaması üretmez. Burada herhangi bir platformun güvenli veya güvensiz olduğuna dair hüküm verilmemektedir."
+      ],
+      "bullets": [
+        "Rapor hangi güne ait?",
+        "Hangi hesap ve yükümlülükler dışarıda?",
+        "İşlem tam denetim mi, sınırlı inceleme mi?"
+      ],
+      "sourceIds": [
+        "por",
+        "krakenpor",
+        "btcdev"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Rezerv kanıtı tam finansal denetim midir?",
+      "answer": "Tek başına değildir. Kapsam, tarih ve yükümlülüklerin dahil edilmesi rapordan rapora değişebilir. PCAOB bu sınırlara dikkat çeker."
+    },
+    {
+      "question": "Merkle dahil edilme kanıtı neyi gösterir?",
+      "answer": "Belirli bir kaydın belirli kriptografik özete dahil olduğunu doğrulamaya yarar. Bütün borçların veya müşterilerin eksiksiz dahil edildiğini tek başına göstermez."
+    }
+  ],
+  "author": "Kriptonik Editoryal",
+  "updatedAt": "2026-11-12",
+  "publishedAt": "2026-11-12",
+  "reviewedAt": "2026-11-12",
+  "hero": "/rehber-gorseller/proof-of-reserves-rezerv-kaniti-kapak-v2.webp",
+  "heroAlt": "Proof of Reserves nedir? Rezerv kanıtı neyi kanıtlamaz? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "reserves",
+  "sources": [
+    {
+      "id": "por",
+      "title": "PCAOB — Rezerv kanıtı raporlarının sınırları",
+      "url": "https://pcaobus.org/news-events/news-releases/news-release-detail/investor-advisory-exercise-caution-with-third-party-verification-proof-of-reserve-reports",
+      "organization": "PCAOB",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "krakenpor",
+      "title": "Kraken — Rezerv kanıtı kapsamı ve doğrulaması",
+      "url": "https://www.kraken.com/proof-of-reserves",
+      "organization": "Kraken",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "btcdev",
+      "title": "Bitcoin Developer — Blokzincir ve UTXO",
+      "url": "https://developer.bitcoin.org/devguide/block_chain.html",
+      "organization": "Bitcoin Developer",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer kripto rehberleri"
+  },
+  "readMinutes": 2,
+  "keywords": [
+    "Proof of Reserves nedir? Rezerv kanıtı neyi kanıtlamaz?",
+    "proof of reserves rezerv kaniti"
+  ],
+  "summary": "Proof of Reserves (PoR), bir hizmetin belirli varlıklara sahip olduğunu ve bazı tasarımlarda müşteri bakiyelerinin kapsama dahil edildiğini doğrulamaya çalışan yöntemler bütünüdür. Tek başına tam finansal denetim veya gelecekte ödeme gücü garantisi değildir.",
+  "relatedGuides": [
+    "borsa-ve-cuzdan-guvenlik-karsilastirmasi",
+    "kripto-cuzdan-guvenligi",
+    "kripto-dolandiriciliklari"
+  ],
+  "thumbnail": "/rehber-gorseller/proof-of-reserves-rezerv-kaniti-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/proof-of-reserves-rezerv-kaniti-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
+}

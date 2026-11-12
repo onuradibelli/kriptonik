@@ -1,51 +1,122 @@
 {
   "slug": "katman-2-aglari-karsilastirma",
-  "title": "Layer 2 Ağları Karşılaştırması: Arbitrum, Base, Optimism, zkSync",
-  "description": "Layer 2 ağları karşılaştırması: Optimistic ve ZK rollup farkları, işlem ücreti, ekosistem boyutu ve köprü riski.",
+  "title": "Katman 2 ağları: Ücret, güvenlik ve çıkış süresi karşılaştırması",
+  "description": "L2 ağlarında rollup, sidechain, veri erişimi, köprü ve çekim süresi farkları. Ücret ve güvenlik karşılaştırması için temel sorular.",
   "category": "Teknoloji",
-  "hero": "/rehber-gorseller/blokzincir.jpg",
-  "readMinutes": 6,
+  "hero": "/rehber-gorseller/katman-2-aglari-karsilastirma-kapak-v2.webp",
+  "readMinutes": 2,
   "relatedTool": {
     "href": "/sozluk/layer-2/",
     "label": "Sözlükte: Layer 2"
   },
-  "intro": "Layer 2 (L2) ağları, Ethereum ana zincirinin güvenliğini miras alarak daha ucuz ve hızlı işlem sunar. Ama her L2 aynı değildir — teknik yaklaşım, ekosistem ve maliyet farklıdır.",
+  "intro": "Katman 2 (L2), işlemleri başka bir katmanda yürütürken temel ağın bazı güvenlik veya mutabakat özelliklerinden yararlanan ölçekleme yaklaşımıdır. L2 etiketi bütün ağların aynı güvenlik, maliyet ve çekim özelliklerine sahip olduğunu göstermez.",
   "sections": [
     {
-      "heading": "Optimistic vs ZK rollup",
+      "heading": "Rollup ve sidechain farkı",
       "paragraphs": [
-        "Optimistic rollup (Arbitrum, Optimism, Base): işlemler varsayılan geçerli kabul edilir, itiraz penceresi ~7 gündür. Hızlı ama çıkış bu pencereyi bekler.",
-        "ZK rollup (zkSync, Starknet, Polygon zkEVM): her işlem matematiksel kanıtla doğrulanır — çıkış daha hızlıdır ama teknik karmaşıklık daha yüksektir."
+        "Rolluplar işlem verisi veya kanıtlarını temel ağla ilişkilendirir. Optimistic ve zero-knowledge tasarımlar farklı doğrulama mekanizmaları kullanır. Bağımsız doğrulayıcı yapısına sahip bir sidechain ile rollupu yalnızca düşük ücret üzerinden eşdeğer saymak güvenlik modelini gizler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "l2",
+        "bridge",
+        "wrong"
       ]
     },
     {
-      "heading": "Ekosistem ve likidite",
+      "heading": "Ücretin tamamı nedir?",
       "paragraphs": [
-        "Arbitrum: en büyük DeFi ekosistemi — Uniswap, Aave gibi ana protokoller burada yaygın.",
-        "Base: Coinbase tarafından geliştirilen L2 — hızlı büyüme, retail odaklı uygulama sayısı fazla.",
-        "Optimism: ilk büyük Optimistic rollup — Superchain vizyonu ile diğer L2'lere altyapı sağlıyor.",
-        "zkSync, Starknet: ZK yaklaşımı — uzun vadeli ölçeklenme avantajı var, ekosistem daha genç."
+        "L2 işlem maliyeti yürütme ve temel ağa veri gönderme gibi bileşenler içerebilir. Köprüye giriş, çıkış veya token dönüşümü toplam maliyeti değiştirebilir. Tek bir transfer ücretinin düşük olması bütün kullanıcı yolculuğunun en ucuz olduğu anlamına gelmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "l2",
+        "bridge",
+        "wrong"
       ]
     },
     {
-      "heading": "Köprü riski ve işlem ücreti",
+      "heading": "Çekim süresi ve operasyonel bağımlılıklar",
       "paragraphs": [
-        "L2 kullanımı için varlıklarınızı köprüyle taşımak gerekir — köprüler tarihte en büyük hack hedeflerinden olmuştur. Resmi köprüleri ve küçük test transferlerini kullanın.",
-        "İşlem ücreti: L2'de birkaç sent, Ethereum'da birkaç dolar olabilir. Aradaki fark uzun vadede kat kat birikir — yüksek hacimli işlem yapan kullanıcılar için belirleyici."
+        "Bazı çıkışlarda itiraz süresi, kanıt üretimi veya köprü mekanizması beklenir. Üçüncü taraf hızlı köprü farklı maliyet ve risk ekleyebilir. Sıralayıcı kesintisi, yükseltme yetkisi ve veri erişilebilirliği de tasarımın parçasıdır; yalnızca saniye başına işlem sayısı yeterli kıyas ölçüsü değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "l2",
+        "bridge",
+        "wrong"
+      ]
+    },
+    {
+      "heading": "Karşılaştırma tablosunda hangi sorular yer almalı?",
+      "paragraphs": [
+        "Uygulama desteği, varlığın resmî sözleşmesi, güvenlik varsayımları ve çıkış yolu aynı anda incelenir. Aynı adresteki iki ağ bakiyesi ortak değildir. Bu rehber bir ağ sıralaması sunmaz; değişen ağ özelliklerinin hangi başlıklarla karşılaştırılabileceğini açıklar."
+      ],
+      "bullets": [
+        "Kanıt ve veri nerede yayımlanıyor?",
+        "Yükseltmeyi kim yapabiliyor?",
+        "Kesinti durumunda çıkış nasıl işliyor?"
+      ],
+      "sourceIds": [
+        "l2",
+        "bridge",
+        "wrong"
       ]
     }
   ],
   "faqs": [
     {
-      "question": "Hangi L2 ağ en iyisi?",
-      "answer": "Kullanım amacınıza bağlı: DeFi için Arbitrum, Coinbase ürünleri için Base, düşük işlem maliyeti öncelikliyse ZK tabanlı çözümler. Ekosistem ve likidite aynı zamanda."
+      "question": "Bu rehberin temel ayrımı nedir?",
+      "answer": "Katman 2 (L2), işlemleri başka bir katmanda yürütürken temel ağın bazı güvenlik veya mutabakat özelliklerinden yararlanan ölçekleme yaklaşımıdır. L2 etiketi bütün ağların aynı güvenlik, maliyet ve çekim özelliklerine sahip olduğunu göstermez."
     },
     {
-      "question": "L2 çıkışı neden 7 gün sürüyor?",
-      "answer": "Optimistic rollup'larda itiraz penceresi ~7 gündür — güvenlik için bu süre öngörülmüştür. ZK rollup'lerde bu süre daha kısa olabilir."
+      "question": "İncelemede hangi sınırlar dikkate alınmalıdır?",
+      "answer": "Uygulama desteği, varlığın resmî sözleşmesi, güvenlik varsayımları ve çıkış yolu aynı anda incelenir. Aynı adresteki iki ağ bakiyesi ortak değildir. Bu rehber bir ağ sıralaması sunmaz; değişen ağ özelliklerinin hangi başlıklarla karşılaştırılabileceğini açıklar."
     }
   ],
   "publishedAt": "2026-01-08",
-  "updatedAt": "2026-01-17",
-  "author": "Kriptonik Araştırma"
+  "updatedAt": "2026-11-12",
+  "author": "Kriptonik Editoryal",
+  "sources": [
+    {
+      "id": "l2",
+      "title": "Ethereum — İkinci katman ağları",
+      "url": "https://ethereum.org/layer-2/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "bridge",
+      "title": "Ethereum — Blokzincir köprüleri",
+      "url": "https://ethereum.org/bridges/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-12"
+    },
+    {
+      "id": "wrong",
+      "title": "MetaMask — Yanlış ağ veya adrese gönderim",
+      "url": "https://support.metamask.io/manage-crypto/move-crypto/send/funds-sent-on-wrong-network/",
+      "organization": "MetaMask",
+      "accessedAt": "2026-11-12"
+    }
+  ],
+  "reviewedAt": "2026-11-12",
+  "heroAlt": "Katman 2 ağları: Ücret, güvenlik ve çıkış süresi karşılaştırması — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "networks",
+  "status": "published",
+  "keywords": [
+    "Layer 2 Ağları Karşılaştırması",
+    "katman 2 aglari karsilastirma"
+  ],
+  "summary": "Katman 2 (L2), işlemleri başka bir katmanda yürütürken temel ağın bazı güvenlik veya mutabakat özelliklerinden yararlanan ölçekleme yaklaşımıdır. L2 etiketi bütün ağların aynı güvenlik, maliyet ve çekim özelliklerine sahip olduğunu göstermez.",
+  "relatedGuides": [
+    "gas-ucreti-optimizasyonu",
+    "borsalar-arasi-transfer-maliyetleri",
+    "coklu-zincir-cuzdan-yonetimi"
+  ],
+  "thumbnail": "/rehber-gorseller/katman-2-aglari-karsilastirma-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/katman-2-aglari-karsilastirma-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2"
 }
