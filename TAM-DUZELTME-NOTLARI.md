@@ -10,6 +10,7 @@
 - Global piyasa: CoinGecko → CoinPaprika → CoinLore yedek zinciri; doğrulanmış şema/zaman, istek birleştirme, son geçerli verinin D1 önbelleği. Yedek kayıt eski veri olarak açıkça etiketlenir.
 - Borsa erişimi: Binance resmi public market-data alan adı ve bağımsız Bybit yedeği; izlenen paritelerle sınırlı REST/WS işlemleri. Genel türev çağrıları birleştirilerek gereksiz yük azaltıldı.
 - Piyasa tablosu: gerçek veriye göre sıralama, fonlamada görünen değerle aynı yıllık oranı sıralama, klavye erişimi ve arama/sayfalama düzeltmeleri.
+- Aylık performans: başarılı yanıt beş dakika önbelleğe alınır, aynı istekler birleştirilir ve geçici hatada en fazla bir tekrar yapılır. Veri zamanı korunur; sağlayıcı hız sınırı tekrar zorlanmaz ve hata yanıtı veri olarak önbelleğe alınmaz.
 - Geçmiş: yenile düğmesi gerçekten veri alır; grafik zaman ekseni gerçek kayıt zamanlarını kullanır; CSV ham değerleri de içerir. Likidasyon geçmişindeki 48 saatlik kapsam düzeltildi.
 - İçerik doğruluğu: doğrulanmamış token açılım tarihleri ve satış baskısı skorları kaldırıldı; arz etkisi hesaplayıcısı ve resmi proje kaynakları eklendi. Bilinmeyen değerlerden otomatik yön/sermaye akışı yorumu üretilmez.
 - Coin terminali: tahmini BtcTürk fiyat satırı kaldırıldı; mevcutsa gerçek yerel kotasyon kullanılır. TradingView borsa seçimi kaynakla eşleşir.

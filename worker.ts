@@ -890,24 +890,39 @@ export default {
 
 
 // ---------- Coin Detay Performans (aylık ısı haritası) ----------
+const performanceDetailPending = new Map<string, Promise<Response>>();
 async function handlePerformanceDetail(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
   if (!isUsdtSymbol(symbol)) return Response.json({error:'Geçersiz sembol'},{status:400});
+  const key = new Request(url.origin + '/api/performance-detail?symbol=' + encodeURIComponent(symbol));
+  const cache = (globalThis as any).caches?.default;
+  try { const cached = cache ? await cache.match(key) : null; if (cached) return cached; } catch { /* cache availability must not prevent a fresh result */ }
+  let pending = performanceDetailPending.get(key.url);
+  if (!pending) {
+    pending = (async () => {
+      const response = await buildPerformanceDetail(env, url);
+      if (response.ok && cache) { try { await cache.put(key, response.clone()); } catch { /* retain the validated response */ } }
+      return response;
+    })().finally(() => performanceDetailPending.delete(key.url));
+    performanceDetailPending.set(key.url, pending);
+  }
+  return (await pending).clone();
+}
+async function buildPerformanceDetail(env, url) {
+  const symbol = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
+  if (!isUsdtSymbol(symbol)) return Response.json({error:'Geçersiz sembol'},{status:400});
   try {
-    const res = await sourceFetch(
-      `https://api.bybit.com/v5/market/kline?category=linear&symbol=${encodeURIComponent(BYBIT_SYMBOL_ALIASES[symbol]||symbol)}&interval=M&limit=200`,
-      { headers: { Accept: 'application/json' } }
-    );
-    if (!res.ok) throw new Error(`Bybit HTTP ${res.status}`);
-    const json = await res.json();
-    if(json.retCode!==0)throw new Error('Bybit API hatası');
-    const klines = json && json.result && json.result.list ? json.result.list : [];
+    let klines;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try { klines = await loadKlines(symbol, 'M', 200); break; }
+      catch (error) { if (attempt === 1 || /HTTP 429|hata kodu: 10006/.test(String(error?.message || error))) throw error; await new Promise(resolve => setTimeout(resolve, 250)); }
+    }
     if (klines.length < 2) throw new Error('klines yetersiz');
 
     const monthlyReturns = klines.map((k) => {
-      const ts = parseInt(k[0]);
-      const open = parseFloat(k[1]);
-      const close = parseFloat(k[4]);
+      const ts = k.ts;
+      const open = k.open;
+      const close = k.close;
       const year = new Date(ts).getUTCFullYear();
       const month = new Date(ts).getUTCMonth();
       const ret = open > 0 ? ((close - open) / open) * 100 : 0;
@@ -945,10 +960,10 @@ async function handlePerformanceDetail(env, url) {
       source: 'bybit-klines-live',
       symbol: symbol,
       updatedAt: new Date().toISOString(),
-      monthlyReturns: monthlyReturns.reverse(),
+      monthlyReturns: monthlyReturns,
       yearlyReturns: yearlyReturns,
       seasonality: seasonality,
-    }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+    }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=300' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e && e.message ? e.message : e).slice(0, 200), source: 'unavailable' }), {
       status: 502, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
