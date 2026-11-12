@@ -894,7 +894,7 @@ const performanceDetailPending = new Map<string, Promise<Response>>();
 async function handlePerformanceDetail(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
   if (!isUsdtSymbol(symbol)) return Response.json({error:'Geçersiz sembol'},{status:400});
-  const key = new Request(url.origin + '/api/performance-detail?symbol=' + encodeURIComponent(symbol));
+  const key = new Request(url.origin + '/__kriptonik-cache/performance-detail-v2?symbol=' + encodeURIComponent(symbol));
   const cache = (globalThis as any).caches?.default;
   try { const cached = cache ? await cache.match(key) : null; if (cached) return cached; } catch { /* cache availability must not prevent a fresh result */ }
   let pending = performanceDetailPending.get(key.url);

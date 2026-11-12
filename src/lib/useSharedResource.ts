@@ -9,7 +9,7 @@ async function load(url:string,entry:Entry,refreshMs:number,force=false){
  if(!force&&entry.error&&Date.now()-entry.attemptAt<15000)return;
  entry.attemptAt=Date.now();
  entry.pending=(async()=>{try{
-  const response=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
+  const response=await fetch(url,{cache:'no-store',headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const data=await response.json();if(data.ok===false||data.error)throw new Error('Veri kaynağı yanıt vermedi');
   entry.data=data;entry.at=Date.now();entry.error=null;

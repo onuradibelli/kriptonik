@@ -57,7 +57,7 @@ export function usePerformanceData(symbols?: string, refreshMs = 300000): PerfSt
       const cached=cache.get(symList);
       if(cached && Date.now()-cached.at<60000){if(active)setState(cached.data);return;}
       try {
-        const res = await fetch(`/api/performance${symList ? `?symbols=${symList}` : ''}`, { headers: { Accept: 'application/json' } });
+        const res = await fetch(`/api/performance${symList ? `?symbols=${symList}` : ''}`, { cache: 'no-store', headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error('Performans kaynağı erişilemiyor');
         const json = await res.json();
         if (json.items && Array.isArray(json.items)) {

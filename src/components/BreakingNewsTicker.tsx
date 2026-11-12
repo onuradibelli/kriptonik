@@ -26,7 +26,7 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
     let active = true;
     const load = async () => {
       try {
-        const res = await fetch('/api/announcements-live');
+        const res = await fetch('/api/announcements-live', { cache: 'no-store' });
         if (!res.ok) return;
         const json = await res.json();
         if (json.items && Array.isArray(json.items) && json.items.length > 0 && active) {

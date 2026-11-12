@@ -5,6 +5,7 @@ import worker from '../worker.ts';
 test('monthly performance recovers from an upstream 503 and reuses a validated snapshot with its original timestamp',async()=>{
  const originalFetch=globalThis.fetch,originalCaches=(globalThis as any).caches;
  const saved=new Map<string,Response>();let calls=0;
+ saved.set('https://kriptonik.com/api/performance-detail?symbol=ETHUSDT',Response.json({source:'old-version',monthlyReturns:[]},{headers:{'cache-control':'public, max-age=14400'}}));
  (globalThis as any).caches={default:{match:async(key:Request)=>saved.get(key.url)?.clone(),put:async(key:Request,value:Response)=>{saved.set(key.url,value.clone())}}};
  try{
   globalThis.fetch=async()=>{calls++;return calls===1?new Response('busy',{status:503}):Response.json({retCode:0,result:{list:[['1738368000000','100','125','90','120','1'],['1735689600000','100','115','90','110','1']]}})};
