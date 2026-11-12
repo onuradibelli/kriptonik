@@ -517,7 +517,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
             {coin.name} ({coin.symbol}) Nedir, Nasıl Çalışır ve Teknik Mimarisi
           </h2>
           <p className="mt-3 text-sm text-[var(--foreground)]/85 leading-relaxed font-sans">
-            {coin.descriptionTr || `${coin.name} (${coin.symbol}), merkeziyetsiz blokzincir ekosisteminde öncü bir dijital varlıktır. Yüksek işlem hızı, güvenli mutabakat yapısı ve geniş geliştirici topluluğuyla kripto para piyasasının en likit ve kurumsal olarak en çok takip edilen varlıkları arasında yer almaktadır.`}
+            {coin.descriptionTr || `${coin.name} (${coin.symbol}), bu terminalde izlenen bir kripto varlıktır. Proje özellikleri için resmi kaynakları, fiyat ve kapsam için ilgili veri panellerini inceleyin.`}
           </p>
         </div>
 

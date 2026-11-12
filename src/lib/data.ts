@@ -29,7 +29,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1526536065114,
     "dominancePercent": 54.52,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Bitcoin (BTC), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Bitcoin (BTC), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://bitcoin.org",
     "whitepaperUrl": "https://bitcoin.org/bitcoin.pdf",
     "explorerUrl": "https://mempool.space",
@@ -38,7 +38,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Bitcoin (BTC) Kaç TL?",
-        "answer": "1 Bitcoin (BTC) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Bitcoin (BTC) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Bitcoin En Yüksek Kaç Doları (ATH) Gördü?",
@@ -81,7 +81,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 274067367578,
     "dominancePercent": 9.79,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Ethereum (ETH), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ethereum (ETH), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://ethereum.org",
     "whitepaperUrl": "https://ethereum.org/en/whitepaper/",
     "explorerUrl": "https://etherscan.io",
@@ -90,7 +90,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Ethereum (ETH) Kaç TL?",
-        "answer": "1 Ethereum (ETH) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ethereum (ETH) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ethereum En Yüksek Kaç Doları (ATH) Gördü?",
@@ -133,7 +133,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 91241650385,
     "dominancePercent": 3.26,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "BNB (BNB), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "BNB (BNB), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://binance.com",
     "explorerUrl": "https://bscscan.com",
     "twitterUrl": "https://x.com/binance",
@@ -141,7 +141,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 BNB (BNB) Kaç TL?",
-        "answer": "1 BNB (BNB) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 BNB (BNB) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "BNB En Yüksek Kaç Doları (ATH) Gördü?",
@@ -184,14 +184,14 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 116914876574,
     "dominancePercent": 2.65,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "XRP (XRP), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "XRP (XRP), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://ripple.com/xrp",
     "explorerUrl": "https://xrpscan.com",
     "twitterUrl": "https://x.com/ripple",
     "faqs": [
       {
         "question": "1 XRP (XRP) Kaç TL?",
-        "answer": "1 XRP (XRP) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 XRP (XRP) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "XRP En Yüksek Kaç Doları (ATH) Gördü?",
@@ -234,11 +234,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 70506089053,
     "dominancePercent": 2.52,
     "category": "Stabilcoin & Ödeme",
-    "descriptionTr": "USDC (USDC), Stabilcoin & Ödeme kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "USDC (USDC), Stabilcoin & Ödeme kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 USDC (USDC) Kaç TL?",
-        "answer": "1 USDC (USDC) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 USDC (USDC) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "USDC En Yüksek Kaç Doları (ATH) Gördü?",
@@ -281,7 +281,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 57184535767,
     "dominancePercent": 1.89,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Solana (SOL), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Solana (SOL), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://solana.com",
     "whitepaperUrl": "https://solana.com/solana-whitepaper.pdf",
     "explorerUrl": "https://solscan.io",
@@ -290,7 +290,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Solana (SOL) Kaç TL?",
-        "answer": "1 Solana (SOL) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Solana (SOL) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Solana En Yüksek Kaç Doları (ATH) Gördü?",
@@ -333,11 +333,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 30357152410,
     "dominancePercent": 1.08,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "TRON (TRX), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "TRON (TRX), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 TRON (TRX) Kaç TL?",
-        "answer": "1 TRON (TRX) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 TRON (TRX) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "TRON En Yüksek Kaç Doları (ATH) Gördü?",
@@ -380,11 +380,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 21949725793,
     "dominancePercent": 0.78,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Zcash (ZEC), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Zcash (ZEC), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Zcash (ZEC) Kaç TL?",
-        "answer": "1 Zcash (ZEC) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Zcash (ZEC) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Zcash En Yüksek Kaç Doları (ATH) Gördü?",
@@ -427,11 +427,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 74451399512,
     "dominancePercent": 0.67,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Hyperliquid (HYPE), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Hyperliquid (HYPE), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Hyperliquid (HYPE) Kaç TL?",
-        "answer": "1 Hyperliquid (HYPE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Hyperliquid (HYPE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Hyperliquid En Yüksek Kaç Doları (ATH) Gördü?",
@@ -474,11 +474,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 11557789008,
     "dominancePercent": 0.41,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Monero (XMR), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Monero (XMR), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Monero (XMR) Kaç TL?",
-        "answer": "1 Monero (XMR) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Monero (XMR) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Monero En Yüksek Kaç Doları (ATH) Gördü?",
@@ -521,14 +521,14 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 11244273645,
     "dominancePercent": 0.4,
     "category": "Meme & Topluluk",
-    "descriptionTr": "Dogecoin (DOGE), Meme & Topluluk kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Dogecoin (DOGE), Meme & Topluluk kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://dogecoin.com",
     "explorerUrl": "https://dogechain.info",
     "twitterUrl": "https://x.com/dogecoin",
     "faqs": [
       {
         "question": "1 Dogecoin (DOGE) Kaç TL?",
-        "answer": "1 Dogecoin (DOGE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Dogecoin (DOGE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Dogecoin En Yüksek Kaç Doları (ATH) Gördü?",
@@ -571,11 +571,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 8788778379,
     "dominancePercent": 0.31,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "USDS (USDS), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "USDS (USDS), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 USDS (USDS) Kaç TL?",
-        "answer": "1 USDS (USDS) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 USDS (USDS) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "USDS En Yüksek Kaç Doları (ATH) Gördü?",
@@ -618,7 +618,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 10790100440,
     "dominancePercent": 0.3,
     "category": "Web3 & Altyapı",
-    "descriptionTr": "Chainlink (LINK), Web3 & Altyapı kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Chainlink (LINK), Web3 & Altyapı kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://chain.link",
     "whitepaperUrl": "https://chain.link/whitepaper",
     "explorerUrl": "https://etherscan.io/token/0x514910771af9ca656af840dff83e8264ecf986ca",
@@ -626,7 +626,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Chainlink (LINK) Kaç TL?",
-        "answer": "1 Chainlink (LINK) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Chainlink (LINK) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Chainlink En Yüksek Kaç Doları (ATH) Gördü?",
@@ -669,14 +669,14 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 8213281329,
     "dominancePercent": 0.24,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Cardano (ADA), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Cardano (ADA), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://cardano.org",
     "explorerUrl": "https://cardanoscan.io",
     "twitterUrl": "https://x.com/cardano",
     "faqs": [
       {
         "question": "1 Cardano (ADA) Kaç TL?",
-        "answer": "1 Cardano (ADA) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Cardano (ADA) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Cardano En Yüksek Kaç Doları (ATH) Gördü?",
@@ -719,11 +719,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 7632305959,
     "dominancePercent": 0.19,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Stellar (XLM), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Stellar (XLM), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Stellar (XLM) Kaç TL?",
-        "answer": "1 Stellar (XLM) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Stellar (XLM) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Stellar En Yüksek Kaç Doları (ATH) Gördü?",
@@ -766,11 +766,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 5170403325,
     "dominancePercent": 0.18,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Bitcoin Cash (BCH), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Bitcoin Cash (BCH), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Bitcoin Cash (BCH) Kaç TL?",
-        "answer": "1 Bitcoin Cash (BCH) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Bitcoin Cash (BCH) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Bitcoin Cash En Yüksek Kaç Doları (ATH) Gördü?",
@@ -813,11 +813,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 4829236669,
     "dominancePercent": 0.17,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "NEAR Protocol (NEAR), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "NEAR Protocol (NEAR), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 NEAR Protocol (NEAR) Kaç TL?",
-        "answer": "1 NEAR Protocol (NEAR) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 NEAR Protocol (NEAR) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "NEAR Protocol En Yüksek Kaç Doları (ATH) Gördü?",
@@ -860,11 +860,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 4922950424,
     "dominancePercent": 0.16,
     "category": "Stabilcoin & Ödeme",
-    "descriptionTr": "Ethena USDe (USDE), Stabilcoin & Ödeme kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ethena USDe (USDE), Stabilcoin & Ödeme kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Ethena USDe (USDE) Kaç TL?",
-        "answer": "1 Ethena USDe (USDE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ethena USDe (USDE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ethena USDe En Yüksek Kaç Doları (ATH) Gördü?",
@@ -907,11 +907,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 4485592289,
     "dominancePercent": 0.16,
     "category": "Stabilcoin & Ödeme",
-    "descriptionTr": "Dai (DAI), Stabilcoin & Ödeme kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Dai (DAI), Stabilcoin & Ödeme kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Dai (DAI) Kaç TL?",
-        "answer": "1 Dai (DAI) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Dai (DAI) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Dai En Yüksek Kaç Doları (ATH) Gördü?",
@@ -954,11 +954,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 6189825784,
     "dominancePercent": 0.15,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Uniswap (UNI), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Uniswap (UNI), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Uniswap (UNI) Kaç TL?",
-        "answer": "1 Uniswap (UNI) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Uniswap (UNI) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Uniswap En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1001,11 +1001,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 4050050422,
     "dominancePercent": 0.14,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Litecoin (LTC), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Litecoin (LTC), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Litecoin (LTC) Kaç TL?",
-        "answer": "1 Litecoin (LTC) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Litecoin (LTC) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Litecoin En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1048,11 +1048,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3782072961,
     "dominancePercent": 0.14,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Canton (CC), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Canton (CC), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Canton (CC) Kaç TL?",
-        "answer": "1 Canton (CC) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Canton (CC) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Canton En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1095,7 +1095,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3888718955,
     "dominancePercent": 0.13,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Avalanche (AVAX), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Avalanche (AVAX), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://avax.network",
     "whitepaperUrl": "https://avax.network/whitepapers",
     "explorerUrl": "https://snowtrace.io",
@@ -1113,7 +1113,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Avalanche (AVAX) Kaç TL?",
-        "answer": "1 Avalanche (AVAX) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Avalanche (AVAX) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Avalanche En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1156,7 +1156,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 8589567354,
     "dominancePercent": 0.13,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Sui (SUI), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Sui (SUI), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "officialWebsite": "https://sui.io",
     "explorerUrl": "https://suiscan.xyz",
     "twitterUrl": "https://x.com/SuiNetwork",
@@ -1173,7 +1173,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Sui (SUI) Kaç TL?",
-        "answer": "1 Sui (SUI) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Sui (SUI) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Sui En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1216,11 +1216,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3488302497,
     "dominancePercent": 0.12,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "USD1 (USD1), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "USD1 (USD1), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 USD1 (USD1) Kaç TL?",
-        "answer": "1 USD1 (USD1) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 USD1 (USD1) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "USD1 En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1263,11 +1263,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3357357745,
     "dominancePercent": 0.12,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Tether Gold (XAUT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Tether Gold (XAUT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Tether Gold (XAUT) Kaç TL?",
-        "answer": "1 Tether Gold (XAUT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Tether Gold (XAUT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Tether Gold En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1310,11 +1310,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 5783870043,
     "dominancePercent": 0.11,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Gram (prev. Toncoin) (GRAM), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Gram (prev. Toncoin) (GRAM), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Gram (prev. Toncoin) (GRAM) Kaç TL?",
-        "answer": "1 Gram (prev. Toncoin) (GRAM) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Gram (prev. Toncoin) (GRAM) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Gram (prev. Toncoin) En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1357,11 +1357,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3378936491,
     "dominancePercent": 0.11,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Hedera (HBAR), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Hedera (HBAR), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Hedera (HBAR) Kaç TL?",
-        "answer": "1 Hedera (HBAR) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Hedera (HBAR) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Hedera En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1404,11 +1404,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2875366015,
     "dominancePercent": 0.1,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Quant (QNT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Quant (QNT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Quant (QNT) Kaç TL?",
-        "answer": "1 Quant (QNT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Quant (QNT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Quant En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1451,11 +1451,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2791261188,
     "dominancePercent": 0.1,
     "category": "Stabilcoin & Ödeme",
-    "descriptionTr": "PayPal USD (PYUSD), Stabilcoin & Ödeme kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "PayPal USD (PYUSD), Stabilcoin & Ödeme kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 PayPal USD (PYUSD) Kaç TL?",
-        "answer": "1 PayPal USD (PYUSD) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 PayPal USD (PYUSD) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "PayPal USD En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1498,11 +1498,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2687967979,
     "dominancePercent": 0.1,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Ripple USD (RLUSD), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ripple USD (RLUSD), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Ripple USD (RLUSD) Kaç TL?",
-        "answer": "1 Ripple USD (RLUSD) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ripple USD (RLUSD) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ripple USD En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1545,11 +1545,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2643651667,
     "dominancePercent": 0.09,
     "category": "Meme & Topluluk",
-    "descriptionTr": "Shiba Inu (SHIB), Meme & Topluluk kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Shiba Inu (SHIB), Meme & Topluluk kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Shiba Inu (SHIB) Kaç TL?",
-        "answer": "1 Shiba Inu (SHIB) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Shiba Inu (SHIB) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Shiba Inu En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1592,11 +1592,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2621093101,
     "dominancePercent": 0.09,
     "category": "Yapay Zeka (AI) & DePIN",
-    "descriptionTr": "Bittensor (TAO), Yapay Zeka (AI) & DePIN kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Bittensor (TAO), Yapay Zeka (AI) & DePIN kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Bittensor (TAO) Kaç TL?",
-        "answer": "1 Bittensor (TAO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Bittensor (TAO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Bittensor En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1639,11 +1639,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2388011751,
     "dominancePercent": 0.09,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Ondo US Dollar Yield (USDY), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ondo US Dollar Yield (USDY), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Ondo US Dollar Yield (USDY) Kaç TL?",
-        "answer": "1 Ondo US Dollar Yield (USDY) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ondo US Dollar Yield (USDY) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ondo US Dollar Yield En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1686,11 +1686,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2417496013,
     "dominancePercent": 0.08,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Ethena (ENA), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ethena (ENA), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Ethena (ENA) Kaç TL?",
-        "answer": "1 Ethena (ENA) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ethena (ENA) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ethena En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1733,11 +1733,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2063459762,
     "dominancePercent": 0.07,
     "category": "Meme & Topluluk",
-    "descriptionTr": "Pepe (PEPE), Meme & Topluluk kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Pepe (PEPE), Meme & Topluluk kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Pepe (PEPE) Kaç TL?",
-        "answer": "1 Pepe (PEPE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Pepe (PEPE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Pepe En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1780,11 +1780,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2097458345,
     "dominancePercent": 0.07,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Aave (AAVE), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Aave (AAVE), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Aave (AAVE) Kaç TL?",
-        "answer": "1 Aave (AAVE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Aave (AAVE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Aave En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1827,11 +1827,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1818440466,
     "dominancePercent": 0.06,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "PAX Gold (PAXG), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "PAX Gold (PAXG), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 PAX Gold (PAXG) Kaç TL?",
-        "answer": "1 PAX Gold (PAXG) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 PAX Gold (PAXG) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "PAX Gold En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1874,11 +1874,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3651732072,
     "dominancePercent": 0.06,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Ondo (ONDO), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ondo (ONDO), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Ondo (ONDO) Kaç TL?",
-        "answer": "1 Ondo (ONDO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ondo (ONDO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ondo En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1921,11 +1921,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3169760937,
     "dominancePercent": 0.06,
     "category": "Meme & Topluluk",
-    "descriptionTr": "Pump.fun (PUMP), Meme & Topluluk kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Pump.fun (PUMP), Meme & Topluluk kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Pump.fun (PUMP) Kaç TL?",
-        "answer": "1 Pump.fun (PUMP) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Pump.fun (PUMP) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Pump.fun En Yüksek Kaç Doları (ATH) Gördü?",
@@ -1968,11 +1968,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 5274080984,
     "dominancePercent": 0.06,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Aster (ASTER), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Aster (ASTER), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Aster (ASTER) Kaç TL?",
-        "answer": "1 Aster (ASTER) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Aster (ASTER) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Aster En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2015,11 +2015,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1610532146,
     "dominancePercent": 0.06,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "United Stables (U), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "United Stables (U), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 United Stables (U) Kaç TL?",
-        "answer": "1 United Stables (U) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 United Stables (U) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "United Stables En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2062,11 +2062,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1540740198,
     "dominancePercent": 0.06,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Polkadot (DOT), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Polkadot (DOT), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Polkadot (DOT) Kaç TL?",
-        "answer": "1 Polkadot (DOT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Polkadot (DOT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Polkadot En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2109,11 +2109,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1498161667,
     "dominancePercent": 0.05,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Sky (SKY), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Sky (SKY), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Sky (SKY) Kaç TL?",
-        "answer": "1 Sky (SKY) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Sky (SKY) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Sky En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2156,11 +2156,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2816478867,
     "dominancePercent": 0.05,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Mantle (MNT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Mantle (MNT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Mantle (MNT) Kaç TL?",
-        "answer": "1 Mantle (MNT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Mantle (MNT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Mantle En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2203,11 +2203,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2119116861,
     "dominancePercent": 0.05,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Morpho (MORPHO), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Morpho (MORPHO), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Morpho (MORPHO) Kaç TL?",
-        "answer": "1 Morpho (MORPHO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Morpho (MORPHO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Morpho En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2250,11 +2250,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 4629501418,
     "dominancePercent": 0.05,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "World Liberty Financial (WLFI), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "World Liberty Financial (WLFI), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 World Liberty Financial (WLFI) Kaç TL?",
-        "answer": "1 World Liberty Financial (WLFI) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 World Liberty Financial (WLFI) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "World Liberty Financial En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2297,11 +2297,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1376030530,
     "dominancePercent": 0.05,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "HTX DAO (HTX), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "HTX DAO (HTX), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 HTX DAO (HTX) Kaç TL?",
-        "answer": "1 HTX DAO (HTX) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 HTX DAO (HTX) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "HTX DAO En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2344,11 +2344,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1346439902,
     "dominancePercent": 0.05,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Internet Computer (ICP), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Internet Computer (ICP), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Internet Computer (ICP) Kaç TL?",
-        "answer": "1 Internet Computer (ICP) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Internet Computer (ICP) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Internet Computer En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2391,11 +2391,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1318886622,
     "dominancePercent": 0.05,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "BFUSD (BFUSD), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "BFUSD (BFUSD), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 BFUSD (BFUSD) Kaç TL?",
-        "answer": "1 BFUSD (BFUSD) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 BFUSD (BFUSD) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "BFUSD En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2438,11 +2438,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3361613779,
     "dominancePercent": 0.04,
     "category": "Yapay Zeka (AI) & DePIN",
-    "descriptionTr": "Worldcoin (WLD), Yapay Zeka (AI) & DePIN kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Worldcoin (WLD), Yapay Zeka (AI) & DePIN kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Worldcoin (WLD) Kaç TL?",
-        "answer": "1 Worldcoin (WLD) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Worldcoin (WLD) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Worldcoin En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2485,11 +2485,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1143180074,
     "dominancePercent": 0.04,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "JUST (JST), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "JUST (JST), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 JUST (JST) Kaç TL?",
-        "answer": "1 JUST (JST) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 JUST (JST) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "JUST En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2532,7 +2532,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1654657388,
     "dominancePercent": 0.04,
     "category": "Katman 2 (Layer 2)",
-    "descriptionTr": "Arbitrum (ARB), Katman 2 (Layer 2) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Arbitrum (ARB), Katman 2 (Layer 2) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-16",
       "unlockedTokens": 92650000,
@@ -2546,7 +2546,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Arbitrum (ARB) Kaç TL?",
-        "answer": "1 Arbitrum (ARB) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Arbitrum (ARB) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Arbitrum En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2589,11 +2589,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1101653911,
     "dominancePercent": 0.04,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Ethereum Classic (ETC), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ethereum Classic (ETC), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Ethereum Classic (ETC) Kaç TL?",
-        "answer": "1 Ethereum Classic (ETC) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ethereum Classic (ETC) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ethereum Classic En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2636,11 +2636,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1673506541,
     "dominancePercent": 0.04,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Venice Token (VVV), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Venice Token (VVV), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Venice Token (VVV) Kaç TL?",
-        "answer": "1 Venice Token (VVV) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Venice Token (VVV) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Venice Token En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2683,11 +2683,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1008524721,
     "dominancePercent": 0.04,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "KuCoin (KCS), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "KuCoin (KCS), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 KuCoin (KCS) Kaç TL?",
-        "answer": "1 KuCoin (KCS) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 KuCoin (KCS) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "KuCoin En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2730,11 +2730,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 967673136,
     "dominancePercent": 0.03,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "POL (ex-MATIC) (POL), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "POL (ex-MATIC) (POL), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 POL (ex-MATIC) (POL) Kaç TL?",
-        "answer": "1 POL (ex-MATIC) (POL) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 POL (ex-MATIC) (POL) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "POL (ex-MATIC) En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2777,11 +2777,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 850183508,
     "dominancePercent": 0.03,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Algorand (ALGO), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Algorand (ALGO), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Algorand (ALGO) Kaç TL?",
-        "answer": "1 Algorand (ALGO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Algorand (ALGO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Algorand En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2824,11 +2824,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 874630279,
     "dominancePercent": 0.03,
     "category": "Yapay Zeka (AI) & DePIN",
-    "descriptionTr": "Render (RENDER), Yapay Zeka (AI) & DePIN kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Render (RENDER), Yapay Zeka (AI) & DePIN kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Render (RENDER) Kaç TL?",
-        "answer": "1 Render (RENDER) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Render (RENDER) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Render En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2871,11 +2871,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 823625663,
     "dominancePercent": 0.03,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Kaspa (KAS), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Kaspa (KAS), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Kaspa (KAS) Kaç TL?",
-        "answer": "1 Kaspa (KAS) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Kaspa (KAS) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Kaspa En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2918,11 +2918,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 815688064,
     "dominancePercent": 0.03,
     "category": "Web3 & Altyapı",
-    "descriptionTr": "Injective (INJ), Web3 & Altyapı kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Injective (INJ), Web3 & Altyapı kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Injective (INJ) Kaç TL?",
-        "answer": "1 Injective (INJ) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Injective (INJ) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Injective En Yüksek Kaç Doları (ATH) Gördü?",
@@ -2965,11 +2965,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 3162515480,
     "dominancePercent": 0.03,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Lighter (LIT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Lighter (LIT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Lighter (LIT) Kaç TL?",
-        "answer": "1 Lighter (LIT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Lighter (LIT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Lighter En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3012,11 +3012,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1646017553,
     "dominancePercent": 0.03,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Jupiter (JUP), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Jupiter (JUP), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Jupiter (JUP) Kaç TL?",
-        "answer": "1 Jupiter (JUP) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Jupiter (JUP) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Jupiter En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3059,11 +3059,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 747575942,
     "dominancePercent": 0.03,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Cosmos Hub (ATOM), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Cosmos Hub (ATOM), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Cosmos Hub (ATOM) Kaç TL?",
-        "answer": "1 Cosmos Hub (ATOM) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Cosmos Hub (ATOM) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Cosmos Hub En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3106,11 +3106,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 739237537,
     "dominancePercent": 0.03,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "NEXO (NEXO), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "NEXO (NEXO), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 NEXO (NEXO) Kaç TL?",
-        "answer": "1 NEXO (NEXO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 NEXO (NEXO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "NEXO En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3153,11 +3153,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1564360435,
     "dominancePercent": 0.02,
     "category": "Yapay Zeka (AI) & DePIN",
-    "descriptionTr": "Filecoin (FIL), Yapay Zeka (AI) & DePIN kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Filecoin (FIL), Yapay Zeka (AI) & DePIN kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Filecoin (FIL) Kaç TL?",
-        "answer": "1 Filecoin (FIL) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Filecoin (FIL) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Filecoin En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3200,11 +3200,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 962716218,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Midnight (NIGHT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Midnight (NIGHT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Midnight (NIGHT) Kaç TL?",
-        "answer": "1 Midnight (NIGHT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Midnight (NIGHT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Midnight En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3247,11 +3247,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 648683107,
     "dominancePercent": 0.02,
     "category": "Web3 & Altyapı",
-    "descriptionTr": "Stacks (STX), Web3 & Altyapı kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Stacks (STX), Web3 & Altyapı kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Stacks (STX) Kaç TL?",
-        "answer": "1 Stacks (STX) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Stacks (STX) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Stacks En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3294,11 +3294,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1618135065,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "LayerZero (ZRO), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "LayerZero (ZRO), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 LayerZero (ZRO) Kaç TL?",
-        "answer": "1 LayerZero (ZRO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 LayerZero (ZRO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "LayerZero En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3341,11 +3341,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 648026644,
     "dominancePercent": 0.02,
     "category": "DeFi & Likidite",
-    "descriptionTr": "PancakeSwap (CAKE), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "PancakeSwap (CAKE), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 PancakeSwap (CAKE) Kaç TL?",
-        "answer": "1 PancakeSwap (CAKE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 PancakeSwap (CAKE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "PancakeSwap En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3388,11 +3388,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1186982256,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "XDC Network (XDC), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "XDC Network (XDC), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 XDC Network (XDC) Kaç TL?",
-        "answer": "1 XDC Network (XDC) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 XDC Network (XDC) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "XDC Network En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3435,11 +3435,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 602129775,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Dash (DASH), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Dash (DASH), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Dash (DASH) Kaç TL?",
-        "answer": "1 Dash (DASH) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Dash (DASH) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Dash En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3482,11 +3482,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 582410570,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Ether.fi (ETHFI), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ether.fi (ETHFI), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Ether.fi (ETHFI) Kaç TL?",
-        "answer": "1 Ether.fi (ETHFI) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ether.fi (ETHFI) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ether.fi En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3529,7 +3529,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 730694790,
     "dominancePercent": 0.02,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Aptos (APT), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Aptos (APT), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-12",
       "unlockedTokens": 11310000,
@@ -3543,7 +3543,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Aptos (APT) Kaç TL?",
-        "answer": "1 Aptos (APT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Aptos (APT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Aptos En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3586,11 +3586,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 646695039,
     "dominancePercent": 0.02,
     "category": "Web3 & Altyapı",
-    "descriptionTr": "Pyth Network (PYTH), Web3 & Altyapı kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Pyth Network (PYTH), Web3 & Altyapı kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Pyth Network (PYTH) Kaç TL?",
-        "answer": "1 Pyth Network (PYTH) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Pyth Network (PYTH) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Pyth Network En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3633,11 +3633,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 506322426,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "币安人生 (BinanceLife) (币安人生), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "币安人生 (BinanceLife) (币安人生), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 币安人生 (BinanceLife) (币安人生) Kaç TL?",
-        "answer": "1 币安人生 (BinanceLife) (币安人生) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 币安人生 (BinanceLife) (币安人生) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "币安人生 (BinanceLife) En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3680,11 +3680,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 615266872,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Flare (FLR), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Flare (FLR), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Flare (FLR) Kaç TL?",
-        "answer": "1 Flare (FLR) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Flare (FLR) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Flare En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3727,11 +3727,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 494376301,
     "dominancePercent": 0.02,
     "category": "Stabilcoin & Ödeme",
-    "descriptionTr": "TrueUSD (TUSD), Stabilcoin & Ödeme kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "TrueUSD (TUSD), Stabilcoin & Ödeme kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 TrueUSD (TUSD) Kaç TL?",
-        "answer": "1 TrueUSD (TUSD) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 TrueUSD (TUSD) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "TrueUSD En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3774,11 +3774,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 973611951,
     "dominancePercent": 0.02,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Raydium (RAY), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Raydium (RAY), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Raydium (RAY) Kaç TL?",
-        "answer": "1 Raydium (RAY) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Raydium (RAY) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Raydium En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3821,11 +3821,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 2605227918,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "​​Stable (STABLE), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "​​Stable (STABLE), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 ​​Stable (STABLE) Kaç TL?",
-        "answer": "1 ​​Stable (STABLE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 ​​Stable (STABLE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "​​Stable En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3868,11 +3868,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 461045099,
     "dominancePercent": 0.02,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "VeChain (VET), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "VeChain (VET), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 VeChain (VET) Kaç TL?",
-        "answer": "1 VeChain (VET) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 VeChain (VET) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "VeChain En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3915,7 +3915,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 520430183,
     "dominancePercent": 0.02,
     "category": "Web3 & Altyapı",
-    "descriptionTr": "Celestia (TIA), Web3 & Altyapı kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Celestia (TIA), Web3 & Altyapı kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-30",
       "unlockedTokens": 175560000,
@@ -3929,7 +3929,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Celestia (TIA) Kaç TL?",
-        "answer": "1 Celestia (TIA) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Celestia (TIA) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Celestia En Yüksek Kaç Doları (ATH) Gördü?",
@@ -3972,11 +3972,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 640746787,
     "dominancePercent": 0.01,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Curve DAO (CRV), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Curve DAO (CRV), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Curve DAO (CRV) Kaç TL?",
-        "answer": "1 Curve DAO (CRV) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Curve DAO (CRV) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Curve DAO En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4019,11 +4019,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 497458034,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Pudgy Penguins (PENGU), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Pudgy Penguins (PENGU), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Pudgy Penguins (PENGU) Kaç TL?",
-        "answer": "1 Pudgy Penguins (PENGU) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Pudgy Penguins (PENGU) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Pudgy Penguins En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4066,11 +4066,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1393585462,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Pieverse (PIEVERSE), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Pieverse (PIEVERSE), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Pieverse (PIEVERSE) Kaç TL?",
-        "answer": "1 Pieverse (PIEVERSE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Pieverse (PIEVERSE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Pieverse En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4113,11 +4113,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 565137924,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Virtuals Protocol (VIRTUAL), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Virtuals Protocol (VIRTUAL), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Virtuals Protocol (VIRTUAL) Kaç TL?",
-        "answer": "1 Virtuals Protocol (VIRTUAL) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Virtuals Protocol (VIRTUAL) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Virtuals Protocol En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4160,11 +4160,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 499551860,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Grass (GRASS), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Grass (GRASS), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Grass (GRASS) Kaç TL?",
-        "answer": "1 Grass (GRASS) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Grass (GRASS) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Grass En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4207,11 +4207,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 351941928,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "BitTorrent (BTT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "BitTorrent (BTT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 BitTorrent (BTT) Kaç TL?",
-        "answer": "1 BitTorrent (BTT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 BitTorrent (BTT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "BitTorrent En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4254,11 +4254,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 335878849,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "SPX6900 (SPX), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "SPX6900 (SPX), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 SPX6900 (SPX) Kaç TL?",
-        "answer": "1 SPX6900 (SPX) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 SPX6900 (SPX) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "SPX6900 En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4301,11 +4301,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 393270923,
     "dominancePercent": 0.01,
     "category": "Yapay Zeka (AI) & DePIN",
-    "descriptionTr": "Artificial Superintelligence Alliance (FET), Yapay Zeka (AI) & DePIN kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Artificial Superintelligence Alliance (FET), Yapay Zeka (AI) & DePIN kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Artificial Superintelligence Alliance (FET) Kaç TL?",
-        "answer": "1 Artificial Superintelligence Alliance (FET) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Artificial Superintelligence Alliance (FET) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Artificial Superintelligence Alliance En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4348,11 +4348,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1181213166,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Official Trump (TRUMP), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Official Trump (TRUMP), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Official Trump (TRUMP) Kaç TL?",
-        "answer": "1 Official Trump (TRUMP) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Official Trump (TRUMP) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Official Trump En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4395,11 +4395,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 421115514,
     "dominancePercent": 0.01,
     "category": "Katman 2 (Layer 2)",
-    "descriptionTr": "Starknet (STRK), Katman 2 (Layer 2) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Starknet (STRK), Katman 2 (Layer 2) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Starknet (STRK) Kaç TL?",
-        "answer": "1 Starknet (STRK) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Starknet (STRK) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Starknet En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4442,11 +4442,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 456143239,
     "dominancePercent": 0.01,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Sei (SEI), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Sei (SEI), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Sei (SEI) Kaç TL?",
-        "answer": "1 Sei (SEI) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Sei (SEI) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Sei En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4489,11 +4489,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 862343394,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Falcon Finance (FF), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Falcon Finance (FF), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Falcon Finance (FF) Kaç TL?",
-        "answer": "1 Falcon Finance (FF) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Falcon Finance (FF) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Falcon Finance En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4536,11 +4536,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 339045520,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Gnosis (GNO), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Gnosis (GNO), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Gnosis (GNO) Kaç TL?",
-        "answer": "1 Gnosis (GNO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Gnosis (GNO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Gnosis En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4583,11 +4583,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 307520830,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Sun Token (SUN), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Sun Token (SUN), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Sun Token (SUN) Kaç TL?",
-        "answer": "1 Sun Token (SUN) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Sun Token (SUN) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Sun Token En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4630,11 +4630,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 291068757,
     "dominancePercent": 0.01,
     "category": "Katman 1 (Layer 1)",
-    "descriptionTr": "Tezos (XTZ), Katman 1 (Layer 1) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Tezos (XTZ), Katman 1 (Layer 1) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Tezos (XTZ) Kaç TL?",
-        "answer": "1 Tezos (XTZ) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Tezos (XTZ) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Tezos En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4677,11 +4677,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 459817695,
     "dominancePercent": 0.01,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Pendle (PENDLE), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Pendle (PENDLE), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Pendle (PENDLE) Kaç TL?",
-        "answer": "1 Pendle (PENDLE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Pendle (PENDLE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Pendle En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4724,11 +4724,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 282886750,
     "dominancePercent": 0.01,
     "category": "Stabilcoin & Ödeme",
-    "descriptionTr": "First Digital USD (FDUSD), Stabilcoin & Ödeme kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "First Digital USD (FDUSD), Stabilcoin & Ödeme kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 First Digital USD (FDUSD) Kaç TL?",
-        "answer": "1 First Digital USD (FDUSD) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 First Digital USD (FDUSD) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "First Digital USD En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4771,11 +4771,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 576075029,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Plasma (XPL), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Plasma (XPL), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Plasma (XPL) Kaç TL?",
-        "answer": "1 Plasma (XPL) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Plasma (XPL) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Plasma En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4818,11 +4818,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 322303604,
     "dominancePercent": 0.01,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Lido DAO (LDO), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Lido DAO (LDO), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Lido DAO (LDO) Kaç TL?",
-        "answer": "1 Lido DAO (LDO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Lido DAO (LDO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Lido DAO En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4865,11 +4865,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1095202415,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Kite (KITE), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Kite (KITE), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Kite (KITE) Kaç TL?",
-        "answer": "1 Kite (KITE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Kite (KITE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Kite En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4912,11 +4912,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 245642562,
     "dominancePercent": 0.01,
     "category": "Meme & Topluluk",
-    "descriptionTr": "Bonk (BONK), Meme & Topluluk kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Bonk (BONK), Meme & Topluluk kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Bonk (BONK) Kaç TL?",
-        "answer": "1 Bonk (BONK) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Bonk (BONK) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Bonk En Yüksek Kaç Doları (ATH) Gördü?",
@@ -4959,7 +4959,7 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 441392019,
     "dominancePercent": 0.01,
     "category": "Katman 2 (Layer 2)",
-    "descriptionTr": "Optimism (OP), Katman 2 (Layer 2) kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Optimism (OP), Katman 2 (Layer 2) kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "tokenUnlock": {
       "nextUnlockDate": "2026-11-30",
       "unlockedTokens": 31340000,
@@ -4973,7 +4973,7 @@ export const COINS_DATA: CoinData[] = [
     "faqs": [
       {
         "question": "1 Optimism (OP) Kaç TL?",
-        "answer": "1 Optimism (OP) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Optimism (OP) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Optimism En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5016,11 +5016,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 226338431,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Decred (DCR), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Decred (DCR), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Decred (DCR) Kaç TL?",
-        "answer": "1 Decred (DCR) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Decred (DCR) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Decred En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5063,11 +5063,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 261225448,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Terra Luna Classic (LUNC), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Terra Luna Classic (LUNC), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Terra Luna Classic (LUNC) Kaç TL?",
-        "answer": "1 Terra Luna Classic (LUNC) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Terra Luna Classic (LUNC) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Terra Luna Classic En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5110,11 +5110,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 223051549,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Conflux (CFX), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Conflux (CFX), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Conflux (CFX) Kaç TL?",
-        "answer": "1 Conflux (CFX) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Conflux (CFX) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Conflux En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5157,11 +5157,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 216972446,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Legacy Frax Dollar (FRAX), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Legacy Frax Dollar (FRAX), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Legacy Frax Dollar (FRAX) Kaç TL?",
-        "answer": "1 Legacy Frax Dollar (FRAX) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Legacy Frax Dollar (FRAX) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Legacy Frax Dollar En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5204,11 +5204,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 209625630,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Kaia (KAIA), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Kaia (KAIA), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Kaia (KAIA) Kaç TL?",
-        "answer": "1 Kaia (KAIA) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Kaia (KAIA) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Kaia En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5251,11 +5251,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 219812289,
     "dominancePercent": 0.01,
     "category": "Yapay Zeka (AI) & DePIN",
-    "descriptionTr": "The Graph (GRT), Yapay Zeka (AI) & DePIN kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "The Graph (GRT), Yapay Zeka (AI) & DePIN kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 The Graph (GRT) Kaç TL?",
-        "answer": "1 The Graph (GRT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 The Graph (GRT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "The Graph En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5298,11 +5298,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 206589258,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "SpaceX (bStocks Tokenized Stock) (SPCXB), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "SpaceX (bStocks Tokenized Stock) (SPCXB), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 SpaceX (bStocks Tokenized Stock) (SPCXB) Kaç TL?",
-        "answer": "1 SpaceX (bStocks Tokenized Stock) (SPCXB) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 SpaceX (bStocks Tokenized Stock) (SPCXB) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "SpaceX (bStocks Tokenized Stock) En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5345,11 +5345,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 206125856,
     "dominancePercent": 0.01,
     "category": "Yapay Zeka (AI) & DePIN",
-    "descriptionTr": "Arweave (AR), Yapay Zeka (AI) & DePIN kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Arweave (AR), Yapay Zeka (AI) & DePIN kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Arweave (AR) Kaç TL?",
-        "answer": "1 Arweave (AR) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Arweave (AR) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Arweave En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5392,11 +5392,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 205718808,
     "dominancePercent": 0.01,
     "category": "Meme & Topluluk",
-    "descriptionTr": "FLOKI (FLOKI), Meme & Topluluk kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "FLOKI (FLOKI), Meme & Topluluk kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 FLOKI (FLOKI) Kaç TL?",
-        "answer": "1 FLOKI (FLOKI) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 FLOKI (FLOKI) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "FLOKI En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5439,11 +5439,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 340263608,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Kamino (KMNO), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Kamino (KMNO), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Kamino (KMNO) Kaç TL?",
-        "answer": "1 Kamino (KMNO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Kamino (KMNO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Kamino En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5486,11 +5486,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 200955266,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "AINFT (NFT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "AINFT (NFT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 AINFT (NFT) Kaç TL?",
-        "answer": "1 AINFT (NFT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 AINFT (NFT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "AINFT En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5533,11 +5533,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 200425243,
     "dominancePercent": 0.01,
     "category": "DeFi & Likidite",
-    "descriptionTr": "Compound (COMP), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Compound (COMP), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Compound (COMP) Kaç TL?",
-        "answer": "1 Compound (COMP) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Compound (COMP) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Compound En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5580,11 +5580,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 225547639,
     "dominancePercent": 0.01,
     "category": "Web3 & Altyapı",
-    "descriptionTr": "Beam (BEAM), Web3 & Altyapı kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Beam (BEAM), Web3 & Altyapı kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Beam (BEAM) Kaç TL?",
-        "answer": "1 Beam (BEAM) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Beam (BEAM) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Beam En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5627,11 +5627,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1671837855,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Monad (MON), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Monad (MON), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Monad (MON) Kaç TL?",
-        "answer": "1 Monad (MON) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Monad (MON) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Monad En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5674,11 +5674,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 207896355,
     "dominancePercent": 0.01,
     "category": "DeFi & Likidite",
-    "descriptionTr": "THORChain (RUNE), DeFi & Likidite kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "THORChain (RUNE), DeFi & Likidite kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 THORChain (RUNE) Kaç TL?",
-        "answer": "1 THORChain (RUNE) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 THORChain (RUNE) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "THORChain En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5721,11 +5721,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 455963185,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Ethereum Name Service (ENS), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Ethereum Name Service (ENS), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Ethereum Name Service (ENS) Kaç TL?",
-        "answer": "1 Ethereum Name Service (ENS) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Ethereum Name Service (ENS) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Ethereum Name Service En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5768,11 +5768,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 228340171,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Fluid (FLUID), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Fluid (FLUID), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Fluid (FLUID) Kaç TL?",
-        "answer": "1 Fluid (FLUID) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Fluid (FLUID) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Fluid En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5815,11 +5815,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 184791197,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Basic Attention (BAT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Basic Attention (BAT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Basic Attention (BAT) Kaç TL?",
-        "answer": "1 Basic Attention (BAT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Basic Attention (BAT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Basic Attention En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5862,11 +5862,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 1199515528,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Aerodrome Finance (AERO), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Aerodrome Finance (AERO), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Aerodrome Finance (AERO) Kaç TL?",
-        "answer": "1 Aerodrome Finance (AERO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Aerodrome Finance (AERO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Aerodrome Finance En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5909,11 +5909,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 337375383,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Jito (JTO), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Jito (JTO), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Jito (JTO) Kaç TL?",
-        "answer": "1 Jito (JTO) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Jito (JTO) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Jito En Yüksek Kaç Doları (ATH) Gördü?",
@@ -5956,11 +5956,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 182558565,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "JasmyCoin (JASMY), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "JasmyCoin (JASMY), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 JasmyCoin (JASMY) Kaç TL?",
-        "answer": "1 JasmyCoin (JASMY) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 JasmyCoin (JASMY) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "JasmyCoin En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6003,11 +6003,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 179027188,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "USAT (USAT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "USAT (USAT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 USAT (USAT) Kaç TL?",
-        "answer": "1 USAT (USAT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 USAT (USAT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "USAT En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6050,11 +6050,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 784737988,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Zama (ZAMA), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Zama (ZAMA), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Zama (ZAMA) Kaç TL?",
-        "answer": "1 Zama (ZAMA) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Zama (ZAMA) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Zama En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6097,11 +6097,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 314585844,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "EigenCloud (prev. EigenLayer) (EIGEN), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "EigenCloud (prev. EigenLayer) (EIGEN), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 EigenCloud (prev. EigenLayer) (EIGEN) Kaç TL?",
-        "answer": "1 EigenCloud (prev. EigenLayer) (EIGEN) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 EigenCloud (prev. EigenLayer) (EIGEN) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "EigenCloud (prev. EigenLayer) En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6144,11 +6144,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 181838838,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "IOTA (IOTA), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "IOTA (IOTA), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 IOTA (IOTA) Kaç TL?",
-        "answer": "1 IOTA (IOTA) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 IOTA (IOTA) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "IOTA En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6191,11 +6191,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 180826229,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Convex Finance (CVX), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Convex Finance (CVX), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Convex Finance (CVX) Kaç TL?",
-        "answer": "1 Convex Finance (CVX) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Convex Finance (CVX) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Convex Finance En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6238,11 +6238,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 399124403,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Trust Wallet (TWT), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Trust Wallet (TWT), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Trust Wallet (TWT) Kaç TL?",
-        "answer": "1 Trust Wallet (TWT) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Trust Wallet (TWT) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Trust Wallet En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6285,11 +6285,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 292878594,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Meteora (MET), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Meteora (MET), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Meteora (MET) Kaç TL?",
-        "answer": "1 Meteora (MET) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Meteora (MET) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Meteora En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6332,11 +6332,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 178454958,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Maple Finance (SYRUP), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Maple Finance (SYRUP), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Maple Finance (SYRUP) Kaç TL?",
-        "answer": "1 Maple Finance (SYRUP) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Maple Finance (SYRUP) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Maple Finance En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6379,11 +6379,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 159937445,
     "dominancePercent": 0.01,
     "category": "Meme & Topluluk",
-    "descriptionTr": "dogwifhat (WIF), Meme & Topluluk kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "dogwifhat (WIF), Meme & Topluluk kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 dogwifhat (WIF) Kaç TL?",
-        "answer": "1 dogwifhat (WIF) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 dogwifhat (WIF) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "dogwifhat En Yüksek Kaç Doları (ATH) Gördü?",
@@ -6426,11 +6426,11 @@ export const COINS_DATA: CoinData[] = [
     "fdvUsd": 149515175,
     "dominancePercent": 0.01,
     "category": "Katman 1 / Ekosistem",
-    "descriptionTr": "Sonic (S), Katman 1 / Ekosistem kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.",
+    "descriptionTr": "Sonic (S), Katman 1 / Ekosistem kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.",
     "faqs": [
       {
         "question": "1 Sonic (S) Kaç TL?",
-        "answer": "1 Sonic (S) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır."
+        "answer": "1 Sonic (S) desteklenen spot borsa fiyatı ve kaynaklı USDT/TRY kuru ile hesaplanır. Kaynak ve güncelleme zamanı ilgili panelde belirtilir."
       },
       {
         "question": "Sonic En Yüksek Kaç Doları (ATH) Gördü?",
