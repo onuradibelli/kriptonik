@@ -1,9 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {numeric,assertApiSuccess,spotRows,loadSpotTickers,loadInstruments,contractRow,bybitOi,etfRows,performanceFromCandles} from '../src/lib/market-sources.ts';
+import {numeric,parseSymbolList,isUsdtSymbol,assertApiSuccess,spotRows,loadSpotTickers,loadInstruments,contractRow,bybitOi,etfRows,performanceFromCandles} from '../src/lib/market-sources.ts';
 import {binanceLiquidation,okxUsdtContract} from '../src/lib/finance.ts';
 import worker from '../worker.ts';
+import {TRACKED_BINANCE_SYMBOLS} from '../src/lib/symbols.ts';
 const ctx={waitUntil:()=>{},passThroughOnException:()=>{}};
 const env={ASSETS:{fetch:async()=>new Response('asset')},LIQ_DB:{prepare:()=>({bind(){return this},run:async()=>({}),all:async()=>({results:[]}),first:async()=>null})}};
 async function withFetch(fn:any,run:()=>Promise<void>){const original=globalThis.fetch;globalThis.fetch=fn;try{await run()}finally{globalThis.fetch=original}}
@@ -79,4 +80,13 @@ test('global market data switches provider when CoinGecko blocks edge requests',
  await withFetch(async(url:string)=>url.includes('coingecko')?new Response('blocked',{status:403}):json({market_cap_usd:2000000,bitcoin_dominance_percentage:55,volume_24h_usd:40000,last_updated:Math.floor(Date.now()/1000)}),async()=>{
   const result=await loadGlobalMarket();assert.equal(result.source,'coinpaprika');assert.equal(result.btcDominancePct,55);assert.deepEqual(result.unavailable,['coingecko']);
  });
+});
+
+
+test('the entire published spot inventory accepts single-letter and Unicode exchange symbols',()=>{
+ const pairs=[...TRACKED_BINANCE_SYMBOLS.map(s=>s+'USDT'),'USDTTRY'];
+ assert.deepEqual(parseSymbolList(pairs.join(',')),pairs);
+ for(const symbol of ['SUSDT','UUSDT','币安人生USDT','1000PEPEUSDT'])assert.equal(isUsdtSymbol(symbol),true);
+ for(const symbol of ['BTC/USDT','../USDT','BTC USDT','USDT','<svg>USDT'])assert.equal(isUsdtSymbol(symbol),false);
+ assert.throws(()=>parseSymbolList('BTCUSDT,../USDT'));
 });

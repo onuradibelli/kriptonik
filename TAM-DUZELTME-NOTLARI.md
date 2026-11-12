@@ -16,6 +16,8 @@
 - Bülten ve balina radarı: eski sabit fiyatlar kaldırıldı; işlem çıktısı/net transfer ayrımı açıklığa kavuşturuldu; yenileme ve hata durumları düzeltildi.
 - İletişim: Turnstile yükleme ve ikinci mesajda doğrulamanın yeniden kurulması düzeltildi. Sunucu token/hostname doğrulaması korunur. Gerçek mesaj gönderilmeden başarı ve ret yolları mock testlerle sınandı.
 - Görünüm: tema/tercihler eşzamanlanır, bozuk kayıtlar güvenli varsayılanlara döner; portföy eksik fiyatla yanlış toplam sunmaz. Mobil taşma, başlıklar, bağlantılar, görsel alt metinleri ve SEO alanları tarandı.
+- Sembol uyumluluğu: tek harfli ve Unicode borsa pariteleri tüm doğrulayıcılarda desteklenir. Yayımlanan bütün pariteler toplu API testine dahildir. Günlük veri yenileme izlenen sembol listesini de günceller; doğrulanmamış token açılım örnekleri ve uydurma eksik fiyat/hacim/arz değerleri üretmez.
+- İlk açılış: ana içerik için yükleme sınırı eklendi; reklam betiği belge hazır olduktan sonra yüklenir. Üretimdeki aralıklı hydration hatası giderildi.
 - Yayın: PR doğrulaması canlıya dağıtım yapmaz; yalnızca main push dağıtımı tetikler. Cloudflare keep_vars korunur; mevcut gizli anahtarlar pakete alınmaz.
 
 ## Çalıştırma

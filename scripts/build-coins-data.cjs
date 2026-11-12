@@ -37,7 +37,7 @@ function determineCategory(c) {
 (async () => {
   try {
     console.log('1. Fetching Binance USDT pairs...');
-    const binanceTickers = await fetchJson('https://api.binance.com/api/v3/ticker/24hr');
+    const binanceTickers = await fetchJson('https://data-api.binance.vision/api/v3/ticker/24hr');
     const binanceMap = new Map();
     binanceTickers.forEach(t => {
       if (t.symbol.endsWith('USDT')) {
@@ -97,84 +97,18 @@ function determineCategory(c) {
     const coinsDataArray = selected.map(({ cg, bTick, bybTick }, idx) => {
       const sym = cg.symbol.toUpperCase();
       const binanceSymbol = bTick ? bTick.symbol : `${sym}USDT`;
-      const price = bTick ? parseFloat(bTick.lastPrice) : (cg.current_price || 1);
-      const change24h = bTick ? parseFloat(bTick.priceChangePercent) : (cg.price_change_percentage_24h || 0);
-      const volume24hUsd = bTick ? parseFloat(bTick.quoteVolume) : (cg.total_volume || 1000000);
-      const high24h = bTick ? parseFloat(bTick.highPrice) : (cg.high_24h || 0);
-      const low24h = bTick ? parseFloat(bTick.lowPrice) : (cg.low_24h || 0);
-      const marketCapUsd = cg.market_cap || (price * (cg.circulating_supply || 1000000));
-      const marketCapRank = idx + 1;
+      const number = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
+      const positive = value => { const n = number(value); return n !== null && n > 0 ? n : null; };
+      const price = positive(bTick?.lastPrice) ?? positive(bybTick?.lastPrice) ?? positive(cg.current_price);
+      if (price === null) throw new Error('Missing verified price for ' + sym);
+      const change24h = bTick ? number(bTick.priceChangePercent) : (number(bybTick?.price24hPcnt) !== null ? number(bybTick.price24hPcnt) * 100 : number(cg.price_change_percentage_24h));
+      const volume24hUsd = number(bTick?.quoteVolume) ?? number(bybTick?.turnover24h) ?? number(cg.total_volume);
+      const high24h = positive(bTick?.highPrice) ?? positive(bybTick?.highPrice24h) ?? positive(cg.high_24h);
+      const low24h = positive(bTick?.lowPrice) ?? positive(bybTick?.lowPrice24h) ?? positive(cg.low_24h);
+      const marketCapUsd = positive(cg.market_cap);
+      const marketCapRank = positive(cg.market_cap_rank);
       const category = determineCategory(cg);
 
-
-      const SAMPLE_TOKEN_UNLOCKS = {
-        SUI: {
-          nextUnlockDate: '2026-12-03',
-          unlockedTokens: 64190000,
-          unlockedPercent: 2.26,
-          unlockValueUsd: 55845300,
-          unlockType: 'CLIFF',
-          targetAudience: 'Topluluk Rezervi ve Erken Katkıcılar',
-          riskScore: 68,
-          sourceUrl: 'https://sui.io/',
-          verifiedAt: '2026-11-10'
-        },
-        ARB: {
-          nextUnlockDate: '2026-11-16',
-          unlockedTokens: 92650000,
-          unlockedPercent: 2.56,
-          unlockValueUsd: 48641250,
-          unlockType: 'CLIFF',
-          targetAudience: 'Ekip, Danışmanlar ve Yatırımcılar',
-          riskScore: 72,
-          sourceUrl: 'https://arbitrum.io/',
-          verifiedAt: '2026-11-10'
-        },
-        APT: {
-          nextUnlockDate: '2026-11-12',
-          unlockedTokens: 11310000,
-          unlockedPercent: 2.18,
-          unlockValueUsd: 100885200,
-          unlockType: 'CLIFF',
-          targetAudience: 'Çekirdek Geliştiriciler ve Yatırımcılar',
-          riskScore: 78,
-          sourceUrl: 'https://aptosfoundation.org/',
-          verifiedAt: '2026-11-10'
-        },
-        AVAX: {
-          nextUnlockDate: '2026-11-20',
-          unlockedTokens: 1670000,
-          unlockedPercent: 0.41,
-          unlockValueUsd: 14028000,
-          unlockType: 'CLIFF',
-          targetAudience: 'Avalanche Vakfı ve Stratejik Ortaklar',
-          riskScore: 52,
-          sourceUrl: 'https://www.avax.network/',
-          verifiedAt: '2026-11-10'
-        },
-        TIA: {
-          nextUnlockDate: '2026-11-30',
-          unlockedTokens: 175560000,
-          unlockedPercent: 16.3,
-          unlockValueUsd: 898867200,
-          unlockType: 'CLIFF',
-          targetAudience: 'Erken Aşama Yatırımcılar ve Ar-Ge',
-          riskScore: 88,
-          sourceUrl: 'https://www.celestia.org/',
-          verifiedAt: '2026-11-10'
-        },
-        OP: {
-          nextUnlockDate: '2026-11-30',
-          unlockedTokens: 31340000,
-          unlockedPercent: 2.45,
-          unlockValueUsd: 50144000,
-          unlockType: 'CLIFF',
-          targetAudience: 'Çekirdek Katkıcılar ve Ekosistem',
-          riskScore: 65,
-          sourceUrl: 'https://www.optimism.io/',
-          verifiedAt: '2026-11-10'
-        }
-      };
 
       const VERIFIED_LINKS = {
         BTC: { site: 'https://bitcoin.org', whitepaper: 'https://bitcoin.org/bitcoin.pdf', explorer: 'https://mempool.space', twitter: 'https://x.com/bitcoin', github: 'https://github.com/bitcoin' },
@@ -216,19 +150,18 @@ function determineCategory(c) {
         atlChangePercent: cg.atl_change_percentage ?? null,
         atlDate: cg.atl_date ? cg.atl_date.split('T')[0] : '',
         fdvUsd: cg.fully_diluted_valuation ?? null,
-        dominancePercent: parseFloat(((marketCapUsd / totalMarketCapUsd) * 100).toFixed(2)),
+        dominancePercent: marketCapUsd === null ? null : parseFloat(((marketCapUsd / totalMarketCapUsd) * 100).toFixed(2)),
         category,
-        descriptionTr: `${cg.name} (${sym}), ${category} kategorisinde Binance ve Bybit gibi öncü küresel borsalarda işlem gören, yüksek işlem derinliğine sahip kurumsal ve bireysel likidite öncüsü kripto varlıktır.`,
+        descriptionTr: `${cg.name} (${sym}), ${category} kategorisinde izlenen bir kripto varlıktır. Fiyat, likidite ve erişim borsaya ve zamana göre değişebilir.`,
         officialWebsite: links.site,
         whitepaperUrl: links.whitepaper,
         explorerUrl: links.explorer,
         twitterUrl: links.twitter,
         githubUrl: links.github,
-        tokenUnlock: SAMPLE_TOKEN_UNLOCKS[sym] ? {...SAMPLE_TOKEN_UNLOCKS[sym], verifiedAt: undefined, unlockValueUsd:SAMPLE_TOKEN_UNLOCKS[sym].unlockedTokens*price, unlockedPercent:SAMPLE_TOKEN_UNLOCKS[sym].unlockedTokens/(cg.circulating_supply||1)*100, riskScore:Math.min(100,Math.round(SAMPLE_TOKEN_UNLOCKS[sym].unlockedTokens/(cg.circulating_supply||1)*500))} : undefined,
         faqs: [
           {
             question: `1 ${cg.name} (${sym}) Kaç TL?`,
-            answer: `1 ${cg.name} (${sym}) serbest piyasa ve Binance TR spot kuru üzerinden Türk Lirası cinsinden canlı ve anlık olarak hesaplanmaktadır.`
+            answer: `1 ${cg.name} (${sym}) desteklenen borsa kotasyonları ve belirtilen kur kaynağıyla Türk Lirasına çevrilir; veri zamanı ve kapsamı ilgili panelde gösterilir.`
           },
           {
             question: `${cg.name} En Yüksek Kaç Doları (ATH) Gördü?`,
@@ -236,15 +169,18 @@ function determineCategory(c) {
           },
           {
             question: `${cg.name} Dolaşımdaki Arzı Ne Kadar?`,
-            answer: `${cg.name} dolaşımdaki arzı ${(cg.circulating_supply || 0).toLocaleString('tr-TR')} ${sym} adettir.`
+            answer: `${cg.name} dolaşımdaki arzı ${cg.circulating_supply == null ? 'bilinmiyor' : cg.circulating_supply.toLocaleString('tr-TR')} ${sym} adettir.`
           },
           {
             question: `${cg.name} Nereden ve Nasıl Alınır?`,
-            answer: `${cg.name} (${sym}) lisanslı yerli ve küresel borsalardan (Binance TR, Bybit TR vb.) Türk Lirası veya USDT paritesiyle borsalarda işlem görebilir. Bu ifade yatırım tavsiyesi değildir.`
+            answer: `${cg.name} (${sym}) için desteklenen pariteleri ilgili borsanın resmi listesinde kontrol edin. Erişim ve likidite bölgeye ve zamana göre değişebilir; bu sayfa işlem önerisi içermez.`
           }
         ],
       };
     });
+
+    const trackedSymbols = [...new Set(coinsDataArray.map(c => c.symbol))].sort();
+    fs.writeFileSync(path.join(__dirname, '../src/lib/symbols.ts'), '// Public spot pairs tracked by the published coin inventory.\nexport const TRACKED_BINANCE_SYMBOLS:string[]=' + JSON.stringify(trackedSymbols, null, 2) + ';\n');
 
     const dataFilePath = path.join(__dirname, '../src/lib/data.ts');
     const clientFilePath = path.join(__dirname, '../src/lib/coins-client.ts');

@@ -23,8 +23,11 @@ export async function marketJson(url: string, init: RequestInit = {}): Promise<a
 export function parseSymbolList(value: string | null, max = 150): string[] | null {
   if (!value) return null;
   const symbols = [...new Set(value.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean))];
-  if (!symbols.length || symbols.length > max || symbols.some((s) => !/^[A-Z0-9]{2,24}(USDT|TRY)$/.test(s))) throw new Error('Geçersiz sembol listesi');
+  if (!symbols.length || symbols.length > max || symbols.some((s) => !isUsdtSymbol(s) && s !== 'USDTTRY')) throw new Error('Geçersiz sembol listesi');
   return symbols;
+}
+export function isUsdtSymbol(symbol: string) {
+  return typeof symbol === 'string' && /^[\p{L}\p{N}]{1,24}USDT$/u.test(symbol);
 }
 export function spotRows(data: any, source: 'binance' | 'bybit'): any[] {
   assertApiSuccess(data);
@@ -49,7 +52,7 @@ async function fetchSpotTickers(symbols: string[] | null = null) {
   return { ok: true, updatedAt: new Date().toISOString(), items, sources: { binance: results[0].status === 'fulfilled' ? 'available' : 'unavailable', bybit: results[1].status === 'fulfilled' ? 'available' : 'unavailable' } };
 }
 export async function loadKlines(symbol: string, interval = 'D', limit = 370, category: 'spot' | 'linear' = 'linear') {
-  if (!/^[A-Z0-9]{2,24}USDT$/.test(symbol)) throw new Error('Geçersiz sembol');
+  if (!isUsdtSymbol(symbol)) throw new Error('Geçersiz sembol');
   const providerSymbol=category==='linear'?(BYBIT_SYMBOL_ALIASES[symbol]||symbol):symbol;
   const multiplier=contractMultiplier(symbol,providerSymbol);
   const j = await marketJson(`https://api.bybit.com/v5/market/kline?category=${category}&symbol=${providerSymbol}&interval=${interval}&limit=${limit}`);

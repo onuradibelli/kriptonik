@@ -1,5 +1,5 @@
 import {binanceLiquidation,bybitLiquidation,okxUsdtContract} from './src/lib/finance.ts';
-import { marketJson, sourceFetch, numeric, positive, parseSymbolList, loadSpotTickers, loadKlines, loadInstruments, bybitOi, contractRow, CONTRACT_ALIASES, etfRows, performanceFromCandles, BYBIT_SYMBOL_ALIASES, canonicalContractSymbol, contractMultiplier, loadGlobalMarket } from './src/lib/market-sources.ts';
+import { marketJson, sourceFetch, numeric, positive, parseSymbolList, isUsdtSymbol, loadSpotTickers, loadKlines, loadInstruments, bybitOi, contractRow, CONTRACT_ALIASES, etfRows, performanceFromCandles, BYBIT_SYMBOL_ALIASES, canonicalContractSymbol, contractMultiplier, loadGlobalMarket } from './src/lib/market-sources.ts';
 /**
  * Kriptonik Canlı Türev Veri Worker — TypeScript
  * ----------------------------------------------
@@ -767,7 +767,7 @@ async function storeMarketHistory(env){
  await env.LIQ_DB.prepare('DELETE FROM market_history WHERE ts < ?').bind(Date.now()-90*86400000).run();
 }
 async function handleHistory(env,url){
- const symbol=(url.searchParams.get('symbol')||'BTCUSDT').toUpperCase();if(!/^[A-Z0-9]{2,24}USDT$/.test(symbol))return Response.json({error:'Geçersiz sembol'},{status:400});
+ const symbol=(url.searchParams.get('symbol')||'BTCUSDT').toUpperCase();if(!isUsdtSymbol(symbol))return Response.json({error:'Geçersiz sembol'},{status:400});
  const kind=url.searchParams.get('kind')||'price';if(!['price','funding','oi'].includes(kind))return Response.json({error:'Geçersiz veri türü'},{status:400});let items=[];
  if(kind==='price'){const rows=await loadKlines(symbol,'D',90);items=rows.map(r=>({ts:r.ts,value:r.close}))}
  else {await historySchema(env);const column=kind==='funding'?'funding':'oi';const rows=await env.LIQ_DB.prepare(`SELECT ts, ${column} as value FROM market_history WHERE symbol=? AND ts>=? AND ${column} IS NOT NULL ORDER BY ts`).bind(symbol,Date.now()-30*86400000).all();items=(rows.results||[]).map((r:any)=>({ts:r.ts,value:Number(r.value)*(kind==='funding'?100:1)}))}
@@ -892,7 +892,7 @@ export default {
 // ---------- Coin Detay Performans (aylık ısı haritası) ----------
 async function handlePerformanceDetail(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
-  if (!/^[A-Z0-9]{2,24}USDT$/.test(symbol)) return Response.json({error:'Geçersiz sembol'},{status:400});
+  if (!isUsdtSymbol(symbol)) return Response.json({error:'Geçersiz sembol'},{status:400});
   try {
     const res = await sourceFetch(
       `https://api.bybit.com/v5/market/kline?category=linear&symbol=${encodeURIComponent(BYBIT_SYMBOL_ALIASES[symbol]||symbol)}&interval=M&limit=200`,
@@ -1284,7 +1284,7 @@ async function handleEmbed(request: Request, env: Env, url: URL): Promise<Respon
 
   if (kind === 'funding') {
     const sym=(url.searchParams.get('symbol')||'BTCUSDT').toUpperCase();
-    if(!/^[A-Z0-9]{2,24}USDT$/.test(sym))return new Response('Geçersiz sembol',{status:400,headers:EMBED_HEADERS()});
+    if(!isUsdtSymbol(sym))return new Response('Geçersiz sembol',{status:400,headers:EMBED_HEADERS()});
     const [bn,by,info]=await Promise.allSettled([fetchJson(BINANCE_FAPI),fetchJson(BYBIT_LINEAR),fetchJson('https://fapi.binance.com/fapi/v1/fundingInfo')]);
     const b=bn.status==='fulfilled'&&Array.isArray(bn.value)?contractRow(new Map(bn.value.map((r:any)=>[r.symbol,r])),sym):null;
     const y=by.status==='fulfilled'?contractRow(new Map((by.value.result?.list||[]).map((r:any)=>[r.symbol,r])),sym):null;
@@ -1386,7 +1386,7 @@ async function getContactMessages(env: Env, request: Request): Promise<Response>
 async function handleHourlyCloses(url: URL) {
   const symbol=(url.searchParams.get('symbol')||'BTCUSDT').toUpperCase();
   const raw=Number(url.searchParams.get('limit')||100);
-  if(!/^[A-Z0-9]{2,24}USDT$/.test(symbol)||!Number.isInteger(raw)||raw<2||raw>1000)return Response.json({error:'Geçersiz mum isteği'},{status:400});
+  if(!isUsdtSymbol(symbol)||!Number.isInteger(raw)||raw<2||raw>1000)return Response.json({error:'Geçersiz mum isteği'},{status:400});
   try {
     let closes: number[],source: string;
     try {const rows=await fetchJson(`https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=1h&limit=${raw}`);if(!Array.isArray(rows))throw new Error('Mum şeması yok');closes=rows.map(r=>positive(r[4])).filter((v):v is number=>v!==null);if(closes.length<2)throw new Error('Yetersiz mum');source='binance-spot';}
