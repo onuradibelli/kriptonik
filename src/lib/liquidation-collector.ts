@@ -5,7 +5,7 @@ export class LiquidationCollector{
  constructor(ctx:any,env:any){this.ctx=ctx;this.env=env;}
  async fetch(request:Request){if(!this.booting)this.booting=this.start().finally(()=>{this.booting=null});this.ctx.waitUntil(this.booting);if(new URL(request.url).pathname==='/instruments'){await this.booting;const configs=await this.ctx.storage.get('configs')||[];const list=(id:string)=>{const c=configs.find((r:any)=>r.id===id);return(c?.messages||[]).flatMap((m:any)=>(m.args||[]).map((a:string)=>{const symbol=a.replace(/^allLiquidation\./,'');return{symbol,baseCoin:this.contracts.get(symbol)?.baseCoin}}))};return Response.json({ok:true,linear:list('bybit-linear'),inverse:list('bybit-inverse')})}return Response.json({started:true,sources:[...this.connections.entries()].map(([id,c])=>({id,status:c.status,lastMessage:c.lastMessage??null}))});}
  async start(){
-  await ensureLiquidationEvents(this.env);if(this.running)return;await this.ctx.storage.setAlarm(Date.now()+5000);
+  await ensureLiquidationEvents(this.env);if(this.running)return;await this.ctx.storage.setAlarm(Date.now()+20000);
   this.running=true;this.lastBootstrap=Date.now();
   const get=async(url:string)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw new Error('HTTP '+r.status);return r.json() as Promise<any>};
   const configs:any[]=[{id:'binance-um',venue:'Binance',product:'USDT-M',url:'wss://fstream.binance.com/market/ws/!forceOrder@arr'}, {id:'aster',venue:'Aster',product:'USDT-M',url:'wss://fstream.asterdex.com/ws/!forceOrder@arr'}, {id:'bitget',venue:'Bitget',product:'USDT-FUTURES',url:'wss://ws.bitget.com/v3/ws/public',messages:[{op:'subscribe',args:[{instType:'usdt-futures',topic:'liquidation'},{instType:'usdc-futures',topic:'liquidation'}]}],ping:'ping'}];
@@ -43,7 +43,7 @@ export class LiquidationCollector{
  }
  async flush(){if(!this.queue.length)return;const batch=this.queue;this.queue=[];try{await storeLiquidationEvents(this.env,batch)}catch(e){this.queue.unshift(...batch);throw e}}
  async alarm(){
-  await this.ctx.storage.setAlarm(Date.now()+5000);
+  await this.ctx.storage.setAlarm(Date.now()+20000);
   if(this.running&&Date.now()-this.lastBootstrap>3600000){for(const c of this.connections.values())try{c.ws?.close()}catch{}this.connections.clear();this.running=false;}
   if(!this.running){await this.start();return;}
   const configs=await this.ctx.storage.get('configs')||[];

@@ -583,7 +583,7 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if(url.pathname==='/api/internal/liquidation-ingest')return ingestServerLiquidations(request,env);
+    if(url.pathname==='/api/internal/liquidation-ingest')return ingestServerLiquidations(request,env).catch(e=>Response.json({ok:false,error:String(e).slice(0,300)},{status:503,headers:{'Cache-Control':'no-store'}}));
     if(env.LIQ_COLLECTOR&&url.pathname.startsWith('/api/likidasyon'))ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/start'));
     if(url.pathname==='/api/history')return handleHistory(env,url).catch(()=>Response.json({error:'Kaynak erişilemiyor'},{status:502}));
     if(url.pathname==='/api/liquidation-recent'){await ensureLiquidationEvents(env);const rows=await env.LIQ_DB.prepare("SELECT id,venue,symbol,side,usd,ts FROM liquidation_events_v2 WHERE ts>=? AND (venue <> 'Bitget' OR id LIKE '%:bitget-quote-v1') ORDER BY ts DESC LIMIT 250").bind(Date.now()-3600000).all();const status=await env.LIQ_DB.prepare('SELECT id,payload,at FROM liquidation_source_status').all();return Response.json({items:rows.results||[],sources:(status.results||[]).map((r:any)=>({id:r.id,...JSON.parse(r.payload),checkedAt:r.at})),updatedAt:new Date().toISOString()},{headers:{'Cache-Control':'no-store'}})}
