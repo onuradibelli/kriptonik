@@ -18,6 +18,7 @@ export function parseLiquidationMessage(venue:string,product:string,msg:any,cont
  // endpoint, whose amount is in the base currency. Never multiply this by price.
  if(venue==='Bitget'&&msg.arg?.topic==='liquidation'&&['USDT-FUTURES','USDC-FUTURES'].includes(product))for(const r of msg.data||[]){const amount=positive(r.amount);if(amount)add(liquidationEvent(venue,product,r.symbol,r.side==='buy'?'long':r.side==='sell'?'short':'',amount,Number(r.ts)));}
  if(venue==='dYdX'&&msg.channel==='v4_trades'&&msg.type!=='subscribed')for(const r of msg.contents?.trades||[]){if(!['LIQUIDATION','LIQUIDATED'].includes(r.type))continue;const qty=positive(r.size),price=positive(r.price);if(qty&&price)add(liquidationEvent(venue,'perpetual',msg.id,r.side==='SELL'?'long':r.side==='BUY'?'short':'',qty*price,Date.parse(r.createdAt),r.id));}
+ if(venue==='Lighter'&&String(msg.channel||'').startsWith('trade:'))for(const r of msg.liquidation_trades||[]){if(r.type!=='liquidation')continue;const usd=positive(r.usd_amount),position=Number(r.taker_position_size_before),meta=contracts.get('lighter:'+r.market_id),symbol=meta?.symbol;if(!usd||!Number.isFinite(position)||position===0||!symbol)continue;add(liquidationEvent(venue,'PERPETUAL',symbol+'USDC',position>0?'long':'short',usd,Number(r.timestamp),String(r.trade_id_str||r.trade_id),symbol));}
  return out;
 }
 let schemaReady:Promise<void>|null=null;
