@@ -39,7 +39,7 @@ export default function LiquidationStatusCard({ data }: Props) {
         <span className={`font-mono text-[11px] font-bold ${
           d.mode === 'real24' ? 'text-[#00E699]' : d.mode === 'live' ? 'text-[#00E699]' : 'text-amber-400'
         }`}>
-          {d.mode === 'real24' ? (data.real24.isLive?'GÜNCEL · GERÇEK 24s':'SON KAYIT · 24s') : d.mode === 'live' ? 'CANLI AKIŞ' : 'BAĞLANIYOR'}
+          {d.mode === 'real24' ? (data.real24.isLive?'GÜNCEL · SON 24s':'SON KAYIT · 24s') : d.mode === 'live' ? 'CANLI AKIŞ' : 'BAĞLANIYOR'}
         </span>
       </div>
       <div>
@@ -54,7 +54,7 @@ export default function LiquidationStatusCard({ data }: Props) {
             : 'text-[var(--card-muted)] bg-[var(--background)] border-[var(--border)]'
         }`}>
           {d.mode === 'real24'
-            ? `${data.real24.isLive?'CANLI':'SON KAYIT (GECİKMİŞ)'} · Gerçek 24s — ${d.count ?? 0} emir (izlenen kayıtlar; sınırlı kapsam)`
+            ? `${data.real24.isLive?'CANLI':'SON KAYIT (GECİKMİŞ)'} · Son 24s — ${d.count ?? 0} izlenen kayıt (kapsam sınırlı)`
             : d.mode === 'live'
               ? `CANLI — Son ${data.live.windowMinutes} dk gerçek WS akışı`
               : 'Canlı akış bağlanıyor…'}

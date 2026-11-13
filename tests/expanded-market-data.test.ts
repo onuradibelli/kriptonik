@@ -35,7 +35,7 @@ test('one canonical event ledger deduplicates WS/history and sums only the selec
  const replay=liquidationEvent('Bitget','USDT-FUTURES','ETHUSDT','short',50,now-1000)!;
  assert.equal(recent.id,replay.id);await storeLiquidationEvents(env,[old,recent,replay]);await storeLiquidationEvents(env,[recent]);
  sql.prepare("INSERT INTO liquidation_events_v2 VALUES(?,?,?,?,?,?,?,?)").run('Bitget:old','Bitget','USDT-FUTURES','BTCUSDT','BTCUSDT','long',1000000000,now);
- const day=await observedLiquidations(env,24),hour=await observedLiquidations(env,1);assert.equal(day.total.count,2);assert.equal(day.total.longUsd,100);assert.equal(day.total.shortUsd,50);assert.equal(hour.total.count,1);assert.equal(hour.total.longUsd,0);assert.equal(hour.venues[0].venue,'Bitget');sql.close();
+ const day=await observedLiquidations(env,24),hour=await observedLiquidations(env,1);assert.equal(day.total.count,2);assert.equal(day.total.longUsd,100);assert.equal(day.total.shortUsd,50);assert.equal(hour.total.count,1);assert.equal(hour.total.longUsd,0);assert.equal(hour.venues[0].venue,'Bitget');assert.equal(hour.venues[0].longUsd,0);assert.equal(hour.venues[0].shortUsd,50);sql.close();
 });
 
 test('durable collector accepts public WebSocket frames and explicitly reports an upgrade failure',async()=>{

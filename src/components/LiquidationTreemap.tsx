@@ -15,6 +15,7 @@ const METRICS=[['total','Toplam'],['long','Uzun'],['short','Kısa']] as const;
 export default function LiquidationTreemap(){
   const [hours,setHours]=useState(24);
   const [metric,setMetric]=useState<LiquidationMapMetric>('total');
+  const [groupBy,setGroupBy]=useState<'coin'|'venue'>('coin');
   const [selected,setSelected]=useState<string|null>(null);
   const [size,setSize]=useState({width:1000,height:560});
   const container=useRef<HTMLDivElement>(null);
@@ -29,18 +30,19 @@ export default function LiquidationTreemap(){
     observer.observe(element);
     return()=>observer.disconnect();
   },[]);
-  const items=useMemo(()=>liquidationMapItems(data.symbols,metric,size.width<600?22:60),[data.symbols,metric,size.width]);
+  const items=useMemo(()=>{const balances=groupBy==='coin'?data.symbols:Object.fromEntries(data.venues.map(v=>[v.venue,{longUsd:v.longUsd,shortUsd:v.shortUsd,count:v.count}]));return liquidationMapItems(balances,metric,size.width<600?22:60)},[data.symbols,data.venues,groupBy,metric,size.width]);
   const nodes=useMemo(()=>computeSquarifiedTreemap(items,{x:0,y:0,...size}),[items,size]);
   const focused=items.find(i=>i.id===selected)??null;
-  const coin=focused&&!focused.grouped?COINS_CLIENT_DATA.find(c=>c.symbol.toUpperCase()===focused.symbol):null;
+  const coin=groupBy==='coin'&&focused&&!focused.grouped?COINS_CLIENT_DATA.find(c=>c.symbol.toUpperCase()===focused.symbol):null;
   const total=data.hasData?data.total.longUsd+data.total.shortUsd:null;
   const chooseHours=(next:number)=>{setSelected(null);setHours(next)};
   const chooseMetric=(next:LiquidationMapMetric)=>{setSelected(null);setMetric(next)};
   return <section id="toplu-tasfiye" className="panel-card scroll-mt-36 p-4 sm:p-6 space-y-4" aria-labelledby="liquidation-treemap-heading">
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="space-y-1"><h2 id="liquidation-treemap-heading" className="flex items-center gap-2 text-lg sm:text-xl font-black"><Flame className="h-5 w-5 text-[#FF3B56]"/>Toplu Tasfiye Isı Haritası</h2><p className="text-xs text-[var(--card-muted)]">Varlık bazında gerçekleşmiş tasfiyeler · İzlenen kayıtlar</p></div>
+      <div className="space-y-1"><h2 id="liquidation-treemap-heading" className="flex items-center gap-2 text-lg sm:text-xl font-black"><Flame className="h-5 w-5 text-[#FF3B56]"/>Toplu Tasfiye Isı Haritası</h2><p className="text-xs text-[var(--card-muted)]">Gerçekleşmiş tasfiyeler · İzlenen kayıtlar</p></div>
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-1" role="group" aria-label="Tasfiye haritası dönemi">{[1,4,12,24].map(value=><button key={value} type="button" onClick={()=>chooseHours(value)} aria-pressed={hours===value} className={'rounded-lg px-3 py-1.5 text-xs font-bold transition-colors '+(hours===value?'bg-[var(--tab-active-bg)] text-white shadow-sm':'text-[var(--card-muted)] hover:text-[var(--foreground)]')}>{value} sa.</button>)}</div>
+        <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-1" role="group" aria-label="Tasfiyeleri grupla">{([['coin','Coin'],['venue','Borsa']] as const).map(([value,label])=><button key={value} type="button" onClick={()=>{setSelected(null);setGroupBy(value)}} aria-pressed={groupBy===value} className={'rounded-lg px-3 py-1.5 text-xs font-bold '+(groupBy===value?'bg-[var(--tab-active-bg)] text-white':'text-[var(--card-muted)] hover:text-[var(--foreground)]')}>{label}</button>)}</div>
         <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-1" role="group" aria-label="Tasfiye haritası ölçütü">{METRICS.map(([value,label])=><button key={value} type="button" onClick={()=>chooseMetric(value)} aria-pressed={metric===value} className={'rounded-lg px-3 py-1.5 text-xs font-bold transition-colors '+(metric===value?'bg-[var(--card)] text-[var(--foreground)] shadow-sm':'text-[var(--card-muted)] hover:text-[var(--foreground)]')}>{label}</button>)}</div>
       </div>
     </div>
@@ -52,7 +54,7 @@ export default function LiquidationTreemap(){
         const item=node.data,total=item.longUsd+item.shortUsd,longPct=total>0?item.longUsd/total*100:0;
         const large=node.width>180&&node.height>160,medium=node.width>90&&node.height>75;
         const symbolSize=large?Math.min(48,node.width/5):medium?22:12;
-        const showIcon=medium&&LOCAL_COIN_LOGOS.has(item.symbol.toLowerCase());
+        const showIcon=groupBy==='coin'&&medium&&LOCAL_COIN_LOGOS.has(item.symbol.toLowerCase());
         const label=`${item.symbol}${item.grouped?' ('+item.members+' varlık)':''}, toplam ${formatLargeUsd(total)}, uzun ${formatLargeUsd(item.longUsd)}, kısa ${formatLargeUsd(item.shortUsd)}`;
         return <button key={item.id} type="button" aria-label={label} title={label} onClick={()=>setSelected(item.id)} className="absolute flex flex-col items-center justify-center overflow-hidden border border-[var(--background)] text-white hover:brightness-110 focus-visible:z-10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#2962FF] transition-[filter]" style={{left:node.x,top:node.y,width:node.width,height:node.height,backgroundColor:liquidationMapColor(item.longUsd,item.shortUsd)}}>
           {node.width>38&&node.height>30&&<span className="flex items-center justify-center gap-2 max-w-full px-1 font-black leading-tight" style={{fontSize:symbolSize}}>{showIcon&&<CoinIcon symbol={item.symbol} size={large?36:22}/>}<span className="truncate">{item.symbol}</span></span>}

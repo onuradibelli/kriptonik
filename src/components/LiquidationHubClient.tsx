@@ -169,7 +169,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
                             %{shortPct.toFixed(0)} Short · %{(100 - shortPct).toFixed(0)} Long
                           </strong>
                         </div>
-                        <div className="text-[11px] text-[var(--card-muted)]">Kaynak: OKX tasfiye kayıtları{b.source === 'okx+binance' ? ' + Binance WS' : ''} · gerçek 24 saat</div>
+                        <div className="text-[11px] text-[var(--card-muted)]">Son 24 saatte izlenen çoklu borsa kayıtları · kapsam sınırlıdır</div>
                       </>
                     );
                   })()}
