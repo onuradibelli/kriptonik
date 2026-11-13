@@ -6,13 +6,13 @@ export function binanceMarkRows(payload:any,now=Date.now()){
 }
 export function binanceFundingSnapshot(timeout=4500):Promise<any[]>{
  return new Promise((resolve,reject)=>{
-  let socket:WebSocket|undefined,finished=false;
+  let socket:WebSocket|undefined,finished=false;const collected=new Map<string,any>();
   const timer=setTimeout(()=>finish(null),timeout);
   function finish(rows:any[]|null){if(finished)return;finished=true;clearTimeout(timer);try{socket?.close()}catch{}if(rows?.length)resolve(rows);else reject(new Error('Binance mark-price akışı alınamadı'));}
   const listen=(ws:WebSocket)=>{
    socket=ws;
    if(finished){try{(ws as any).accept?.();ws.close()}catch{}return;}
-   ws.addEventListener('message',event=>{try{const rows=binanceMarkRows(JSON.parse(String(event.data)));if(rows.length)finish(rows)}catch{}});
+   ws.addEventListener('message',event=>{try{const rows=binanceMarkRows(JSON.parse(String(event.data)));for(const row of rows)collected.set(row.symbol,row);if(collected.has('BTCUSDT'))finish([...collected.values()])}catch{}});
    ws.addEventListener('error',()=>finish(null));ws.addEventListener('close',()=>finish(null));
    (ws as any).accept?.();
   };
