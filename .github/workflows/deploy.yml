@@ -60,6 +60,16 @@ jobs:
           if [ -n "$SOSO_API_KEY" ]; then
             printf '%s' "$SOSO_API_KEY" | npx --no-install wrangler secret put SOSO_ETF_API_KEY
           fi
+      - name: Configure liquidation collector secret
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          LIQ_INGEST_SECRET: ${{ secrets.LIQ_INGEST_SECRET }}
+        shell: bash
+        run: |
+          if [ -n "$LIQ_INGEST_SECRET" ]; then
+            printf '%s' "$LIQ_INGEST_SECRET" | npx --no-install wrangler secret put LIQ_INGEST_SECRET
+          fi
       - name: Deploy (wrangler — package.json sürümüyle sabit)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}

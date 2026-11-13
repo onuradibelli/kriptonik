@@ -1,6 +1,7 @@
 export {LiquidationCollector} from './src/lib/liquidation-collector.ts';
 import {runLiquidationBackfill} from './src/lib/liquidation-backfill.ts';
 import {observedLiquidations,ensureLiquidationEvents} from './src/lib/liquidation-events.ts';
+import {ingestServerLiquidations} from './src/lib/liquidation-ingest.ts';
 import {loadSpotBook,pickSpotQuotes} from './src/lib/spot-book.ts';
 import {loadEtfWeb} from './src/lib/etf-web.ts';
 import {loadBinanceFunding} from './src/lib/binance-funding.ts';
@@ -18,6 +19,7 @@ import type { D1Database, Fetcher, ExportedHandler } from '@cloudflare/workers-t
 export interface Env {
   LIQ_DB: D1Database;
   LIQ_COLLECTOR?: any;
+  LIQ_INGEST_SECRET?: string;
   ASSETS: Fetcher;
   CMS_GITHUB_SECRET?: string;
   CONTACT_ADMIN_SECRET?: string;
@@ -581,6 +583,7 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if(url.pathname==='/api/internal/liquidation-ingest')return ingestServerLiquidations(request,env);
     if(env.LIQ_COLLECTOR&&url.pathname.startsWith('/api/likidasyon'))ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/start'));
     if(url.pathname==='/api/history')return handleHistory(env,url).catch(()=>Response.json({error:'Kaynak erişilemiyor'},{status:502}));
     if(url.pathname==='/api/liquidation-recent'){await ensureLiquidationEvents(env);const rows=await env.LIQ_DB.prepare("SELECT id,venue,symbol,side,usd,ts FROM liquidation_events_v2 WHERE ts>=? AND (venue <> 'Bitget' OR id LIKE '%:bitget-quote-v1') ORDER BY ts DESC LIMIT 50").bind(Date.now()-3600000).all();const status=await env.LIQ_DB.prepare('SELECT id,payload,at FROM liquidation_source_status').all();return Response.json({items:rows.results||[],sources:(status.results||[]).map((r:any)=>({id:r.id,...JSON.parse(r.payload),checkedAt:r.at})),updatedAt:new Date().toISOString()},{headers:{'Cache-Control':'no-store'}})}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Kriptonik public liquidation relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=kriptonik-liquidation
+LoadCredential=token:/etc/kriptonik-liquidation/token
+Environment=LIQ_SECRET_FILE=%d/token
+Environment=LIQ_DATABASE=/var/lib/kriptonik-liquidation/events.sqlite
+ExecStart=/usr/bin/node --experimental-sqlite /opt/kriptonik-liquidation/collector.mjs
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
