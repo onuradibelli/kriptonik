@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import LiquidationHeatmap from './LiquidationHeatmap';
+import LiquidationTreemap from './LiquidationTreemap';
 import LiveLiquidationFeed from './LiveLiquidationFeed';
 import { Flame, ArrowRight, Search, Layers, HelpCircle, ArrowUpRight } from 'lucide-react';
 import { normalizePair } from '../lib/useLiveDerivatives';
@@ -46,6 +47,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
 
   return (
     <div className="space-y-8">
+      <LiquidationTreemap />
       <div className="flex justify-end">
         <DataFreshness updatedAt={real24.updatedAt} isLive={real24.hasData} label="OKX gerçek kayıt + WS katkısı" />
       </div>
@@ -83,7 +85,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
       </div>
 
       {/* Featured Heatmap */}
-      <LiquidationHeatmap coin={selectedCoin} />
+      <LiquidationHeatmap coin={selectedCoin} singleCoin />
 
       {/* Canlı Likidasyon Akışı — gerçek WS olayları, büyüklük sıralı */}
       <LiveLiquidationFeed />
@@ -115,7 +117,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
                 visibleCount === COINS_DATA.length ? 'bg-[#FF3B56] text-white' : 'text-[var(--card-muted)] border border-[var(--border)]'
               }`}
             >
-              Tüm 60+
+              Tüm {COINS_DATA.length} Varlık
             </button>
           </div>
         </div>

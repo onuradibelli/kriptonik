@@ -8,6 +8,7 @@ const row=(date:string,n:number|null)=>({date,netInflowUsd:n,netAssetsUsd:100,cu
 test('ETF totals align every asset to the common day; newer XRP is not added to old BTC',()=>{
  const reports=ETF_API_SYMBOLS.map(symbol=>({symbol,items:[...(symbol==='XRP'?[row('2026-11-12',1000)]:[]),row('2026-11-11',2),row('2026-11-10',3)]}));
  const data=buildEtfOverview(reports);assert.equal(data.summary.date,'2026-11-11');assert.equal(data.summary.netInflow1d,20);assert.equal(data.items.find(i=>i.symbol==='XRP')!.netInflow1d,1000);
+ assert.equal(data.summary.breakdown.length,10);assert.equal(data.summary.breakdown.find(r=>r.symbol==='XRP')!.netInflowUsd,2);assert.equal(data.summary.breakdown.reduce((sum,r)=>sum+r.netInflowUsd!,0),data.summary.netInflow1d);
  assert.equal(data.summary.netInflow30d,50);assert.equal(data.summary.windowStart,'2026-11-10');
 });
 test('HYPE/ZEC and other website-only assets are visible without fabricated numeric values',()=>{

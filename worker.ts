@@ -791,7 +791,7 @@ export default {
         const now = Date.now();
         const bucketMs = 5 * 60 * 1000;
         const rows = await env.LIQ_DB.prepare(
-          'SELECT (ts / ?) * ? AS bucket, SUM(long_usd) AS longUsd, SUM(short_usd) AS shortUsd, SUM(count) AS cnt FROM liq_ticks WHERE ts >= ? GROUP BY bucket ORDER BY bucket ASC'
+          'SELECT CAST(ts / ? AS INTEGER) * ? AS bucket, SUM(long_usd) AS longUsd, SUM(short_usd) AS shortUsd, SUM(count) AS cnt FROM liq_ticks WHERE ts >= ? GROUP BY bucket ORDER BY bucket ASC'
         ).bind(bucketMs, bucketMs, now - 48 * 3600_000).all();
         const items = (rows.results || []).map((r: Record<string, unknown>) => ({
           ts: Number(r.bucket),

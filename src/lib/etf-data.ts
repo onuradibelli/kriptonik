@@ -43,7 +43,8 @@ export function buildEtfOverview(reports: EtfReport[]) {
   const date = dates.find(d => complete.every(r => r?.items.some(row => row.date === d && row.netInflowUsd !== null))) ?? null;
   const rows = date ? complete.map(r => r!.items.find(row => row.date === date)!) : [];
   const windowStart = date ? complete.map(r => etfWindow(r!.items, date).start).sort().at(-1)! : null;
-  const summary = { date, windowStart, assetCount: rows.length, scope: 'supported-api-assets',
+  const breakdown = date ? rows.map((r,index) => ({symbol:ETF_API_SYMBOLS[index],date,netInflowUsd:r.netInflowUsd})) : [];
+  const summary = { date, windowStart, assetCount: rows.length, scope: 'supported-api-assets', breakdown,
     netInflow1d: completeSum(rows.map(r => r.netInflowUsd)),
     netAssetsUsd: completeSum(rows.map(r => r.netAssetsUsd)),
     cumNetInflowUsd: completeSum(rows.map(r => r.cumNetInflowUsd)),

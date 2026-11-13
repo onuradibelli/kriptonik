@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Activity, RefreshCw } from 'lucide-react';
 import { formatLargeUsd } from '../lib/format';
+import {groupLiquidationHistory} from '../lib/liquidation-treemap';
 
 /**
  * P3-3: 48 saatlik likidasyon zaman serisi — D1'de biriken OKX gerçek verisi (liq_ticks).
@@ -69,10 +70,10 @@ export default function LiquidationHistoryChart() {
     );
   }
 
-  const max = Math.max(...items.map((b) => b.longUsd + b.shortUsd), 1);
+  const shown = groupLiquidationHistory(items);
+  const max = Math.max(...shown.map((b) => b.longUsd + b.shortUsd), 1);
   const totalLong = items.reduce((s, b) => s + b.longUsd, 0);
   const totalShort = items.reduce((s, b) => s + b.shortUsd, 0);
-  const shown = items; // son 8 saatte 5dk'lık ~96 kova; öncekiler seyrekse yine tam seriyi gösterir
 
   return (
     <div className="panel-card p-5 space-y-3">
@@ -96,8 +97,8 @@ export default function LiquidationHistoryChart() {
           return (
             <div
               key={b.ts}
-              title={`${fmtTime(b.ts)} · Long ${formatLargeUsd(b.longUsd)} · Short ${formatLargeUsd(b.shortUsd)}`}
-              className="flex-1 min-w-[2px] flex flex-col justify-end rounded-t-sm overflow-hidden bg-transparent"
+              title={`${fmtTime(b.ts)}–${fmtTime(b.endTs)} · Long ${formatLargeUsd(b.longUsd)} · Short ${formatLargeUsd(b.shortUsd)}`}
+              className="flex-1 min-w-0 flex flex-col justify-end rounded-t-sm overflow-hidden bg-transparent"
               style={{ height: `${Math.max(h, 1)}%` }}
             >
               <div className="w-full bg-[#00C087]" style={{ height: `${longShare}%` }} />
@@ -112,7 +113,7 @@ export default function LiquidationHistoryChart() {
         <span>{fmtTime(shown[shown.length - 1]?.ts || items[items.length - 1].ts)}</span>
       </div>
       <p className="text-[11px] text-[var(--card-muted)]">
-        Kaynak: OKX gerçek likidasyon akışı · 5 dakikalık kovalar · Son güncelleme: {updatedAt ? new Date(updatedAt).toLocaleTimeString('tr-TR') : '—'} · Şu anki 24s toplam için yukarıdaki kartlara bakın.
+        Kaynak: OKX kayıtları · 5 dakikalık veriler ekrana sığması için en fazla 96 çubukta birleştirilir; toplam tutarlar korunur. Son güncelleme: {updatedAt ? new Date(updatedAt).toLocaleTimeString('tr-TR') : '—'}. Güncel dönem toplamı için toplu haritaya bakın.
       </p>
     </div>
   );

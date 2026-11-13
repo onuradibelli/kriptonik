@@ -12,7 +12,7 @@ import { useLiquidationUnified } from '../lib/useLiquidationUnified';
 import { useLiveDerivatives } from '../lib/useLiveDerivatives';
 import { useRealLiquidation24h } from '../lib/useRealLiquidation24h';
 import { useLiveKurTr } from '../lib/useLiveKurTr';
-import { useEtfOverview } from '../lib/useEtfOverview';
+import EtfStatusCard from '../components/EtfStatusCard';
 import LiquidationHeatmap from '../components/LiquidationHeatmap';
 import LiquidationStatusCard from '../components/LiquidationStatusCard';
 import LiveCryptoMarketTable from '../components/LiveCryptoMarketTable';
@@ -32,7 +32,11 @@ import {
   Activity,
   Share2,
   CheckCircle2,
-  ArrowRightLeft
+  ArrowRightLeft,
+  GitCompareArrows,
+  Wallet,
+  BookOpen,
+  ShieldCheck
 } from 'lucide-react';
 
 interface HomeClientProps {
@@ -57,7 +61,6 @@ export default function HomeClient({ ads }: HomeClientProps) {
   const liveShortUsd = liq.display.mode === 'live' ? (liq.display.shortUsd ?? 0) : 0;
   const liveTotal = liq.display.mode === 'live' ? (liq.display.totalUsd ?? 0) : 0;
   const liveLongPct = liq.display.longPct ?? 50;
-  const etfOverview = useEtfOverview();
 
   const {data:fng,isFresh:fngFresh}=useSharedResource<any>('/api/fng',300000);
   const fngValue=fngFresh?fng?.items?.[0]?.value??null:null;
@@ -194,14 +197,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
           {/* Card 2: 24h Likidasyon — /likidasyon/ ile TEK KAYNAK, değişimde yanma efekti */}
           <LiquidationStatusCard data={liq} />
 
-          {/* Same-date API coverage only; never sum unrelated report days. */}
-          <div className="cockpit-card p-4 space-y-3">
-            <div className="flex items-center justify-between text-xs"><span className="font-semibold text-[var(--card-muted)]">Spot ETF Net Akış</span><span className="rounded bg-[var(--card-subtle)] px-2 py-0.5 text-[11px]">GÜNLÜK RAPOR</span></div>
-            <div className="text-xl sm:text-2xl font-black font-mono" style={{color:etfOverview.summary?.netInflow1d==null?'var(--card-muted)':etfOverview.summary.netInflow1d>=0?'#00E699':'#FF3B56'}}>{etfOverview.summary?.netInflow1d==null?'—':(etfOverview.summary.netInflow1d>0?'+':'')+formatLargeUsd(etfOverview.summary.netInflow1d)}</div>
-            <p className="text-[11px] text-[var(--card-muted)]">Ortak rapor günü: {etfOverview.summary?.date??'—'} · {etfOverview.summary?.assetCount??0} API varlığı</p>
-            <p className="text-xs text-[var(--card-muted)]">Tüm piyasa toplamı değildir. HYPE/ZEC dahil API kapsamı dışındaki varlıklar ETF sayfasında belirtilir.</p>
-            <Link href="/etf/" className="text-xs underline">Raporları ve veri kapsamını incele →</Link>
-          </div>
+          <EtfStatusCard />
 
           {/* Card 4:
           {/* Card 4: USDT/TRY and USD/TRY Live Spread */}
@@ -274,11 +270,10 @@ export default function HomeClient({ ads }: HomeClientProps) {
           })()}
         </div>
 
-        {/* C) MARKET ISI ŞEMASI (Hacim Ağırlıklı Saydam Treemap) */}
-        <p className="text-sm"><Link className="underline" href="/market-isi-semasi/">Piyasa ısı şeması →</Link> · <Link className="underline" href="/durum/">Kaynak durumu →</Link></p>
-
-        {/* D) EN ÇOK YÜKSELENLER (24S) - EN ÇOK DÜŞENLER (24S) - 24S HACİM LİDERLERİ */}
-        <Link href="/market-isi-semasi/" className="text-sm underline">Tam ekran piyasa haritası ve yükselenler →</Link>
+        <div className="grid sm:grid-cols-2 gap-3" aria-label="Piyasa araçlarına hızlı erişim">
+          {[{href:'/market-isi-semasi/',icon:Flame,color:'#F2C14E',title:'Piyasa Isı Şeması',description:'Tam ekran harita, yükselenler ve hacim liderleri'},
+            {href:'/durum/',icon:ShieldCheck,color:'#2962FF',title:'Kaynak Durumu',description:'Veri erişimi, güncelleme zamanı ve kaynak kapsamı'}].map(item=><Link key={item.href} href={item.href} className="group flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-[var(--tab-active-bg)] transition-colors"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{backgroundColor:item.color+'18',color:item.color}}><item.icon className="h-5 w-5"/></span><span className="min-w-0 flex-1"><strong className="block text-sm font-bold">{item.title}</strong><span className="block mt-1 text-xs text-[var(--card-muted)]">{item.description}</span></span><ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--card-muted)] group-hover:text-[var(--tab-active-bg)]"/></Link>)}
+        </div>
       </section>
 
       {/* E) CANLI KRİPTO VARLIKLAR TABLOSU */}
@@ -294,7 +289,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
       <AdSlot adClient={ads?.client} slotId={ads?.homeMid} className="my-2" />
 
       {/* F) CANLI LİKİDASYON ISI HARİTASI */}
-      <p><Link className="underline" href="/likidasyon/">Gerçekleşmiş tasfiye kayıtlarını aç →</Link></p>
+      <Link href="/likidasyon/#toplu-tasfiye" className="group panel-card flex flex-wrap items-center gap-4 p-4 sm:p-5 hover:border-[#FF3B56]/50 transition-colors"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF3B56]/10 text-[#FF3B56]"><Flame className="h-5 w-5"/></span><span className="flex-1 min-w-[180px]"><strong className="block text-sm sm:text-base font-bold">Toplu Likidasyon Haritası</strong><span className="block text-xs text-[var(--card-muted)] mt-1">Gerçekleşmiş tasfiyeler · Coin bazında dağılım · 1 / 4 / 12 / 24 saat</span></span><span className="inline-flex items-center gap-1 text-xs font-bold text-[#FF3B56]">Haritayı aç <ArrowUpRight className="h-4 w-4"/></span></Link>
 
       {/* 3. MODÜL HUB'I — detaylı paneller adanmış sayfalarında yaşar (ana sayfa hızlı kalır) */}
       <section className="space-y-4">
@@ -303,18 +298,21 @@ export default function HomeClient({ ads }: HomeClientProps) {
             Detaylı Modüller
           </h2>
           <span className="text-[11px] font-mono text-[var(--card-muted)] hidden sm:inline">
-            Her modül kendi sayfasında canlı veriyle çalışır
+            Piyasa verileri, araçlar ve kripto rehberleri
           </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
           {[
             { href: '/fonlama-oranlari/', icon: DollarSign, color: '#00E699', title: 'Fonlama & Açık Pozisyon', desc: 'Borsalar arası fonlama tablosu ve OI radarı' },
             { href: '/market-isi-semasi/', icon: Flame, color: '#F2C14E', title: 'Piyasa Isı Şeması', desc: 'Hacim ağırlıklı tam ekran treemap' },
-            { href: '/etf/', icon: BarChart3, color: '#2962FF', title: 'Spot ETF Akışları', desc: 'BTC, ETH ve SOL kurumsal net akışlar' },
+            { href: '/etf/', icon: BarChart3, color: '#2962FF', title: 'Spot ETF Akışları', desc: 'Günlük raporlar ve ortak gün ETF akışları' },
             { href: '/balina-takibi/', icon: Compass, color: '#8B5CF6', title: 'Balina & Kilit Açılımı', desc: 'Zincir üstü büyük transferler ve vesting' },
             { href: '/kac-tl/', icon: ArrowRightLeft, color: '#00C087', title: 'Kaç TL & USDT Primi', desc: 'Canlı kur çevirici ve arbitraj primi' },
             { href: '/hesaplayici/', icon: Calculator, color: '#FF8A00', title: 'Hesaplayıcılar', desc: 'Delta-nötr, kaldıraç, DCA ve komisyon' },
             { href: '/performans/', icon: Activity, color: '#22D3EE', title: 'Getiri Performansı', desc: 'Aylık ısı haritası, yıllık getiri ve mevsimsellik' },
+            { href: '/karsilastirma/', icon: GitCompareArrows, color: '#8B5CF6', title: 'Coin Karşılaştırma', desc: 'Varlıkların fiyat, getiri ve piyasa verileri' },
+            { href: '/portfoy/', icon: Wallet, color: '#00C087', title: 'Portföy & Alarmlar', desc: 'Portföy takibi ve tarayıcı fiyat alarmları' },
+            { href: '/rehber/', icon: BookOpen, color: '#F2C14E', title: 'Kripto Rehberleri', desc: 'Kaynaklı makaleler ve kripto bilgi rehberi' },
           ].map((mod) => {
             const Icon = mod.icon;
             return (

@@ -8,8 +8,8 @@ import LiquidationHistoryChart from '../../components/LiquidationHistoryChart';
 import { Flame } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Likidasyon Isı Haritası — Canlı 24 Saatlik Tasfiye Verisi | Kriptonik',
-  description: 'Binance, Bybit ve OKX borsalarının gerçek zamanlı likidasyon akışları. 24 saatlik toplam tasfiye, long/short dağılımı ve coin bazlı ısı haritası — ücretsiz, üyeliksiz.',
+  title: 'Toplu Likidasyon Isı Haritası ve Tasfiye Kayıtları | Kriptonik',
+  description: '1, 4, 12 ve 24 saatlik izlenen tasfiyelerin coin bazında toplu ısı haritası. OKX kayıtları ve Binance/Bybit örneklemeleri; uzun/kısa dağılımı ve veri kapsamı.',
   path: '/likidasyon/',
 });
 
@@ -23,7 +23,7 @@ export default function LiquidationHubPage() {
         name: 'Likidasyon Isı Haritası (Liquidation Heatmap) Nedir?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Vadeli kripto para borsalarında açılan yüksek kaldıraçlı (10x, 25x, 50x, 100x) pozisyonların zorunlu tasfiye edileceği kritik fiyat bölgelerini görselleştiren derinlik analiz aracıdır.'
+          text: 'Bu sayfadaki harita gerçekleşmiş tasfiye kayıtlarını gösterir. Kutunun büyüklüğü seçilen dönemdeki USD tasfiye tutarıyla, rengi uzun veya kısa tasfiye ağırlığıyla belirlenir. Gelecekteki tasfiye fiyatlarını tahmin etmez; izlenen kaynakların kapsamı sınırlıdır.'
         }
       },
       {
@@ -60,7 +60,7 @@ export default function LiquidationHubPage() {
             <Flame className="h-5 w-5" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
-            Gerçekleşmiş Tasfiye Kayıtları
+            Likidasyon Isı Haritası ve Tasfiye Kayıtları
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
