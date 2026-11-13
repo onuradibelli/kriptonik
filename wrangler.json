@@ -1,31 +1,47 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "kriptonik",
-	"compatibility_date": "2025-10-08",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
-	"main": "worker.ts",
-	"assets": {
-		"directory": "./dist",
-		"binding": "ASSETS",
-		"not_found_handling": "404-page",
-		"run_worker_first": [
-			"/api/*",
-			"/embed/*"
-		]
-	},
-	"d1_databases": [
-		{
-			"binding": "LIQ_DB",
-			"database_name": "kriptonik-likidasyon",
-			"database_id": "e96c8fad-243a-41ee-9800-2b6c9eef7596"
-		}
-	],
-	"triggers": {
-		"crons": [
-			"*/2 * * * *"
-		]
-	},
-	"keep_vars": true
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kriptonik",
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "worker.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/*",
+      "/embed/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "LIQ_DB",
+      "database_name": "kriptonik-likidasyon",
+      "database_id": "e96c8fad-243a-41ee-9800-2b6c9eef7596"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/2 * * * *"
+    ]
+  },
+  "keep_vars": true,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LIQ_COLLECTOR",
+        "class_name": "LiquidationCollector"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1-liquidation-collector",
+      "new_sqlite_classes": [
+        "LiquidationCollector"
+      ]
+    }
+  ]
 }

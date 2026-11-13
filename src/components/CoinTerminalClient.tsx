@@ -93,11 +93,11 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
 
   // Key Statistics
   const ath = coin.athUsd ?? null;
-  const athChange = ath ? ((price-ath)/ath)*100 : 0;
+  const athChange = ath&&liveTick ? ((price-ath)/ath)*100 : 0;
   const athDate = coin.athDate || 'tarih yok';
 
   const atl = coin.atlUsd ?? null;
-  const atlChange = atl ? ((price-atl)/atl)*100 : 0;
+  const atlChange = atl&&liveTick ? ((price-atl)/atl)*100 : 0;
   const atlDate = coin.atlDate || 'tarih yok';
 
   // P0-3: FDV = fiyat × maksimum arz (snapshot yoksa canlı fiyat × maxSupply). MarketCap fallback'i FDV'yi yanlış etiketler — kaldırıldı.
@@ -126,23 +126,10 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
 
   // Verified Cross-Exchange Market Pairs with Smart Listing Intelligence
   // Default FAQs
-  const faqs = coin.faqs || [
-    {
-      question: `1 ${coin.name} (${coin.symbol}) Kaç TL?`,
-      answer: `1 ${coin.name} (${coin.symbol}) şu anda canlı serbest piyasa ve Binance TR verilerine göre yaklaşık ₺${tryPrice.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} Türk Lirasıdır. Dolar bazındaki anlık fiyatı ise $${price.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} seviyesindedir.`
-    },
-    {
-      question: `${coin.name} En Yüksek Kaç Doları (ATH) Gördü?`,
-      answer: `${coin.name} (${coin.symbol}) tüm zamanların en yüksek fiyatına (ATH) ${athDate} tarihinde $${ath?.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) ?? 'veri yok'} seviyesinde ulaşmıştır. Mevcut fiyat bu zirvenin %${Math.abs(athChange).toFixed(1)} altındadır.`
-    },
-    {
-      question: `${coin.name} Toplam ve Dolaşımdaki Arzı Ne Kadar?`,
-      answer: `${coin.name} varlığının şu anda piyasada dolaşımda olan arzı ${coin.circulatingSupply.toLocaleString('tr-TR')} ${coin.symbol} adettir. Toplam arzı ${coin.totalSupply.toLocaleString('tr-TR')} ${coin.symbol} olup, maksimum arz sınırı ${coin.maxSupply ? `${coin.maxSupply.toLocaleString('tr-TR')} ${coin.symbol}` : 'sınırsız (enflasyonist/deflasyonist model)'} şeklindedir.`
-    },
-    {
-      question: `${coin.name} Nereden ve Nasıl Alınır?`,
-      answer: `${coin.name} (${coin.symbol}) Türkiye'de Binance TR, Bybit TR, Paribu ve BtcTurk Kripto üzerinden Türk Lirası ile banka havalesi/EFT yapılarak 7/24 güvenle satın alınabilir. Satın alma işlemi öncesinde piyasa komisyon oranlarını ve likidasyon derinliğini Kriptonik üzerinden kontrol etmeniz önerilir.`
-    }
+  const faqs=coin.faqs||[
+    {question:`1 ${coin.name} (${coin.symbol}) Kaç TL?`,answer:'TL karşılığı, güncel spot kotasyonu ve kaynaklı USDT/TRY kuru ile hesaplanır. Canlı değer ve veri zamanı ilgili panelde gösterilir.'},
+    {question:`${coin.name} için tarihsel zirve nedir?`,answer:ath?`Veri setindeki ATH referansı $${ath.toLocaleString('tr-TR')} (${athDate}). Tarihsel referans, canlı fiyat değildir.`:'Doğrulanmış ATH verisi bulunmuyor.'},
+    {question:`${coin.name} hangi borsalarda listeleniyor?`,answer:'Spot Borsa Fiyatları sekmesinde yalnızca geçerli kotasyon döndüren borsalar yer alır. Parite erişimi, likidite ve ücretler borsaya göre değişir.'}
   ];
 
   return (
@@ -182,7 +169,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
               </span>
               <span className="rounded-lg bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 text-xs font-mono font-bold flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#00E699]" />
-                {liveTick?`${liveTick.source==='bybit'?'Bybit':'Binance'} spot`:'Fiyat bekleniyor'}
+                {liveTick?`${({'binance':'Binance','bybit':'Bybit','okx':'OKX','gate':'Gate','kucoin':'KuCoin','bitget':'Bitget','mexc':'MEXC'}[liveTick.source]??liveTick.source??'Borsa')} spot`:'Fiyat bekleniyor'}
               </span>
             </div>
             <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--card-muted)]">
@@ -277,7 +264,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
             {formatUsd(ath)}
           </div>
           <div className="text-[12px] text-[#FF3B56] font-semibold">
-            {ath ? athChange.toFixed(1)+"%" : "—"} ({athDate})
+            {ath&&liveTick ? (athChange>0?"+":"")+athChange.toFixed(1)+"%" : "—"} ({athDate})
           </div>
         </div>
 
@@ -288,7 +275,7 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
             {formatUsd(atl)}
           </div>
           <div className="text-[12px] text-[#00E699] font-semibold">
-            {atl ? "+"+atlChange.toFixed(0)+"%" : "—"} ({atlDate})
+            {atl&&liveTick ? (atlChange>=0?"+":"")+atlChange.toFixed(0)+"%" : "—"} ({atlDate})
           </div>
         </div>
       </div>
@@ -489,10 +476,10 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
           <TradingViewChart
             symbol={coin.symbol}
             price={price}
-            exchange={liveTick?.source==='bybit'?'BYBIT':'BINANCE'}
+            exchange={liveTick?.source==='gate'?'GATEIO':liveTick?.source?.toUpperCase()??'BINANCE'}
             change24h={change}
-            high24h={high24}
-            low24h={low24}
+            high24h={liveTick?.high24h}
+            low24h={liveTick?.low24h}
           />
         )}
 

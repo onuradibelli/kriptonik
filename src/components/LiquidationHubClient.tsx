@@ -49,7 +49,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
     <div className="space-y-8">
       <LiquidationTreemap />
       <div className="flex justify-end">
-        <DataFreshness updatedAt={real24.updatedAt} isLive={real24.hasData} label="OKX gerçek kayıt + WS katkısı" />
+        <DataFreshness updatedAt={real24.updatedAt} isLive={real24.hasData} label="Çoklu borsa tasfiye kayıtları" />
       </div>
       {/* Search & Quick Chips Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

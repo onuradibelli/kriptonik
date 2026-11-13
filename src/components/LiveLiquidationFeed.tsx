@@ -3,6 +3,7 @@
 import React, { useMemo } from 'react';
 import { useMultiExchangeLiquidationStream, type FeedLiqEvent } from '../lib/useMultiExchangeLiquidationStream';
 import { formatLargeUsd } from '../lib/format';
+import {useSharedResource} from '../lib/useSharedResource';
 import { Activity } from 'lucide-react';
 
 const EX_LABEL: Record<string, string> = {
@@ -18,19 +19,13 @@ const EX_LABEL: Record<string, string> = {
  * veri tabanı arşivi değildir (24s toplamlar için kartlara bakın).
  */
 export default function LiveLiquidationFeed() {
-  const { recent, windowMinutes, totalCount, binance, bybit, okx, dydx } = useMultiExchangeLiquidationStream();
+  const resource=useSharedResource<any>('/api/liquidation-recent',10000);
+  const recent=resource.isFresh?(resource.data?.items??[]).map((r:any)=>({...r,exchange:r.venue})):[];
+  const totalCount=recent.length,windowMinutes=60;
+  const sources=resource.isFresh?resource.data?.sources??[]:[];
+  const badges=[...new Set(sources.map((s:any)=>s.venue))].map((venue:string)=>({key:venue,label:venue,t:{connected:sources.some((s:any)=>s.venue===venue&&['connected','available'].includes(s.status)&&Date.now()-s.checkedAt<180000)}}));
 
-  const badges = [
-    { key: 'binance', label: 'Binance', t: binance },
-    { key: 'bybit', label: 'Bybit', t: bybit },
-    { key: 'okx', label: 'OKX', t: okx },
-    { key: 'dydx', label: 'dYdX', t: dydx },
-  ];
-
-  const maxUsd = useMemo(
-    () => recent.reduce((m, e) => Math.max(m, e.usd), 0),
-    [recent],
-  );
+  const maxUsd = recent.reduce((m:number,e:any)=>Math.max(m,e.usd),0);
 
   return (
     <div className="panel-card p-5 sm:p-6 space-y-4">
@@ -41,7 +36,7 @@ export default function LiveLiquidationFeed() {
             Canlı Likidasyon Akışı
           </h2>
           <p className="text-xs text-[var(--card-muted)] mt-0.5">
-            Gerçek borsa WebSocket olayları · Büyüklüğe göre sıralı · Son {windowMinutes} dakikalık kayan pencere
+            Kayıtlı borsa olayları · En yeni 50 kayıt · Son {windowMinutes} dakikalık kayan pencere
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {badges.map((b) => (
@@ -72,7 +67,7 @@ export default function LiveLiquidationFeed() {
 
       {recent.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[var(--border)] p-8 text-center text-xs text-[var(--card-muted)]">
-          Bu sekme açıkken olaylar buraya canlı düşer. Likidasyonlar seyrektir — ilk olay birkaç saniye ile birkaç dakika içinde gelir.
+          Seçilen zaman aralığında henüz tasfiye kaydı yok. Yeni olaylar toplandıkça liste 10 saniyede bir yenilenir.
         </div>
       ) : (
         <div className="overflow-x-auto no-scrollbar">
@@ -88,7 +83,7 @@ export default function LiveLiquidationFeed() {
               </tr>
             </thead>
             <tbody>
-              {recent.map((e: FeedLiqEvent) => {
+              {recent.map((e: any) => {
                 const intensity = maxUsd > 0 ? Math.min(1, e.usd / maxUsd) : 0;
                 const bg = e.side === 'long'
                   ? `rgba(0, 192, 135, ${0.08 + intensity * 0.32})`

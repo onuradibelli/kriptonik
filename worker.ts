@@ -1,3 +1,8 @@
+export {LiquidationCollector} from './src/lib/liquidation-collector.ts';
+import {runLiquidationBackfill} from './src/lib/liquidation-backfill.ts';
+import {observedLiquidations,ensureLiquidationEvents} from './src/lib/liquidation-events.ts';
+import {loadSpotBook,pickSpotQuotes} from './src/lib/spot-book.ts';
+import {loadEtfWeb} from './src/lib/etf-web.ts';
 import {loadBinanceFunding} from './src/lib/binance-funding.ts';
 import {loadEtfReports,sosoApiKey} from './src/lib/etf-source.ts';
 import {buildEtfOverview, ETF_API_SYMBOLS, ETF_NAMES, etfSourceUrl, completeSum} from './src/lib/etf-data.ts';
@@ -12,6 +17,7 @@ import type { D1Database, Fetcher, ExportedHandler } from '@cloudflare/workers-t
 
 export interface Env {
   LIQ_DB: D1Database;
+  LIQ_COLLECTOR?: any;
   ASSETS: Fetcher;
   CMS_GITHUB_SECRET?: string;
   CONTACT_ADMIN_SECRET?: string;
@@ -447,122 +453,7 @@ async function getAutoNews(env) {
   } catch { return []; }
 }
 
-async function runCollector(env) {
-  await ensureSchema(env);
-  const stateRows = await env.LIQ_DB.prepare('SELECT symbol, last_ts FROM liq_state').all();
-  const lastTsMap = new Map((stateRows.results || []).map((r) => [r.symbol, r.last_ts]));
-
-  const ctValMap = new Map();
-  try {
-    const inst = await fetchJson(OKX_INSTRUMENTS);
-    (inst?.data || []).forEach((row) => {
-      const ctVal = okxUsdtContract(row);
-      if (row.instFamily && ctVal!==null) ctValMap.set(row.instFamily, ctVal);
-    });
-  } catch {
-    return; // enstrümanlar alınamazsa bu tur atlanır
-  }
-
-  const now = Date.now();
-  const statements = [];
-
-  await Promise.all(
-    CRON_SYMBOLS.map(async (symbol) => {
-      const instFamily = `${symbol.slice(0, -4)}-USDT`;
-      const ctVal = ctValMap.get(instFamily);
-      if (!ctVal) return;
-      try {
-        const data = await fetchJson(`${OKX_LIQUIDATION}&uly=${encodeURIComponent(instFamily)}&limit=100`);
-        let longUsd = 0;
-        let shortUsd = 0;
-        let count = 0;
-        let maxTs = 0;
-        (data?.data || []).forEach((row) => {
-          (row.details || []).forEach((det) => {
-            const ts = parseFloat(det.ts);
-            if (ts <= ((lastTsMap.get(symbol) as number) || 0)) return; // zaten işlendi
-            const sz = parseFloat(det.sz);
-            const px = parseFloat(det.bkPx);
-            if (!Number.isFinite(sz) || !Number.isFinite(px)) return;
-            const usd = sz * ctVal * px;
-            if (det.posSide === 'long') longUsd += usd;
-            else if (det.posSide === 'short') shortUsd += usd;
-            count += 1;
-            if (ts > maxTs) maxTs = ts;
-          });
-        });
-        if (count > 0) {
-          statements.push(
-            env.LIQ_DB.prepare(
-              'INSERT INTO liq_ticks (ts, symbol, long_usd, short_usd, count) VALUES (?, ?, ?, ?, ?)'
-            ).bind(now, symbol, Math.round(longUsd), Math.round(shortUsd), count)
-          );
-          statements.push(
-            env.LIQ_DB.prepare(
-              'INSERT INTO liq_state (symbol, last_ts) VALUES (?, ?) ON CONFLICT(symbol) DO UPDATE SET last_ts = excluded.last_ts'
-            ).bind(symbol, maxTs)
-          );
-        }
-      } catch {
-        // tek sembol hatası — atla
-      }
-    })
-  );
-
-  for (let i = 0; i < statements.length; i += 80) {
-    await env.LIQ_DB.batch(statements.slice(i, i + 80));
-  }
-  try {
-    await env.LIQ_DB.prepare('DELETE FROM liq_ticks WHERE ts < ?').bind(now - 48 * 3600_000).run();
-  } catch { /* yoksay */ }
-}
-
-async function getRealLiquidation24h(env, hours = 24) {
-  await ensureSchema(env);
-  const since = Date.now() - hours * 3600_000;
-  // OKX cron verisi
-  const rows = await env.LIQ_DB.prepare(
-    'SELECT symbol, MAX(ts) AS last_ts, SUM(long_usd) AS long_usd, SUM(short_usd) AS short_usd, SUM(count) AS count FROM liq_ticks WHERE ts >= ? GROUP BY symbol'
-  ).bind(since).all();
-  // Crowdsourced Binance verisi (tarayıcılardan gelen)
-  const clientRows = await env.LIQ_DB.prepare(
-    "SELECT symbol, MAX(ts) AS last_ts, SUM(CASE WHEN side = 'long' THEN usd ELSE 0 END) AS long_usd, SUM(CASE WHEN side = 'short' THEN usd ELSE 0 END) AS short_usd, COUNT(*) AS count FROM liq_client_events WHERE ts >= ? GROUP BY symbol"
-  ).bind(since).all();
-  const symbols = {};
-  let totalLong = 0;
-  let totalShort = 0;
-  let totalCount = 0;
-  (rows.results || []).forEach((r) => {
-    symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0, source: 'okx' };
-    totalLong += r.long_usd || 0;
-    totalShort += r.short_usd || 0;
-    totalCount += r.count || 0;
-  });
-  (clientRows.results || []).forEach((r) => {
-    if (symbols[r.symbol]) {
-      symbols[r.symbol].longUsd += r.long_usd || 0;
-      symbols[r.symbol].shortUsd += r.short_usd || 0;
-      symbols[r.symbol].count += r.count || 0;
-      symbols[r.symbol].source = 'okx+binance-bybit';
-    } else {
-      symbols[r.symbol] = { longUsd: r.long_usd || 0, shortUsd: r.short_usd || 0, count: r.count || 0, source: 'binance-bybit-sample' };
-    }
-    totalLong += r.long_usd || 0;
-    totalShort += r.short_usd || 0;
-    totalCount += r.count || 0;
-  });
-  return {
-    updatedAt: new Date().toISOString(),
-    source: 'observed-liquidations',
-    hours,
-    dataUpdatedAt: [...(rows.results||[]),...(clientRows.results||[])].length ? new Date(Math.max(...[...(rows.results||[]),...(clientRows.results||[])].map((r:any)=>Number(r.last_ts)||0))).toISOString() : null,
-    coverage: 'İzlenen OKX kayıtları ve kısa Binance/Bybit örneklemeleri; tüm piyasanın eksiksiz toplamı değildir. Zaman aralığı toplama zamanına göredir.',
-    symbols,
-    total: { longUsd: totalLong, shortUsd: totalShort, count: totalCount },
-  };
-}
-
-
+async function getRealLiquidation24h(env,hours=24){return observedLiquidations(env,hours);}
 
 // ---------- SoSoValue ETF: shared, rate-limited report snapshot ----------
 const ETF_HEADERS = { ...JSON_HEADERS, 'Cache-Control': 'no-store', 'CDN-Cache-Control': 'no-store' };
@@ -570,6 +461,7 @@ async function handleEtfFlows(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTC').toUpperCase();
   const country = (url.searchParams.get('country') || 'US').toUpperCase();
   if (!/^[A-Z0-9]{2,10}$/.test(symbol) || !['US','HK'].includes(country)) return Response.json({error:'Geçersiz ETF isteği'},{status:400,headers:ETF_HEADERS});
+  if(country==='US'&&ETF_NAMES[symbol])try{const bundle=await loadEtfWeb(env),report=bundle.reports?.find((r:any)=>r.symbol===symbol);if(report?.items.length)return Response.json({source:'sosovalue-live',sourceKind:'public-web',symbol,country,supported:true,updatedAt:bundle.updatedAt,items:report.items},{headers:ETF_HEADERS})}catch{}
   const supported = country === 'US' ? ETF_API_SYMBOLS.includes(symbol) : ['BTC','ETH','SOL'].includes(symbol);
   if (!supported) return Response.json({source:'sosovalue-unsupported',status:'unsupported',symbol,country,supported:false,items:[],sourceUrl:country==='US'&&ETF_NAMES[symbol]?etfSourceUrl(symbol):'https://sosovalue.com/assets/etf/us-crypto-spot',detail:'Bu varlık/ülke SoSoValue v1 API kapsamında değil. Güncel web raporunu kaynak bağlantısından kontrol edin.'},{headers:ETF_HEADERS});
   if (!sosoApiKey(env)) return Response.json({error:'SOSO_ETF_API_KEY tanımlı değil.'},{status:503,headers:ETF_HEADERS});
@@ -581,6 +473,7 @@ async function handleEtfFlows(env, url) {
   } catch { return Response.json({error:'SoSoValue raporuna şu anda erişilemiyor. Kısa süre sonra tekrar deneyin.',source:'unavailable'},{status:502,headers:{...ETF_HEADERS,'Retry-After':'60'}}); }
 }
 async function handleEtfOverview(env) {
+  try{const {reports,...overview}=await loadEtfWeb(env);return Response.json(overview,{headers:ETF_HEADERS})}catch{}
   if (!sosoApiKey(env)) return Response.json({error:'SOSO_ETF_API_KEY tanımlı değil.'},{status:503,headers:ETF_HEADERS});
   try {
     const bundle = await loadEtfReports(env);
@@ -636,58 +529,6 @@ async function getDeployStatus(env) {
 // eventleri D1'e yazılır. Bu, Coinglass'ın 7/24 WS toplama yaklaşımının
 // cron-tabanlı versiyonudur.
 
-function openWsAndCollect(url, subscribeMessages, durationMs) {
- return new Promise<any[]>((resolve)=>{
-  const events:any[]=[];let ws:WebSocket;let timer:ReturnType<typeof setTimeout>;let finished=false;
-  const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);try{ws?.close()}catch{}resolve(events)};
-  try {ws=new WebSocket(url);timer=setTimeout(finish,durationMs);
-   ws.addEventListener('open',()=>{for(const msg of subscribeMessages||[])ws.send(JSON.stringify(msg));});
-   ws.addEventListener('message',(event)=>{try{const msg=JSON.parse(String(event.data));if(msg.success===false||msg.event==='error'){finish();return;}
-    if(msg.e==='forceOrder'&&msg.o){const row=binanceLiquidation(msg.o);if(row)events.push({...row,ts:row.ts||Date.now()});}
-    if(msg.topic?.startsWith('allLiquidation.')&&Array.isArray(msg.data))for(const item of msg.data){const row=bybitLiquidation(item);if(row)events.push({...row,ts:row.ts||Date.now()});}
-   }catch{}});
-   ws.addEventListener('close',finish);ws.addEventListener('error',finish);
-  }catch{finish()}
- });
-}
-
-async function collectWsSnapshot(env) {
-  // 1) Binance !forceOrder@arr snapshot (5 sn)
-  const binancePromise = openWsAndCollect(
-    'wss://fstream.binance.com/market/ws/!forceOrder@arr',
-    null,  // !forceOrder@arr subscribe gerektirmez
-    5000
-  );
-
-  // 2) Bybit allLiquidation snapshot (top 20 sembol, 5 sn)
-  const bybitTickers=await fetchJson(BYBIT_LINEAR).catch(()=>null);const map=new Map<string,any>((bybitTickers?.result?.list||[]).map((r:any)=>[r.symbol,r]));
-  const bybitArgs = CRON_SYMBOLS.slice(0,20).map((s)=>contractRow(map,s)?.symbol).filter(Boolean).map(s=>'allLiquidation.'+s);
-  const batches=[];for(let i=0;i<bybitArgs.length;i+=10)batches.push({op:'subscribe',args:bybitArgs.slice(i,i+10)});
-  const bybitPromise=openWsAndCollect('wss://stream.bybit.com/v5/public/linear',batches,5000);
-
-  const [binanceEvents, bybitEvents] = await Promise.all([binancePromise, bybitPromise]);
-  return { binanceEvents, bybitEvents };
-}
-
-async function storeWsSnapshot(env, binanceEvents, bybitEvents) {
-  await ensureSchema(env);
-  const now = Date.now();
-  const statements = [];
-  for (const ev of [...binanceEvents, ...bybitEvents]) {
-    statements.push(
-      env.LIQ_DB.prepare(
-        'INSERT INTO liq_client_events (ts, symbol, side, usd) VALUES (?, ?, ?, ?)'
-      ).bind(ev.ts, canonicalContractSymbol(ev.symbol), ev.side, ev.usd)
-    );
-  }
-  if (statements.length > 0) {
-    for (let i = 0; i < statements.length; i += 80) {
-      await env.LIQ_DB.batch(statements.slice(i, i + 80));
-    }
-  }
-  return statements.length;
-}
-
 async function historySchema(env){await env.LIQ_DB.prepare('CREATE TABLE IF NOT EXISTS market_history (ts INTEGER NOT NULL, symbol TEXT NOT NULL, funding REAL, oi REAL, PRIMARY KEY(ts,symbol))').run()}
 async function storeMarketHistory(env){
  await historySchema(env);const j=await fetchJson(BYBIT_LINEAR);const ts=Math.floor(Date.now()/120000)*120000;
@@ -727,34 +568,29 @@ async function sourceStatus(env){
  try{const r=await sourceFetch('https://www.tcmb.gov.tr/kurlar/today.xml');const xml=await r.text();sources['TCMB']={status:/<ForexBuying>[0-9.]+/.test(xml)?'erişilebilir':'şema hatası',frequency:'günlük bülten'}}catch{sources['TCMB']={status:'erişilemiyor'}}
  try{const r=await sourceFetch('https://mempool.space/api/blocks/tip/height');sources['Mempool.space']={status:positive((await r.text()).trim())!==null?'erişilebilir':'şema hatası'}}catch{sources['Mempool.space']={status:'erişilemiyor'}}
  try{const funding=await loadBinanceFunding();sources['Binance fonlama']={status:'erişilebilir',transport:funding.transport,detail:funding.transport==='websocket'?'REST engellenirse resmî mark-price WebSocket akışı kullanılır':'Resmî premiumIndex REST',checkedAt:new Date(funding.updatedAt).toISOString()}}catch{sources['Binance fonlama']={status:'erişilemiyor',detail:'REST ve resmî mark-price akışı doğrulanamadı'}}
- if(!sosoApiKey(env))sources['SoSoValue ETF']={status:'yapılandırma gerekli',detail:'SOSO_ETF_API_KEY Workers secret olarak tanımlanmalı'};
- else try{const bundle=await loadEtfReports(env);const overview=buildEtfOverview(bundle.reports);sources['SoSoValue ETF']={status:overview.coverage.unavailable.length?'kısmi erişim':'erişilebilir',frequency:'günlük rapor',checkedAt:bundle.updatedAt,coverage:overview.coverage,detail:'Web kapsamı 15, v1 API kapsamı 10 varlık. HYPE/ZEC/BNB/NEAR/TRX API kapsamında değil.'}}catch{sources['SoSoValue ETF']={status:'erişilemiyor',detail:'Anahtar yetkisi veya sağlayıcı erişimi doğrulanamadı'}}
+ try{const overview=await loadEtfWeb(env);sources['SoSoValue ETF']={status:'erişilebilir',frequency:'son yayımlanan tablo',checkedAt:overview.updatedAt,reportDate:overview.summary.date,coverage:overview.coverage}}catch{sources['SoSoValue ETF']={status:'web tablosu erişilemiyor',detail:'Tarihsel API raporları yedek kaynak olarak denenir'}}
  try{const j=await getRealLiquidation24h(env);sources['Tasfiye kayıtları']={lastCollection:j.dataUpdatedAt,coverage:j.coverage,status:j.total.count?'kayıt mevcut':'henüz kayıt yok'}}catch{sources['Tasfiye kayıtları']={status:'veri alınamadı'}}
  const data={checkedAt:new Date().toISOString(),sources,note:'REST şema/erişim kontrolü. WebSocket abonelik ve olay testleri API denetim raporunda ayrı gösterilir.'};sourceHealthCache={at:Date.now(),data};return Response.json(data,{headers:{'Cache-Control':'no-store'}});
 }
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(runCollector(env));
+    ctx.waitUntil(runLiquidationBackfill(env));
+    if(env.LIQ_COLLECTOR)ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/start'));
     ctx.waitUntil(storeMarketHistory(env).catch(e=>console.error('market history',String(e))));
-    // Binance + Bybit WS snapshot topla (her cron çalışmasında)
-    ctx.waitUntil(
-      (async () => {
-        try {
-          const { binanceEvents, bybitEvents } = await collectWsSnapshot(env);
-          const stored = await storeWsSnapshot(env, binanceEvents, bybitEvents);
-          console.log('WS snapshot stored:', stored, 'events');
-        } catch (e) {
-          console.error('WS snapshot error:', String(e).slice(0, 100));
-        }
-      })()
-    );
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if(env.LIQ_COLLECTOR&&url.pathname.startsWith('/api/likidasyon'))ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/start'));
     if(url.pathname==='/api/history')return handleHistory(env,url).catch(()=>Response.json({error:'Kaynak erişilemiyor'},{status:502}));
+    if(url.pathname==='/api/liquidation-recent'){await ensureLiquidationEvents(env);const rows=await env.LIQ_DB.prepare('SELECT id,venue,symbol,side,usd,ts FROM liquidation_events_v2 WHERE ts>=? ORDER BY ts DESC LIMIT 50').bind(Date.now()-3600000).all();const status=await env.LIQ_DB.prepare('SELECT id,payload,at FROM liquidation_source_status').all();return Response.json({items:rows.results||[],sources:(status.results||[]).map((r:any)=>({id:r.id,...JSON.parse(r.payload),checkedAt:r.at})),updatedAt:new Date().toISOString()},{headers:{'Cache-Control':'no-store'}})}
+    if(url.pathname==='/api/liquidation-sources'){if(env.LIQ_COLLECTOR)ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/start'));return Response.json(await observedLiquidations(env,24),{headers:{'Cache-Control':'no-store'}})}
     if(url.pathname==='/api/source-status')return sourceStatus(env);
     if(url.pathname==='/api/ws-symbols') {try{const j=await fetchJson(BYBIT_LINEAR);const map=new Map<string,any>((j.result?.list||[]).map((r:any)=>[r.symbol,r]));const symbols=CRON_SYMBOLS.slice(0,20).map(s=>contractRow(map,s)?.symbol).filter(Boolean);return Response.json({symbols},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=300'}})}catch{return Response.json({error:'Abonelik sembolleri alınamadı'},{status:502})}}
+    if(url.pathname==='/api/spot-quotes') {
+      const symbol=(url.searchParams.get('symbol')||'BTC').toUpperCase();if(!/^[\p{L}\p{N}]{1,24}$/u.test(symbol))return Response.json({error:'Geçersiz sembol'},{status:400});
+      try{const book=await loadSpotBook();return Response.json({ok:true,items:pickSpotQuotes(book.items,symbol),sources:book.sources,updatedAt:book.updatedAt},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=15'}})}catch{return Response.json({ok:false,error:'Spot kaynakları erişilemiyor'},{status:502})}
+    }
     if(url.pathname==='/api/spot-tickers') {
       let symbols; try { symbols = parseSymbolList(url.searchParams.get('symbols')); } catch { return Response.json({error:'Geçersiz sembol listesi'}, {status:400}); }
       try { const payload=await loadSpotTickers(symbols); return Response.json(payload,{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=15'}}); }
@@ -790,10 +626,11 @@ export default {
     // P3-3: Likidasyon zaman serisi — liq_ticks 5 dakikalık kovalara toplar (48 saat)
     if (url.pathname === '/api/likidasyon-gecmis') {
       try {
+        await ensureLiquidationEvents(env);
         const now = Date.now();
         const bucketMs = 5 * 60 * 1000;
         const rows = await env.LIQ_DB.prepare(
-          'SELECT CAST(ts / ? AS INTEGER) * ? AS bucket, SUM(long_usd) AS longUsd, SUM(short_usd) AS shortUsd, SUM(count) AS cnt FROM liq_ticks WHERE ts >= ? GROUP BY bucket ORDER BY bucket ASC'
+          "SELECT CAST(ts / ? AS INTEGER) * ? AS bucket, SUM(CASE WHEN side='long' THEN usd ELSE 0 END) AS longUsd, SUM(CASE WHEN side='short' THEN usd ELSE 0 END) AS shortUsd, COUNT(*) AS cnt FROM liquidation_events_v2 WHERE ts >= ? GROUP BY bucket ORDER BY bucket ASC"
         ).bind(bucketMs, bucketMs, now - 48 * 3600_000).all();
         const items = (rows.results || []).map((r: Record<string, unknown>) => ({
           ts: Number(r.bucket),
@@ -801,9 +638,9 @@ export default {
           shortUsd: Math.round(Number(r.shortUsd) || 0),
           count: Number(r.cnt) || 0,
         }));
-        return new Response(JSON.stringify({ source: 'okx-real', bucketMinutes: 5, items, updatedAt: new Date().toISOString() }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+        return new Response(JSON.stringify({ source: 'multi-venue-observed', bucketMinutes: 5, items, updatedAt: new Date().toISOString() }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
       } catch {
-        return new Response(JSON.stringify({ source: 'okx-real', items: [], error: 'Veri alınamadı' }), { status: 200, headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+        return new Response(JSON.stringify({ source: 'multi-venue-observed', items: [], error: 'Veri alınamadı' }), { status: 200, headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
       }
     }
 

@@ -60,6 +60,7 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
     const current = news[currentIndex];
     if (!current) { setTypedText(''); setIsTypingDone(false); return; }
     const target = current.title || '';
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setTypedText(target);setIsTypingDone(true);return;}
     setTypedText('');
     setIsTypingDone(false);
     if (typeTimerRef.current) clearInterval(typeTimerRef.current);
@@ -85,11 +86,11 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
   if (news.length === 0 || !currentNews) return null;
 
   return (
-    <div className="w-full border-b border-[#2962FF]/25 bg-gradient-to-r from-[#2962FF]/12 via-[var(--subtle)] to-[#00E699]/10 select-none overflow-hidden">
-      <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 py-2.5 text-xs">
+    <div className="news-strip w-full select-none overflow-hidden">
+      <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 sm:px-6 py-2.5 text-xs">
         {/* Sol rozet */}
         <div className="flex items-center gap-2 shrink-0">
-          <span className="flex items-center gap-1.5 rounded-lg bg-[#2962FF]/12 px-2.5 py-1 font-mono font-bold text-[#2962FF] border border-[#2962FF]/25 backdrop-blur-sm">
+          <span className="flex items-center gap-1.5 rounded-lg bg-[#2962FF]/10 px-2.5 py-1 font-mono font-bold text-[#2962FF] border border-[#2962FF]/20">
             <BookOpen className="h-3.5 w-3.5" />
             <span className="hidden sm:inline text-[11px]">PİYASA GÜNDEMİ</span>
             <span className="sm:hidden text-[11px]">GÜNDEM</span>

@@ -9,7 +9,7 @@ import { Flame } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Toplu Likidasyon Isı Haritası ve Tasfiye Kayıtları | Kriptonik',
-  description: '1, 4, 12 ve 24 saatlik izlenen tasfiyelerin coin bazında toplu ısı haritası. OKX kayıtları ve Binance/Bybit örneklemeleri; uzun/kısa dağılımı ve veri kapsamı.',
+  description: '1, 4, 12 ve 24 saatlik izlenen tasfiyelerin coin bazında toplu ısı haritası. Bağlı borsa akışları ve tarihsel kayıtlar; uzun/kısa dağılımı ve veri kapsamı.',
   path: '/likidasyon/',
 });
 

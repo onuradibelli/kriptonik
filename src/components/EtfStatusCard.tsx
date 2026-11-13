@@ -5,7 +5,7 @@ import {useEtfOverview} from '../lib/useEtfOverview';
 import {formatLargeUsd} from '../lib/format';
 
 export default function EtfStatusCard(){
-  const {summary,isLive,loading}=useEtfOverview();
+  const {summary,isLive,loading,reportMode}=useEtfOverview();
   const total=summary?.netInflow1d??null;
   const rows=summary?.breakdown??[];
   const magnitude=rows.reduce((sum,row)=>sum+Math.abs(row.netInflowUsd??0),0);
@@ -20,12 +20,12 @@ export default function EtfStatusCard(){
     </div>
     <div className="space-y-1">
       <div className={'text-2xl font-black font-mono flex items-center gap-1.5 '+(total===null?'text-[var(--card-muted)]':positive?'text-[#00A86B] dark:text-[#00E699]':'text-[#FF3B56]')}><Trend className="h-5 w-5 shrink-0"/>{total===null?'—':(total>0?'+':'')+formatLargeUsd(total)}</div>
-      <p className="text-[11px] font-mono font-semibold text-[var(--card-muted)]" title="API varlıklarının ortak rapor günü; tamamlanmamış web tablosuyla farklı olabilir.">ORTAK RAPOR · {date} · {summary?.assetCount??0} varlık</p>
+      <p className="text-[11px] font-mono font-semibold text-[var(--card-muted)]" title="Kaynağın aynı tarihli son raporu; bekleyen bildirimler revize edilebilir.">SON RAPOR · {date} · {summary?.assetCount??0} varlık</p>
     </div>
     <div className="space-y-1.5">
       <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden flex gap-px" aria-hidden="true">{magnitude>0&&rows.map(row=><div key={row.symbol} className="h-full" style={{width:Math.abs(row.netInflowUsd??0)/magnitude*100+'%',backgroundColor:row.netInflowUsd!>=0?'#00C087':'#FF3B56'}} title={row.symbol+': '+formatLargeUsd(row.netInflowUsd)}/>)}</div>
       <div className="flex flex-wrap justify-between gap-x-2 gap-y-1 text-[10px] font-mono text-[var(--card-muted)]">{leaders.map(row=><span key={row!.symbol}>{row!.symbol}: <strong className={row!.netInflowUsd!>=0?'text-[#00A86B] dark:text-[#00E699]':'text-[#FF3B56]'}>{formatLargeUsd(row!.netInflowUsd)}</strong></span>)}</div>
     </div>
-    <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 mt-auto text-[10px] font-mono"><span className="text-[var(--card-muted)]" title="Toplam yalnızca API kapsamını içerir; tüm piyasanın toplamı değildir.">SoSoValue · API kapsamı</span><Link href="/etf/" className="inline-flex items-center gap-1 font-bold text-[#2962FF] hover:opacity-80">Raporlar <ArrowUpRight className="h-3 w-3"/></Link></div>
+    <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 mt-auto text-[10px] font-mono"><span className="text-[var(--card-muted)]" title="Kaynak tablosunda listelenen varlıkların toplamı.">SoSoValue · {reportMode==='web-latest'?'Son tablo':'API raporu'}</span><Link href="/etf/" className="inline-flex items-center gap-1 font-bold text-[#2962FF] hover:opacity-80">Raporlar <ArrowUpRight className="h-3 w-3"/></Link></div>
   </div>;
 }

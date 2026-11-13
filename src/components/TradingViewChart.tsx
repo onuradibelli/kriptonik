@@ -5,7 +5,7 @@ import { Activity, ExternalLink, Maximize2, RefreshCw } from 'lucide-react';
 
 interface TradingViewChartProps {
   symbol: string;
-  exchange?: 'BINANCE' | 'BYBIT';
+  exchange?: string;
   price: number;
   change24h: number;
   high24h?: number;
@@ -17,8 +17,8 @@ export default function TradingViewChart({
   exchange='BINANCE',
   price,
   change24h,
-  high24h = price * 1.02,
-  low24h = price * 0.98,
+  high24h = null,
+  low24h = null,
 }: TradingViewChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [timeframe, setTimeframe] = useState<'15' | '60' | '240' | 'D'>('60');
@@ -114,7 +114,7 @@ export default function TradingViewChart({
             <span className="text-[#2962FF]">{cleanSymbol}</span>
             <span className="text-[11px] text-[var(--card-muted)]">/ USDT</span>
             <span className="rounded bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699] px-2 py-0.5 text-[11px] font-mono font-bold ml-1">
-              CANLI TİCK
+              {price>0?'CANLI TİCK':'VERİ BEKLENİYOR'}
             </span>
           </div>
 
@@ -172,19 +172,19 @@ export default function TradingViewChart({
           <span>
             24s Yüksek:{' '}
             <strong className="text-[var(--foreground)]">
-              ${high24h.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
+              ${high24h?.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) ?? '—'}
             </strong>
           </span>
           <span>
             24s Düşük:{' '}
             <strong className="text-[var(--foreground)]">
-              ${low24h.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
+              ${low24h?.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) ?? '—'}
             </strong>
           </span>
           <span>
             24s Değişim:{' '}
             <strong className={change24h >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
-              {change24h >= 0 ? '+' : ''}{change24h.toFixed(2)}%
+              {price>0?(change24h>=0?'+':'')+change24h.toFixed(2)+'%':'—'}
             </strong>
           </span>
         </div>

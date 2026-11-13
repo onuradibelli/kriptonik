@@ -64,8 +64,8 @@ test('Bitcoin height endpoint fails over to independent Esplora provider',async(
   const response=await worker.fetch(new Request('https://example.com/api/mempool?kind=height'),env as any,ctx as any);const body:any=await response.json();assert.equal(body.height,975554);assert.equal(body.source,'blockstream.info');assert.equal(calls.length,2);
  });
 });
-test('ETF missing credentials is an explicit configuration error and not zero flows',async()=>{
- const response=await worker.fetch(new Request('https://example.com/api/etf-overview'),env as any,ctx as any);assert.equal(response.status,503);const body:any=await response.json();assert.ok(body.error);assert.equal(body.items,undefined);
+test('ETF unavailable public page and missing API credentials fail explicitly instead of zero flows',async()=>{
+ await withFetch(async()=>new Response('outage',{status:503}),async()=>{const response=await worker.fetch(new Request('https://example.com/api/etf-overview'),env as any,ctx as any);assert.equal(response.status,503);const body:any=await response.json();assert.ok(body.error);assert.equal(body.items,undefined);});
 });
 
 test('different SHIB derivative naming resolves per venue and candle price stays per coin',async()=>{

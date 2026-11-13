@@ -113,7 +113,7 @@ export default function LiquidationHistoryChart() {
         <span>{fmtTime(shown[shown.length - 1]?.ts || items[items.length - 1].ts)}</span>
       </div>
       <p className="text-[11px] text-[var(--card-muted)]">
-        Kaynak: OKX kayıtları · 5 dakikalık veriler ekrana sığması için en fazla 96 çubukta birleştirilir; toplam tutarlar korunur. Son güncelleme: {updatedAt ? new Date(updatedAt).toLocaleTimeString('tr-TR') : '—'}. Güncel dönem toplamı için toplu haritaya bakın.
+        Kaynak: çoklu borsa tasfiye kayıtları · 5 dakikalık veriler ekrana sığması için en fazla 96 çubukta birleştirilir; toplam tutarlar korunur. Son güncelleme: {updatedAt ? new Date(updatedAt).toLocaleTimeString('tr-TR') : '—'}. Güncel dönem toplamı için toplu haritaya bakın.
       </p>
     </div>
   );

@@ -154,7 +154,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
         <MajorAssetsPulseBar tickers={tickers} />
 
         {/* B) PİYASA DUYARLILIĞI - 24S TASFİYE ISI DENGESİ - SPOT ETF KURUMSAL AKIŞ - TETHER & DOLAR KURU (4 Odak Kartı) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {/* Card 1: Fear & Greed Visual Segmented Gauge */}
           <div className="cockpit-card p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">

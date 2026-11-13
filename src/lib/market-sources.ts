@@ -1,3 +1,4 @@
+import {loadSpotBook} from './spot-book.ts';
 /** Public market-data adapters. No authenticated trading endpoints. */
 export function numeric(value: unknown): number | null {
   if (value === null || value === undefined || (typeof value==='string' && value.trim()==='') || typeof value === 'boolean') return null;
@@ -20,7 +21,7 @@ export async function marketJson(url: string, init: RequestInit = {}): Promise<a
   const response = await sourceFetch(url, { ...init, headers: { Accept: 'application/json', ...init.headers } });
   const data = await response.json(); assertApiSuccess(data); return data;
 }
-export function parseSymbolList(value: string | null, max = 150): string[] | null {
+export function parseSymbolList(value: string | null, max = 1000): string[] | null {
   if (!value) return null;
   const symbols = [...new Set(value.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean))];
   if (!symbols.length || symbols.length > max || symbols.some((s) => !isUsdtSymbol(s) && s !== 'USDTTRY')) throw new Error('Geçersiz sembol listesi');
@@ -39,17 +40,11 @@ export function spotRows(data: any, source: 'binance' | 'bybit'): any[] {
     source, dataUpdatedAt: numeric(source === 'bybit' ? data.time : r.closeTime),
   }));
 }
-async function fetchSpotTickers(symbols: string[] | null = null) {
-  const results = await Promise.allSettled([
-    marketJson('https://data-api.binance.vision/api/v3/ticker/24hr').then((j) => spotRows(j, 'binance')),
-    marketJson('https://api.bybit.com/v5/market/tickers?category=spot').then((j) => spotRows(j, 'bybit')),
-  ]);
-  const map = new Map<string, any>();
-  // Primary Binance; fill missing/delisted pairs from Bybit spot, never a derivative.
-  for (const index of [0, 1]) { const r = results[index]; if (r.status === 'fulfilled') for (const row of r.value) if (!map.has(row.symbol)) map.set(row.symbol, row); }
-  const items = symbols ? symbols.map((symbol) => map.get(symbol)).filter(Boolean) : [...map.values()];
-  if (!items.length) throw new Error('Spot fiyat kaynakları veri döndürmedi');
-  return { ok: true, updatedAt: new Date().toISOString(), items, sources: { binance: results[0].status === 'fulfilled' ? 'available' : 'unavailable', bybit: results[1].status === 'fulfilled' ? 'available' : 'unavailable' } };
+async function fetchSpotTickers(symbols:string[]|null=null){
+ const book=await loadSpotBook(),map=new Map<string,any>();
+ for(const venue of ['Binance','Bybit','OKX','Gate','KuCoin','Bitget','MEXC'])for(const r of book.items)if(r.venue===venue&&r.quote==='USDT'&&r.change24h!==null&&!map.has(r.symbol+'USDT'))map.set(r.symbol+'USDT',{symbol:r.symbol+'USDT',lastPrice:r.price,priceChangePercent:r.change24h,highPrice:r.high,lowPrice:r.low,quoteVolume:r.volume,source:venue.toLowerCase(),dataUpdatedAt:r.dataUpdatedAt??r.observedAt});
+ const tr=book.items.find(r=>r.symbol==='USDT'&&r.quote==='TRY');if(tr)map.set('USDTTRY',{symbol:'USDTTRY',lastPrice:tr.price,priceChangePercent:tr.change24h??0,highPrice:tr.high,lowPrice:tr.low,quoteVolume:tr.volume,source:tr.venue.toLowerCase(),dataUpdatedAt:tr.dataUpdatedAt??tr.observedAt});
+ const items=symbols?symbols.map(s=>map.get(s)).filter(Boolean):[...map.values()];if(!items.length)throw new Error('Spot fiyat kaynakları veri döndürmedi');return {ok:true,updatedAt:book.updatedAt,items,sources:{...book.sources,binance:book.sources.Binance?.status??'unavailable',bybit:book.sources.Bybit?.status??'unavailable'}};
 }
 export async function loadKlines(symbol: string, interval = 'D', limit = 370, category: 'spot' | 'linear' = 'linear') {
   if (!isUsdtSymbol(symbol)) throw new Error('Geçersiz sembol');

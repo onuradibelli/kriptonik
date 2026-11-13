@@ -490,3 +490,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {o
 .tool-surface table th { font-size:.75rem; color:var(--card-muted); text-align:left; padding:.9rem; }
 .tool-surface table td { padding:.9rem; }
 .tool-empty { border:1px dashed var(--border); border-radius:14px; padding:1.5rem; color:var(--card-muted); font-size:.8rem; text-align:center; }
+
+/* Navigation: balanced widths, keyboard-operated mega menu and a quiet news rail. */
+.site-header{background:color-mix(in srgb,var(--background) 94%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 4px 25px #00000008}
+.nav-item{display:inline-flex;align-items:center;gap:6px;padding:10px 13px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--card-muted);transition:background .18s,color .18s}
+.nav-item:hover,.nav-item.is-active{color:var(--foreground);background:var(--card-subtle)}
+.nav-item.is-active{box-shadow:inset 0 -2px #2962ff}
+.nav-search{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:36px;min-height:36px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--card-muted);font-size:12px}
+.mega-link{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;transition:background .15s}
+.mega-link:hover,.mega-link:focus-visible{background:var(--card-subtle)}
+.mega-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--card-subtle);border:1px solid var(--border)}
+.news-strip{background:var(--card);border-top:1px solid var(--border);box-shadow:inset 3px 0 #2962ff}
+.dark .news-strip{background:#101726}
+.news-strip a:focus-visible,.nav-item:focus-visible,.nav-search:focus-visible{outline:2px solid #2962ff;outline-offset:3px}
+@media(max-width:420px){.nav-shell .nav-search{min-width:32px;padding:6px}.nav-shell>div:first-child{gap:8px}.nav-shell img{max-width:166px}}
+.desktop-mega{background:#fff;backdrop-filter:blur(24px)}
+.dark .desktop-mega{background:#0f1626}
