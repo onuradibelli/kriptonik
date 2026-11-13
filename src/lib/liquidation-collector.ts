@@ -1,11 +1,11 @@
 import {ensureLiquidationEvents,parseLiquidationMessage,storeLiquidationEvents,recordLiquidationSource} from './liquidation-events.ts';
 // One durable collector keeps public streams open independently of site visitors.
 export class LiquidationCollector{
- ctx:any;env:any;running=false;lastBootstrap=0;booting:Promise<void>|null=null;connections=new Map<string,any>();queue:any[]=[];contracts=new Map<string,any>();
+ ctx:any;env:any;running=false;lastBootstrap=0;lastHeartbeat=0;booting:Promise<void>|null=null;connections=new Map<string,any>();queue:any[]=[];contracts=new Map<string,any>();
  constructor(ctx:any,env:any){this.ctx=ctx;this.env=env;}
- async fetch(){if(!this.booting)this.booting=this.start().finally(()=>{this.booting=null});this.ctx.waitUntil(this.booting);return Response.json({started:true,sources:[...this.connections.entries()].map(([id,c])=>({id,status:c.status,lastMessage:c.lastMessage??null}))});}
+ async fetch(request:Request){if(!this.booting)this.booting=this.start().finally(()=>{this.booting=null});this.ctx.waitUntil(this.booting);if(new URL(request.url).pathname==='/instruments'){await this.booting;const configs=await this.ctx.storage.get('configs')||[];const list=(id:string)=>{const c=configs.find((r:any)=>r.id===id);return(c?.messages||[]).flatMap((m:any)=>(m.args||[]).map((a:string)=>{const symbol=a.replace(/^allLiquidation\./,'');return{symbol,baseCoin:this.contracts.get(symbol)?.baseCoin}}))};return Response.json({ok:true,linear:list('bybit-linear'),inverse:list('bybit-inverse')})}return Response.json({started:true,sources:[...this.connections.entries()].map(([id,c])=>({id,status:c.status,lastMessage:c.lastMessage??null}))});}
  async start(){
-  await ensureLiquidationEvents(this.env);if(this.running)return;await this.ctx.storage.setAlarm(Date.now()+30000);
+  await ensureLiquidationEvents(this.env);if(this.running)return;await this.ctx.storage.setAlarm(Date.now()+5000);
   this.running=true;this.lastBootstrap=Date.now();
   const get=async(url:string)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw new Error('HTTP '+r.status);return r.json() as Promise<any>};
   const configs:any[]=[{id:'binance-um',venue:'Binance',product:'USDT-M',url:'wss://fstream.binance.com/market/ws/!forceOrder@arr'}, {id:'aster',venue:'Aster',product:'USDT-M',url:'wss://fstream.asterdex.com/ws/!forceOrder@arr'}, {id:'bitget',venue:'Bitget',product:'USDT-FUTURES',url:'wss://ws.bitget.com/v3/ws/public',messages:[{op:'subscribe',args:[{instType:'usdt-futures',topic:'liquidation'},{instType:'usdc-futures',topic:'liquidation'}]}],ping:'ping'}];
@@ -43,11 +43,13 @@ export class LiquidationCollector{
  }
  async flush(){if(!this.queue.length)return;const batch=this.queue;this.queue=[];try{await storeLiquidationEvents(this.env,batch)}catch(e){this.queue.unshift(...batch);throw e}}
  async alarm(){
-  await this.ctx.storage.setAlarm(Date.now()+20000);
+  await this.ctx.storage.setAlarm(Date.now()+5000);
   if(this.running&&Date.now()-this.lastBootstrap>3600000){for(const c of this.connections.values())try{c.ws?.close()}catch{}this.connections.clear();this.running=false;}
   if(!this.running){await this.start();return;}
   const configs=await this.ctx.storage.get('configs')||[];
-  for(const config of configs){const state=this.connections.get(config.id);if(state?.status==='connected'&&state.ws?.readyState===1){if(config.ping)try{state.ws.send(typeof config.ping==='string'?config.ping:JSON.stringify({...config.ping,time:Math.floor(Date.now()/1000)}))}catch{}this.ctx.waitUntil(this.status(config.id,{venue:config.venue,status:state.detail?'subscription-error':'connected',pairs:config.venue==='Lighter'?state.subscribed:(config.pairs??'all'),connectedAt:state.connectedAt,lastMessage:state.lastMessage??null,detail:state.detail??null}));}else if(!state||Date.now()-state.lastAttempt>Math.min(300000,30000*2**Math.min(state.attempt,3)))this.ctx.waitUntil(this.open(config));}
+  const heartbeat=Date.now()-this.lastHeartbeat>=20000;
+  for(const config of configs){const state=this.connections.get(config.id);if(state?.status==='connected'&&state.ws?.readyState===1){if(heartbeat){if(config.ping)try{state.ws.send(typeof config.ping==='string'?config.ping:JSON.stringify({...config.ping,time:Math.floor(Date.now()/1000)}))}catch{}this.ctx.waitUntil(this.status(config.id,{venue:config.venue,status:state.detail?'subscription-error':'connected',pairs:config.venue==='Lighter'?state.subscribed:(config.pairs??'all'),connectedAt:state.connectedAt,lastMessage:state.lastMessage??null,detail:state.detail??null}));}}else if(!state||Date.now()-state.lastAttempt>Math.min(300000,30000*2**Math.min(state.attempt,3)))this.ctx.waitUntil(this.open(config));}
+  if(heartbeat)this.lastHeartbeat=Date.now();
   await this.flush();
  }
 }

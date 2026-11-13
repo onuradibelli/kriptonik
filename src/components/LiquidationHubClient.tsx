@@ -54,6 +54,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
   return (
     <div className="space-y-8">
       <LiquidationTreemap />
+      <LiveLiquidationFeed />
       <PeriodSummary />
       <div className="flex justify-end">
         <DataFreshness updatedAt={real24.updatedAt} isLive={real24.hasData} label="Çoklu borsa tasfiye kayıtları" />
@@ -95,7 +96,6 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
       <LiquidationHeatmap coin={selectedCoin} singleCoin />
 
       {/* Canlı Likidasyon Akışı — gerçek WS olayları, büyüklük sıralı */}
-      <LiveLiquidationFeed />
 
       {/* Grid of All Coins for Direct Navigation */}
       <div className="panel-card p-5 sm:p-6 space-y-5">

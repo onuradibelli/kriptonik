@@ -506,3 +506,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {o
 @media(max-width:420px){.nav-shell .nav-search{min-width:32px;padding:6px}.nav-shell>div:first-child{gap:8px}.nav-shell img{max-width:166px}}
 .desktop-mega{background:#fff;backdrop-filter:blur(24px)}
 .dark .desktop-mega{background:#0f1626}
+@keyframes liq-arrive { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes liq-glow { 0%,100% { background-color: rgba(245,158,11,.08); } 50% { background-color: rgba(245,158,11,.25); } }
+.liq-enter { animation: liq-arrive .45s ease-out both; }
+.liq-large { animation: liq-glow 2.4s ease-in-out 2; background-color: rgba(245,158,11,.08); }
+.liq-enter.liq-large { animation: liq-arrive .45s ease-out both, liq-glow 2.4s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) { .liq-enter,.liq-large,.liq-enter.liq-large { animation: none; } }
