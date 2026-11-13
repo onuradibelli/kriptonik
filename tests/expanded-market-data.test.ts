@@ -21,6 +21,7 @@ test('liquidation adapters use actual contract units and the liquidated position
  const linear=parseLiquidationMessage('Bybit','linear',{topic:'allLiquidation.BTCUSDT',data:[{s:'BTCUSDT',S:'Buy',v:'2',p:'100',T:now}]});assert.equal(linear[0].usd,200);assert.equal(linear[0].side,'long');
  const inverse=parseLiquidationMessage('Bybit','inverse',{topic:'allLiquidation.BTCUSD',data:[{s:'BTCUSD',S:'Sell',v:'200',p:'70000',T:now}]});assert.equal(inverse[0].usd,200);assert.equal(inverse[0].symbol,'BTCUSDT');
  const gate=parseLiquidationMessage('Gate','USDT',{channel:'futures.public_liquidates',event:'update',result:[{contract:'BTC_USDT',size:-10,price:'100',time:now}]},new Map([['BTC_USDT',{quanto_multiplier:'0.01'}]]));assert.equal(gate[0].usd,10);assert.equal(gate[0].side,'long');
+ const bitget=parseLiquidationMessage('Bitget','USDT-FUTURES',{arg:{topic:'liquidation'},data:[{symbol:'BTCUSDT',side:'buy',amount:'37.722858',price:'89000',ts:now}]});assert.equal(bitget[0].usd,37.722858);assert.equal(bitget[0].side,'long');assert.match(bitget[0].id,/:bitget-quote-v1$/);
  const cm=parseLiquidationMessage('Binance','COIN-M',{e:'forceOrder',o:{s:'BTCUSD_PERP',S:'SELL',z:'3',ap:'70000',T:now}},new Map([['BTCUSD_PERP',{contractSize:100}]]));assert.equal(cm[0].usd,300);assert.equal(cm[0].symbol,'BTCUSDT');
  const okx=parseLiquidationMessage('OKX','SWAP',{arg:{channel:'liquidation-orders'},data:[{instId:'BTC-USDT-SWAP',details:[{sz:'2',bkPx:'100',posSide:'long',ts:now}]}]},new Map([['BTC-USDT-SWAP',{ctVal:'0.01',ctValCcy:'BTC'}]]));assert.equal(okx[0].usd,2);
  assert.equal(liquidationEvent('A','P','BTCUSDT','long',Infinity,now),null);assert.equal(liquidationEvent('A','P','BTCUSDT','long',10,now-50*3600000),null);
@@ -32,6 +33,7 @@ test('one canonical event ledger deduplicates WS/history and sums only the selec
  const recent=liquidationEvent('Bitget','usdt-futures','ETHUSDT','short',50,now-1000)!;
  const replay=liquidationEvent('Bitget','USDT-FUTURES','ETHUSDT','short',50,now-1000)!;
  assert.equal(recent.id,replay.id);await storeLiquidationEvents(env,[old,recent,replay]);await storeLiquidationEvents(env,[recent]);
+ sql.prepare("INSERT INTO liquidation_events_v2 VALUES(?,?,?,?,?,?,?,?)").run('Bitget:old','Bitget','USDT-FUTURES','BTCUSDT','BTCUSDT','long',1000000000,now);
  const day=await observedLiquidations(env,24),hour=await observedLiquidations(env,1);assert.equal(day.total.count,2);assert.equal(day.total.longUsd,100);assert.equal(day.total.shortUsd,50);assert.equal(hour.total.count,1);assert.equal(hour.total.longUsd,0);assert.equal(hour.venues[0].venue,'Bitget');sql.close();
 });
 
