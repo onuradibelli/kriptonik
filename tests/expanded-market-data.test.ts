@@ -48,3 +48,17 @@ test('repeated visitor requests do not postpone the collector flush and heartbea
  const collector=new LiquidationCollector({storage:{async setAlarm(){scheduled++}}},{});collector.running=true;await collector.start();await collector.start();assert.equal(scheduled,0);
  const rows=parseLiquidationMessage('Bybit','linear',{topic:'allLiquidation.BTCPERP',data:[{s:'BTCPERP',S:'Buy',v:'1',p:'100',T:Date.now()}]},new Map([['BTCPERP',{baseCoin:'BTC'}]]));assert.equal(rows[0].symbol,'BTCUSDT');
 });
+
+test('collector cancels the connection timeout after a successful WebSocket handshake',async()=>{
+ const {LiquidationCollector}=await import('../src/lib/liquidation-collector.ts');
+ const oldFetch=globalThis.fetch,oldSet=globalThis.setTimeout,oldClear=globalThis.clearTimeout;let timer:any,cleared=false;
+ const socket={readyState:1,addEventListener(){},accept(){},send(){}};
+ try{
+  globalThis.setTimeout=((callback:any)=>{timer=callback;return 123 as any}) as any;
+  globalThis.clearTimeout=((id:any)=>{if(id===123)cleared=true}) as any;
+  globalThis.fetch=(async()=>({webSocket:socket} as any)) as any;
+  const collector=new LiquidationCollector({waitUntil(){}},{});collector.status=async()=>{};
+  await collector.open({id:'test',venue:'Test',url:'wss://example.com/ws'});
+  assert.equal(typeof timer,'function');assert.equal(cleared,true);
+ }finally{globalThis.fetch=oldFetch;globalThis.setTimeout=oldSet;globalThis.clearTimeout=oldClear}
+});

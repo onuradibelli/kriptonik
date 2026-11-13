@@ -24,7 +24,11 @@ export class LiquidationCollector{
   const old=this.connections.get(config.id);if(old?.status==='connected'||old?.status==='connecting')return;
   const state:any={...config,status:'connecting',attempt:(old?.attempt??0)+1,lastAttempt:Date.now()};this.connections.set(config.id,state);
   try{
-   const res=await fetch(config.url.replace('wss:','https:'),{headers:{Upgrade:'websocket'},signal:AbortSignal.timeout(12000)});const ws=(res as any).webSocket;if(!ws)throw new Error('WebSocket HTTP '+res.status);
+   // Only bound the handshake: an AbortSignal.timeout left attached to the
+   // response also closes an established WebSocket when the timer fires.
+   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);let res:Response;
+   try{res=await fetch(config.url.replace('wss:','https:'),{headers:{Upgrade:'websocket'},signal:controller.signal});}finally{clearTimeout(timer)}
+   const ws=(res as any).webSocket;if(!ws)throw new Error('WebSocket HTTP '+res.status);
    state.ws=ws;state.status='connected';state.connectedAt=Date.now();
    ws.addEventListener('message',(event:any)=>{state.lastMessage=Date.now();try{if(String(event.data)==='pong')return;const msg=JSON.parse(String(event.data));if(msg.success===false||msg.event==='error'||msg.error){state.detail=JSON.stringify(msg).slice(0,140);try{ws.close()}catch{}return;}const product=config.venue==='Bitget'?(msg.arg?.instType??config.product).toUpperCase():config.product;this.queue.push(...parseLiquidationMessage(config.venue,product,msg,this.contracts));if(this.queue.length>10000)this.ctx.waitUntil(this.flush());}catch{}});
    const closed=()=>{state.status='disconnected';this.ctx.waitUntil(this.status(config.id,{venue:config.venue,status:'disconnected',lastMessage:state.lastMessage,detail:state.detail??'Yeniden bağlantı planlandı'}))};ws.addEventListener('error',closed);ws.addEventListener('close',closed);ws.accept();
