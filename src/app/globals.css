@@ -468,3 +468,25 @@ html[data-palette='inverted'] {
 /* Data terminal readability and keyboard interaction */
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid #2962ff;outline-offset:3px}
 @media(max-width:640px){main{overflow-wrap:anywhere}.text-\[11px\]{font-size:12px}button{min-height:36px}table{font-size:12px}}
+
+/* Shared terminal controls: comparison, alarms and calculators. */
+.tool-label { display:block; margin-bottom:.5rem; font-size:.75rem; font-weight:700; color:var(--card-muted); }
+.tool-input,.tool-surface input:not([type=file]):not([type=checkbox]),.tool-surface select { width:100%; min-height:44px; border:1px solid var(--border); border-radius:12px; background:var(--background); color:var(--foreground); padding:.7rem .85rem; font-size:.875rem; outline:none; transition:border-color .15s,box-shadow .15s; }
+.tool-input:focus,.tool-surface input:focus,.tool-surface select:focus { border-color:#2962ff; box-shadow:0 0 0 3px #2962ff1a; }
+.tool-button,.tool-surface :where(button:not(.coin-search-option):not(.icon-button)) { display:inline-flex; justify-content:center; align-items:center; gap:.45rem; min-height:40px; padding:.6rem .9rem; border:1px solid var(--border); border-radius:11px; background:var(--card-subtle); color:var(--foreground); font-size:.75rem; font-weight:700; cursor:pointer; transition:background .15s,border-color .15s,transform .15s; }
+.tool-button:hover,.tool-surface :where(button:not(.coin-search-option):not(.icon-button)):hover { border-color:#2962ff88; background:#2962ff0d; }
+.tool-button:focus-visible,.tool-surface button:focus-visible { outline:2px solid #2962ff; outline-offset:3px; }
+.tool-button:disabled,.tool-surface button:disabled { opacity:.4; cursor:not-allowed; }
+.tool-button-primary,.tool-surface button.tool-button-primary,.tool-surface button[aria-pressed=true] { background:linear-gradient(135deg,#2962ff,#244bca); border-color:#2962ff; color:white; box-shadow:0 4px 16px #2962ff20; }
+.tool-button-primary:hover,.tool-surface button.tool-button-primary:hover { background:#244bca; color:white; }
+.tool-surface { border-radius:22px; }
+.tool-surface h2 { font-weight:900; letter-spacing:-.02em; }
+.tool-surface label { color:var(--card-muted); font-size:.75rem; font-weight:600; }
+.tool-surface label input,.tool-surface label select { margin-top:.5rem; }
+.tool-result { border:1px solid #2962ff40; border-radius:18px; padding:1.25rem; background:linear-gradient(135deg,#2962ff0a,var(--card-subtle)); }
+.tool-result dl>div { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.9rem; }
+.tool-result dt { font-size:.75rem; color:var(--card-muted); }
+.tool-result dd { margin-top:.4rem; font-family:monospace; font-size:1rem; font-weight:700; }
+.tool-surface table th { font-size:.75rem; color:var(--card-muted); text-align:left; padding:.9rem; }
+.tool-surface table td { padding:.9rem; }
+.tool-empty { border:1px dashed var(--border); border-radius:14px; padding:1.5rem; color:var(--card-muted); font-size:.8rem; text-align:center; }

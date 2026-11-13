@@ -27,11 +27,11 @@ export default function PortfolioPage() {
             <Wallet className="h-5 w-5" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)]">
-            Portföy Takibi ve Fiyat Alarmları
+            Fiyat Alarmları ve Portföy Takibi
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
-          Cüzdan adresi vermeden, hesap açmadan, kopyalayıp yapıştırarak pozisyonlarınızı takip edin. Kâr/zarar canlı Binance WebSocket fiyatlarıyla hesaplanır. Hedef fiyata ulaşıldığında tarayıcı bildirimi gelir. Tüm veriler yalnızca kendi cihazınızda (localStorage) saklanır — sunucuya hiçbir şey gönderilmez.
+          Hedef fiyatlarınızı belirleyin; sekme açıkken ekran içi ve isteğe bağlı sesli uyarı alın. Portföyünüzü güncel borsa fiyatlarıyla takip edin. Alarm ve pozisyon kayıtlarınız yalnızca kendi tarayıcınızda saklanır.
         </p>
       </div>
 

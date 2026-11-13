@@ -15,8 +15,9 @@ export default function CalculatorSuite() {
   return (
     <div className="space-y-6">
       {/* Tab Switcher */}
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 w-fit">
+      <div className="tool-surface grid sm:grid-cols-2 xl:grid-cols-4 gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2" role="group" aria-label="Hesaplama aracı">
         <button
+          aria-pressed={activeTab==='profit'}
           onClick={() => select('profit')}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'profit'
@@ -30,6 +31,7 @@ export default function CalculatorSuite() {
         </button>
 
         <button
+          aria-pressed={activeTab==='leverage'}
           onClick={() => select('leverage')}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'leverage'
@@ -42,6 +44,7 @@ export default function CalculatorSuite() {
         </button>
 
         <button
+          aria-pressed={activeTab==='dca'}
           onClick={() => select('dca')}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'dca'
@@ -54,6 +57,7 @@ export default function CalculatorSuite() {
         </button>
 
         <button
+          aria-pressed={activeTab==='fees'}
           onClick={() => select('fees')}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'fees'

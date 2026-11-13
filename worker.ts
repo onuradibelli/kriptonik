@@ -1,3 +1,4 @@
+import {loadBinanceFunding} from './src/lib/binance-funding.ts';
 import {loadEtfReports,sosoApiKey} from './src/lib/etf-source.ts';
 import {buildEtfOverview, ETF_API_SYMBOLS, ETF_NAMES, etfSourceUrl, completeSum} from './src/lib/etf-data.ts';
 import {binanceLiquidation,bybitLiquidation,okxUsdtContract} from './src/lib/finance.ts';
@@ -707,7 +708,7 @@ async function sourceStatus(env){
  const sources: Record<string,any>={};
  const probes: Array<[string,string,(j:any)=>boolean]> = [
  ['Binance spot','https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT',j=>positive(j.lastPrice)!==null],
- ['Binance fonlama',BINANCE_FAPI,j=>Array.isArray(j)&&j.length>0],
+
  ['Bybit spot','https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT',j=>positive(j.result?.list?.[0]?.lastPrice)!==null],
  ['Bybit türev',BYBIT_LINEAR,j=>Array.isArray(j.result?.list)&&j.result.list.length>0],
  ['OKX','https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP',j=>j.data?.[0]?.fundingRate!==undefined],
@@ -725,6 +726,7 @@ async function sourceStatus(env){
  try{const j=await globalMarketWithStorage(env);sources['Global piyasa']={status:j.stale?'son kayıt (gecikmiş)':'erişilebilir',source:j.source,fallbackFor:j.unavailable,dataUpdatedAt:j.dataUpdatedAt,fetchedAt:j.fetchedAt,providerErrors:j.providerErrors}}catch{sources['Global piyasa']={status:'erişilemiyor'}}
  try{const r=await sourceFetch('https://www.tcmb.gov.tr/kurlar/today.xml');const xml=await r.text();sources['TCMB']={status:/<ForexBuying>[0-9.]+/.test(xml)?'erişilebilir':'şema hatası',frequency:'günlük bülten'}}catch{sources['TCMB']={status:'erişilemiyor'}}
  try{const r=await sourceFetch('https://mempool.space/api/blocks/tip/height');sources['Mempool.space']={status:positive((await r.text()).trim())!==null?'erişilebilir':'şema hatası'}}catch{sources['Mempool.space']={status:'erişilemiyor'}}
+ try{const funding=await loadBinanceFunding();sources['Binance fonlama']={status:'erişilebilir',transport:funding.transport,detail:funding.transport==='websocket'?'REST engellenirse resmî mark-price WebSocket akışı kullanılır':'Resmî premiumIndex REST',checkedAt:new Date(funding.updatedAt).toISOString()}}catch{sources['Binance fonlama']={status:'erişilemiyor',detail:'REST ve resmî mark-price akışı doğrulanamadı'}}
  if(!sosoApiKey(env))sources['SoSoValue ETF']={status:'yapılandırma gerekli',detail:'SOSO_ETF_API_KEY Workers secret olarak tanımlanmalı'};
  else try{const bundle=await loadEtfReports(env);const overview=buildEtfOverview(bundle.reports);sources['SoSoValue ETF']={status:overview.coverage.unavailable.length?'kısmi erişim':'erişilebilir',frequency:'günlük rapor',checkedAt:bundle.updatedAt,coverage:overview.coverage,detail:'Web kapsamı 15, v1 API kapsamı 10 varlık. HYPE/ZEC/BNB/NEAR/TRX API kapsamında değil.'}}catch{sources['SoSoValue ETF']={status:'erişilemiyor',detail:'Anahtar yetkisi veya sağlayıcı erişimi doğrulanamadı'}}
  try{const j=await getRealLiquidation24h(env);sources['Tasfiye kayıtları']={lastCollection:j.dataUpdatedAt,coverage:j.coverage,status:j.total.count?'kayıt mevcut':'henüz kayıt yok'}}catch{sources['Tasfiye kayıtları']={status:'veri alınamadı'}}
@@ -1014,7 +1016,7 @@ async function derivativeBase(){
  if(derivativeBasePending)return derivativeBasePending;
  derivativeBasePending=(async()=>{
   const [binanceRes,bybitRes,instruments,binanceInfo]=await Promise.all([
-   fetchJson(BINANCE_FAPI).then(value=>({status:'fulfilled',value}),reason=>({status:'rejected',reason})),
+   loadBinanceFunding().then(result=>({status:'fulfilled',value:result.items,transport:result.transport}),reason=>({status:'rejected',reason})),
    fetchJson(BYBIT_LINEAR).then(value=>({status:'fulfilled',value}),reason=>({status:'rejected',reason})),
    loadInstruments().catch(()=>[]),fetchJson('https://fapi.binance.com/fapi/v1/fundingInfo').catch(()=>null)
   ]);
@@ -1025,10 +1027,11 @@ async function derivativeBase(){
 
 async function handleDerivatives(request, url, ctx) {
   const cache = (globalThis as any).caches?.default;
-  const cacheKey = new Request(url.toString(), { method: 'GET' });
-
-  const cached = cache ? await cache.match(cacheKey) : null;
-  if (cached) return cached;
+  const keyUrl=new URL(url);keyUrl.pathname='/__kriptonik-cache/derivatives-v3';
+  const cacheKey=new Request(keyUrl.toString());
+  const clientResponse=(response:Response)=>{const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('CDN-Cache-Control','no-store');return new Response(response.body,{status:response.status,headers})};
+  const cached=cache?await cache.match(cacheKey):null;
+  if(cached)return clientResponse(cached);
 
   let requested;
   try { requested = parseSymbolList(url.searchParams.get('symbols')); }
@@ -1095,6 +1098,8 @@ async function handleDerivatives(request, url, ctx) {
       bybitFundingIntervalHours: positive(by?.fundingIntervalHour) ?? intervals.get(by?.symbol) ?? null,
       providerSymbols: { binance: b?.symbol ?? null, bybit: by?.symbol ?? null },
       bybitNextFundingTime: by ? toNum(by.nextFundingTime) : null,
+      binanceDataUpdatedAt: b ? positive(b.time) : null,
+      binanceTransport: b ? (binanceRes as any).transport : null,
       binanceMarkPrice: b ? Number(b.markPrice)/contractMultiplier(symbol,b.symbol) : null,
       nextFundingTime,
     };
@@ -1110,6 +1115,7 @@ async function handleDerivatives(request, url, ctx) {
     updatedAt: new Date().toISOString(),
     sources: {
       binance: binanceList.length ? 'live' : 'unavailable',
+      binanceTransport: binanceList.length ? (binanceRes as any).transport : null,
       bybit: bybitList.length ? 'live' : 'unavailable',
       okx: okxFundingMap.size > 0 ? 'live' : 'unavailable',
     },
@@ -1119,9 +1125,9 @@ async function handleDerivatives(request, url, ctx) {
     liquidationSource,
   };
 
-  const response = new Response(JSON.stringify(payload), { headers: JSON_HEADERS });
+  const response = new Response(JSON.stringify(payload), { headers: {...JSON_HEADERS,'Cache-Control':'public, max-age=30'} });
   if (payload.ok && cache) ctx.waitUntil(cache.put(cacheKey, response.clone()));
-  return response;
+  return clientResponse(response);
 }async function handlePerformance(env, url) {
   let symbols; try { symbols=parseSymbolList(url.searchParams.get('symbols') || 'BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,BNBUSDT,DOGEUSDT,ADAUSDT,LINKUSDT,LTCUSDT,AVAXUSDT,TRXUSDT,DOTUSDT,BCHUSDT,NEARUSDT,APTUSDT,ARBUSDT,OPUSDT,SUIUSDT,TONUSDT,SHIBUSDT,UNIUSDT,XLMUSDT,HBARUSDT,FILUSDT,ATOMUSDT,ETCUSDT,INJUSDT,SEIUSDT,RUNEUSDT,AAVEUSDT,TIAUSDT,ICPUSDT,GRTUSDT,ALGOUSDT,VETUSDT,SANDUSDT,MANAUSDT,AXSUSDT,GALAUSDT,CRVUSDT,LDOUSDT,DYDXUSDT,WIFUSDT,JUPUSDT,STXUSDT,KASUSDT,PEPEUSDT,ORDIUSDT,FLOWUSDT',60); }
   catch { return Response.json({error:'Geçersiz sembol listesi'},{status:400,headers:JSON_HEADERS}); }
@@ -1235,7 +1241,7 @@ async function handleEmbed(request: Request, env: Env, url: URL): Promise<Respon
   if (kind === 'funding') {
     const sym=(url.searchParams.get('symbol')||'BTCUSDT').toUpperCase();
     if(!isUsdtSymbol(sym))return new Response('Geçersiz sembol',{status:400,headers:EMBED_HEADERS()});
-    const [bn,by,info]=await Promise.allSettled([fetchJson(BINANCE_FAPI),fetchJson(BYBIT_LINEAR),fetchJson('https://fapi.binance.com/fapi/v1/fundingInfo')]);
+    const [bn,by,info]=await Promise.allSettled([loadBinanceFunding().then(r=>r.items),fetchJson(BYBIT_LINEAR),fetchJson('https://fapi.binance.com/fapi/v1/fundingInfo')]);
     const b=bn.status==='fulfilled'&&Array.isArray(bn.value)?contractRow(new Map(bn.value.map((r:any)=>[r.symbol,r])),sym):null;
     const y=by.status==='fulfilled'?contractRow(new Map((by.value.result?.list||[]).map((r:any)=>[r.symbol,r])),sym):null;
     const hoursB=b&&info.status==='fulfilled'&&Array.isArray(info.value)?positive(info.value.find((r:any)=>r.symbol===b.symbol)?.fundingIntervalHours)||8:null;
