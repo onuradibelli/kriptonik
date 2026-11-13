@@ -891,12 +891,20 @@ export default {
 
 // ---------- Coin Detay Performans (aylık ısı haritası) ----------
 const performanceDetailPending = new Map<string, Promise<Response>>();
+function performanceClientResponse(response: Response) {
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'no-store');
+  headers.set('CDN-Cache-Control', 'no-store');
+  headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+  return new Response(response.body, {status:response.status, statusText:response.statusText, headers});
+}
+
 async function handlePerformanceDetail(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();
   if (!isUsdtSymbol(symbol)) return Response.json({error:'Geçersiz sembol'},{status:400});
   const key = new Request(url.origin + '/__kriptonik-cache/performance-detail-v2?symbol=' + encodeURIComponent(symbol));
   const cache = (globalThis as any).caches?.default;
-  try { const cached = cache ? await cache.match(key) : null; if (cached) return cached; } catch { /* cache availability must not prevent a fresh result */ }
+  try { const cached = cache ? await cache.match(key) : null; if (cached) return performanceClientResponse(cached); } catch { /* cache availability must not prevent a fresh result */ }
   let pending = performanceDetailPending.get(key.url);
   if (!pending) {
     pending = (async () => {
@@ -906,7 +914,7 @@ async function handlePerformanceDetail(env, url) {
     })().finally(() => performanceDetailPending.delete(key.url));
     performanceDetailPending.set(key.url, pending);
   }
-  return (await pending).clone();
+  return performanceClientResponse((await pending).clone());
 }
 async function buildPerformanceDetail(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTCUSDT').toUpperCase();

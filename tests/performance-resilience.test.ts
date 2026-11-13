@@ -14,7 +14,7 @@ test('monthly performance recovers from an upstream 503 and reuses a validated s
   const first=await worker.fetch(request(),{} as any,context as any);assert.equal(first.status,200);
   const body=await first.json() as any;assert.equal(body.monthlyReturns.length,2);assert.equal(body.monthlyReturns[0].month,0);assert.equal(body.yearlyReturns[0].return,32);assert.equal(calls,2);
   const second=await worker.fetch(request(),{} as any,context as any);assert.equal(second.status,200);
-  assert.equal((await second.json() as any).updatedAt,body.updatedAt);assert.equal(calls,2);assert.equal(second.headers.get('cache-control'),'public, max-age=300');
+  assert.equal((await second.json() as any).updatedAt,body.updatedAt);assert.equal(calls,2);assert.equal(second.headers.get('cache-control'),'no-store');assert.equal(saved.get('https://kriptonik.com/__kriptonik-cache/performance-detail-v2?symbol=ETHUSDT')?.headers.get('cache-control'),'public, max-age=300');
  }finally{globalThis.fetch=originalFetch;if(originalCaches===undefined)delete (globalThis as any).caches;else (globalThis as any).caches=originalCaches;}
 });
 
