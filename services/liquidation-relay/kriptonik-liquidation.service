@@ -8,9 +8,11 @@ Type=simple
 DynamicUser=yes
 StateDirectory=kriptonik-liquidation
 LoadCredential=token:/etc/kriptonik-liquidation/token
+LoadCredential=signing:/etc/kriptonik-liquidation/signing.key
 Environment=LIQ_SECRET_FILE=%d/token
+Environment=LIQ_SIGNING_FILE=%d/signing
 Environment=LIQ_DATABASE=/var/lib/kriptonik-liquidation/events.sqlite
-ExecStart=/usr/bin/node --experimental-sqlite /opt/kriptonik-liquidation/collector.mjs
+ExecStart=/usr/bin/node --experimental-sqlite --experimental-strip-types /opt/kriptonik-liquidation/collector.mjs
 Restart=always
 RestartSec=10
 NoNewPrivileges=yes

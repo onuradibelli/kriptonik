@@ -1,5 +1,6 @@
 export {LiquidationCollector} from './src/lib/liquidation-collector.ts';
-import {runLiquidationBackfill} from './src/lib/liquidation-backfill.ts';
+import {loadServerLiquidations} from './src/lib/server-liquidations.ts';
+import {lighterProxy} from './src/lib/lighter-proxy.ts';
 import {observedLiquidations,ensureLiquidationEvents} from './src/lib/liquidation-events.ts';
 import {ingestServerLiquidations} from './src/lib/liquidation-ingest.ts';
 import {loadSpotBook,pickSpotQuotes} from './src/lib/spot-book.ts';
@@ -571,18 +572,19 @@ async function sourceStatus(env){
  try{const r=await sourceFetch('https://mempool.space/api/blocks/tip/height');sources['Mempool.space']={status:positive((await r.text()).trim())!==null?'erişilebilir':'şema hatası'}}catch{sources['Mempool.space']={status:'erişilemiyor'}}
  try{const funding=await loadBinanceFunding();sources['Binance fonlama']={status:'erişilebilir',transport:funding.transport,detail:funding.transport==='websocket'?'REST engellenirse resmî mark-price WebSocket akışı kullanılır':'Resmî premiumIndex REST',checkedAt:new Date(funding.updatedAt).toISOString()}}catch{sources['Binance fonlama']={status:'erişilemiyor',detail:'REST ve resmî mark-price akışı doğrulanamadı'}}
  try{const overview=await loadEtfWeb(env);sources['SoSoValue ETF']={status:'erişilebilir',frequency:'son yayımlanan tablo',checkedAt:overview.updatedAt,reportDate:overview.summary.date,coverage:overview.coverage}}catch{sources['SoSoValue ETF']={status:'web tablosu erişilemiyor',detail:'Tarihsel API raporları yedek kaynak olarak denenir'}}
- try{const j=await getRealLiquidation24h(env);sources['Tasfiye kayıtları']={lastCollection:j.dataUpdatedAt,coverage:j.coverage,status:j.total.count?'kayıt mevcut':'henüz kayıt yok'}}catch{sources['Tasfiye kayıtları']={status:'veri alınamadı'}}
+ try{const j=await loadServerLiquidations('snapshot');sources['Tasfiye kayıtları']={lastCollection:j.dataUpdatedAt,coverage:j.coverage,status:j.total.count?'kayıt mevcut':'henüz kayıt yok'}}catch{sources['Tasfiye kayıtları']={status:'veri alınamadı'}}
  const data={checkedAt:new Date().toISOString(),sources,note:'REST şema/erişim kontrolü. WebSocket abonelik ve olay testleri API denetim raporunda ayrı gösterilir.'};sourceHealthCache={at:Date.now(),data};return Response.json(data,{headers:{'Cache-Control':'no-store'}});
 }
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(runLiquidationBackfill(env));
-    if(env.LIQ_COLLECTOR)ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/start'));
+    if(env.LIQ_COLLECTOR)ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/shutdown'));
     ctx.waitUntil(storeMarketHistory(env).catch(e=>console.error('market history',String(e))));
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if(url.pathname==='/api/internal/lighter-proxy')return lighterProxy(request,env,ctx);
+    if(['/api/likidasyon-durumu','/api/likidasyon-gecmis','/api/liquidation-sources','/api/liquidation-recent'].includes(url.pathname)){const path=url.pathname==='/api/likidasyon-gecmis'?'history':url.pathname==='/api/liquidation-recent'?'recent':'snapshot';const hours=Number(url.searchParams.get('hours'))||24;try{return Response.json(await loadServerLiquidations(path,hours),{headers:{'Cache-Control':'no-store'}})}catch{return Response.json({ok:false,error:'Sunucu verisi şu anda doğrulanamıyor'},{status:503,headers:{'Cache-Control':'no-store'}})}}
     if(url.pathname==='/api/internal/liquidation-ingest')return ingestServerLiquidations(request,env).catch(e=>Response.json({ok:false,error:String(e).slice(0,300)},{status:503,headers:{'Cache-Control':'no-store'}}));
     if(env.LIQ_COLLECTOR&&url.pathname.startsWith('/api/likidasyon'))ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/start'));
     if(url.pathname==='/api/history')return handleHistory(env,url).catch(()=>Response.json({error:'Kaynak erişilemiyor'},{status:502}));
@@ -789,8 +791,7 @@ async function handlePerformanceSummary(env, url?) {
 
   jobs.push((async () => {
     try {
-      if (!env || !env.LIQ_DB) { out.liq24h = null; return; }
-      const records=await getRealLiquidation24h(env);
+      const records=await loadServerLiquidations('snapshot');
       out.liq24h=records.total.count?{usd:records.total.longUsd+records.total.shortUsd,events:records.total.count,dataUpdatedAt:records.dataUpdatedAt,coverage:records.coverage}:null;
     } catch { out.liq24h = null; }
   })());
