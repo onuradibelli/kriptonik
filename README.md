@@ -75,3 +75,7 @@ Sitede formülle üretilmiş sahte veri **gösterilmez**; veri kaynağı erişil
 ## Lisans
 
 MIT © 2026 Kriptonik
+
+### ETF kapsamı ve anahtar yenileme
+
+SoSoValue anahtarı GitHub Actions → Secrets → `SOSO_API_KEY` altında şifreli saklanır; ana dal yayını Cloudflare Worker sırrını günceller. Değerleri dosyaya veya Git commit’ine koymayın. API/web kapsamı farkı ve ortak gün hesaplaması için [ETF veri kapsamı](docs/ETF-VERI-KAPSAMI.md) belgesine bakın.

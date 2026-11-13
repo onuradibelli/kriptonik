@@ -50,6 +50,16 @@ jobs:
       - run: npm ci || npm install
       - name: Build
         run: npm run build
+      - name: Configure encrypted SoSoValue secret
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SOSO_API_KEY: ${{ secrets.SOSO_API_KEY }}
+        shell: bash
+        run: |
+          if [ -n "$SOSO_API_KEY" ]; then
+            printf '%s' "$SOSO_API_KEY" | npx --no-install wrangler secret put SOSO_API_KEY
+          fi
       - name: Deploy (wrangler — package.json sürümüyle sabit)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}

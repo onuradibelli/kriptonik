@@ -38,7 +38,7 @@ test('1h return uses hourly reference while 24h uses actual 24h ticker percentag
 });
 test('ETF reports sort by report date; real zero is retained and missing assets stay null',()=>{
  const rows=etfRows({code:0,data:[{date:'2026-11-10',total_net_inflow:'-5'},{date:'2026-11-11',total_net_inflow:'0'},{date:'2026-11-09',total_net_inflow:''}]});
- assert.equal(rows.length,2);assert.equal(rows[0].date,'2026-11-11');assert.equal(rows[0].netInflowUsd,0);assert.equal(rows[0].netAssetsUsd,null);
+ assert.equal(rows.length,3);assert.equal(rows[2].netInflowUsd,null);assert.equal(rows[0].date,'2026-11-11');assert.equal(rows[0].netInflowUsd,0);assert.equal(rows[0].netAssetsUsd,null);
  assert.throws(()=>etfRows({code:400101,message:'bad key'}));
 });
 test('liquidation sizing uses Binance filled quantity and excludes inverse OKX swaps',()=>{

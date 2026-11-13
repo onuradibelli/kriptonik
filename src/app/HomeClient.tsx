@@ -194,68 +194,14 @@ export default function HomeClient({ ads }: HomeClientProps) {
           {/* Card 2: 24h Likidasyon — /likidasyon/ ile TEK KAYNAK, değişimde yanma efekti */}
           <LiquidationStatusCard data={liq} />
 
-                    {/* Card 3: Spot ETF Kurumsal Akış — CANLI (SoSoValue) */}
+          {/* Same-date API coverage only; never sum unrelated report days. */}
           <div className="cockpit-card p-4 space-y-3">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-[var(--card-muted)]">Spot ETF Kurumsal Akış</span>
-              {etfOverview.isLive ? (
-                <span className="rounded bg-[#00E699]/15 text-[#00E699] px-2 py-0.5 font-mono text-[11px] font-bold" title="SoSoValue gerçek günlük veri">
-                  GÜNLÜK RAPOR
-                </span>
-              ) : (
-                <span className="rounded bg-amber-400/15 text-amber-500 px-2 py-0.5 font-mono text-[11px] font-bold" title="Elle derlenmiş referans veri">
-                  REFERANS
-                </span>
-              )}
-            </div>
-            <div className="space-y-0.5">
-              <div className={`text-xl sm:text-2xl font-black font-mono flex items-center gap-1.5 ${etfOverview.isLive && etfOverview.items[0] ? (etfOverview.items[0].netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]') : 'text-[#FF3B56]'}`}>
-                {etfOverview.isLive && etfOverview.items.length > 0 ? (
-                  (() => {
-                    const total = etfOverview.items.reduce((s, i) => s + i.netInflow1d, 0);
-                    return total >= 0 ? <TrendingUp key="tu" className="h-5 w-5" /> : <TrendingDown key="td" className="h-5 w-5" />;
-                  })()
-                ) : <TrendingDown className="h-5 w-5" />}
-                {etfOverview.isLive && etfOverview.items.length > 0
-                  ? (() => {
-                      const total = etfOverview.items.reduce((s, i) => s + i.netInflow1d, 0);
-                      return `${total >= 0 ? '+' : '-'}$${Math.abs(total / 1e6).toFixed(1)}M`;
-                    })()
-                  : '—'}
-              </div>
-              <div className="text-[11px] font-mono text-[var(--card-muted)] font-bold">
-                TÜM VARLIKLAR · Günlük Net Akış (rapor günü: {etfOverview.items[0]?.date??'—'})
-              </div>
-            </div>
-            {/* Visual Distribution Bar */}
-            <div className="space-y-1">
-              <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden flex gap-0.5">
-                {etfOverview.isLive && etfOverview.items.slice(0, 5).map((row) => {
-                  const total = etfOverview.items.slice(0, 5).reduce((s, r) => s + Math.abs(r.netInflow1d), 0);
-                  const pct = total > 0 ? (Math.abs(row.netInflow1d) / total) * 100 : 20;
-                  const color = row.netInflow1d >= 0 ? '#00E699' : '#FF3B56';
-                  return <div key={row.symbol} style={{ width: `${pct}%`, backgroundColor: color }} className="h-full" title={`${row.symbol} · ${row.date}: ${row.netInflow1d >= 0 ? '+' : '-'}$${Math.abs(row.netInflow1d / 1e6).toFixed(1)}M`} />;
-                })}
-                {!etfOverview.isLive && <>
-                  <div style={{ width: '80%' }} className="bg-[#FF3B56] h-full" title="BTC ETF" />
-                  <div style={{ width: '13%' }} className="bg-[#FF8A00] h-full" title="ETH ETF" />
-                  <div style={{ width: '7%' }} className="bg-[#00E699] h-full" title="SOL ETF" />
-                </>}
-              </div>
-              <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)]">
-                {/* Satırlar tarih değil VARLIKTIR (BTC/ETH/SOL) — SoSoValue son raporlama günü */}
-                {etfOverview.isLive && etfOverview.items.length >= 3 ? etfOverview.items.slice(0, 3).map((row) => (
-                  <span key={row.symbol}>
-                    {row.symbol}: <strong className={row.netInflow1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}>
-                      {row.netInflow1d >= 0 ? '+' : '-'}${Math.abs(row.netInflow1d / 1e6).toFixed(1)}M
-                    </strong>
-                  </span>
-                )) : <span>Veri alınamadı</span>}
-              </div>
-            </div>
-
+            <div className="flex items-center justify-between text-xs"><span className="font-semibold text-[var(--card-muted)]">Spot ETF Net Akış</span><span className="rounded bg-[var(--card-subtle)] px-2 py-0.5 text-[11px]">GÜNLÜK RAPOR</span></div>
+            <div className="text-xl sm:text-2xl font-black font-mono" style={{color:etfOverview.summary?.netInflow1d==null?'var(--card-muted)':etfOverview.summary.netInflow1d>=0?'#00E699':'#FF3B56'}}>{etfOverview.summary?.netInflow1d==null?'—':(etfOverview.summary.netInflow1d>0?'+':'')+formatLargeUsd(etfOverview.summary.netInflow1d)}</div>
+            <p className="text-[11px] text-[var(--card-muted)]">Ortak rapor günü: {etfOverview.summary?.date??'—'} · {etfOverview.summary?.assetCount??0} API varlığı</p>
+            <p className="text-xs text-[var(--card-muted)]">Tüm piyasa toplamı değildir. HYPE/ZEC dahil API kapsamı dışındaki varlıklar ETF sayfasında belirtilir.</p>
+            <Link href="/etf/" className="text-xs underline">Raporları ve veri kapsamını incele →</Link>
           </div>
-
 
           {/* Card 4:
           {/* Card 4: USDT/TRY and USD/TRY Live Spread */}

@@ -1,291 +1,36 @@
 'use client';
-
-import React, { useMemo, useState } from 'react';
+import {useState} from 'react';
 import Link from 'next/link';
-import DataFreshness from '../../components/DataFreshness';
-import { TrendingUp, TrendingDown, ExternalLink, RefreshCw, ArrowUpRight, ArrowDownRight } from 'lucide-react';
-import { useEtfOverview } from '../../lib/useEtfOverview';
-import { EtfOverviewItem } from '../../lib/useEtfOverview';
-
-/* ---------- Türkçe kompakt sayı formatı ---------- */
-const fmt = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 });
-const fmtFull = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-
-function fmtC(v: number): string {
-  if (v == null || !Number.isFinite(v)) return '—';
-  if(v===0)return '$0';
-  return fmt.format(v);
-}
-
-function fmtSigned(v: number): string {
-  if (v == null || !Number.isFinite(v)) return '—';
-  if(v===0)return '$0';
-  const sign = v >= 0 ? '+' : '−';
-  return `${sign}${fmt.format(Math.abs(v))}`;
-}
-
-const ASSET_NAMES: Record<string, string> = {
-  BTC: 'Bitcoin', ETH: 'Ethereum', XRP: 'XRP', SOL: 'Solana',
-  LTC: 'Litecoin', HBAR: 'Hedera', DOGE: 'Dogecoin', LINK: 'Chainlink',
-  AVAX: 'Avalanche', DOT: 'Polkadot',
-};
-
-const ASSET_TABS = ['TÜMÜ', 'BTC', 'ETH', 'SOL', 'XRP', 'LINK', 'DOT', 'AVAX', 'DOGE', 'LTC', 'HBAR'];
-
-/* ---------- Skeleton ---------- */
-function Skeleton({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse bg-[var(--card-subtle)] rounded-lg ${className}`} />;
-}
-
-/* ---------- Akış Grafiği: günlük çubuklar + sıfır çizgisi ---------- */
-function FlowChart({ items }: { items: { symbol: string; date?:string|null; netInflow1d: number; netInflow30d: number }[] }) {
-  // Tüm varlıkların 1d net akışını yatay çubuk grafiği olarak göster (pozitif üst, negatif alt)
-  const maxAbs = Math.max(...items.map((i) => Math.abs(i.netInflow1d)), 1);
-  const sorted = [...items].sort((a, b) => b.netInflow1d - a.netInflow1d);
-
-  return (
-    <div className="space-y-1.5">
-      {sorted.map((item) => {
-        const pct = (Math.abs(item.netInflow1d) / maxAbs) * 100;
-        const isPos = item.netInflow1d >= 0;
-        return (
-          <div key={item.symbol} className="flex items-center gap-2 text-[11px] sm:text-xs">
-            <span className="w-10 font-mono font-bold text-[var(--foreground)] shrink-0">{item.symbol}</span><span className="block text-[10px] text-[var(--card-muted)]">{item.date??'Rapor günü yok'}</span>
-            <div className="flex-1 h-6 bg-[var(--background)] rounded-md overflow-hidden relative">
-              <div
-                className={`absolute top-0 h-full rounded-md transition-all duration-500 ${isPos
-                  ? 'left-1/2 bg-gradient-to-r from-[#00C087]/50 to-[#00E699]'
-                  : 'right-1/2 bg-gradient-to-l from-[#FF3B56]/50 to-[#FF3B56]'}`}
-                style={{ width: `${pct / 2}%` }}
-              />
-              {/* sıfır çizgisi */}
-              <div className="absolute left-1/2 top-0 bottom-0 w-px bg-[var(--border)]" />
-            </div>
-            <span className={`w-16 text-right font-mono font-bold shrink-0 ${isPos ? 'text-[#00E699]' : 'text-[#FF3B56]'}`}>
-              {fmtSigned(item.netInflow1d)}
-            </span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-/* ---------- Ana ETF Sayfası Client ---------- */
-export default function EtfClient() {
-  const { items, isLive, updatedAt, error, loading } = useEtfOverview();
-  const [activeTab, setActiveTab] = useState('TÜMÜ');
-  const [showAll, setShowAll] = useState(false);
-
-  const filtered = useMemo(() => {
-    if (activeTab === 'TÜMÜ') return items;
-    return items.filter((i) => i.symbol === activeTab);
-  }, [items, activeTab]);
-
-  const reportDates=[...new Set(items.map(i=>i.date).filter((d):d is string=>!!d))].sort();
-  const reportDay=reportDates.length===1?reportDates[0]:null;
-  const totalNetAssets = items.reduce((s, i) => s + i.netAssetsUsd, 0);
-  const totalNet1d = items.reduce((s, i) => s + i.netInflow1d, 0);
-  const totalNet30d = items.reduce((s, i) => s + i.netInflow30d, 0);
-  const cumNetInflow = items.reduce((s, i) => s + i.cumNetInflowUsd, 0);
-  const hasData = items.length > 0;
-
-  // loading skeleton state
-  const isLoading = loading;
-
-  return (
-    <div className="space-y-6">
-      {error && <p role="status" className="rounded-xl border border-[var(--border)] p-4 text-sm">ETF raporuna erişilemedi. SoSoValue anahtarının sunucuda yapılandırılmış olması gerekir. Eksik veriler sıfır akış olarak gösterilmez.</p>}
-      {/* Header */}
-      <div className="space-y-2">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--card-muted)] font-mono">
-          <Link href="/" className="hover:text-[var(--foreground)]">Kriptonik</Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-[var(--foreground)] font-semibold">ETF</span>
-        </nav>
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight flex items-center gap-2">
-            <BarChart3Icon />
-            ABD Kripto Spot ETF Genel Görünümü
-          </h1>
-          <button onClick={() => window.location.reload()}
-            className="rounded-lg border border-[var(--border)] p-1.5 text-[var(--card-muted)] hover:text-[var(--foreground)] transition-colors" title="Yenile">
-            <RefreshCw className="h-3.5 w-3.5" />
-          </button>
-        </div>
-        <div className="flex justify-end">
-          <DataFreshness updatedAt={updatedAt} isLive={isLive} label="SoSoValue" staleAfterMs={26 * 60 * 60 * 1000} />
-        </div>
-        {reportDates.length>0 && (
-          <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--card-muted)]">
-            <span className="rounded-md bg-[var(--card-subtle)] px-2 py-0.5">
-              Rapor günü: {reportDay?new Date(reportDay+'T12:00:00Z').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'Varlıklara göre farklı; satırdaki tarihi kontrol edin'}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Loading skeleton */}
-      {isLoading && (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-20" />)}
-          <Skeleton className="h-64 col-span-2 lg:col-span-4" />
-        </div>
-      )}
-
-      {!isLoading&&!hasData&&<p role="status" className="panel-card p-5 text-sm">{error?'ETF raporu alınamadı. Yenile düğmesiyle tekrar deneyebilirsiniz.':'Bu kapsamda rapor bulunamadı.'}</p>}
-      {/* Main content (skeleton bittikten sonra) */}
-      {!isLoading && hasData && (
-        <>
-          {/* KPI Şeridi */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="cockpit-card p-4 space-y-1.5">
-              <div className="text-[11px] font-semibold text-[var(--card-muted)]">Toplam Net Varlık</div>
-              <div className="text-xl sm:text-2xl font-black font-mono text-[var(--foreground)]" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                {hasData ? fmtC(totalNetAssets) : <Skeleton className="h-7 w-20" />}
-              </div>
-              <div className="text-[11px] font-mono text-[var(--card-muted)]">{items.length} varlık</div>
-            </div>
-            <div className="cockpit-card p-4 space-y-1.5">
-              <div className="text-[11px] font-semibold text-[var(--card-muted)]">{reportDates.length>1?'Varlıkların son raporlarının net akışı':'Günlük Net Akış (rapor günü)'}</div>
-              <div className={`text-xl sm:text-2xl font-black font-mono flex items-center gap-1 ${totalNet1d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
-                {totalNet1d >= 0 ? <ArrowUpRight className="h-4 w-4" /> : <ArrowDownRight className="h-4 w-4" />}
-                {fmtSigned(totalNet1d)}
-              </div>
-              <div className="text-[11px] font-mono text-[var(--card-muted)]">son kesinleşen gün</div>
-            </div>
-            <div className="cockpit-card p-4 space-y-1.5">
-              <div className="text-[11px] font-semibold text-[var(--card-muted)]">Son rapora kadar 30 takvim günü net akış</div>
-              <div className={`text-xl sm:text-2xl font-black font-mono ${totalNet30d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
-                {fmtSigned(totalNet30d)}
-              </div>
-              <div className="text-[11px] font-mono text-[var(--card-muted)]">toplam trend</div>
-            </div>
-            <div className="cockpit-card p-4 space-y-1.5">
-              <div className="text-[11px] font-semibold text-[var(--card-muted)]">Kümülatif Net Giriş</div>
-              <div className="text-xl sm:text-2xl font-black font-mono text-[var(--foreground)]" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                {fmtC(cumNetInflow)}
-              </div>
-              <div className="text-[11px] font-mono text-[var(--card-muted)]">lansmandan bu yana</div>
-            </div>
-          </div>
-
-          {/* Akış Grafiği */}
-          <div className="panel-card p-5 space-y-3 rounded-2xl">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-black text-[var(--foreground)] tracking-tight">Günlük Net Akış (rapor günü) — Varlık Bazında</h2>
-              {hasData && (
-                <span className="rounded-md bg-[#00E699]/10 text-[#00E699] px-2 py-0.5 text-[11px] font-mono font-bold">
-                  CANLI · SoSoValue
-                </span>
-              )}
-            </div>
-            <FlowChart items={items} />
-            <p className="text-[11px] text-[var(--card-muted)] leading-relaxed">
-              Her çubuk bir varlığın son kesinleşen günkü net giriş (yeşil) veya çıkış (kırmızı) miktarını gösterir. Sıfır çizgisi merkezdir.
-            </p>
-          </div>
-
-          {/* Varlık Sekmeleri + Tablo */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <h2 className="text-lg font-black text-[var(--foreground)] tracking-tight">Varlık Bazlı Detay</h2>
-              <div className="flex items-center gap-1.5 flex-wrap">
-                {ASSET_TABS.map((tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    aria-pressed={activeTab === tab}
-                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition-all cursor-pointer ${
-                      activeTab === tab
-                        ? 'bg-[var(--tab-active-bg)] text-white shadow-xs'
-                        : 'border border-[var(--border)] text-[var(--card-muted)] hover:text-[var(--foreground)]'
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="overflow-x-auto panel-card p-1.5 rounded-2xl">
-              <table className="w-full text-xs sm:text-sm font-mono">
-                <thead>
-                  <tr className="border-b border-[var(--border)]">
-                    <th scope="col" className="py-3 px-3 text-left font-bold text-[var(--card-muted)] text-[11px]">Varlık</th>
-                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px]">Net Giriş (1g)</th>
-                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden sm:table-cell">Net Giriş (30g)</th>
-                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden md:table-cell">Cum Net Girişi</th>
-                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px]">Net Varlıklar</th>
-                    <th scope="col" className="py-3 px-3 text-right font-bold text-[var(--card-muted)] text-[11px] hidden lg:table-cell">Ticaret Değeri</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border)]">
-                  {(activeTab === 'TÜMÜ' ? items : items.filter((i) => i.symbol === activeTab)).map((item, idx) => {
-                    const isPos = item.netInflow1d >= 0;
-                    return (
-                      <tr key={item.symbol} className="hover:bg-[var(--card-hover)] transition-colors">
-                        <td className="py-2.5 px-3">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-[var(--foreground)] text-[13px]">{ASSET_NAMES[item.symbol] || item.symbol}</span>
-                            <span className="text-[11px] text-[var(--card-muted)] font-mono">{item.symbol}</span><span className="block text-[10px] text-[var(--card-muted)]">{item.date??'Rapor günü yok'}</span>
-                          </div>
-                        </td>
-                        <td className={`py-2.5 px-3 text-right font-bold ${isPos ? 'text-[#00E699]' : 'text-[#FF3B56]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
-                          {fmtSigned(item.netInflow1d)}
-                        </td>
-                        <td className={`py-2.5 px-3 text-right hidden sm:table-cell ${item.netInflow30d >= 0 ? 'text-[#00E699]' : 'text-[#FF3B56]'}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
-                          {fmtSigned(item.netInflow30d)}
-                        </td>
-                        <td className="py-2.5 px-3 text-right text-[var(--foreground)] hidden md:table-cell" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                          {fmtC(item.cumNetInflowUsd)}
-                        </td>
-                        <td className="py-2.5 px-3 text-right text-[var(--foreground)] font-bold" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                          {fmtC(item.netAssetsUsd)}
-                        </td>
-                        <td className="py-2.5 px-3 text-right text-[var(--card-muted)] hidden lg:table-cell" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                          {fmtC(item.valueTradedUsd)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Açıklama + Kaynak */}
-          <details className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 group">
-            <summary className="text-sm font-bold text-[var(--foreground)] cursor-pointer flex items-center justify-between">
-              <span>Nasıl okunur?</span>
-              <span className="text-[11px] text-[var(--card-muted)] font-mono">Veri: SoSoValue</span>
-            </summary>
-            <div className="mt-3 space-y-2 text-[13px] leading-relaxed text-[var(--card-muted)]">
-              <p><strong className="text-[var(--foreground)]">Net Giriş:</strong> O gün tüm ETF'lerden net {fmtC(Math.abs(totalNet1d))} {totalNet1d >= 0 ? 'giriş' : 'çıkış'} gerçekleşmiştir. Pozitif değer kurumsal alım, negatif değer kurumsal satış anlamına gelir.</p>
-              <p><strong className="text-[var(--foreground)]">T+1:</strong> İşlem gününün verisi ertesi gün kesinleşir (T+1). Hafta sonu ve tatiller hariçtir.</p>
-              <p className="text-[11px] italic">Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</p>
-            </div>
-          </details>
-        </>
-      )}
-
-      {/* Quick Links */}
-      <div className="flex flex-wrap gap-3">
-        <Link href="/kripto/bitcoin/" className="text-xs font-bold text-[var(--tab-active-bg)] hover:underline flex items-center gap-1">
-          BTC Canlı Terminal <ExternalLink className="h-3 w-3" />
-        </Link>
-        <Link href="/kripto/ethereum/" className="text-xs font-bold text-[var(--tab-active-bg)] hover:underline flex items-center gap-1">
-          ETH Canlı Terminal <ExternalLink className="h-3 w-3" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-/* BarChart3 icon için basit SVG bileşen */
-function BarChart3Icon() {
-  return (
-    <svg className="h-7 w-7 text-[#2962FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" />
-    </svg>
-  );
+import {BarChart3,ExternalLink,RefreshCw} from 'lucide-react';
+import {useEtfOverview} from '../../lib/useEtfOverview';
+import {formatLargeUsd} from '../../lib/format';
+const fullUsd=new Intl.NumberFormat('tr-TR',{style:'currency',currency:'USD',maximumFractionDigits:2});
+const signed=(v:number|null)=>v==null?'—':(v>0?'+':'')+formatLargeUsd(v);
+const tone=(v:number|null)=>v==null||v===0?'text-[var(--card-muted)]':v>0?'text-[#00E699]':'text-[#FF3B56]';
+const dateLabel=(d:string|null)=>d?new Date(d+'T12:00:00Z').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'Ortak rapor günü yok';
+export default function EtfClient(){
+ const {items,summary,coverage,updatedAt,error,loading,refresh}=useEtfOverview();
+ const [active,setActive]=useState('TÜMÜ');
+ const filtered=active==='TÜMÜ'?items:items.filter(i=>i.symbol===active);
+ const chart=items.filter(i=>i.netInflow1d!==null);
+ const max=Math.max(1,...chart.map(i=>Math.abs(i.netInflow1d!)));
+ const kpis=[['Net varlık',summary?.netAssetsUsd,false],['Günlük net akış',summary?.netInflow1d,true],['API dönemi net akış',summary?.netInflow30d,true],['Kümülatif net giriş',summary?.cumNetInflowUsd,false]] as const;
+ return <div className="space-y-6">
+  <nav aria-label="Breadcrumb" className="flex gap-2 text-xs text-[var(--card-muted)]"><Link href="/">Kriptonik</Link><span>/</span><span>ETF</span></nav>
+  <header className="space-y-3"><div className="flex items-start justify-between gap-3"><h1 className="text-2xl sm:text-3xl font-black tracking-tight flex items-center gap-2"><BarChart3 className="h-7 w-7 shrink-0 text-[#2962FF]"/>ABD Kripto Spot ETF Raporları</h1><button type="button" onClick={()=>void refresh()} disabled={loading} title="ETF raporlarını yenile" aria-label="ETF raporlarını yenile" className="rounded-lg border border-[var(--border)] p-2 disabled:opacity-50"><RefreshCw className="h-4 w-4"/></button></div>
+   <p className="text-sm text-[var(--card-muted)]">SoSoValue API raporları USD cinsindedir. Tarihler ABD işlem gününü gösterir; kaynağın web tablosundaki gün içi veya henüz tamamlanmamış tutarlar farklı olabilir.</p>
+   {updatedAt&&<p className="text-xs text-[var(--card-muted)]">Kaynak kontrolü: {new Date(updatedAt).toLocaleString('tr-TR')} · Sunucu yenileme aralığı: 10 dakika</p>}
+  </header>
+  {loading&&<p role="status" className="panel-card p-5 animate-pulse">ETF raporları yükleniyor…</p>}
+  {error&&<p role="status" className="panel-card p-5">ETF kaynağına şu anda erişilemiyor. Yenile düğmesiyle tekrar deneyebilirsiniz. Eksik veri sıfır olarak gösterilmez.</p>}
+  {!loading&&coverage&&<>
+   <section className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-4 space-y-2 text-sm" aria-label="ETF veri kapsamı"><p><strong>{coverage.listed} varlık listeleniyor · {coverage.available}/{coverage.apiSupported} API raporu alınabildi</strong></p><p className="text-[var(--card-muted)]">HYPE, ZEC, BNB, NEAR ve TRX SoSoValue web tablosunda bulunuyor; mevcut v1 API bu varlıkları desteklemiyor. Bu satırlardaki kaynak bağlantısı güncel web raporunu açar. Sayısal toplamlar yalnızca API kapsamındaki varlıkları içerir.</p>{coverage.unavailable.length>0&&<p role="status">Rapor alınamayan API varlıkları: {coverage.unavailable.join(', ')}. Ortak gün toplamı hesaplanamadı.</p>}</section>
+   <section className="space-y-3" aria-label="Aynı güne ait ETF toplamları"><h2 className="text-base font-bold">Aynı gün karşılaştırması · {dateLabel(summary?.date??null)}</h2><p className="text-xs text-[var(--card-muted)]">{summary?.assetCount??0} API varlığının ortak rapor günü. Tüm ABD kripto ETF piyasasının toplamı değildir; aşağıdaki satırlar kendi son rapor günlerini gösterir. Dönem toplamı: {summary?.windowStart??'—'} – {summary?.date??'—'}.</p><div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{kpis.map(([label,value,isSigned])=><div key={label} className="cockpit-card p-4 space-y-2"><p className="text-xs text-[var(--card-muted)]">{label}</p><p title={value==null?'Hesaplanamadı':fullUsd.format(value)} className={'text-xl sm:text-2xl font-black font-mono '+(isSigned?tone(value):'')}>{isSigned?signed(value):formatLargeUsd(value)}</p></div>)}</div></section>
+   <section className="panel-card rounded-2xl p-4 sm:p-5 space-y-4"><h2 className="font-bold">Varlıkların son raporlarındaki günlük net akış</h2><div className="space-y-3">{chart.map(i=><div key={i.symbol} className="flex items-center gap-2 text-xs"><div className="w-24 sm:w-32 shrink-0"><strong>{i.symbol}</strong><span className="block text-[10px] text-[var(--card-muted)]">{i.date}</span></div><div className="flex-1 h-5 rounded bg-[var(--background)] relative overflow-hidden"><div className="absolute inset-y-0 left-1/2 border-l border-[var(--border)]"/><div className={'absolute inset-y-0 rounded '+(i.netInflow1d!>=0?'left-1/2 bg-[#00C087]':'right-1/2 bg-[#FF3B56]')} style={{width:Math.abs(i.netInflow1d!)/max*50+'%'}}/></div><span title={fullUsd.format(i.netInflow1d!)} className={'w-20 sm:w-24 text-right font-mono shrink-0 '+tone(i.netInflow1d)}>{signed(i.netInflow1d)}</span></div>)}</div><p className="text-xs text-[var(--card-muted)]">Grafikteki rapor tarihleri farklı olabilir. Grafiğin çubukları tek bir günün toplamını oluşturmaz; eksik akışlar grafiğe dahil edilmez.</p></section>
+   <section className="space-y-3"><h2 className="text-lg font-bold">Varlık bazında rapor ve kaynak</h2><div className="flex flex-wrap gap-2">{['TÜMÜ',...items.map(i=>i.symbol)].map(s=><button key={s} type="button" aria-pressed={active===s} onClick={()=>setActive(s)} className={'rounded-full px-3 py-1.5 text-xs border border-[var(--border)] '+(active===s?'bg-[var(--tab-active-bg)] text-white':'text-[var(--card-muted)]')}>{s}</button>)}</div>
+    <div className="panel-card rounded-2xl overflow-x-auto"><table className="w-full min-w-[780px] text-xs sm:text-sm"><caption className="sr-only">SoSoValue son API raporları; USD tutarlar ve varlıkların ayrı rapor günleri</caption><thead><tr className="border-b border-[var(--border)] text-[var(--card-muted)]">{['Varlık / rapor günü','Net akış (1g)','Dönem net akış','Kümülatif giriş','Net varlık','İşlem tutarı','Durum / kaynak'].map(h=><th key={h} scope="col" className="p-3 text-left whitespace-nowrap">{h}</th>)}</tr></thead><tbody>{filtered.map(i=><tr key={i.symbol} className="border-b border-[var(--border)] last:border-0 hover:bg-[var(--card-hover)]"><th scope="row" className="p-3 text-left"><span className="font-bold">{i.symbol}</span><span className="block text-xs font-normal text-[var(--card-muted)]">{i.name}</span><span className="block text-[10px] font-normal text-[var(--card-muted)]">{i.date??'API raporu yok'}</span></th>{[i.netInflow1d,i.netInflow30d,i.cumNetInflowUsd,i.netAssetsUsd,i.valueTradedUsd].map((v,index)=><td key={index} title={v==null?'Veri mevcut değil':fullUsd.format(v)+(index===1?' · '+i.windowStart+' – '+i.date:'')} className={'p-3 whitespace-nowrap font-mono '+(index<2?tone(v):'')}>{index<2?signed(v):formatLargeUsd(v)}</td>)}<td className="p-3"><span className={'block text-xs mb-1 '+(i.status==='reported'?'text-[var(--card-muted)]':'text-amber-500')}>{i.status==='reported'?'API raporu':i.status==='unsupported'?'API kapsamı dışında':i.status==='pending'?'Akış verisi bekleniyor':'Kaynağa erişilemedi'}</span><a href={i.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex gap-1 items-center underline text-xs">SoSoValue <ExternalLink className="h-3 w-3"/></a></td></tr>)}</tbody></table></div>
+   </section>
+   <details className="panel-card rounded-2xl p-5 text-sm"><summary className="cursor-pointer font-bold">Veriler nasıl okunur?</summary><div className="mt-3 space-y-2 text-[var(--card-muted)]"><p>Net akış, fonlara net giriş veya fondan net çıkıştır. Tek başına kurumsal alım/satım ya da fiyat yönü anlamına gelmez. İşlem tutarı ise ETF paylarının borsadaki USD işlem hacmidir.</p><p>Dönem net akışı, kaynağın sunduğu en fazla 30 takvim günlük kayıtları kapsar. Gerçek başlangıç ve bitiş tarihleri toplamların altında ve dönem değerlerinin açıklamasında gösterilir. Hafta sonu ve tatillerde kayıt olmayabilir. Boş kayıtlar sıfıra dönüştürülmez. Toplamlar yalnızca tüm API varlıklarının ortak rapor gününde hesaplanır.</p><p>SoSoValue web sayfası kısmi güncel açıklamaları gösterebilir; API raporunun tarihi ve kapsamı farklı olabilir. Bu nedenle gün içi web tablosuyla birebir eşitlik beklenmemelidir.</p><p>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</p></div></details>
+  </>}
+ </div>;
 }

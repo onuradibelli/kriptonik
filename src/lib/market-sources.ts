@@ -71,7 +71,8 @@ export function trailingReturn(rows: Array<{ ts: number; close: number }>, curre
 export function etfRows(data: any): any[] {
   assertApiSuccess(data);
   if (!Array.isArray(data.data)) throw new Error('ETF veri dizisi yok');
-  return data.data.map((r: any) => ({ date: String(r.date || '').slice(0, 10), netInflowUsd: numeric(r.total_net_inflow), valueTradedUsd: numeric(r.total_value_traded), netAssetsUsd: numeric(r.total_net_assets), cumNetInflowUsd: numeric(r.cum_net_inflow) })).filter((r: any) => /^\d{4}-\d{2}-\d{2}$/.test(r.date) && r.netInflowUsd !== null).sort((a: any, b: any) => b.date.localeCompare(a.date));
+  const rows = data.data.filter((r: any) => r && typeof r === 'object').map((r: any) => ({ date: String(r.date || '').slice(0, 10), netInflowUsd: numeric(r.total_net_inflow), valueTradedUsd: numeric(r.total_value_traded), netAssetsUsd: numeric(r.total_net_assets), cumNetInflowUsd: numeric(r.cum_net_inflow) })).filter((r: any) => /^\d{4}-\d{2}-\d{2}$/.test(r.date) && Number.isFinite(Date.parse(r.date + 'T00:00:00Z')) && new Date(r.date + 'T00:00:00Z').toISOString().slice(0,10) === r.date).sort((a: any, b: any) => b.date.localeCompare(a.date));
+  return rows.filter((r: any, index: number) => !index || rows[index - 1].date !== r.date);
 }
 export function bybitOi(row: any): number | null {
   const reported = numeric(row?.openInterestValue);

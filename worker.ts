@@ -1,5 +1,7 @@
+import {loadEtfReports} from './src/lib/etf-source.ts';
+import {buildEtfOverview, ETF_API_SYMBOLS, ETF_NAMES, etfSourceUrl, completeSum} from './src/lib/etf-data.ts';
 import {binanceLiquidation,bybitLiquidation,okxUsdtContract} from './src/lib/finance.ts';
-import { marketJson, sourceFetch, numeric, positive, parseSymbolList, isUsdtSymbol, loadSpotTickers, loadKlines, loadInstruments, bybitOi, contractRow, CONTRACT_ALIASES, etfRows, performanceFromCandles, BYBIT_SYMBOL_ALIASES, canonicalContractSymbol, contractMultiplier, loadGlobalMarket } from './src/lib/market-sources.ts';
+import { marketJson, sourceFetch, numeric, positive, parseSymbolList, isUsdtSymbol, loadSpotTickers, loadKlines, loadInstruments, bybitOi, contractRow, CONTRACT_ALIASES, performanceFromCandles, BYBIT_SYMBOL_ALIASES, canonicalContractSymbol, contractMultiplier, loadGlobalMarket } from './src/lib/market-sources.ts';
 /**
  * Kriptonik Canlı Türev Veri Worker — TypeScript
  * ----------------------------------------------
@@ -560,103 +562,28 @@ async function getRealLiquidation24h(env, hours = 24) {
 
 
 
-// ---------- SoSoValue ETF Canlı Veri ----------
+// ---------- SoSoValue ETF: shared, rate-limited report snapshot ----------
+const ETF_HEADERS = { ...JSON_HEADERS, 'Cache-Control': 'no-store', 'CDN-Cache-Control': 'no-store' };
 async function handleEtfFlows(env, url) {
   const symbol = (url.searchParams.get('symbol') || 'BTC').toUpperCase();
   const country = (url.searchParams.get('country') || 'US').toUpperCase();
-  if(!/^[A-Z0-9]{2,10}$/.test(symbol)||!/^[A-Z]{2}$/.test(country))return Response.json({error:'Geçersiz ETF isteği'},{status:400});
-
-  if (!env.SOSO_API_KEY) {
-    return new Response(JSON.stringify({ error: 'SOSO_API_KEY tanımlı değil.' }), { status: 503, headers: JSON_HEADERS });
-  }
-
-  const api_url = `${'https://openapi.sosovalue.com/openapi/v1'}/etfs/summary-history?symbol=${encodeURIComponent(symbol)}&country_code=${encodeURIComponent(country)}&limit=30`;
-
+  if (!/^[A-Z0-9]{2,10}$/.test(symbol) || !['US','HK'].includes(country)) return Response.json({error:'Geçersiz ETF isteği'},{status:400,headers:ETF_HEADERS});
+  const supported = country === 'US' ? ETF_API_SYMBOLS.includes(symbol) : ['BTC','ETH','SOL'].includes(symbol);
+  if (!supported) return Response.json({source:'sosovalue-unsupported',status:'unsupported',symbol,country,supported:false,items:[],sourceUrl:country==='US'&&ETF_NAMES[symbol]?etfSourceUrl(symbol):'https://sosovalue.com/assets/etf/us-crypto-spot',detail:'Bu varlık/ülke SoSoValue v1 API kapsamında değil. Güncel web raporunu kaynak bağlantısından kontrol edin.'},{headers:ETF_HEADERS});
+  if (!env.SOSO_API_KEY) return Response.json({error:'SOSO_API_KEY tanımlı değil.'},{status:503,headers:ETF_HEADERS});
   try {
-    const res = await sourceFetch(api_url, {
-      headers: {
-        'x-soso-api-key': env.SOSO_API_KEY,
-        'Accept': 'application/json',
-      },
-      signal: AbortSignal.timeout(8000),
-      cf: { cacheTtl: 300, cacheEverything: true },
-    } as RequestInit & { cf: Record<string, unknown> });
-    if (!res.ok) throw new Error(`SoSoValue HTTP ${res.status}`);
-    const json = await res.json();
-
-    if (json.code !== 0) throw new Error(json.message || 'SoSoValue error');
-
-    const data = etfRows(json);
-    if (!data.length) throw new Error('ETF rapor verisi yok');
-
-    // Toplamlar
-    let totalNet = 0, totalTraded = 0;
-    data.forEach((d) => { totalNet += d.netInflowUsd; totalTraded += d.valueTradedUsd; });
-
-    return new Response(JSON.stringify({
-      source: 'sosovalue-live',
-      symbol,
-      country,
-      updatedAt: new Date().toISOString(),
-      total: { netInflow: Math.round(totalNet), valueTraded: Math.round(totalTraded) },
-      items: data,
-    }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
-  } catch (e) {
-    return new Response(JSON.stringify({ error: String(e?.message || e).slice(0, 200), source: 'unavailable', detail: 'Sağlayıcı yanıtı alınamadı' }), {
-      status: 502, headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' }
-    });
-  }
+    const bundle = await loadEtfReports(env,country), report = bundle.reports.find(r=>r.symbol===symbol);
+    if (!report?.items.length) throw new Error('ETF raporu alınamadı');
+    return Response.json({source:'sosovalue-live',symbol,country,supported:true,updatedAt:bundle.updatedAt,
+      total:{netInflow:completeSum(report.items.map(r=>r.netInflowUsd)),valueTraded:completeSum(report.items.map(r=>r.valueTradedUsd))},items:report.items},{headers:ETF_HEADERS});
+  } catch { return Response.json({error:'SoSoValue raporuna şu anda erişilemiyor. Kısa süre sonra tekrar deneyin.',source:'unavailable'},{status:502,headers:{...ETF_HEADERS,'Retry-After':'60'}}); }
 }
-
-
-// ---------- SoSoValue ETF Genel Görünüm (tüm semboller) ----------
 async function handleEtfOverview(env) {
-  if (!env.SOSO_API_KEY) {
-    return new Response(JSON.stringify({ error: 'SOSO_API_KEY tanımlı değil.' }), { status: 503, headers: JSON_HEADERS });
-  }
-
-  const SYMBOLS = ['BTC', 'ETH', 'XRP', 'SOL', 'LTC', 'HBAR', 'DOGE', 'LINK', 'AVAX', 'DOT'];
-  const now = Date.now();
-
-  // Paralel tüm sembolleri çek (30 kayıt = 30 gün)
-  const results = await Promise.all(
-    SYMBOLS.map(async (symbol) => {
-      try {
-        const res = await sourceFetch(
-          `${'https://openapi.sosovalue.com/openapi/v1'}/etfs/summary-history?symbol=${symbol}&country_code=US&limit=30`,
-          { headers: { 'x-soso-api-key': env.SOSO_API_KEY, Accept: 'application/json' },
-            signal: AbortSignal.timeout(10000),
-            cf: { cacheTtl: 300, cacheEverything: true } } as RequestInit & { cf: Record<string, unknown> }
-        );
-        if (!res.ok) return { symbol, items: [] };
-        const json = await res.json();
-        const items = etfRows(json);
-        return { symbol, items };
-      } catch {
-        return { symbol, items: [] };
-      }
-    })
-  );
-
-  // Her sembol için 1s, 30s, cum, netAssets hesapla
-  const overview = results.filter(({ items }) => items.length > 0).map(({ symbol, items }) => {
-    const latest = items[0];
-    const cutoff = new Date(latest.date + 'T00:00:00Z').getTime() - 29 * 86400000;
-    const net30d = items.filter((r) => Date.parse(r.date) >= cutoff).reduce((sum, r) => sum + r.netInflowUsd, 0);
-    return { symbol, etfCount: null, date: latest.date, netInflow1d: latest.netInflowUsd, netInflow30d: net30d,
-      cumNetInflowUsd: latest.cumNetInflowUsd, netAssetsUsd: latest.netAssetsUsd, valueTradedUsd: latest.valueTradedUsd,
-      observations: items.length, window: '30 calendar days ending at latest report' };
-  });
-  if (!overview.length) return Response.json({ error: 'ETF kaynağından geçerli rapor alınamadı', source: 'unavailable' }, { status: 502, headers: JSON_HEADERS });
-
-  // Sıralama: netAssets'e göre büyükten küçüğe
-  overview.sort((a, b) => (b.netAssetsUsd ?? 0) - (a.netAssetsUsd ?? 0));
-
-  return new Response(JSON.stringify({
-    source: 'sosovalue-live',
-    updatedAt: new Date().toISOString(),
-    items: overview,
-  }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+  if (!env.SOSO_API_KEY) return Response.json({error:'SOSO_API_KEY tanımlı değil.'},{status:503,headers:ETF_HEADERS});
+  try {
+    const bundle = await loadEtfReports(env);
+    return Response.json({source:'sosovalue-live',updatedAt:bundle.updatedAt,...buildEtfOverview(bundle.reports)},{headers:ETF_HEADERS});
+  } catch { return Response.json({error:'SoSoValue raporuna şu anda erişilemiyor. Kısa süre sonra tekrar deneyin.',source:'unavailable'},{status:502,headers:{...ETF_HEADERS,'Retry-After':'60'}}); }
 }
 
 
@@ -798,7 +725,7 @@ async function sourceStatus(env){
  try{const r=await sourceFetch('https://www.tcmb.gov.tr/kurlar/today.xml');const xml=await r.text();sources['TCMB']={status:/<ForexBuying>[0-9.]+/.test(xml)?'erişilebilir':'şema hatası',frequency:'günlük bülten'}}catch{sources['TCMB']={status:'erişilemiyor'}}
  try{const r=await sourceFetch('https://mempool.space/api/blocks/tip/height');sources['Mempool.space']={status:positive((await r.text()).trim())!==null?'erişilebilir':'şema hatası'}}catch{sources['Mempool.space']={status:'erişilemiyor'}}
  if(!env.SOSO_API_KEY)sources['SoSoValue ETF']={status:'yapılandırma gerekli',detail:'SOSO_API_KEY Workers secret olarak tanımlanmalı'};
- else try{const j=await marketJson('https://openapi.sosovalue.com/openapi/v1/etfs/summary-history?symbol=BTC&country_code=US&limit=1',{headers:{'x-soso-api-key':env.SOSO_API_KEY}});sources['SoSoValue ETF']={status:etfRows(j).length?'erişilebilir':'rapor yok',frequency:'günlük rapor'}}catch{sources['SoSoValue ETF']={status:'erişilemiyor',detail:'Anahtar yetkisi veya sağlayıcı erişimi doğrulanamadı'}}
+ else try{const bundle=await loadEtfReports(env);const overview=buildEtfOverview(bundle.reports);sources['SoSoValue ETF']={status:overview.coverage.unavailable.length?'kısmi erişim':'erişilebilir',frequency:'günlük rapor',checkedAt:bundle.updatedAt,coverage:overview.coverage,detail:'Web kapsamı 15, v1 API kapsamı 10 varlık. HYPE/ZEC/BNB/NEAR/TRX API kapsamında değil.'}}catch{sources['SoSoValue ETF']={status:'erişilemiyor',detail:'Anahtar yetkisi veya sağlayıcı erişimi doğrulanamadı'}}
  try{const j=await getRealLiquidation24h(env);sources['Tasfiye kayıtları']={lastCollection:j.dataUpdatedAt,coverage:j.coverage,status:j.total.count?'kayıt mevcut':'henüz kayıt yok'}}catch{sources['Tasfiye kayıtları']={status:'veri alınamadı'}}
  const data={checkedAt:new Date().toISOString(),sources,note:'REST şema/erişim kontrolü. WebSocket abonelik ve olay testleri API denetim raporunda ayrı gösterilir.'};sourceHealthCache={at:Date.now(),data};return Response.json(data,{headers:{'Cache-Control':'no-store'}});
 }
@@ -1011,10 +938,9 @@ async function handlePerformanceSummary(env, url?) {
     try {
       const key = env && env.SOSO_API_KEY;
       if (!key) { out.etf = null; return; }
-      const r = await sourceFetch('https://openapi.sosovalue.com/openapi/v1/etfs/summary-history?symbol=BTC&country_code=US&limit=2', { headers: { 'x-soso-api-key': key, Accept: 'application/json' } });
-      const j = await r.json();
-      const arr = etfRows(j);
-      if (arr.length > 0) out.etf = { date: arr[0].date, netInflow: arr[0].netInflowUsd };
+      const bundle = await loadEtfReports(env);
+      const latest = bundle.reports.find(r=>r.symbol==='BTC')?.items[0];
+      out.etf = latest ? {date:latest.date,netInflow:latest.netInflowUsd,updatedAt:bundle.updatedAt,scope:'BTC'} : null;
     } catch { out.etf = null; }
   })());
 

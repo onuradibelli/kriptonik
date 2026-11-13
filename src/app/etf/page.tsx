@@ -5,8 +5,8 @@ import { buildPageMetadata } from '../../lib/seo';
 import EtfClient from './EtfClient';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Spot ETF Akışları — BTC, ETH ve SOL Kurumsal Net Sermaye | Kriptonik',
-  description: 'Spot Bitcoin, Ethereum ve Solana ETF fonlarının günlük net sermaye akışları, kümülatif girişler ve toplam fon büyüklükleri — SoSoValue verisiyle günlük güncellenir.',
+  title: 'Kripto Spot ETF Raporları ve Veri Kapsamı | Kriptonik',
+  description: 'BTC, ETH, XRP ve diğer kripto spot ETF raporları. SoSoValue API verileri, ortak rapor günü toplamları ve HYPE/ZEC dahil 15 varlığın kaynak bağlantıları.',
   path: '/etf/',
 });
 
