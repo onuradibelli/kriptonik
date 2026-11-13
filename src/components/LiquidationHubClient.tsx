@@ -1,6 +1,6 @@
 'use client';
 import {useTickers} from '../context/TickerContext';
-import {formatUsd} from '../lib/format';
+import {formatLargeUsd,formatUsd} from '../lib/format';
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
@@ -13,8 +13,14 @@ import { Flame, ArrowRight, Search, Layers, HelpCircle, ArrowUpRight } from 'luc
 import { normalizePair } from '../lib/useLiveDerivatives';
 import { useLiquidationUnified } from '../lib/useLiquidationUnified';
 import DataFreshness from './DataFreshness';
+import {useRealLiquidation24h} from '../lib/useRealLiquidation24h';
 
 interface LiquidationHubClientProps {
+}
+
+function PeriodSummary(){
+  const hour=useRealLiquidation24h(60000,1),four=useRealLiquidation24h(60000,4),twelve=useRealLiquidation24h(60000,12),day=useRealLiquidation24h(60000,24);
+  return <section className="panel-card p-4 sm:p-6 space-y-4" aria-labelledby="period-summary"><div><h2 id="period-summary" className="font-black text-lg">Dönemlere Göre Tasfiyeler</h2><p className="text-xs text-[var(--card-muted)] mt-1">Kayan zaman aralıklarında izlenen kayıtlar · Tüm piyasanın eksiksiz toplamı değildir</p></div><div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{([[1,hour],[4,four],[12,twelve],[24,day]] as const).map(([hours,data])=><div key={hours} className="rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] p-4"><span className="text-xs font-semibold text-[var(--card-muted)]">Son {hours} saat</span><strong className="block font-mono text-lg sm:text-xl mt-1">{data.hasData?formatLargeUsd(data.total.longUsd+data.total.shortUsd):'—'}</strong><div className="flex justify-between gap-2 text-[11px] mt-3"><span className="text-[#00A86B] dark:text-[#00E699]">Uzun {data.hasData?formatLargeUsd(data.total.longUsd):'—'}</span><span className="text-[#FF3B56]">Kısa {data.hasData?formatLargeUsd(data.total.shortUsd):'—'}</span></div></div>)}</div></section>;
 }
 
 export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
@@ -48,6 +54,7 @@ export default function LiquidationHubClient({ }: LiquidationHubClientProps) {
   return (
     <div className="space-y-8">
       <LiquidationTreemap />
+      <PeriodSummary />
       <div className="flex justify-end">
         <DataFreshness updatedAt={real24.updatedAt} isLive={real24.hasData} label="Çoklu borsa tasfiye kayıtları" />
       </div>
