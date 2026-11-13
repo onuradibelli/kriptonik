@@ -12,7 +12,7 @@ SoSoValue v1 API ile web tablosu aynı kapsamı ve aynı rapor anını sunmuyor.
 
 ## Kota ve güvenlik
 
-Anahtar yalnızca şifreli GitHub Actions sırrı `SOSO_API_KEY` üzerinden Cloudflare Worker sırrına aktarılır. Kaynak dosyalarına, tarayıcıya veya ZIP paketine eklenmez. GitHub CI mevcut Cloudflare yayın erişimini kullanır. `keep_vars: true` diğer Worker sırlarını korur.
+Anahtar yalnızca şifreli GitHub Actions sırrı `SOSO_API_KEY` üzerinden Cloudflare Worker `SOSO_ETF_API_KEY` sırrına aktarılır. Önceki `SOSO_API_KEY` değişkeni yalnızca eski kurulumlar için yedek isimdir; yeni şifreli sır önceliklidir. Kaynak dosyalarına, tarayıcıya veya ZIP paketine eklenmez. GitHub CI mevcut Cloudflare yayın erişimini kullanır. `keep_vars: true` diğer Worker sırlarını korur.
 
 Resmî v1 kota: anahtar başına 20 istek/dakika, 100.000 istek/ay. Overview, geçmiş, kaynak durumu ve performans özeti aynı 10 dakikalık D1 önbelleğini paylaşır. D1 yenileme kilidi farklı Worker konumlarının aynı anda toplu istek göndermesini engeller; US/HK birlikte en fazla 13 istek/yenileme yapar. Sağlayıcı hata verirse bir dakika tekrar fırtınası önlenir. Yanıtta kaynak kontrol zamanı korunur; tarayıcı/CDN yanıtları `no-store` kullanır. Anahtar değişince önbellek anahtarı da değişir; sırın kendisi D1'e yazılmaz.
 

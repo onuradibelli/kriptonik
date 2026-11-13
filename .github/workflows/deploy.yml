@@ -58,7 +58,7 @@ jobs:
         shell: bash
         run: |
           if [ -n "$SOSO_API_KEY" ]; then
-            printf '%s' "$SOSO_API_KEY" | npx --no-install wrangler secret put SOSO_API_KEY
+            printf '%s' "$SOSO_API_KEY" | npx --no-install wrangler secret put SOSO_ETF_API_KEY
           fi
       - name: Deploy (wrangler — package.json sürümüyle sabit)
         env:

@@ -6,12 +6,16 @@ const TTL = 10 * 60 * 1000;
 type Bundle = { updatedAt: string; expiresAt: number; reports: EtfReport[] };
 const memory = new Map<string, { until: number; data: Bundle }>();
 const pending = new Map<string, Promise<Bundle>>();
+// Prefer the encrypted binding. The legacy name may be an existing plain-text
+// Cloudflare variable and cannot be converted in-place by the secrets API.
+export function sosoApiKey(env: any): string | undefined { return env.SOSO_ETF_API_KEY || env.SOSO_API_KEY; }
 
 // D1 coordinates all Worker locations: a visitor refresh cannot trigger ten
 // new paid/quota-limited calls. Cache identifiers contain a digest, never a key.
 export async function loadEtfReports(env: any, country = 'US'): Promise<Bundle> {
-  if (!env.SOSO_API_KEY) throw new Error('SOSO_API_KEY tanımlı değil');
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(env.SOSO_API_KEY));
+  const apiKey = sosoApiKey(env);
+  if (!apiKey) throw new Error('SOSO_ETF_API_KEY tanımlı değil');
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(apiKey));
   const id = 'v1:' + country + ':' + Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
   const cached = memory.get(id);
   if (cached && cached.until > Date.now()) return cached.data;
@@ -37,7 +41,7 @@ export async function loadEtfReports(env: any, country = 'US'): Promise<Bundle> 
         const url = new URL('https://openapi.sosovalue.com/openapi/v1/etfs/summary-history');
         url.search = new URLSearchParams({ symbol, country_code: country, limit: '30' }).toString();
         // Do not use credential-blind Cloudflare fetch caching on this request.
-        const response = await sourceFetch(url.toString(), { headers: { 'x-soso-api-key': env.SOSO_API_KEY, Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
+        const response = await sourceFetch(url.toString(), { headers: { 'x-soso-api-key': apiKey, Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
         const items = etfRows(await response.json());
         return { symbol, items, unavailable: !items.length };
       } catch { return { symbol, items: [], unavailable: true }; }

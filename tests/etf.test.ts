@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {ETF_API_SYMBOLS,buildEtfOverview,etfWindow,completeSum} from '../src/lib/etf-data.ts';
 import {etfRows} from '../src/lib/market-sources.ts';
-import {loadEtfReports} from '../src/lib/etf-source.ts';
+import {loadEtfReports,sosoApiKey} from '../src/lib/etf-source.ts';
 import worker from '../worker.ts';
 const row=(date:string,n:number|null)=>({date,netInflowUsd:n,netAssetsUsd:100,cumNetInflowUsd:10,valueTradedUsd:20});
 test('ETF totals align every asset to the common day; newer XRP is not added to old BTC',()=>{
@@ -55,4 +55,10 @@ test('a temporary provider error is explicit and partial reports retry after one
  const original=globalThis.fetch;let calls=0;const env={SOSO_API_KEY:'partial-test-secret',LIQ_DB:fakeDb()};
  globalThis.fetch=async(input:any)=>{calls++;return String(input).includes('symbol=ETH&')?new Response('rate limited',{status:429}):Response.json({code:0,data:[{date:'2026-11-11',total_net_inflow:0}]})};
  try{const result=await loadEtfReports(env);assert.equal(calls,10);assert.equal(result.expiresAt-Date.parse(result.updatedAt),60000);assert.deepEqual(buildEtfOverview(result.reports).coverage.unavailable,['ETH']);assert.equal(buildEtfOverview(result.reports).summary.netInflow1d,null);await loadEtfReports(env);assert.equal(calls,10);}finally{globalThis.fetch=original;}
+});
+
+test('encrypted ETF binding takes precedence over the legacy variable',()=>{
+ assert.equal(sosoApiKey({SOSO_ETF_API_KEY:'new-test-key',SOSO_API_KEY:'old-test-key'}),'new-test-key');
+ assert.equal(sosoApiKey({SOSO_API_KEY:'old-test-key'}),'old-test-key');
+ assert.equal(sosoApiKey({}),undefined);
 });

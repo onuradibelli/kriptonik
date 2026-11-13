@@ -1,4 +1,4 @@
-import {loadEtfReports} from './src/lib/etf-source.ts';
+import {loadEtfReports,sosoApiKey} from './src/lib/etf-source.ts';
 import {buildEtfOverview, ETF_API_SYMBOLS, ETF_NAMES, etfSourceUrl, completeSum} from './src/lib/etf-data.ts';
 import {binanceLiquidation,bybitLiquidation,okxUsdtContract} from './src/lib/finance.ts';
 import { marketJson, sourceFetch, numeric, positive, parseSymbolList, isUsdtSymbol, loadSpotTickers, loadKlines, loadInstruments, bybitOi, contractRow, CONTRACT_ALIASES, performanceFromCandles, BYBIT_SYMBOL_ALIASES, canonicalContractSymbol, contractMultiplier, loadGlobalMarket } from './src/lib/market-sources.ts';
@@ -16,6 +16,7 @@ export interface Env {
   CONTACT_ADMIN_SECRET?: string;
   DEPLOY_WEBHOOK_SECRET?: string;
   SOSO_API_KEY?: string;
+  SOSO_ETF_API_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
 }
 
@@ -570,7 +571,7 @@ async function handleEtfFlows(env, url) {
   if (!/^[A-Z0-9]{2,10}$/.test(symbol) || !['US','HK'].includes(country)) return Response.json({error:'Geçersiz ETF isteği'},{status:400,headers:ETF_HEADERS});
   const supported = country === 'US' ? ETF_API_SYMBOLS.includes(symbol) : ['BTC','ETH','SOL'].includes(symbol);
   if (!supported) return Response.json({source:'sosovalue-unsupported',status:'unsupported',symbol,country,supported:false,items:[],sourceUrl:country==='US'&&ETF_NAMES[symbol]?etfSourceUrl(symbol):'https://sosovalue.com/assets/etf/us-crypto-spot',detail:'Bu varlık/ülke SoSoValue v1 API kapsamında değil. Güncel web raporunu kaynak bağlantısından kontrol edin.'},{headers:ETF_HEADERS});
-  if (!env.SOSO_API_KEY) return Response.json({error:'SOSO_API_KEY tanımlı değil.'},{status:503,headers:ETF_HEADERS});
+  if (!sosoApiKey(env)) return Response.json({error:'SOSO_ETF_API_KEY tanımlı değil.'},{status:503,headers:ETF_HEADERS});
   try {
     const bundle = await loadEtfReports(env,country), report = bundle.reports.find(r=>r.symbol===symbol);
     if (!report?.items.length) throw new Error('ETF raporu alınamadı');
@@ -579,7 +580,7 @@ async function handleEtfFlows(env, url) {
   } catch { return Response.json({error:'SoSoValue raporuna şu anda erişilemiyor. Kısa süre sonra tekrar deneyin.',source:'unavailable'},{status:502,headers:{...ETF_HEADERS,'Retry-After':'60'}}); }
 }
 async function handleEtfOverview(env) {
-  if (!env.SOSO_API_KEY) return Response.json({error:'SOSO_API_KEY tanımlı değil.'},{status:503,headers:ETF_HEADERS});
+  if (!sosoApiKey(env)) return Response.json({error:'SOSO_ETF_API_KEY tanımlı değil.'},{status:503,headers:ETF_HEADERS});
   try {
     const bundle = await loadEtfReports(env);
     return Response.json({source:'sosovalue-live',updatedAt:bundle.updatedAt,...buildEtfOverview(bundle.reports)},{headers:ETF_HEADERS});
@@ -724,7 +725,7 @@ async function sourceStatus(env){
  try{const j=await globalMarketWithStorage(env);sources['Global piyasa']={status:j.stale?'son kayıt (gecikmiş)':'erişilebilir',source:j.source,fallbackFor:j.unavailable,dataUpdatedAt:j.dataUpdatedAt,fetchedAt:j.fetchedAt,providerErrors:j.providerErrors}}catch{sources['Global piyasa']={status:'erişilemiyor'}}
  try{const r=await sourceFetch('https://www.tcmb.gov.tr/kurlar/today.xml');const xml=await r.text();sources['TCMB']={status:/<ForexBuying>[0-9.]+/.test(xml)?'erişilebilir':'şema hatası',frequency:'günlük bülten'}}catch{sources['TCMB']={status:'erişilemiyor'}}
  try{const r=await sourceFetch('https://mempool.space/api/blocks/tip/height');sources['Mempool.space']={status:positive((await r.text()).trim())!==null?'erişilebilir':'şema hatası'}}catch{sources['Mempool.space']={status:'erişilemiyor'}}
- if(!env.SOSO_API_KEY)sources['SoSoValue ETF']={status:'yapılandırma gerekli',detail:'SOSO_API_KEY Workers secret olarak tanımlanmalı'};
+ if(!sosoApiKey(env))sources['SoSoValue ETF']={status:'yapılandırma gerekli',detail:'SOSO_ETF_API_KEY Workers secret olarak tanımlanmalı'};
  else try{const bundle=await loadEtfReports(env);const overview=buildEtfOverview(bundle.reports);sources['SoSoValue ETF']={status:overview.coverage.unavailable.length?'kısmi erişim':'erişilebilir',frequency:'günlük rapor',checkedAt:bundle.updatedAt,coverage:overview.coverage,detail:'Web kapsamı 15, v1 API kapsamı 10 varlık. HYPE/ZEC/BNB/NEAR/TRX API kapsamında değil.'}}catch{sources['SoSoValue ETF']={status:'erişilemiyor',detail:'Anahtar yetkisi veya sağlayıcı erişimi doğrulanamadı'}}
  try{const j=await getRealLiquidation24h(env);sources['Tasfiye kayıtları']={lastCollection:j.dataUpdatedAt,coverage:j.coverage,status:j.total.count?'kayıt mevcut':'henüz kayıt yok'}}catch{sources['Tasfiye kayıtları']={status:'veri alınamadı'}}
  const data={checkedAt:new Date().toISOString(),sources,note:'REST şema/erişim kontrolü. WebSocket abonelik ve olay testleri API denetim raporunda ayrı gösterilir.'};sourceHealthCache={at:Date.now(),data};return Response.json(data,{headers:{'Cache-Control':'no-store'}});
@@ -936,7 +937,7 @@ async function handlePerformanceSummary(env, url?) {
 
   jobs.push((async () => {
     try {
-      const key = env && env.SOSO_API_KEY;
+      const key = env && sosoApiKey(env);
       if (!key) { out.etf = null; return; }
       const bundle = await loadEtfReports(env);
       const latest = bundle.reports.find(r=>r.symbol==='BTC')?.items[0];
