@@ -1,6 +1,5 @@
 import { SITE_URL } from '../lib/site-url';
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import AdsenseScript from '../components/AdsenseScript';
 import './globals.css';
 import Header from '../components/Header';
@@ -171,9 +170,7 @@ d.setAttribute('data-blur',p.reduceBlur?'reduced':'full');
         <TickerProvider>
           <Header announcements={announcements} />
           <main id="main-content" className="flex-1 w-full max-w-7xl mx-auto px-4 py-6 pb-20 md:pb-6">
-            <Suspense fallback={<p role="status">Sayfa yükleniyor…</p>}>
-              {children}
-            </Suspense>
+            {children}
           </main>
           <Footer />
           <CommandPalette />
