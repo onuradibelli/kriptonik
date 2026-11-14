@@ -36,12 +36,12 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#00C087]/15 text-[#00C087] border border-[#00C087]/25">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#00C087]/15 text-[#00C087] border border-[#00C087]/25">
               <Calculator className="h-4 w-4" />
             </div>
-            <h2 className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
+            <h2 className="text-base font-bold text-[var(--foreground)] flex flex-wrap items-center gap-2">
               <span>Canlı Türk Lirası (TL) Hesaplama & Çevirici</span>
-              <span className="rounded bg-[#2962FF]/15 text-[#2962FF] px-2 py-0.5 text-[11px] font-mono font-bold">KAYNAKLI KUR</span>
+              <span className="shrink-0 whitespace-nowrap rounded bg-[#2962FF]/15 text-[#2962FF] px-2 py-0.5 text-[11px] font-mono font-bold">KAYNAKLI KUR</span>
             </h2>
           </div>
           <p className="mt-1 text-xs text-[var(--card-muted)]">
@@ -57,12 +57,12 @@ export default function KacTlConverter({ initialSlug = '1-dolar-kac-tl' }: { ini
       </div>
 
       {/* Currency Switcher Quick Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto no-scrollbar">
         {items.map((it) => (
           <button
             key={it.slug}
             onClick={() => setSelectedSlug(it.slug)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-mono font-semibold transition-all flex items-center gap-1.5 ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-mono font-semibold transition-all flex shrink-0 whitespace-nowrap items-center gap-1.5 ${
               selectedSlug === it.slug
                 ? 'bg-[#2962FF] text-white shadow-xs'
                 : 'bg-[var(--card-subtle)] text-[var(--card-muted)] hover:text-[var(--foreground)] border border-[var(--border)]'

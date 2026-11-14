@@ -21,7 +21,7 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
   const { data: liveDerivs } = useLiveDerivatives(60000);
   const kur = useLiveKurTr();
   const usdtRate: number | null = kur.usdtTry;
-  const majorSymbols = ['BTC', 'ETH', 'SOL', 'BNB'];
+  const majorSymbols = ['BTC', 'ETH', 'SOL', 'XRP'];
 
   const majorCoins = majorSymbols
     .map((sym) => COINS_DATA.find((c) => c.symbol === sym))
@@ -43,9 +43,6 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
             CANLI AKIŞ
           </span>
         </div>
-        <span className="hidden sm:inline-block text-xs font-mono text-[var(--card-muted)]">
-          {usdtRate !== null ? `1 USDT = ₺${usdtRate.toFixed(2)}` : '1 USDT = ₺—'}
-        </span>
       </div>
 
       {/* 4 Primary Major Asset Cards */}

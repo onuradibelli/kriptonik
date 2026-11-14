@@ -2,12 +2,14 @@
 import type {LiveTicker} from '../context/TickerContext';
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import {createPortal} from 'react-dom';
 import Link from 'next/link';
 import { CoinData } from '../lib/types';
 import { COINS_CLIENT_DATA as COINS_DATA } from '../lib/coins-client';
 import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { computeSquarifiedTreemap, TreemapNode } from '../lib/squarify';
 import CoinIcon from './CoinIcon';
+import AlternativeMarketViews from './AlternativeMarketViews';
 import { 
   ChevronDown, 
   TrendingUp, 
@@ -102,18 +104,20 @@ const getTradingViewColor = (change: number, isStable: boolean): { bg: string; t
   }; // Deep ruby red
 };
 
+function FullscreenPortal({active,children}:{active:boolean;children:React.ReactNode}){return active&&typeof document!=='undefined'?createPortal(children,document.body):<>{children}</>}
+
 export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: CryptoMarketHeatmapGridProps) {
   const [filterGroup, setFilterGroup] = useState<CoinFilter>('ALL');
   const kur = useLiveKurTr();
   const [isSectorMode, setIsSectorMode] = useState<boolean>(false);
-  const [viewMode,setViewMode]=useState<'treemap'|'sector'|'grid'>('treemap');
+  const [viewMode,setViewMode]=useState<'treemap'|'sector'|'grid'|'bubbles'|'momentum'|'balance'>('treemap');
   const [fullscreen,setFullscreen]=useState(false);
   const [fullscreenError,setFullscreenError]=useState('');
   const [fallbackFullscreen,setFallbackFullscreen]=useState(false);
   const panelRef=useRef<HTMLDivElement>(null);
-  const toggleFullscreen=async()=>{if(fallbackFullscreen){setFallbackFullscreen(false);setFullscreen(false);return}try{if(document.fullscreenElement===panelRef.current)await document.exitFullscreen();else if(panelRef.current)await panelRef.current.requestFullscreen();setFullscreenError('')}catch{setFallbackFullscreen(true);setFullscreen(true);setFullscreenError('')}};
+  const toggleFullscreen=async()=>{if(fallbackFullscreen){setFallbackFullscreen(false);setFullscreen(false);return}try{if(document.fullscreenElement===containerRef.current)await document.exitFullscreen();else if(containerRef.current)await containerRef.current.requestFullscreen();setFullscreenError('')}catch{setFallbackFullscreen(true);setFullscreen(true);setFullscreenError('')}};
   useEffect(()=>{if(!fallbackFullscreen)return;const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape'){setFallbackFullscreen(false);setFullscreen(false)}};document.addEventListener('keydown',onKey);return()=>document.removeEventListener('keydown',onKey)},[fallbackFullscreen]);
-  useEffect(()=>{const update=()=>setFullscreen(document.fullscreenElement===panelRef.current);document.addEventListener('fullscreenchange',update);return()=>document.removeEventListener('fullscreenchange',update)},[]);
+  useEffect(()=>{const update=()=>setFullscreen(document.fullscreenElement===containerRef.current);document.addEventListener('fullscreenchange',update);return()=>document.removeEventListener('fullscreenchange',update)},[]);
   const [weightMetric, setWeightMetric] = useState<'MARKET_CAP' | 'VOLUME'>('MARKET_CAP');
   const [timeframe, setTimeframe] = useState<'24H' | '1H' | '7D'>('24H');
   const [hoveredCoin, setHoveredCoin] = useState<{
@@ -136,8 +140,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
       if (containerRef.current) {
         const w = containerRef.current.clientWidth;
         // Keep a golden 16:9 or 16:10 ratio on desktop, square-like on mobile
-        const top=panelRef.current ? containerRef.current.getBoundingClientRect().top-panelRef.current.getBoundingClientRect().top : 100;
-        const h = fullscreen ? Math.max(180, (panelRef.current?.clientHeight || window.innerHeight) - top - 80) : w > 768 ? Math.max(580, Math.round(w * 0.58)) : 500;
+        const h = fullscreen ? Math.max(180, containerRef.current.clientHeight || window.innerHeight) : w > 768 ? Math.max(580, Math.round(w * 0.58)) : 500;
         setCanvasDimensions({ width: w, height: h });
       }
     };
@@ -286,7 +289,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
   };
 
   return (
-    <div ref={panelRef} className={"market-map-panel panel-card p-4 sm:p-5 space-y-4 select-none "+(fallbackFullscreen?"is-fullscreen-fallback":"")}>
+    <div ref={panelRef} className="market-map-panel panel-card p-4 sm:p-5 space-y-4 select-none">
       {/* 1. Header Toolbar Matching TradingView & Finviz */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
         {/* Left Title & Status */}
@@ -302,7 +305,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
 
         {/* Right Controls: Filters matching TradingView Dropdowns */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs">
-          <div role="group" aria-label="Harita görünümü" className="flex flex-wrap gap-1 rounded-xl border border-[var(--border)] p-1">{([['treemap','Harita'],['sector','Sektörler'],['grid','Kartlar']] as const).map(([mode,label])=><button key={mode} type="button" aria-pressed={viewMode===mode} onClick={()=>{setViewMode(mode);setIsSectorMode(mode==='sector')}} className={'rounded-lg px-2 py-1.5 font-bold '+(viewMode===mode?'bg-[#2962ff] text-white':'text-[var(--card-muted)]')}>{label}</button>)}</div>
+          <div role="group" aria-label="Harita görünümü" className="flex flex-wrap gap-1 rounded-xl border border-[var(--border)] p-1">{([['treemap','Harita'],['sector','Sektörler'],['grid','Kartlar'],['bubbles','Baloncuklar'],['momentum','Momentum'],['balance','Denge']] as const).map(([mode,label])=><button key={mode} type="button" aria-pressed={viewMode===mode} onClick={()=>{setViewMode(mode);setIsSectorMode(mode==='sector')}} className={'rounded-lg px-2 py-1.5 font-bold '+(viewMode===mode?'bg-[#2962ff] text-white':'text-[var(--card-muted)]')}>{label}</button>)}</div>
           <button type="button" onClick={()=>void toggleFullscreen()} className="tool-button" aria-label={fullscreen?'Tam ekrandan çık':'Tam ekran aç'}><Maximize2 className="h-4 w-4"/>{fullscreen?'Tam ekrandan çık':'Tam ekran'}</button>
           {/* 1. Coin Universe Filter (TradingView "Crypto COINS_DATA ⌄") */}
           <div className="relative">
@@ -361,13 +364,14 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
 
       {fullscreenError&&<p role="status" className="text-xs text-red-500">{fullscreenError}</p>}
       {/* 2. SQUARIFIED TREEMAP CANVAS (TRADINGVIEW & FINVIZ STYLE) */}
-      <div 
+      <FullscreenPortal active={fallbackFullscreen}><div
         ref={containerRef}
-        style={{ height: `${canvasDimensions.height}px` }}
-        className="w-full relative rounded-xl overflow-hidden border border-[var(--border)] bg-slate-900 shadow-inner"
+        style={{ height: fullscreen ? '100dvh' : `${canvasDimensions.height}px` }}
+        className={"market-map-canvas w-full relative rounded-xl overflow-hidden border border-[var(--border)] bg-slate-900 shadow-inner "+(fallbackFullscreen?"is-fullscreen-fallback":"")}
         onMouseLeave={() => setHoveredCoin(null)}
       >
-        {viewMode==='grid' ? <div className="h-full overflow-auto p-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-1 content-start">{mappedCoins.map(coin=>{const colors=getTradingViewColor(coin.effectiveChange,['USDT','USDC','FDUSD','DAI','USDE','TUSD','PYUSD'].includes(coin.symbol.toUpperCase()));return <Link key={coin.id} href={`/kripto/${coin.slug}/`} className={`rounded-lg p-3 min-h-[100px] flex flex-col justify-between ${colors.bg} ${colors.text}`}><span className="flex items-center gap-2"><CoinIcon symbol={coin.symbol} name={coin.name} imageUrl={coin.imageUrl} size={26}/><strong>{coin.symbol}</strong></span><span className="font-mono font-bold">{coin.effectiveChange>=0?'+':''}{coin.effectiveChange.toFixed(2)}%</span><span className="text-xs font-mono">${formatPrice(coin.effectivePrice)}</span></Link>})}</div> : !isSectorMode ? (
+        {fullscreen&&<div className="market-fullscreen-controls"><label><span className="sr-only">Görünüm seç</span><select aria-label="Tam ekran görünümü" value={viewMode} onChange={e=>{const mode=e.target.value as typeof viewMode;setViewMode(mode);setIsSectorMode(mode==='sector')}}><option value="treemap">Harita</option><option value="sector">Sektörler</option><option value="grid">Kartlar</option><option value="bubbles">Baloncuklar</option><option value="momentum">Momentum</option><option value="balance">Denge</option></select></label><button type="button" onClick={()=>void toggleFullscreen()} aria-label="Tam ekrandan çık">✕ <span>Çık</span></button></div>}
+        {(viewMode==='bubbles'||viewMode==='momentum'||viewMode==='balance') ? <AlternativeMarketViews mode={viewMode} coins={mappedCoins}/> : viewMode==='grid' ? <div className="h-full overflow-auto p-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-1 content-start">{mappedCoins.map(coin=>{const colors=getTradingViewColor(coin.effectiveChange,['USDT','USDC','FDUSD','DAI','USDE','TUSD','PYUSD'].includes(coin.symbol.toUpperCase()));return <Link key={coin.id} href={`/kripto/${coin.slug}/`} className={`rounded-lg p-3 min-h-[100px] flex flex-col justify-between ${colors.bg} ${colors.text}`}><span className="flex items-center gap-2"><CoinIcon symbol={coin.symbol} name={coin.name} imageUrl={coin.imageUrl} size={26}/><strong>{coin.symbol}</strong></span><span className="font-mono font-bold">{coin.effectiveChange>=0?'+':''}{coin.effectiveChange.toFixed(2)}%</span><span className="text-xs font-mono">${formatPrice(coin.effectivePrice)}</span></Link>})}</div> : !isSectorMode ? (
           /* A) UNIFIED GLOBAL TREEMAP (TRADINGVIEW STYLE - SCREENSHOT 2) */
           globalNodes.map((node) => {
             const coin = node.data;
@@ -618,7 +622,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
             </div>
           </div>
         )}
-      </div>
+      </div></FullscreenPortal>
 
       {/* 4. Color Scale Legend Matching TradingView & Finviz */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs font-mono text-[var(--card-muted)]">
