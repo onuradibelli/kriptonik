@@ -512,3 +512,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {o
 .liq-large { animation: liq-glow 2.4s ease-in-out 2; background-color: rgba(245,158,11,.08); }
 .liq-enter.liq-large { animation: liq-arrive .45s ease-out both, liq-glow 2.4s ease-in-out 2; }
 @media (prefers-reduced-motion: reduce) { .liq-enter,.liq-large,.liq-enter.liq-large { animation: none; } }
+
+/* Shared visual language for interactive market tools. */
+.tool-hero { position:relative; overflow:hidden; padding:clamp(1.25rem,3vw,2.25rem); border:1px solid var(--border); border-radius:24px; background:radial-gradient(circle at 90% 5%,#2962ff1c,transparent 38%),radial-gradient(circle at 5% 95%,#00c08712,transparent 35%),var(--card); box-shadow:0 12px 36px #1526540b; }
+.tool-hero h1 { letter-spacing:-.035em; }
+.tool-surface.panel-card { background:radial-gradient(circle at 100% 0,#2962ff0d,transparent 33%),var(--card); box-shadow:0 12px 36px #1526540b; }
+.tool-surface input,.tool-surface select { border-radius:12px; }

@@ -382,7 +382,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
             const isMicro = !isSmall;
 
             // Icon size dynamically matched to block dimensions
-            const iconSize = isHuge ? 44 : isLarge ? 30 : isMedium ? 22 : isSmall ? 16 : 14;
+            const iconSize = isHuge ? (h >= 170 ? 54 : 34) : isLarge ? 28 : isMedium ? 22 : isSmall ? 16 : 14;
 
             return (
               <Link
@@ -426,21 +426,21 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
 
                   {/* 2. Coin Name / Symbol (TradingView Screenshot 2: "Bitcoin", "Ethereum", "BNB", "XRP") */}
                   <span className={`font-black tracking-tight leading-none drop-shadow-sm truncate max-w-full px-0.5 ${
-                    isHuge ? 'text-lg sm:text-xl' : isLarge ? 'text-xs sm:text-sm' : isMedium ? 'text-[12px]' : 'text-[11px]'
+                    isHuge ? 'text-xl sm:text-2xl' : isLarge ? 'text-sm sm:text-base' : isMedium ? 'text-xs' : 'text-[11px]'
                   }`}>
                     {isHuge || (isLarge && coin.name.length <= 10) ? coin.name : coin.symbol}
                   </span>
 
                   {/* 3. 24h Change % */}
                   <span className={`font-mono font-bold leading-tight drop-shadow-sm mt-0.5 truncate max-w-full ${
-                    isHuge ? 'text-sm sm:text-base' : isLarge ? 'text-xs' : 'text-[11px]'
+                    isHuge ? 'text-base sm:text-xl' : isLarge ? 'text-sm' : 'text-[11px]'
                   }`}>
                     {coin.effectiveChange >= 0 ? '+' : ''}{coin.effectiveChange.toFixed(2)}%
                   </span>
 
                   {/* 4. Formatted Price on Big Tiles */}
-                  {isHuge && (
-                    <span className="text-[12px] font-mono opacity-90 mt-1 drop-shadow-sm font-semibold">
+                  {isHuge && h >= 145 && (
+                    <span className="text-sm sm:text-lg font-mono opacity-90 mt-1 drop-shadow-sm font-semibold">
                       ${formatPrice(coin.effectivePrice)}
                     </span>
                   )}

@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { buildPageMetadata } from '../../lib/seo';
 import WhaleTracker from '../../components/WhaleTracker';
+import EvmWhaleSnapshot from '../../components/EvmWhaleSnapshot';
 import { ShieldAlert, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Balina Takibi — Bitcoin Mempool Büyük Transferler | Kriptonik',
-  description: 'Bitcoin mempool\'undaki büyük transferler (≥10 BTC) gerçek zamanlı: mempool.space canlı verisiyle işlem hash\'leri, miktarlar ve USD karşılıkları.',
+  title: 'Balina Takibi — Bitcoin ve Stablecoin Transferleri | Kriptonik',
+  description: 'Bitcoin mempool işlemleri ve seçili ağlardaki büyük stablecoin transferleri, kapsam ve kaynaklarıyla.',
   path: '/balina-takibi/',
 });
 
@@ -21,7 +22,7 @@ export default function WhaleTrackerPage() {
         name: 'Kriptoda Balina Transferleri (Whale Alert) Neden Önemlidir?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Borsalara yapılan büyük miktarda coin transferleri (Inflow) genellikle satış baskısı yaratabilecek potansiyel satış hazırlığını; borsalardan soğuk cüzdanlara çekilen miktarlar (Outflow) ise uzun vadeli biriktirmeyi ve piyasadaki arzın azaldığını gösterir.'
+          text: 'Büyük transferler zincir üzerinde hareketi gösterir; tek başına cüzdan sahibini, satış niyetini veya piyasanın yönünü belirlemez.'
         }
       }
     ]
@@ -41,20 +42,21 @@ export default function WhaleTrackerPage() {
       </nav>
 
       {/* Hero */}
-      <div className="space-y-3">
+      <div className="tool-hero space-y-3">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00C087]/15 text-[#00C087]">
             <ShieldAlert className="h-5 w-5" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)]">
-            Bitcoin Büyük Mempool İşlemleri
+            Büyük Transfer Radarı
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
-          Bitcoin mempool içindeki büyük işlemleri izleyin. Adres sahipleri tanımlanmaz; işlem çıktıları para üstünü içerebilir ve borsa giriş/çıkışı anlamına gelmez.
+          Bitcoin mempool gözlemleri ve Ethereum, BNB Chain, Arbitrum üzerindeki seçili stablecoin transferlerini kaynak kapsamlarıyla takip edin. Adres sahipliği ve transfer amacı belirlenmez.
         </p>
       </div>
 
+      <EvmWhaleSnapshot />
       <WhaleTracker />
     </div>
   );

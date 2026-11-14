@@ -31,10 +31,13 @@ export interface KurTrState {
 
 export function useLiveKurTr(refreshMs=30000):KurTrState {
  const {data:raw,isFresh}=useSharedResource<any>('/api/kur-tr',refreshMs);
+ const {data:trTicker,isFresh:trFresh}=useSharedResource<any>('https://api.binance.me/api/v3/ticker/price?symbol=USDTTRY',refreshMs);
+ const trPrice=Number(trTicker?.data?.price ?? trTicker?.price);
+ const binanceTrPrice=trFresh && trTicker && (trTicker.data?.symbol ?? trTicker.symbol)==='USDTTRY' && Number.isFinite(trPrice) && trPrice>0 ? trPrice : null;
  const j=isFresh?raw:null;
  const {tickers}=useTickers();const bn=tickers.USDTTRY;
  const binanceUsdtTry=bn?.lastUpdated && Date.now()-bn.lastUpdated<60000?bn.price:null;
  const yahooAt=Number(j?.quotes?.usdTryYahoo?.dataUpdatedAt)||0;const yahooFresh=yahooAt>0 && Date.now()-yahooAt<20*60000;
  const usdtTry=binanceUsdtTry??(isFresh?j?.usdtTry:null)??null;const usdTry=isFresh?(yahooFresh?j?.usdTryYahoo:j?.usdTry??j?.tcmbUsdTry)??null:null;
- return {usdtTry,usdTry,usdtSource:binanceUsdtTry!==null?'Binance spot':j?.quotes?.usdtTry?.source??null,usdSource:yahooFresh?'Yahoo (gösterge)':j?.quotes?.usdTry?.source??'TCMB',quotes:j?.quotes??{},btcTry:j?.btcTry??null,ethTry:j?.ethTry??null,usdtTryChangePct:j?.usdtTryChangePct??null,usdtPremiumPct:usdtTry&&usdTry?(usdtTry/usdTry-1)*100:null,binanceUsdtTry,btcturkUsdtTry:j?.usdtTry??null,bybitTrUsdtTry:j?.bybitTrUsdtTry??null,tcmbUsdTry:j?.tcmbUsdTry??null,usdTryYahoo:j?.usdTryYahoo??null,binanceTrUsdtTry:j?.binanceTrUsdtTry??null,okxTrUsdtTry:j?.okxTrUsdtTry??null,paribuUsdtTry:j?.paribuUsdtTry??null,updatedAt:j?.updatedAt??null,isLive:isFresh && usdtTry!==null};
+ return {usdtTry,usdTry,usdtSource:binanceUsdtTry!==null?'Binance spot':j?.quotes?.usdtTry?.source??null,usdSource:yahooFresh?'Yahoo (gösterge)':j?.quotes?.usdTry?.source??'TCMB',quotes:j?.quotes??{},btcTry:j?.btcTry??null,ethTry:j?.ethTry??null,usdtTryChangePct:j?.usdtTryChangePct??null,usdtPremiumPct:usdtTry&&usdTry?(usdtTry/usdTry-1)*100:null,binanceUsdtTry,btcturkUsdtTry:j?.usdtTry??null,bybitTrUsdtTry:j?.bybitTrUsdtTry??null,tcmbUsdTry:j?.tcmbUsdTry??null,usdTryYahoo:j?.usdTryYahoo??null,binanceTrUsdtTry:binanceTrPrice??j?.binanceTrUsdtTry??null,okxTrUsdtTry:j?.okxTrUsdtTry??null,paribuUsdtTry:j?.paribuUsdtTry??null,updatedAt:j?.updatedAt??null,isLive:isFresh && usdtTry!==null};
 }

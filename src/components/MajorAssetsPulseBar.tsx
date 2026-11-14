@@ -134,9 +134,9 @@ export default function MajorAssetsPulseBar({ tickers }: MajorAssetsPulseBarProp
 
               {/* 24h High / Low Range Slider */}
               <div className="mt-3.5 space-y-1">
-                <div className="flex items-center justify-between text-[12px] font-mono text-[var(--card-muted)]">
-                  <span>En Düşük: {liveTick ? formatUsd(low24) : '—'}</span>
-                  <span>En Yüksek: {liveTick ? formatUsd(high24) : '—'}</span>
+                <div className="flex items-center justify-between gap-2 text-[10px] min-[400px]:text-[11px] 2xl:text-[12px] font-mono text-[var(--card-muted)]">
+                  <span className="whitespace-nowrap">En Düşük: {liveTick ? formatUsd(low24) : '—'}</span>
+                  <span className="whitespace-nowrap">En Yüksek: {liveTick ? formatUsd(high24) : '—'}</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-[var(--background)] overflow-hidden">
                   <div

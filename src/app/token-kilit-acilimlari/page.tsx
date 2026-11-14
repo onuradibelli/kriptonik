@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { buildPageMetadata } from '../../lib/seo';
 import { COINS_DATA } from '../../lib/data';
 import TokenUnlockCalendar from '../../components/TokenUnlockCalendar';
+import UpcomingUnlocks from '../../components/UpcomingUnlocks';
 import { Calendar, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -57,6 +58,7 @@ export default function TokenUnlockHubPage() {
       </div>
 
       {/* Main Calendar Component */}
+      <UpcomingUnlocks />
       <TokenUnlockCalendar  />
     </div>
   );
