@@ -383,12 +383,14 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
             const h = node.height;
             const isHuge = w >= 130 && h >= 100;
             const isLarge = w >= 80 && h >= 65;
-            const isMedium = w >= 52 && h >= 44;
             const isSmall = w >= 34 && h >= 30;
-            const isMicro = !isSmall;
-
-            // Icon size dynamically matched to block dimensions
-            const iconSize = isHuge ? (h >= 170 ? 54 : 34) : isLarge ? 28 : isMedium ? 22 : isSmall ? 16 : 14;
+            // Scale typography with tile dimensions while keeping space for each line.
+            const symbolSize = Math.max(11, Math.min(36, w * 0.12, h * 0.16));
+            const changeSize = Math.max(11, Math.min(30, w * 0.105, h * 0.14));
+            const priceSize = Math.max(12, Math.min(24, w * 0.085, h * 0.11));
+            const showPrice = w >= 110 && h >= 105 && coin.effectivePrice > 0;
+            const showIcon = isSmall && h >= (showPrice ? 155 : 75) && w >= 55;
+            const iconSize = Math.round(Math.min(42, Math.max(18, Math.min(w, h) * 0.16)));
 
             return (
               <Link
@@ -418,7 +420,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
                   className={`w-full h-full rounded-[2px] border ${colors.border} ${colors.bg} ${colors.text} flex flex-col items-center justify-center text-center p-1 overflow-hidden transition-all duration-150 group-hover:brightness-110 group-hover:ring-2 group-hover:ring-white`}
                 >
                   {/* 1. Official Coin Logo Displayed on ALL Visible Tiles */}
-                  {!isMicro && (
+                  {showIcon && (
                     <div className="shrink-0 mb-1 flex items-center justify-center">
                       <CoinIcon
                         symbol={coin.symbol}
@@ -431,22 +433,18 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
                   )}
 
                   {/* 2. Coin Name / Symbol (TradingView Screenshot 2: "Bitcoin", "Ethereum", "BNB", "XRP") */}
-                  <span className={`font-black tracking-tight leading-none drop-shadow-sm truncate max-w-full px-0.5 ${
-                    isHuge ? 'text-xl sm:text-2xl' : isLarge ? 'text-sm sm:text-base' : isMedium ? 'text-xs' : 'text-[11px]'
-                  }`}>
+                  <span style={{ fontSize: symbolSize }} className="font-black tracking-tight leading-none drop-shadow-sm truncate max-w-full px-0.5">
                     {isHuge || (isLarge && coin.name.length <= 10) ? coin.name : coin.symbol}
                   </span>
 
                   {/* 3. 24h Change % */}
-                  <span className={`font-mono font-bold leading-tight drop-shadow-sm mt-0.5 truncate max-w-full ${
-                    isHuge ? 'text-base sm:text-xl' : isLarge ? 'text-sm' : 'text-[11px]'
-                  }`}>
+                  <span style={{ fontSize: changeSize }} className="font-mono font-bold leading-tight drop-shadow-sm mt-0.5 truncate max-w-full">
                     {coin.effectiveChange >= 0 ? '+' : ''}{coin.effectiveChange.toFixed(2)}%
                   </span>
 
                   {/* 4. Formatted Price on Big Tiles */}
-                  {isHuge && h >= 145 && (
-                    <span className="text-sm sm:text-lg font-mono opacity-90 mt-1 drop-shadow-sm font-semibold">
+                  {showPrice && (
+                    <span style={{ fontSize: priceSize }} className="font-mono leading-tight max-w-full truncate opacity-95 mt-1 drop-shadow-sm font-semibold">
                       ${formatPrice(coin.effectivePrice)}
                     </span>
                   )}
