@@ -3,7 +3,7 @@ const ORIGIN='https://72-14-191-48.sslip.io';
 const PUBLIC_KEY='MCowBQYDK2VwAyEAt4P/rywfmttb29spymRdKVVL6qhEaFp6Fndd1pUz9vk=';
 const cache=new Map<string,{at:number,data:any}>(),pending=new Map<string,Promise<any>>();
 let keyPromise:Promise<CryptoKey>|null=null;
-export async function loadServerLiquidations(path:'snapshot'|'recent'|'history',hours=24){
+export async function loadServerLiquidations(path:'snapshot'|'recent'|'history'|'whale',hours=24){
  const h=Math.max(1,Math.min(24,Math.floor(hours)||24)),name=path+(path==='snapshot'?'?hours='+h:'');const old=cache.get(name);if(old&&Date.now()-old.at<3000)return old.data;
  if(pending.has(name))return pending.get(name)!;
  const job=(async()=>{const response=await fetch(ORIGIN+'/'+name,{signal:AbortSignal.timeout(8000),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Server unavailable');const signature=response.headers.get('x-kriptonik-signature');if(!signature)throw new Error('Missing signature');const body=await response.text();

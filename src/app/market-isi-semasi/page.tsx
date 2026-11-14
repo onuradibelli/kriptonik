@@ -71,7 +71,7 @@ export default function MarketHeatmapPage() {
               Canlı Kripto Market Isı Şeması (Crypto Heatmap)
             </h1>
             <p className="text-xs sm:text-sm text-[var(--card-muted)] mt-0.5 max-w-3xl leading-relaxed">
-              Piyasadaki sermaye rotasyonunu tek bakışta keşfedin. Hacim ağırlıklı treemap blokları, 24 saatlik net getiri baremleri ve Binance canlı WebSocket fiyat hattı.
+              Piyasadaki sermaye rotasyonunu tek bakışta keşfedin. Blokları referans piyasa değerine veya 24 saatlik hacme göre boyutlandırın; renklerle 24 saatlik değişimi inceleyin.
             </p>
           </div>
         </div>
@@ -96,10 +96,10 @@ export default function MarketHeatmapPage() {
           <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
             <h3 className="font-bold text-sm text-[var(--foreground)] flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#00E699]" />
-              <span>1. Blok Boyutları (Hacim Ağırlığı)</span>
+              <span>1. Blok Boyutları</span>
             </h3>
             <p>
-              Isı haritasında her karo, varlığın 24 saatlik küresel işlem hacmine ve likiditesine göre boyutlandırılır. Bitcoin ve Ethereum pastadaki en büyük dilimi oluştururken, altcoinlerin görece büyüklüğü o günkü sermaye ilgisini yansıtır.
+              Harita bloklarının boyutu seçtiğiniz referans piyasa değeri veya 24 saatlik işlem hacmine göre belirlenir. Bu referans verileri canlı fiyatlarla aynı sıklıkta güncellenmeyebilir.
             </p>
           </div>
 

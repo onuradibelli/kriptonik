@@ -362,6 +362,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
         </div>
       </div>
 
+      <p className="text-xs text-[var(--card-muted)]">Blok boyutu: {weightMetric === 'MARKET_CAP' ? 'referans piyasa değeri' : 'referans 24 saatlik hacim'} · Listede {COINS_DATA.length} varlık, seçili filtrede fiyatı bulunan {mappedCoins.length} varlık.</p>
       {fullscreenError&&<p role="status" className="text-xs text-red-500">{fullscreenError}</p>}
       {/* 2. SQUARIFIED TREEMAP CANVAS (TRADINGVIEW & FINVIZ STYLE) */}
       <FullscreenPortal active={fallbackFullscreen}><div
@@ -638,7 +639,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
         </div>
 
         <div className="flex items-center gap-3">
-          <span>Toplam Varlık: <strong className="text-[var(--foreground)]">{mappedCoins.length}</strong></span>
+          <span>Haritada fiyatı bulunan: <strong className="text-[var(--foreground)]">{mappedCoins.length}</strong></span>
           <span>Ağırlık: <strong className="text-[var(--foreground)]">{weightMetric === 'MARKET_CAP' ? 'Piyasa Değeri' : '24s Hacim'}</strong></span>
         </div>
       </div>

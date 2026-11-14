@@ -606,7 +606,8 @@ export default {
     if(url.pathname==='/api/fng') return handleFng();
     if(url.pathname==='/api/market-global') {try{const j=await globalMarketWithStorage(env);return Response.json({ok:true,...j,updatedAt:new Date(j.fetchedAt).toISOString()},{headers:{...JSON_HEADERS,'Cache-Control':j.stale?'no-store':'public, max-age=180'}})}catch{return Response.json({ok:false,error:'Global piyasa kaynakları erişilemiyor; kullanılabilir son kayıt yok'},{status:502,headers:JSON_HEADERS})}}
     if(url.pathname==='/api/mempool') return handleMempool(url);
-    if(url.pathname==='/api/whale-evm') {try{const cache=(caches as any).default;const cacheKey=new Request('https://kriptonik.com/api/whale-evm');const cached=await cache.match(cacheKey);if(cached)return cached;const data=await loadWhaleEvm();const response=Response.json(data,{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=30, s-maxage=30'}});if(data.networks.some(n=>n.ok))ctx.waitUntil(cache.put(cacheKey,response.clone()));return response}catch{return Response.json({error:'Zincir kaynaklarına ulaşılamadı'},{status:502})}}
+    if(url.pathname==='/api/whale-evm') {try{return Response.json(await loadServerLiquidations('whale'),{headers:{...JSON_HEADERS,'Cache-Control':'no-store'}})}catch{return Response.json({error:'Sürekli zincir takibine ulaşılamadı'},{status:503})}}
+    if(url.pathname==='/api/whale-evm-snapshot') {try{const cache=(caches as any).default;const cacheKey=new Request('https://kriptonik.com/api/whale-evm');const cached=await cache.match(cacheKey);if(cached)return cached;const data=await loadWhaleEvm();const response=Response.json(data,{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=30, s-maxage=30'}});if(data.networks.some(n=>n.ok))ctx.waitUntil(cache.put(cacheKey,response.clone()));return response}catch{return Response.json({error:'Zincir kaynaklarına ulaşılamadı'},{status:502})}}
 
 
     if (url.pathname === '/api/derivatives') {

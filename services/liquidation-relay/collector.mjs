@@ -2,6 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {startLocalServer} from './server.mjs';
+import {startWhaleCollector} from './whales.mjs';
 
 // A durable outgoing queue: only public, exchange-origin USDT-M liquidations
 // are relayed. Coin-M requires verified contract metadata and is excluded.
@@ -55,7 +56,8 @@ async function pollHistory(){if(pollingHistory)return;pollingHistory=true;const 
  try{const meta=await get('https://api.hbdm.com/linear-swap-api/v1/swap_contract_info'),contracts=(meta.data||[]).filter(r=>r.contract_status===1).map(r=>r.contract_code);if(!contracts.length)throw new Error('empty instruments');const offset=(Math.floor(Date.now()/120000)*8)%contracts.length;for(let i=0;i<Math.min(8,contracts.length);i++){const name=contracts[(offset+i)%contracts.length],j=await get('https://api.hbdm.com/linear-swap-api/v3/swap_liquidation_orders?contract='+encodeURIComponent(name)+'&trade_type=0&limit=100');if(j.code!==200||!Array.isArray(j.data))throw new Error('invalid response');for(const order of j.data)enqueue({venue:'HTX',message:{order}})}states.HTX.connected=true}catch(e){states.HTX.connected=false;console.error('HTX history',String(e))}
  let gmxOk=0;for(const chain of ['arbitrum','avalanche','megaeth'])try{const tokens=await get(`https://${chain}-api.gmxinfra.io/tokens`),tokenMap=new Map((tokens.tokens||[]).map(r=>[r.address.toLowerCase(),r.symbol]));for(let page=0;page<2;page++){const query=`{ tradeActions(where:{orderType_eq:7,eventName_eq:"OrderExecuted",timestamp_gte:${Math.floor((Date.now()-25*3600000)/1000)}},orderBy:timestamp_DESC,limit:500,offset:${page*500}){id orderType eventName sizeDeltaUsd isLong timestamp marketAddress} marketInfos(limit:1000){id indexTokenAddress} }`;const r=await fetch(`https://gmx.squids.live/gmx-synthetics-${chain}:prod/api/graphql`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query}),signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error('index HTTP '+r.status);const j=await r.json();if(j.errors||!j.data)throw new Error('index schema');const markets=new Map(j.data.marketInfos.map(x=>[x.id.toLowerCase(),tokenMap.get(x.indexTokenAddress.toLowerCase())]));for(const trade of j.data.tradeActions){const symbol=markets.get(trade.marketAddress?.toLowerCase());if(symbol)enqueue({venue:'GMX',message:{chain,symbol,trade}})}if(j.data.tradeActions.length<500)break}gmxOk++}catch(e){console.error('GMX '+chain,String(e))}states.GMX.connected=gmxOk>0;pollingHistory=false;
 }
-startLocalServer(db,states,secret);
+const whaleCollector=startWhaleCollector(db);
+startLocalServer(db,states,secret,8791,whaleCollector);
 await prepare();for(const venue of Object.keys(streams))connect(venue);
 setInterval(scanHyperliquid,60000);setInterval(verifyHyperliquid,2000);setInterval(pollHistory,120000);setInterval(()=>{db.prepare('DELETE FROM queue WHERE sent=1 AND created<?').run(Date.now()-49*3600000);db.prepare('DELETE FROM hl_candidates WHERE ts<?').run(Date.now()-49*3600000)},3600000);scanHyperliquid();pollHistory();
 process.on('SIGTERM',()=>{db.close();process.exit(0)});
