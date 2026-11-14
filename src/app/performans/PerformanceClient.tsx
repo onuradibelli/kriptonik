@@ -265,13 +265,13 @@ export default function PerformanceClient() {
                 </td></tr>
               ) : sorted.map((i) => (
                 <tr key={i.symbol} className="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/50 transition-colors">
-                  <td className="py-3 pr-3 sticky left-0 bg-[var(--card)] group/row relative">
+                  <td className="py-3 pr-3 sticky left-0 bg-[var(--card)] group/row relative hover:z-40 focus-within:z-40">
                     <Link href={`/performans/${i.symbol}/`}
                       className="flex items-center gap-2.5 font-black text-[var(--foreground)] hover:text-[var(--tab-active-bg)] transition-colors">
                       <span className="text-base">{i.symbol}</span>
                     </Link>
                     {/* Hover tooltip */}
-                    <div className="pointer-events-none absolute left-0 top-full z-30 mt-1 hidden group-hover/row:block rounded-xl border border-[var(--border)] bg-[var(--popover)] p-3 shadow-xl w-64">
+                    <div className="pointer-events-none absolute left-0 top-full z-30 mt-1 hidden group-hover/row:block rounded-xl border border-[var(--border)] bg-white dark:bg-[#101827] p-3 shadow-xl w-64">
                       <div className="text-sm font-black text-[var(--foreground)] mb-1.5">{i.symbol} · {i.name}</div>
                       <div className="space-y-1 text-xs font-mono">
                         {PERIODS.map((p) => (

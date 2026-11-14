@@ -106,6 +106,14 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
   const [filterGroup, setFilterGroup] = useState<CoinFilter>('ALL');
   const kur = useLiveKurTr();
   const [isSectorMode, setIsSectorMode] = useState<boolean>(false);
+  const [viewMode,setViewMode]=useState<'treemap'|'sector'|'grid'>('treemap');
+  const [fullscreen,setFullscreen]=useState(false);
+  const [fullscreenError,setFullscreenError]=useState('');
+  const [fallbackFullscreen,setFallbackFullscreen]=useState(false);
+  const panelRef=useRef<HTMLDivElement>(null);
+  const toggleFullscreen=async()=>{if(fallbackFullscreen){setFallbackFullscreen(false);setFullscreen(false);return}try{if(document.fullscreenElement===panelRef.current)await document.exitFullscreen();else if(panelRef.current)await panelRef.current.requestFullscreen();setFullscreenError('')}catch{setFallbackFullscreen(true);setFullscreen(true);setFullscreenError('')}};
+  useEffect(()=>{if(!fallbackFullscreen)return;const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape'){setFallbackFullscreen(false);setFullscreen(false)}};document.addEventListener('keydown',onKey);return()=>document.removeEventListener('keydown',onKey)},[fallbackFullscreen]);
+  useEffect(()=>{const update=()=>setFullscreen(document.fullscreenElement===panelRef.current);document.addEventListener('fullscreenchange',update);return()=>document.removeEventListener('fullscreenchange',update)},[]);
   const [weightMetric, setWeightMetric] = useState<'MARKET_CAP' | 'VOLUME'>('MARKET_CAP');
   const [timeframe, setTimeframe] = useState<'24H' | '1H' | '7D'>('24H');
   const [hoveredCoin, setHoveredCoin] = useState<{
@@ -128,15 +136,17 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
       if (containerRef.current) {
         const w = containerRef.current.clientWidth;
         // Keep a golden 16:9 or 16:10 ratio on desktop, square-like on mobile
-        const h = w > 768 ? Math.max(580, Math.round(w * 0.58)) : 500;
+        const top=panelRef.current ? containerRef.current.getBoundingClientRect().top-panelRef.current.getBoundingClientRect().top : 100;
+        const h = fullscreen ? Math.max(180, (panelRef.current?.clientHeight || window.innerHeight) - top - 80) : w > 768 ? Math.max(580, Math.round(w * 0.58)) : 500;
         setCanvasDimensions({ width: w, height: h });
       }
     };
 
     updateSize();
     window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
-  }, []);
+    const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(updateSize):null;if(containerRef.current)observer?.observe(containerRef.current);
+    return () => {window.removeEventListener('resize', updateSize);observer?.disconnect()};
+  }, [fullscreen]);
 
   // Map real-time Binance tickers and filter by category/limit
   const mappedCoins = useMemo(() => {
@@ -276,7 +286,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
   };
 
   return (
-    <div className="panel-card p-4 sm:p-5 space-y-4 select-none">
+    <div ref={panelRef} className={"market-map-panel panel-card p-4 sm:p-5 space-y-4 select-none "+(fallbackFullscreen?"is-fullscreen-fallback":"")}>
       {/* 1. Header Toolbar Matching TradingView & Finviz */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
         {/* Left Title & Status */}
@@ -292,6 +302,8 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
 
         {/* Right Controls: Filters matching TradingView Dropdowns */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs">
+          <div role="group" aria-label="Harita görünümü" className="flex flex-wrap gap-1 rounded-xl border border-[var(--border)] p-1">{([['treemap','Harita'],['sector','Sektörler'],['grid','Kartlar']] as const).map(([mode,label])=><button key={mode} type="button" aria-pressed={viewMode===mode} onClick={()=>{setViewMode(mode);setIsSectorMode(mode==='sector')}} className={'rounded-lg px-2 py-1.5 font-bold '+(viewMode===mode?'bg-[#2962ff] text-white':'text-[var(--card-muted)]')}>{label}</button>)}</div>
+          <button type="button" onClick={()=>void toggleFullscreen()} className="tool-button" aria-label={fullscreen?'Tam ekrandan çık':'Tam ekran aç'}><Maximize2 className="h-4 w-4"/>{fullscreen?'Tam ekrandan çık':'Tam ekran'}</button>
           {/* 1. Coin Universe Filter (TradingView "Crypto COINS_DATA ⌄") */}
           <div className="relative">
             <select
@@ -336,17 +348,6 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
             <ChevronDown className="h-3.5 w-3.5 absolute right-2.5 top-2.5 pointer-events-none text-[var(--card-muted)]" />
           </div>
 
-          {/* 4. Sector Toggle Checkbox (Finviz Screenshot 3) */}
-          <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card-subtle)] cursor-pointer font-bold text-[var(--foreground)] transition-colors">
-            <input
-              type="checkbox"
-              checked={isSectorMode}
-              onChange={(e) => setIsSectorMode(e.target.checked)}
-              className="rounded border-[var(--border)] text-[#2962FF] focus:ring-0 cursor-pointer h-3.5 w-3.5"
-            />
-            <span>Sektör</span>
-          </label>
-
           {/* 5. Screener Link */}
           <Link
             href="/kripto/bitcoin/"
@@ -358,6 +359,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
         </div>
       </div>
 
+      {fullscreenError&&<p role="status" className="text-xs text-red-500">{fullscreenError}</p>}
       {/* 2. SQUARIFIED TREEMAP CANVAS (TRADINGVIEW & FINVIZ STYLE) */}
       <div 
         ref={containerRef}
@@ -365,7 +367,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
         className="w-full relative rounded-xl overflow-hidden border border-[var(--border)] bg-slate-900 shadow-inner"
         onMouseLeave={() => setHoveredCoin(null)}
       >
-        {!isSectorMode ? (
+        {viewMode==='grid' ? <div className="h-full overflow-auto p-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-1 content-start">{mappedCoins.map(coin=>{const colors=getTradingViewColor(coin.effectiveChange,['USDT','USDC','FDUSD','DAI','USDE','TUSD','PYUSD'].includes(coin.symbol.toUpperCase()));return <Link key={coin.id} href={`/kripto/${coin.slug}/`} className={`rounded-lg p-3 min-h-[100px] flex flex-col justify-between ${colors.bg} ${colors.text}`}><span className="flex items-center gap-2"><CoinIcon symbol={coin.symbol} name={coin.name} imageUrl={coin.imageUrl} size={26}/><strong>{coin.symbol}</strong></span><span className="font-mono font-bold">{coin.effectiveChange>=0?'+':''}{coin.effectiveChange.toFixed(2)}%</span><span className="text-xs font-mono">${formatPrice(coin.effectivePrice)}</span></Link>})}</div> : !isSectorMode ? (
           /* A) UNIFIED GLOBAL TREEMAP (TRADINGVIEW STYLE - SCREENSHOT 2) */
           globalNodes.map((node) => {
             const coin = node.data;

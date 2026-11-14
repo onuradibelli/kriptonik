@@ -42,7 +42,7 @@ export default function WhaleTrackerPage() {
       </nav>
 
       {/* Hero */}
-      <div className="tool-hero space-y-3">
+      <div className="tool-hero whale-hero space-y-3">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00C087]/15 text-[#00C087]">
             <ShieldAlert className="h-5 w-5" />

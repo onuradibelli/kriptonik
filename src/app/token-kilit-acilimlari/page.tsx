@@ -43,7 +43,7 @@ export default function TokenUnlockHubPage() {
       </nav>
 
       {/* Hero */}
-      <div className="space-y-3">
+      <div className="tool-hero unlock-hero space-y-3">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#D97706]/15 text-[#D97706] dark:text-[#F2C14E]">
             <Calendar className="h-5 w-5" />
