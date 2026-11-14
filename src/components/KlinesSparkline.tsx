@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Sparkline from './Sparkline';
 import { useKlines } from '../lib/useKlines';
 
@@ -24,10 +24,23 @@ export default function KlinesSparkline({
   height = 32,
   className = ''
 }: KlinesSparklineProps) {
-  const { closes } = useKlines(symbol, 100);
+  const container = useRef<HTMLSpanElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = container.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') { setVisible(true); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) { setVisible(true); observer.disconnect(); }
+    }, { rootMargin: '200px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const { closes } = useKlines(visible ? symbol : undefined, 100);
   const recent = closes ? closes.slice(-24) : undefined;
 
   return (
+    <span ref={container} style={{ display: 'inline-block', width, height }}>
     <Sparkline
       change24h={change24h}
       width={width}
@@ -35,5 +48,6 @@ export default function KlinesSparkline({
       data={recent}
       className={className}
     />
+    </span>
   );
 }

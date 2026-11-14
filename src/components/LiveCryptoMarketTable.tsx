@@ -140,32 +140,6 @@ export default function LiveCryptoMarketTable({
     return filteredCoins.slice(start, start + pageSize);
   }, [filteredCoins, currentPage, pageSize]);
 
-  // P2-1: Skeleton loading state
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (Object.keys(tickers).length > 0) {
-      setIsLoading(false);
-    } else {
-      const timer = setTimeout(() => setIsLoading(false), 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [tickers]);
-
-  // Skeleton state
-  if (isLoading) {
-    return (
-      <div className="space-y-6 p-6 bg-[var(--background)] rounded-2xl text-[var(--card-muted)]">
-        <div className="h-64 w-full bg-[var(--card-subtle)] rounded-lg mb-4 animate-pulse" />
-        <div className="grid grid-cols-2 gap-4">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-8 w-full bg-[var(--card-subtle)] rounded animate-pulse" />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="panel-card p-5 sm:p-6 space-y-5">
       {/* 1. Header with Title, Search Filter and Count Selector */}
