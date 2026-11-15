@@ -3,7 +3,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import CalculatorSuite from '../../components/CalculatorSuite';
 import Link from 'next/link';
-import { ArrowLeft, HelpCircle } from 'lucide-react';
+import { ArrowLeft, HelpCircle, Calculator } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Kripto Hesaplayıcılar — Kaldıraç, Komisyon, DCA | Kriptonik',
@@ -83,12 +83,33 @@ export default function CalculatorPage() {
         <span className="text-[var(--foreground)] font-bold">Kaldıraç & Likidasyon Hesaplayıcı</span>
       </div>
 
-      <div className="tool-hero space-y-3"><h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
-        Kripto Kaldıraç, Komisyon ve Kâr Hesaplayıcı
-      </h1>
-      <p className="mt-1.5 text-sm text-[var(--card-muted)] max-w-2xl">
-        Kâr/zarar simülatörü, likidasyon fiyatı, DCA maliyet düşürme ve borsa komisyon kıyaslaması — hepsi tek ekranda.
-      </p></div>
+      {/* Headliner Hero */}
+      <div className="tool-hero p-5 sm:p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2.5 rounded-xl bg-gradient-to-tr from-[#2962FF]/20 to-[#00E699]/20 text-[#2962FF] border border-[#2962FF]/30">
+              <Calculator className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#00E699]/15 text-[#00E699] text-[11px] font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00E699] animate-pulse" />
+                CANLI VERİ ENTEGRELİ SİMÜLATÖR
+              </div>
+              <h1 className="text-xl sm:text-2xl font-black text-[var(--foreground)] tracking-tight mt-1">
+                Kripto Kaldıraç, Komisyon ve Kâr Hesaplayıcı
+              </h1>
+            </div>
+          </div>
+
+          <div className="text-xs font-mono text-[var(--card-muted)]">
+            Spot & Vadeli Piyasa Standartları
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-sm text-[var(--card-muted)] max-w-3xl leading-relaxed">
+          Canlı borsa tahtasından anlık fiyatları çekin; net kâr/zararınızı, izole likidasyon eşiğinizi, kademeli alım (DCA) ortalama maliyetinizi ve borsa komisyon tasarrufunuzu tek ekranda hesaplayın.
+        </p>
+      </div>
 
       {/* Main Interactive Tool Suite */}
       <CalculatorSuite />
