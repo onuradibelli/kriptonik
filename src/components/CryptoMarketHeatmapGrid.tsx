@@ -110,7 +110,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
   const [filterGroup, setFilterGroup] = useState<CoinFilter>('ALL');
   const kur = useLiveKurTr();
   const [isSectorMode, setIsSectorMode] = useState<boolean>(false);
-  const [viewMode,setViewMode]=useState<'treemap'|'sector'|'grid'|'bubbles'|'honeycomb'|'orbit'>('treemap');
+  const [viewMode,setViewMode]=useState<'treemap'|'sector'|'grid'|'bubbles'>('treemap');
   const [fullscreen,setFullscreen]=useState(false);
   const [fullscreenError,setFullscreenError]=useState('');
   const [fallbackFullscreen,setFallbackFullscreen]=useState(false);
@@ -305,7 +305,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
 
         {/* Right Controls: Filters matching TradingView Dropdowns */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs">
-          <div role="group" aria-label="Harita görünümü" className="flex flex-wrap gap-1 rounded-xl border border-[var(--border)] p-1">{([['treemap','Harita'],['sector','Sektörler'],['grid','Kartlar'],['bubbles','Baloncuklar'],['honeycomb','Petek'],['orbit','Yörünge']] as const).map(([mode,label])=><button key={mode} type="button" aria-pressed={viewMode===mode} onClick={()=>{setViewMode(mode);setIsSectorMode(mode==='sector')}} className={'rounded-lg px-2 py-1.5 font-bold '+(viewMode===mode?'bg-[#2962ff] text-white':'text-[var(--card-muted)]')}>{label}</button>)}</div>
+          <div role="group" aria-label="Harita görünümü" className="flex flex-wrap gap-1 rounded-xl border border-[var(--border)] p-1">{([['treemap','Harita'],['sector','Sektörler'],['grid','Kartlar'],['bubbles','Baloncuklar']] as const).map(([mode,label])=><button key={mode} type="button" aria-pressed={viewMode===mode} onClick={()=>{setViewMode(mode);setIsSectorMode(mode==='sector')}} className={'rounded-lg px-2 py-1.5 font-bold '+(viewMode===mode?'bg-[#2962ff] text-white':'text-[var(--card-muted)]')}>{label}</button>)}</div>
           <button type="button" onClick={()=>void toggleFullscreen()} className="tool-button" aria-label={fullscreen?'Tam ekrandan çık':'Tam ekran aç'}><Maximize2 className="h-4 w-4"/>{fullscreen?'Tam ekrandan çık':'Tam ekran'}</button>
           {/* 1. Coin Universe Filter (TradingView "Crypto COINS_DATA ⌄") */}
           <div className="relative">
@@ -362,7 +362,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
         </div>
       </div>
 
-      <p className="text-xs text-[var(--card-muted)]">{viewMode==='honeycomb'?'Petek hücreleri eşit boyutludur':viewMode==='orbit'?'Yörünge sırası referans piyasa değerine göredir':viewMode==='grid'?'Kartlar eşit boyutludur':viewMode==='bubbles'?'Baloncuk boyutu referans piyasa değerine göredir':`Blok boyutu: ${weightMetric === 'MARKET_CAP' ? 'referans piyasa değeri' : 'referans 24 saatlik hacim'}`} · Listede {COINS_DATA.length} varlık, seçili filtrede fiyatı bulunan {mappedCoins.length} varlık.</p>
+      <p className="text-xs text-[var(--card-muted)]">{viewMode==='grid'?'Kartlar eşit boyutludur':viewMode==='bubbles'?'Baloncuk boyutu referans piyasa değerine göredir':`Blok boyutu: ${weightMetric === 'MARKET_CAP' ? 'referans piyasa değeri' : 'referans 24 saatlik hacim'}`} · Listede {COINS_DATA.length} varlık, seçili filtrede fiyatı bulunan {mappedCoins.length} varlık.</p>
       {fullscreenError&&<p role="status" className="text-xs text-red-500">{fullscreenError}</p>}
       {/* 2. SQUARIFIED TREEMAP CANVAS (TRADINGVIEW & FINVIZ STYLE) */}
       <FullscreenPortal active={fallbackFullscreen}><div
@@ -371,8 +371,8 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
         className={"market-map-canvas w-full relative rounded-xl overflow-hidden border border-[var(--border)] bg-slate-900 shadow-inner "+(fallbackFullscreen?"is-fullscreen-fallback":"")}
         onMouseLeave={() => setHoveredCoin(null)}
       >
-        {fullscreen&&<div className="market-fullscreen-controls"><label><span className="sr-only">Görünüm seç</span><select aria-label="Tam ekran görünümü" value={viewMode} onChange={e=>{const mode=e.target.value as typeof viewMode;setViewMode(mode);setIsSectorMode(mode==='sector')}}><option value="treemap">Harita</option><option value="sector">Sektörler</option><option value="grid">Kartlar</option><option value="bubbles">Baloncuklar</option><option value="honeycomb">Petek</option><option value="orbit">Yörünge</option></select></label><button type="button" onClick={()=>void toggleFullscreen()} aria-label="Tam ekrandan çık">✕ <span>Çık</span></button></div>}
-        {(viewMode==='bubbles'||viewMode==='honeycomb'||viewMode==='orbit') ? <AlternativeMarketViews mode={viewMode} coins={mappedCoins}/> : viewMode==='grid' ? <div className="h-full overflow-auto p-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-1 content-start">{mappedCoins.map(coin=>{const colors=getTradingViewColor(coin.effectiveChange,['USDT','USDC','FDUSD','DAI','USDE','TUSD','PYUSD'].includes(coin.symbol.toUpperCase()));return <Link key={coin.id} href={`/kripto/${coin.slug}/`} className={`rounded-lg p-3 min-h-[100px] flex flex-col justify-between ${colors.bg} ${colors.text}`}><span className="flex items-center gap-2"><CoinIcon symbol={coin.symbol} name={coin.name} imageUrl={coin.imageUrl} size={26}/><strong>{coin.symbol}</strong></span><span className="font-mono font-bold">{coin.effectiveChange>=0?'+':''}{coin.effectiveChange.toFixed(2)}%</span><span className="text-xs font-mono">${formatPrice(coin.effectivePrice)}</span></Link>})}</div> : !isSectorMode ? (
+        {fullscreen&&<div className="market-fullscreen-controls"><label><span className="sr-only">Görünüm seç</span><select aria-label="Tam ekran görünümü" value={viewMode} onChange={e=>{const mode=e.target.value as typeof viewMode;setViewMode(mode);setIsSectorMode(mode==='sector')}}><option value="treemap">Harita</option><option value="sector">Sektörler</option><option value="grid">Kartlar</option><option value="bubbles">Baloncuklar</option></select></label><button type="button" onClick={()=>void toggleFullscreen()} aria-label="Tam ekrandan çık">✕ <span>Çık</span></button></div>}
+        {(viewMode==='bubbles') ? <AlternativeMarketViews mode={viewMode} coins={mappedCoins}/> : viewMode==='grid' ? <div className="h-full overflow-auto p-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-1 content-start">{mappedCoins.map(coin=>{const colors=getTradingViewColor(coin.effectiveChange,['USDT','USDC','FDUSD','DAI','USDE','TUSD','PYUSD'].includes(coin.symbol.toUpperCase()));return <Link key={coin.id} href={`/kripto/${coin.slug}/`} className={`rounded-lg p-3 min-h-[100px] flex flex-col justify-between ${colors.bg} ${colors.text}`}><span className="flex items-center gap-2"><CoinIcon symbol={coin.symbol} name={coin.name} imageUrl={coin.imageUrl} size={26}/><strong>{coin.symbol}</strong></span><span className="font-mono font-bold">{coin.effectiveChange>=0?'+':''}{coin.effectiveChange.toFixed(2)}%</span><span className="text-xs font-mono">${formatPrice(coin.effectivePrice)}</span></Link>})}</div> : !isSectorMode ? (
           /* A) UNIFIED GLOBAL TREEMAP (TRADINGVIEW STYLE - SCREENSHOT 2) */
           globalNodes.map((node) => {
             const coin = node.data;
@@ -638,7 +638,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
           </div>
         </div>}
 
-        {(viewMode==='honeycomb'||viewMode==='orbit'||viewMode==='bubbles') && <span>Yeşil: yükseliş · Kırmızı: düşüş · Gri: değişim yok</span>}
+        {(viewMode==='bubbles') && <span>Yeşil: yükseliş · Kırmızı: düşüş · Gri: değişim yok</span>}
         <div className="flex items-center gap-3">
           <span>Haritada fiyatı bulunan: <strong className="text-[var(--foreground)]">{mappedCoins.length}</strong></span>
           {(viewMode==='treemap'||viewMode==='sector')&&<span>Ağırlık: <strong className="text-[var(--foreground)]">{weightMetric === 'MARKET_CAP' ? 'Piyasa Değeri' : '24s Hacim'}</strong></span>}
