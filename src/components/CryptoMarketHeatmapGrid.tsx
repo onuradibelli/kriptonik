@@ -21,7 +21,8 @@ import {
   Sparkles,
   Info,
   Tv,
-  RotateCw
+  RotateCw,
+  LayoutGrid
 } from 'lucide-react';
 
 interface CryptoMarketHeatmapGridProps {
@@ -366,11 +367,115 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
 
   return (
     <div ref={panelRef} className="market-map-panel panel-card p-4 sm:p-5 space-y-4 select-none">
-      <div className="map-settings">
-        <div className="map-settings-title"><div><span className="map-settings-eyebrow">PİYASA KEŞFİ</span><h2>Market Isı Şeması</h2></div><span className="map-live">● CANLI AKIŞ</span><button type="button" onClick={()=>void toggleTvMode()} className={`map-fullscreen-button flex items-center gap-1.5 cursor-pointer ${fullscreen?'bg-[#2962FF] text-white':''}`} aria-label="TV Modu (Tam Ekran)"><Tv className="h-4 w-4"/><span>TV Modu (Tam Ekran)</span></button></div>
-        <div className="map-view-label">GÖRÜNÜM</div><div role="group" aria-label="Harita görünümü" className="map-view-tabs">{([['treemap','Harita'],['sector','Sektörler'],['grid','Kartlar'],['bubbles','Baloncuklar'],['horizon','Ufuk Çizgisi']] as const).map(([mode,label])=><button key={mode} type="button" aria-pressed={viewMode===mode} onClick={()=>{setViewMode(mode);setIsSectorMode(mode==='sector')}}>{label}</button>)}</div>
-        <div className="map-filter-row"><label><span>VARLIK SEÇİMİ</span><select aria-label="Varlık seçimi" value={filterGroup} onChange={e=>setFilterGroup(e.target.value as CoinFilter)}><option value="ALL">Tüm varlıklar</option><option value="TOP30">İlk 30 varlık</option><option value="TOP50">İlk 50 varlık</option><option value="TOP100">İlk 100 varlık</option><option value="L1">Katman 1</option><option value="DEFI">DeFi & DEX</option><option value="AI">Yapay zekâ</option><option value="MEME">Meme</option></select></label><label><span>GÖSTERGE</span><select aria-label="Gösterge" value={weightMetric} onChange={e=>setWeightMetric(e.target.value as MapMetric)}><option value="MARKET_CAP">Piyasa değeri</option><option value="VOLUME">24s işlem hacmi</option><option value="CHANGE">24s fiyat değişimi</option></select></label><div className="map-settings-info"><strong>{mappedCoins.length} varlık</strong><span>Stabilcoinler hariç · Canlı fiyatlı</span></div></div>
-        <p className="map-settings-note">Seçili gösterge: {mapMetricLabel(weightMetric)}{weightMetric==='CHANGE'?' · Büyüklük değişimin mutlak değerini kullanır.':' · Referans veri.'} Renkler 24 saatlik fiyat değişimini gösterir. Fiyat dalgalanması göstermeyen stabilcoinler (USDC, USDS, USDT vb.) hariç tutulmuştur.</p>
+      <div className="space-y-4 pb-4 border-b border-[var(--border)]">
+        {/* Üst Başlık: İkon, Başlık, Canlı Rozet, Varlık Sayısı ve TV Modu Butonu */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/15 text-[#2962FF] border border-[#2962FF]/25 font-bold shadow-xs">
+              <LayoutGrid className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl sm:text-2xl font-black text-[var(--foreground)] tracking-tight">
+                  Market Isı Şeması
+                </h2>
+                <span className="flex items-center gap-1.5 rounded-lg bg-[#00E699]/15 border border-[#00E699]/30 px-2.5 py-0.5 text-xs font-mono font-bold text-[#00E699]">
+                  <span className="h-2 w-2 rounded-full bg-[#00E699] pulse-bull" />
+                  CANLI AKIŞ
+                </span>
+              </div>
+              <p className="text-xs text-[var(--card-muted)] mt-0.5 font-mono">
+                <strong className="text-[var(--foreground)]">{mappedCoins.length} kripto varlık</strong> · Stabilcoinler hariç
+              </p>
+            </div>
+          </div>
+
+          {/* TV Modu (Tam Ekran) Butonu - Başlıkla Hizalı ve Vurgulu */}
+          <button
+            type="button"
+            onClick={() => void toggleTvMode()}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer border shadow-xs shrink-0 ${
+              fullscreen
+                ? 'bg-[#2962FF] text-white border-[#2962FF] shadow-[0_0_15px_rgba(41,98,255,0.4)]'
+                : 'bg-[#2962FF]/10 hover:bg-[#2962FF]/20 text-[#2962FF] border-[#2962FF]/30 hover:border-[#2962FF]/50'
+            }`}
+            aria-label="TV Modu (Tam Ekran)"
+          >
+            <Tv className="h-4 w-4" />
+            <span>TV Modu (Tam Ekran)</span>
+          </button>
+        </div>
+
+        {/* Tek ve Derli Toplu Kontrol Şeridi: Görünüm Sekmeleri + Kapsam + Gösterge */}
+        <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] items-center gap-3 pt-1">
+          {/* Görünüm Sekmeleri (Segmented Tabs) */}
+          <div role="group" aria-label="Harita görünümü" className="flex items-center gap-1 p-1 rounded-xl bg-[var(--card-subtle)] border border-[var(--border)] overflow-x-auto no-scrollbar">
+            {([
+              ['treemap', 'Harita'],
+              ['sector', 'Sektörler'],
+              ['grid', 'Kartlar'],
+              ['bubbles', 'Baloncuklar'],
+              ['horizon', 'Ufuk Çizgisi']
+            ] as const).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={viewMode === mode}
+                onClick={() => {
+                  setViewMode(mode);
+                  setIsSectorMode(mode === 'sector');
+                }}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                  viewMode === mode
+                    ? 'bg-[#2962FF] text-white shadow-xs'
+                    : 'text-[var(--card-muted)] hover:text-[var(--foreground)] hover:bg-[var(--background)]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* Kapsam ve Gösterge Açılır Menüleri */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs">
+              <span className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider shrink-0">Kapsam:</span>
+              <select
+                aria-label="Varlık kapsamı seçimi"
+                value={filterGroup}
+                onChange={(e) => setFilterGroup(e.target.value as CoinFilter)}
+                className="w-full bg-transparent font-bold text-[var(--foreground)] focus:outline-none cursor-pointer"
+              >
+                <option value="ALL">Tüm Varlıklar ({COINS_DATA.length})</option>
+                <option value="TOP30">İlk 30 Büyük Varlık</option>
+                <option value="TOP50">İlk 50 Varlık</option>
+                <option value="TOP100">İlk 100 Varlık</option>
+                <option value="L1">Katman 1 (L1)</option>
+                <option value="DEFI">DeFi & DEX</option>
+                <option value="AI">Yapay Zekâ (AI)</option>
+                <option value="MEME">Meme Coinler</option>
+              </select>
+            </div>
+
+            <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs">
+              <span className="text-[11px] font-bold text-[var(--card-muted)] uppercase tracking-wider shrink-0">Gösterge:</span>
+              <select
+                aria-label="Gösterge seçimi"
+                value={weightMetric}
+                onChange={(e) => setWeightMetric(e.target.value as MapMetric)}
+                className="w-full bg-transparent font-bold text-[var(--foreground)] focus:outline-none cursor-pointer"
+              >
+                <option value="MARKET_CAP">Piyasa Değeri</option>
+                <option value="VOLUME">24s İşlem Hacmi</option>
+                <option value="CHANGE">24s Fiyat Değişimi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p className="text-[11px] text-[var(--card-muted)]">
+          Seçili gösterge: <strong className="text-[var(--foreground)]">{mapMetricLabel(weightMetric)}</strong>{weightMetric === 'CHANGE' ? ' (büyüklük mutlak değişimi gösterir)' : ' (referans veri)'} · Renkler 24 saatlik getiri yönünü temsil eder.
+        </p>
       </div>
       {fullscreenError&&<p role="status" className="text-xs text-red-500">{fullscreenError}</p>}
       {/* 2. SQUARIFIED TREEMAP CANVAS (TRADINGVIEW & FINVIZ STYLE) */}
