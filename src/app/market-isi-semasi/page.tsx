@@ -30,7 +30,7 @@ export default function MarketHeatmapPage() {
         name: 'Isı şemasındaki blokların büyüklüğü neyi temsil eder?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Blokların yüzey büyüklüğü varlığın 24 saatlik işlem hacmi veya toplam piyasa değeri büyüklüğünü temsil eder. Bitcoin ve Ethereum en yüksek pazar payına sahip olduğu için en geniş blokları kaplar.'
+          text: 'Blokların yüzey büyüklüğü seçilen göstergeye göre piyasa değerini, 24 saatlik işlem hacmini veya fiyat değişiminin mutlak büyüklüğünü temsil eder. Renkler 24 saatlik fiyat değişiminin yönünü gösterir.'
         }
       },
       {
@@ -71,7 +71,7 @@ export default function MarketHeatmapPage() {
               Canlı Kripto Market Isı Şeması (Crypto Heatmap)
             </h1>
             <p className="text-xs sm:text-sm text-[var(--card-muted)] mt-0.5 max-w-3xl leading-relaxed">
-              Piyasadaki sermaye rotasyonunu tek bakışta keşfedin. Blokları referans piyasa değerine veya 24 saatlik hacme göre boyutlandırın; renklerle 24 saatlik değişimi inceleyin.
+              Piyasadaki sermaye rotasyonunu tek bakışta keşfedin. Görünümleri piyasa değerine, 24 saatlik hacme veya değişim büyüklüğüne göre düzenleyin; renklerle 24 saatlik değişimi inceleyin.
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function MarketHeatmapPage() {
               <span>1. Blok Boyutları</span>
             </h3>
             <p>
-              Harita bloklarının boyutu seçtiğiniz referans piyasa değeri veya 24 saatlik işlem hacmine göre belirlenir. Bu referans verileri canlı fiyatlarla aynı sıklıkta güncellenmeyebilir.
+              Harita bloklarının boyutu seçtiğiniz piyasa değeri, 24 saatlik işlem hacmi veya değişim büyüklüğüne göre belirlenir. Piyasa değeri ve hacim referans verileri canlı fiyatlarla aynı sıklıkta güncellenmeyebilir.
             </p>
           </div>
 
