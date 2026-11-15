@@ -274,6 +274,21 @@ export default function PreferencesPanel() {
                 className="h-4 w-4 accent-[var(--primary)] cursor-pointer"
               />
             </label>
+
+            <label className="flex items-center justify-between cursor-pointer">
+              <span className="text-xs font-semibold text-[var(--foreground)]">Balina Transfer Uyarıları (&ge;50 BTC)</span>
+              <input
+                type="checkbox"
+                checked={prefs.whaleAlerts}
+                onChange={(e) => {
+                  update({ whaleAlerts: e.target.checked });
+                  if (e.target.checked && notifPermission === 'default') {
+                    void handleRequestNotification();
+                  }
+                }}
+                className="h-4 w-4 accent-[var(--primary)] cursor-pointer"
+              />
+            </label>
           </div>
 
           <div className="text-[11px] text-[var(--card-muted)] border-t border-[var(--border)] pt-2">

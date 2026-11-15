@@ -15,6 +15,8 @@ export interface KriptonikPrefs {
   notificationsEnabled: boolean;
   /** $1M üzeri büyük tasfiye uyarıları */
   liquidationAlerts: boolean;
+  /** Büyük balina transfer uyarıları (≥50 BTC / $5M) */
+  whaleAlerts: boolean;
 }
 
 export const DEFAULT_PREFS: KriptonikPrefs = {
@@ -26,6 +28,7 @@ export const DEFAULT_PREFS: KriptonikPrefs = {
   reduceBlur: false,
   notificationsEnabled: false,
   liquidationAlerts: false,
+  whaleAlerts: false,
 };
 
 const STORAGE_KEY = 'kriptonik-prefs';
@@ -46,6 +49,7 @@ export function loadPrefs(): KriptonikPrefs {
         reduceBlur: parsed?.reduceBlur === true,
         notificationsEnabled: parsed?.notificationsEnabled === true,
         liquidationAlerts: parsed?.liquidationAlerts === true,
+        whaleAlerts: parsed?.whaleAlerts === true,
       };
     }
     // Eski tek-anahtar temasını migrasyonla devral

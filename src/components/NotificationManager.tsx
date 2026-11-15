@@ -23,7 +23,7 @@ interface ActiveToast {
   message: string;
   symbol?: string;
   slug?: string;
-  type: 'alarm' | 'liquidation' | 'permission';
+  type: 'alarm' | 'liquidation' | 'permission' | 'whale';
   timestamp: number;
 }
 
@@ -174,6 +174,59 @@ export default function NotificationManager() {
     }
   }, [liq.display.count, liq.display.totalUsd, liq.display.mode, addToast]);
 
+  // Büyük Balina Transfer Uyarısı (≥ 50 BTC) Kontrolü
+  const seenTxRef = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    let active = true;
+    const checkWhales = async () => {
+      const prefs = loadPrefs();
+      if (!prefs.whaleAlerts) return;
+
+      try {
+        const res = await fetch('/api/mempool?kind=recent', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!res.ok) return;
+        const j = await res.json();
+        const items = j.items;
+        if (!Array.isArray(items) || !active) return;
+
+        for (const tx of items.slice(0, 10)) {
+          const btc = tx.value ? tx.value / 1e8 : 0;
+          if (btc >= 50 && !seenTxRef.current.has(tx.txid)) {
+            seenTxRef.current.add(tx.txid);
+            const title = `🐋 Kriptonik · Mega Balina Transferi (${btc.toFixed(1)} BTC)`;
+            const body = `Zincir üzerinde onaysız büyük transfer tespit edildi: ${btc.toFixed(1)} BTC.`;
+
+            if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+              try {
+                new Notification(title, { body, icon: '/icon-192.png', tag: 'whale-' + tx.txid });
+              } catch {}
+            }
+
+            addToast({
+              id: 'whale-' + tx.txid,
+              title,
+              message: body,
+              slug: 'balina-takibi',
+              type: 'whale',
+              timestamp: Date.now(),
+            });
+            break;
+          }
+        }
+      } catch {}
+    };
+
+    checkWhales();
+    const interval = setInterval(checkWhales, 30000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [addToast]);
+
   if (toasts.length === 0) return null;
 
   return (
@@ -192,6 +245,8 @@ export default function NotificationManager() {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/15 text-[#2962FF]">
                 {toast.type === 'liquidation' ? (
                   <ShieldAlert className="h-4 w-4 text-amber-500" />
+                ) : toast.type === 'whale' ? (
+                  <span className="text-base">🐋</span>
                 ) : (
                   <Bell className="h-4 w-4" />
                 )}
@@ -208,6 +263,8 @@ export default function NotificationManager() {
                     href={
                       toast.type === 'liquidation'
                         ? '/likidasyon/'
+                        : toast.type === 'whale'
+                        ? '/balina-takibi/'
                         : `/kripto/${toast.slug}/`
                     }
                     onClick={() => removeToast(toast.id)}

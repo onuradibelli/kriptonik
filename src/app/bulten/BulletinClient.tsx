@@ -19,7 +19,8 @@ import {
   ArrowRight,
   Layers,
   Percent,
-  Compass
+  Compass,
+  Send
 } from 'lucide-react';
 import { COINS_CLIENT_DATA as COINS } from '../../lib/coins-client';
 import CoinIcon from '../../components/CoinIcon';
@@ -194,6 +195,30 @@ export default function BulletinClient() {
             </button>
 
             <button
+              onClick={() => {
+                const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(summaryText)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-white/40 px-3 py-2.5 text-xs font-bold text-[var(--foreground)] transition-all cursor-pointer shadow-xs"
+              title="X'te Paylaş"
+            >
+              <span className="font-mono font-black text-xs">𝕏</span>
+              <span>X'te Paylaş</span>
+            </button>
+
+            <button
+              onClick={() => {
+                const url = `https://t.me/share/url?url=${encodeURIComponent('https://kriptonik.com/bulten/')}&text=${encodeURIComponent(summaryText)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 px-3 py-2.5 text-xs font-bold text-sky-500 dark:text-sky-400 transition-all cursor-pointer shadow-xs"
+              title="Telegram'da Paylaş"
+            >
+              <Send className="h-3.5 w-3.5" />
+              <span>Telegram</span>
+            </button>
+
+            <button
               onClick={copyBrief}
               className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[#2962FF]/50 px-3.5 py-2.5 text-xs font-bold text-[var(--foreground)] transition-all cursor-pointer shadow-xs"
             >
@@ -205,7 +230,7 @@ export default function BulletinClient() {
               ) : (
                 <>
                   <Copy className="h-4 w-4 text-[#2962FF]" />
-                  <span>Özeti Kopyala (X / TG)</span>
+                  <span>Metni Kopyala</span>
                 </>
               )}
             </button>
@@ -560,7 +585,31 @@ export default function BulletinClient() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              onClick={() => {
+                const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(summaryText)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-white/40 text-xs font-bold text-[var(--foreground)] transition-all cursor-pointer shadow-xs"
+              title="X'te Paylaş"
+            >
+              <span className="font-mono font-black text-xs">𝕏</span>
+              <span>X'te Paylaş</span>
+            </button>
+
+            <button
+              onClick={() => {
+                const url = `https://t.me/share/url?url=${encodeURIComponent('https://kriptonik.com/bulten/')}&text=${encodeURIComponent(summaryText)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 px-3 py-2 text-xs font-bold text-sky-500 dark:text-sky-400 transition-all cursor-pointer shadow-xs"
+              title="Telegram'da Paylaş"
+            >
+              <Send className="h-3.5 w-3.5" />
+              <span>Telegram</span>
+            </button>
+
             <button
               onClick={copyBrief}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#2962FF] to-[#00E699] text-white text-xs font-bold hover:opacity-95 transition-all cursor-pointer shadow-xs"

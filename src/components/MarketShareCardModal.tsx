@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Download, Copy, Check, Share2, Sparkles, Smartphone, Square, TrendingUp, FileText } from 'lucide-react';
+import { X, Download, Copy, Check, Share2, Sparkles, Smartphone, Square, TrendingUp, FileText, Send } from 'lucide-react';
 import { formatUsd, formatPercent, formatLargeUsd, formatTry } from '../lib/format';
 
 interface MarketShareCardModalProps {
@@ -503,22 +503,24 @@ export default function MarketShareCardModal({
 
   if (!isOpen) return null;
 
+  const generateBriefLines = () => [
+    '📊 Kriptonik Piyasa Özeti · ' + new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }),
+    '────────────────────────────',
+    ...['BTC', 'ETH', 'SOL', 'BNB', 'XRP'].map((s) => {
+      const q = tickers[s + 'USDT'];
+      return `${s}/USDT: ${formatUsd(q?.price)} · 24s ${formatPercent(q?.change24h)}`;
+    }),
+    '────────────────────────────',
+    `💵 USDT/TRY: ${formatTry(kur.usdtTry)} ${kur.usdtPremiumPct != null ? `(Prim: ${kur.usdtPremiumPct > 0 ? '+' : ''}${kur.usdtPremiumPct.toFixed(2)}%)` : ''}`,
+    `🏛️ USD/TRY: ${formatTry(kur.usdTry)}`,
+    `⚡ 24s Tasfiyeler: ${real24?.hasData ? formatLargeUsd(real24.total.longUsd + real24.total.shortUsd) : '—'}`,
+    `🧠 Piyasa Duyarlılığı: ${fearGreed.value ?? '—'} / 100 (${fearGreed.classification})`,
+    '────────────────────────────',
+    '🔗 https://kriptonik.com · Anlık Veri & Analiz Terminali'
+  ];
+
   const handleCopyTextBrief = async () => {
-    const lines = [
-      '📊 Kriptonik Piyasa Özeti · ' + new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }),
-      '────────────────────────────',
-      ...['BTC', 'ETH', 'SOL', 'BNB', 'XRP'].map((s) => {
-        const q = tickers[s + 'USDT'];
-        return `${s}/USDT: ${formatUsd(q?.price)} · 24s ${formatPercent(q?.change24h)}`;
-      }),
-      '────────────────────────────',
-      `💵 USDT/TRY: ${formatTry(kur.usdtTry)} ${kur.usdtPremiumPct != null ? `(Prim: ${kur.usdtPremiumPct > 0 ? '+' : ''}${kur.usdtPremiumPct.toFixed(2)}%)` : ''}`,
-      `🏛️ USD/TRY: ${formatTry(kur.usdTry)}`,
-      `⚡ 24s Tasfiyeler: ${real24?.hasData ? formatLargeUsd(real24.total.longUsd + real24.total.shortUsd) : '—'}`,
-      `🧠 Piyasa Duyarlılığı: ${fearGreed.value ?? '—'} / 100 (${fearGreed.classification})`,
-      '────────────────────────────',
-      '🔗 https://kriptonik.com · Anlık Veri & Analiz Terminali'
-    ];
+    const lines = generateBriefLines();
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
       setTextCopied(true);
@@ -526,6 +528,18 @@ export default function MarketShareCardModal({
     } catch {
       // fallback
     }
+  };
+
+  const handleShareX = () => {
+    const text = generateBriefLines().join('\n');
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleShareTelegram = () => {
+    const text = generateBriefLines().join('\n');
+    const url = `https://t.me/share/url?url=${encodeURIComponent('https://kriptonik.com')}&text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleDownload = () => {
@@ -608,12 +622,28 @@ export default function MarketShareCardModal({
 
           <div className="flex items-center flex-wrap gap-2">
             <button
+              onClick={handleShareX}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-all cursor-pointer"
+              title="X (Twitter) üzerinde hazır tweet ile paylaş"
+            >
+              <span className="font-mono font-black text-xs">𝕏</span>
+              <span>X'te Paylaş</span>
+            </button>
+            <button
+              onClick={handleShareTelegram}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-sky-500/30 bg-sky-500/15 hover:bg-sky-500/25 text-xs font-bold text-sky-400 transition-all cursor-pointer"
+              title="Telegram kanalı veya grubunda paylaş"
+            >
+              <Send className="h-3.5 w-3.5" />
+              <span>Telegram</span>
+            </button>
+            <button
               onClick={handleCopyTextBrief}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-xs font-bold text-[#2962FF] dark:text-[#60A5FA] transition-all cursor-pointer"
               title="Telegram ve X için hazır metin bülteni olarak panoya kopyala"
             >
               {textCopied ? <Check className="h-4 w-4 text-[#00F5A0]" /> : <FileText className="h-4 w-4 text-[#2962FF] dark:text-[#60A5FA]" />}
-              <span>{textCopied ? 'Metin Kopyalandı!' : 'Metin Kopyala (X / TG)'}</span>
+              <span>{textCopied ? 'Kopyalandı!' : 'Metin Kopyala'}</span>
             </button>
             <button
               onClick={handleCopyImage}
