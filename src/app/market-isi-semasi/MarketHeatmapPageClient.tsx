@@ -41,7 +41,7 @@ export default function MarketHeatmapPageClient() {
         </div>
 
         <div className="text-xs font-mono text-[var(--card-muted)] hidden sm:block">
-          Varlık evreni: <strong className="text-[var(--foreground)]">{COINS_DATA.length} Varlık</strong> · Fiyatı bulunanlar haritada gösterilir
+          Varlık evreni: <strong className="text-[var(--foreground)]">{COINS_DATA.length} Varlık</strong> · Stabilcoinler (USDC, USDS vb.) hariç tutulur
         </div>
       </div>
 

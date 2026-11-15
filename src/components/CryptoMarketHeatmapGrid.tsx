@@ -10,7 +10,7 @@ import { useLiveKurTr } from '../lib/useLiveKurTr';
 import { computeSquarifiedTreemap, TreemapNode } from '../lib/squarify';
 import CoinIcon from './CoinIcon';
 import AlternativeMarketViews from './AlternativeMarketViews';
-import {mapMetricValue,mapMetricLabel,mapMetricDisplay,type MapMetric} from '../lib/market-map-metric';
+import {mapMetricValue,mapMetricLabel,mapMetricDisplay,isStablecoin,type MapMetric} from '../lib/market-map-metric';
 import { 
   ChevronDown, 
   TrendingUp, 
@@ -242,7 +242,7 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
           if (cat === 'meme') return coinCat.includes('meme');
           return true;
         });
-    const list = preFiltered.filter(c=>!!tickers[c.binanceSymbol]).map((c) => {
+    const list = preFiltered.filter(c=>!isStablecoin(c)&&!!tickers[c.binanceSymbol]).map((c) => {
       const liveTick = tickers[c.binanceSymbol];
       const livePrice = liveTick?.price ?? 0;
       const liveChange = liveTick?.change24h !== undefined ? liveTick.change24h : 0;
@@ -369,8 +369,8 @@ export default function CryptoMarketHeatmapGrid({ tickers, categoryFilter }: Cry
       <div className="map-settings">
         <div className="map-settings-title"><div><span className="map-settings-eyebrow">PİYASA KEŞFİ</span><h2>Market Isı Şeması</h2></div><span className="map-live">● CANLI AKIŞ</span><button type="button" onClick={()=>void toggleTvMode()} className={`map-fullscreen-button flex items-center gap-1.5 cursor-pointer ${fullscreen?'bg-[#2962FF] text-white':''}`} aria-label="TV Modu (Tam Ekran)"><Tv className="h-4 w-4"/><span>TV Modu (Tam Ekran)</span></button></div>
         <div className="map-view-label">GÖRÜNÜM</div><div role="group" aria-label="Harita görünümü" className="map-view-tabs">{([['treemap','Harita'],['sector','Sektörler'],['grid','Kartlar'],['bubbles','Baloncuklar'],['horizon','Ufuk Çizgisi']] as const).map(([mode,label])=><button key={mode} type="button" aria-pressed={viewMode===mode} onClick={()=>{setViewMode(mode);setIsSectorMode(mode==='sector')}}>{label}</button>)}</div>
-        <div className="map-filter-row"><label><span>VARLIK SEÇİMİ</span><select aria-label="Varlık seçimi" value={filterGroup} onChange={e=>setFilterGroup(e.target.value as CoinFilter)}><option value="ALL">Tüm varlıklar</option><option value="TOP30">İlk 30 varlık</option><option value="TOP50">İlk 50 varlık</option><option value="TOP100">İlk 100 varlık</option><option value="L1">Katman 1</option><option value="DEFI">DeFi & DEX</option><option value="AI">Yapay zekâ</option><option value="MEME">Meme</option></select></label><label><span>GÖSTERGE</span><select aria-label="Gösterge" value={weightMetric} onChange={e=>setWeightMetric(e.target.value as MapMetric)}><option value="MARKET_CAP">Piyasa değeri</option><option value="VOLUME">24s işlem hacmi</option><option value="CHANGE">24s fiyat değişimi</option></select></label><div className="map-settings-info"><strong>{mappedCoins.length} varlık</strong><span>Canlı fiyatı bulunan · {COINS_DATA.length} varlık evreni</span></div></div>
-        <p className="map-settings-note">Seçili gösterge: {mapMetricLabel(weightMetric)}{weightMetric==='CHANGE'?' · Büyüklük değişimin mutlak değerini kullanır.':' · Referans veri.'} Renkler 24 saatlik fiyat değişimini gösterir.</p>
+        <div className="map-filter-row"><label><span>VARLIK SEÇİMİ</span><select aria-label="Varlık seçimi" value={filterGroup} onChange={e=>setFilterGroup(e.target.value as CoinFilter)}><option value="ALL">Tüm varlıklar</option><option value="TOP30">İlk 30 varlık</option><option value="TOP50">İlk 50 varlık</option><option value="TOP100">İlk 100 varlık</option><option value="L1">Katman 1</option><option value="DEFI">DeFi & DEX</option><option value="AI">Yapay zekâ</option><option value="MEME">Meme</option></select></label><label><span>GÖSTERGE</span><select aria-label="Gösterge" value={weightMetric} onChange={e=>setWeightMetric(e.target.value as MapMetric)}><option value="MARKET_CAP">Piyasa değeri</option><option value="VOLUME">24s işlem hacmi</option><option value="CHANGE">24s fiyat değişimi</option></select></label><div className="map-settings-info"><strong>{mappedCoins.length} varlık</strong><span>Stabilcoinler hariç · Canlı fiyatlı</span></div></div>
+        <p className="map-settings-note">Seçili gösterge: {mapMetricLabel(weightMetric)}{weightMetric==='CHANGE'?' · Büyüklük değişimin mutlak değerini kullanır.':' · Referans veri.'} Renkler 24 saatlik fiyat değişimini gösterir. Fiyat dalgalanması göstermeyen stabilcoinler (USDC, USDS, USDT vb.) hariç tutulmuştur.</p>
       </div>
       {fullscreenError&&<p role="status" className="text-xs text-red-500">{fullscreenError}</p>}
       {/* 2. SQUARIFIED TREEMAP CANVAS (TRADINGVIEW & FINVIZ STYLE) */}
