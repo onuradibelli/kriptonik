@@ -12,43 +12,65 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function CalculatorPage() {
-  const faqSchema = {
+  const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+    '@graph': [
       {
-        '@type': 'Question',
-        name: 'Kripto vadeli işlemlerde likidasyon fiyatı nasıl hesaplanır?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Likidasyon fiyatı; açılan pozisyon yönü (Long/Short), kullanılan kaldıraç katsayısı, yatırılan teminat ve borsanın zorunlu Bakım Teminat Oranına (MMR) göre belirlenir. Zararınız teminatınızı aştığında borsa pozisyonu otomatik kapatır.'
-        }
+        '@type': 'WebApplication',
+        name: 'Kriptonik Kripto Kaldıraç, Komisyon ve Kâr Hesaplayıcı',
+        url: 'https://kriptonik.com/hesaplayici/',
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'All',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'TRY'
+        },
+        featureList: [
+          'Vadeli İşlemler Likidasyon Fiyatı Hesaplayıcı',
+          'Delta-Nötr Fonlama Arbitraj Simülatörü',
+          'Borsa Komisyon Farkları Karşılaştırması',
+          'DCA Kademeli Alım Ortalama Maliyet Düşürme'
+        ]
       },
       {
-        '@type': 'Question',
-        name: 'Kaldıraç oranı arttıkça likidasyon riski nasıl değişir?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Kaldıraç arttıkça likidasyon fiyatı giriş fiyatına yaklaşır. Örneğin 10x kaldıraçta piyasanın %10 ters gitmesi likidasyona yol açarken, 50x kaldıraçta yalnızca %2 ters hareket tüm teminatın erimesine neden olur.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'Kriptonik kaldıraç hesaplayıcı komisyonları dahil eder mi?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Evet, hesaplayıcımız hem giriş hem çıkış için standart borsa taker komisyonlarını (%0.05 x 2) düşerek gerçek net kâr/zararınızı simüle eder.'
-        }
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Kripto vadeli işlemlerde likidasyon fiyatı nasıl hesaplanır?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Likidasyon fiyatı; açılan pozisyon yönü (Long/Short), kullanılan kaldıraç katsayısı, yatırılan teminat ve borsanın zorunlu Bakım Teminat Oranına (MMR) göre belirlenir. Zararınız teminatınızı aştığında borsa pozisyonu otomatik kapatır.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Kaldıraç oranı arttıkça likidasyon riski nasıl değişir?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Kaldıraç arttıkça likidasyon fiyatı giriş fiyatına yaklaşır. Örneğin 10x kaldıraçta piyasanın %10 ters gitmesi likidasyona yol açarken, 50x kaldıraçta yalnızca %2 ters hareket tüm teminatın erimesine neden olur.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Kriptonik kaldıraç hesaplayıcı komisyonları dahil eder mi?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Evet, hesaplayıcımız hem giriş hem çıkış için standart borsa taker komisyonlarını (%0.05 x 2) düşerek gerçek net kâr/zararınızı simüle eder.'
+            }
+          }
+        ]
       }
     ]
   };
 
   return (
     <div className="space-y-8">
-      {/* FAQ Schema */}
+      {/* Structured Data (FAQ + WebApplication) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
       {/* Navigation Breadcrumb */}

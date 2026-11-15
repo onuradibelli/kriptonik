@@ -71,6 +71,18 @@ export default async function KacTlDetailPage({ params }: { params: Promise<{ sl
         ]
       },
       {
+        '@type': 'WebApplication',
+        name: `${item.unitAmount} ${item.symbol} Kaç TL? Canlı Hesaplayıcı`,
+        url: `${SITE_URL}/kac-tl/${item.slug}/`,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'All',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'TRY'
+        }
+      },
+      {
         '@type': 'FAQPage',
         mainEntity: [
           {

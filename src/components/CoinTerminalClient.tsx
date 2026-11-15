@@ -15,6 +15,7 @@ import CoinMarketQuotes from './CoinMarketQuotes';
 import LiquidationHeatmap from './LiquidationHeatmap';
 import Sparkline from './Sparkline';
 import CoinIcon from './CoinIcon';
+import CommunitySentiment from './CommunitySentiment';
 import { useWatchlist } from '../lib/useWatchlist';
 import {
   Star,
@@ -298,56 +299,69 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
         </div>
       </div>
 
-      {/* 4. 24h High/Low Slider & Technical Analysis Momentum Gauge */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2 md:col-span-2">
+      {/* 4. 24h High/Low Slider, Technical Momentum & Community Sentiment */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-mono">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-[var(--card-muted)]">
             <span className="flex items-center gap-1.5 font-bold font-sans">
               <SlidersHorizontal className="h-4 w-4 text-[#2962FF]" />
               24 Saatlik Spot Fiyat Koridoru
             </span>
-            <span>Mevcut Konum: %{rangePct.toFixed(0)}</span>
+            <span>Mevcut: %{rangePct.toFixed(0)}</span>
           </div>
-          <div className="h-2 w-full rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)]">
-            <div
-              style={{ width: `${rangePct}%` }}
-              className="h-full bg-gradient-to-r from-[#2962FF] via-[#00E699] to-amber-400 transition-all duration-300"
-            />
+          <div className="space-y-1.5">
+            <div className="h-2 w-full rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)]">
+              <div
+                style={{ width: `${rangePct}%` }}
+                className="h-full bg-gradient-to-r from-[#2962FF] via-[#00E699] to-amber-400 transition-all duration-300"
+              />
+            </div>
+            <div className="flex items-center justify-between font-bold text-[11px]">
+              <span className="text-[#FF3B56]">En Düşük: {formatUsd(low24)}</span>
+              <span className="text-[#00E699]">En Yüksek: {formatUsd(high24)}</span>
+            </div>
           </div>
-          <div className="flex items-center justify-between font-bold">
-            <span className="text-[#FF3B56]">En Düşük: {formatUsd(low24)}</span>
-            <span className="text-[#00E699]">En Yüksek: {formatUsd(high24)}</span>
+          <div className="text-[11px] text-[var(--card-muted)] text-center font-sans">
+            Son 24 saatin en düşük ve en yüksek işlem fiyatları arasındaki oransal seviye.
           </div>
         </div>
 
-        {/* Technical Oscillator — real Wilder RSI-14 from 1h klines (hidden if data unavailable) */}
-        {klinesFailed ? null : (
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col justify-between">
+        {/* Technical Oscillator — real Wilder RSI-14 from 1h klines */}
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-[var(--card-muted)]">
             <span className="flex items-center gap-1.5 font-bold font-sans">
               <Gauge className="h-4 w-4 text-[#00E699]" />
-              Teknik Gösterge (RSI 14 · 1 saat)
+              Teknik Gösterge (RSI 14 · 1s)
             </span>
             {rsi !== undefined && <span className="font-bold">RSI: {rsi.toFixed(0)}</span>}
           </div>
           {rsi === undefined || !rsiZone ? (
-            <div className="mt-2 h-9 rounded-md bg-[var(--card-subtle)] animate-pulse" aria-hidden="true" />
+            <div className="h-9 rounded-md bg-[var(--card-subtle)] animate-pulse" aria-hidden="true" />
           ) : (
-            <>
-              <div className="mt-2 flex items-center justify-between">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
                 <span className="text-[12px] text-[var(--card-muted)]">Aşırı Satış</span>
                 <span className={`rounded-lg border px-3 py-1 font-black text-xs ${rsiZone.colorClass}`}>
                   {rsiZone.label}
                 </span>
                 <span className="text-[12px] text-[var(--card-muted)]">Aşırı Alış</span>
               </div>
-              <div className="mt-2 text-[12px] text-[var(--card-muted)] text-center font-sans">
-                Borsa 1 saatlik kapanış verisinden Wilder yöntemiyle hesaplanmıştır. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.
+              <div className="h-1.5 w-full rounded-full bg-[var(--card)] overflow-hidden flex">
+                <div style={{ width: `${Math.min(100, Math.max(0, rsi))}%` }} className={`h-full ${rsi >= 70 ? 'bg-[#FF3B56]' : rsi <= 30 ? 'bg-[#00E699]' : 'bg-[#2962FF]'}`} />
               </div>
-            </>
+            </div>
           )}
+          <div className="text-[11px] text-[var(--card-muted)] text-center font-sans">
+            1 saatlik periyot kapanışlarından Wilder yöntemiyle hesaplanmıştır.
+          </div>
         </div>
-        )}
+
+        {/* Community Bullish / Bearish Sentiment */}
+        <CommunitySentiment
+          symbol={coin.symbol}
+          name={coin.name}
+          change24h={change}
+        />
       </div>
 
 

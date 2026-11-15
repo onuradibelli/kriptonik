@@ -19,20 +19,35 @@ interface BreakingNewsTickerProps {
 
 export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingNewsTickerProps) {
   const [liveNews, setLiveNews] = useState<NewsItem[]>([]);
+  const [fngData, setFngData] = useState<{ value: number; label: string } | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Canlı otomatik haberleri çek (cron'dan üretilen gerçek veriler)
+  // Canlı otomatik haberleri ve Korku & Açgözlülük verisini çek
   useEffect(() => {
     let active = true;
     const load = async () => {
       try {
         const res = await fetch('/api/announcements-live', { cache: 'no-store' });
-        if (!res.ok) return;
-        const json = await res.json();
-        if (json.items && Array.isArray(json.items) && json.items.length > 0 && active) {
-          setLiveNews(json.items);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.items && Array.isArray(json.items) && json.items.length > 0 && active) {
+            setLiveNews(json.items);
+          }
         }
       } catch { /* sessizce statik habere dön */ }
+
+      try {
+        const fngRes = await fetch('/api/fng', { cache: 'no-store' });
+        if (fngRes.ok) {
+          const fngJson = await fngRes.json();
+          const first = fngJson.items?.[0];
+          if (first && typeof first.value === 'number' && active) {
+            const v = first.value;
+            const label = v <= 25 ? 'Aşırı Korku' : v <= 45 ? 'Korku' : v <= 55 ? 'Nötr' : v <= 75 ? 'Açgözlülük' : 'Aşırı Açgözlülük';
+            setFngData({ value: v, label });
+          }
+        }
+      } catch { /* sessiz geç */ }
     };
     load();
     const timer = setInterval(load, 120000);
@@ -123,6 +138,28 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
             <ExternalLink className="h-3 w-3 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-[#2962FF]" />
           </Link>
         </div>
+
+        {/* Korku & Açgözlülük Rozeti */}
+        {fngData && (
+          <span
+            title={`Korku & Açgözlülük Endeksi: ${fngData.value}/100 (${fngData.label})`}
+            className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-0.5 font-mono text-[11px] font-bold shrink-0"
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                fngData.value >= 55
+                  ? 'bg-[#00E699]'
+                  : fngData.value <= 45
+                  ? 'bg-[#FF3B56]'
+                  : 'bg-amber-400'
+              }`}
+            />
+            <span className="text-[var(--card-muted)]">Duyarlılık:</span>
+            <span className={fngData.value >= 55 ? 'text-[#00E699]' : fngData.value <= 45 ? 'text-[#FF3B56]' : 'text-amber-400'}>
+              {fngData.value} · {fngData.label}
+            </span>
+          </span>
+        )}
 
         {/* Sağ: tarih + navigasyon */}
         <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-[var(--card-muted)]">
