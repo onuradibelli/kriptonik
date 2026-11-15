@@ -4,6 +4,7 @@ import { COINS_DATA, getKacTlItems } from '../lib/data';
 import { GUIDES } from '../lib/guides';
 import { GLOSSARY } from '../lib/glossary';
 import { PERF_COINS } from '../lib/perf-coins';
+import { POPULAR_COMPARISON_PAIRS } from '../lib/comparison-pairs';
 
 export const dynamic = 'force-static';
 
@@ -82,19 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   // 1.7 Popular comparison pairs
-  const POPULAR_COMPARISONS = [
-    'bitcoin-vs-ethereum',
-    'solana-vs-ethereum',
-    'bitcoin-vs-solana',
-    'ripple-vs-cardano',
-    'dogecoin-vs-shiba-inu',
-    'avalanche-2-vs-solana',
-    'binancecoin-vs-solana',
-    'chainlink-vs-polkadot',
-    'sui-vs-aptos',
-    'pepe-vs-dogecoin'
-  ];
-  POPULAR_COMPARISONS.forEach((pair) => {
+  POPULAR_COMPARISON_PAIRS.forEach((pair) => {
     sitemapEntries.push({
       url: `${baseUrl}/karsilastir/${pair}/`,
       changeFrequency: 'daily',

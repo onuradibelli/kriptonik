@@ -8,19 +8,7 @@ import CompareClient from '../../../components/CompareClient';
 import { GitCompareArrows, ArrowRight, ShieldCheck, Sparkles, TrendingUp, HelpCircle } from 'lucide-react';
 import CoinIcon from '../../../components/CoinIcon';
 import { formatLargeUsd } from '../../../lib/format';
-
-export const POPULAR_COMPARISON_PAIRS = [
-  'bitcoin-vs-ethereum',
-  'solana-vs-ethereum',
-  'bitcoin-vs-solana',
-  'ripple-vs-cardano',
-  'dogecoin-vs-shiba-inu',
-  'avalanche-2-vs-solana',
-  'binancecoin-vs-solana',
-  'chainlink-vs-polkadot',
-  'sui-vs-aptos',
-  'pepe-vs-dogecoin'
-];
+import { POPULAR_COMPARISON_PAIRS } from '../../../lib/comparison-pairs';
 
 export async function generateStaticParams() {
   return POPULAR_COMPARISON_PAIRS.map((pair) => ({ slug: pair }));

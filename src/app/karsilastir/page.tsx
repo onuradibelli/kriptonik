@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { SITE_URL } from '../../lib/site-url';
 import { buildPageMetadata } from '../../lib/seo';
-import { POPULAR_COMPARISON_PAIRS } from './[slug]/page';
+import { POPULAR_COMPARISON_PAIRS } from '../../lib/comparison-pairs';
 import { COINS_CLIENT_DATA as coins } from '../../lib/coins-client';
 import { GitCompareArrows, ArrowRight, Sparkles } from 'lucide-react';
 import CoinIcon from '../../components/CoinIcon';
