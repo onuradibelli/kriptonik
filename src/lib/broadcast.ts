@@ -36,7 +36,7 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     timeStyle: 'short'
   });
 
-  // 1. Binance Spot Fiyatları
+  // 1. Bybit Spot Fiyatları (Cloud IP kısıtlaması yoktur, anlık ve güvenilir)
   let btcPrice: number | null = null;
   let btcChange: number | null = null;
   let ethPrice: number | null = null;
@@ -45,15 +45,16 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
   let solChange: number | null = null;
 
   try {
-    const res = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=["BTCUSDT","ETHUSDT","SOLUSDT"]', {
+    const res = await fetch('https://api.bybit.com/v5/market/tickers?category=spot', {
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(5000)
     });
     if (res.ok) {
-      const items = await res.json();
-      for (const item of items) {
+      const j = await res.json();
+      const list = j.result?.list || [];
+      for (const item of list) {
         const p = parseFloat(item.lastPrice);
-        const c = parseFloat(item.priceChangePercent);
+        const c = parseFloat(item.price24hPcnt) * 100;
         if (item.symbol === 'BTCUSDT') { btcPrice = p; btcChange = c; }
         if (item.symbol === 'ETHUSDT') { ethPrice = p; ethChange = c; }
         if (item.symbol === 'SOLUSDT') { solPrice = p; solChange = c; }
@@ -61,16 +62,17 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     }
   } catch {}
 
-  // 2. USDT/TRY Kuru
+  // 2. USDT/TRY Kuru (Bybit TR)
   let usdtTry: number | null = null;
   try {
-    const res = await fetch('https://api.binance.me/api/v3/ticker/price?symbol=USDTTRY', {
+    const res = await fetch('https://api.bybit.tr/v5/market/tickers?category=spot&symbol=USDTTRY', {
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(4000)
     });
     if (res.ok) {
       const j = await res.json();
-      if (j.price) usdtTry = parseFloat(j.price);
+      const row = j.result?.list?.[0];
+      if (row?.lastPrice) usdtTry = parseFloat(row.lastPrice);
     }
   } catch {}
 
@@ -95,14 +97,15 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
   // 4. 24s Tasfiyeler
   let liq24hTotal: number | null = null;
   try {
-    const res = await fetch(originUrl + '/api/likidasyon-durumu?hours=24', {
+    const res = await fetch('https://72-14-191-48.sslip.io/snapshot?hours=24', {
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(6000)
     });
     if (res.ok) {
       const j = await res.json();
-      if (j.total?.longUsd != null && j.total?.shortUsd != null) {
-        liq24hTotal = j.total.longUsd + j.total.shortUsd;
+      const payload = j.payload || j;
+      if (payload.total?.longUsd != null && payload.total?.shortUsd != null) {
+        liq24hTotal = payload.total.longUsd + payload.total.shortUsd;
       }
     }
   } catch {}
