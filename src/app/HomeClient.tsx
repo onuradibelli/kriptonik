@@ -20,6 +20,7 @@ import AdSlot from '../components/AdSlot';
 import CryptoMarketHeatmapGrid from '../components/CryptoMarketHeatmapGrid';
 import MajorAssetsPulseBar from '../components/MajorAssetsPulseBar';
 import MarketMoversBar from '../components/MarketMoversBar';
+import MarketShareCardModal from '../components/MarketShareCardModal';
 import { useWatchlist } from '../lib/useWatchlist';
 import {
   TrendingUp,
@@ -37,7 +38,8 @@ import {
   GitCompareArrows,
   Wallet,
   BookOpen,
-  ShieldCheck
+  ShieldCheck,
+  Image as ImageIcon
 } from 'lucide-react';
 
 interface HomeClientProps {
@@ -49,6 +51,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
   const kur = useLiveKurTr();
   const { watchlist, toggleWatchlist: toggleFavorite } = useWatchlist();
   const [copiedBrief, setCopiedBrief] = useState(false);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
 
 
   const { tickers } = useBinanceTickers();
@@ -111,6 +114,15 @@ export default function HomeClient({ ads }: HomeClientProps) {
                   <span>30sn Günlük Özeti Kopyala</span>
                 </>
               )}
+            </button>
+
+            <button
+              onClick={() => setShareModalOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#00E699]/40 bg-[#00E699]/10 hover:bg-[#00E699]/20 px-3.5 py-2 text-xs font-bold text-[#00A86B] dark:text-[#00E699] transition-all cursor-pointer shadow-xs"
+              title="Piyasa özetini görsel kart olarak indir veya paylaş"
+            >
+              <ImageIcon className="h-4 w-4" />
+              <span>Görsel Kartı Paylaş</span>
             </button>
 
             <Link
@@ -308,6 +320,16 @@ export default function HomeClient({ ads }: HomeClientProps) {
           })}
         </div>
       </section>
+
+      {/* Social Media Snapshot Card Modal */}
+      <MarketShareCardModal
+        isOpen={shareModalOpen}
+        onClose={() => setShareModalOpen(false)}
+        tickers={tickers}
+        kur={kur}
+        fearGreed={liveFearGreed}
+        real24={real24}
+      />
     </div>
   );
 }

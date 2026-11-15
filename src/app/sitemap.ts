@@ -28,6 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'hesaplayici/', priority: 0.8, changeFrequency: 'weekly' },
     { path: 'rehber/', priority: 0.8, changeFrequency: 'weekly' },
     { path: 'sozluk/', priority: 0.85, changeFrequency: 'weekly' },
+    { path: 'makas/', priority: 0.9, changeFrequency: 'hourly' },
+    { path: 'takvim/', priority: 0.85, changeFrequency: 'daily' },
+    { path: 'karsilastir/', priority: 0.8, changeFrequency: 'weekly' },
     { path: 'portfoy/', priority: 0.7, changeFrequency: 'weekly' },
     { path: 'karsilastirma/', priority: 0.6, changeFrequency: 'weekly' },
     { path: 'metodoloji/', priority: 0.5, changeFrequency: 'monthly' },
@@ -75,6 +78,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/sozluk/${t.slug}/`,
       changeFrequency: 'monthly',
       priority: 0.7
+    });
+  });
+
+  // 1.7 Popular comparison pairs
+  const POPULAR_COMPARISONS = [
+    'bitcoin-vs-ethereum',
+    'solana-vs-ethereum',
+    'bitcoin-vs-solana',
+    'ripple-vs-cardano',
+    'dogecoin-vs-shiba-inu',
+    'avalanche-2-vs-solana',
+    'binancecoin-vs-solana',
+    'chainlink-vs-polkadot',
+    'sui-vs-aptos',
+    'pepe-vs-dogecoin'
+  ];
+  POPULAR_COMPARISONS.forEach((pair) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/karsilastir/${pair}/`,
+      changeFrequency: 'daily',
+      priority: 0.8
     });
   });
 

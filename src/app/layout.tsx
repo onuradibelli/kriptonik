@@ -12,6 +12,7 @@ import { GA_MEASUREMENT_ID } from '../lib/analytics';
 import { getSiteSettings, getAnnouncements, getAdsConfig } from '../lib/site-content';
 import ConsentBanner from '../components/ConsentBanner';
 import PwaRegister from '../components/PwaRegister';
+import PwaInstallPrompt from '../components/PwaInstallPrompt';
 import NotificationManager from '../components/NotificationManager';
 
 export const metadata: Metadata = {
@@ -180,6 +181,7 @@ d.setAttribute('data-blur',p.reduceBlur?'reduced':'full');
         </TickerProvider>
         <Analytics />
         <PwaRegister />
+        <PwaInstallPrompt />
         <ConsentBanner />
       </body>
     </html>

@@ -146,6 +146,13 @@ export default function Header({ announcements = [] }: HeaderProps) {
           desc: 'Arz etkisi hesaplama ve resmi proje kaynakları',
           icon: Calendar,
           color: 'text-amber-400'
+        },
+        {
+          label: 'Makro & Fed Takvimi',
+          href: '/takvim/',
+          desc: 'FOMC faiz kararları, ABD TÜFE ve Bitcoin döngü sayacı',
+          icon: Calendar,
+          color: 'text-[#00E699]'
         }
       ]
     },
@@ -154,7 +161,8 @@ export default function Header({ announcements = [] }: HeaderProps) {
       title: 'Hesaplayıcılar & Araçlar',
       icon: Calculator,
       items: [
-        {label:'Coin Karşılaştırma',href:'/karsilastirma/',desc:'Yazarak arayın; dört varlığı yan yana inceleyin',icon:ArrowRightLeft,color:'text-[#2962FF]'},
+        {label:'Borsa Makası & Arbitraj',href:'/makas/',desc:'Binance TR, BtcTürk, Paribu USDT/TRY ve kur makası radarı',icon:ArrowRightLeft,color:'text-[#FF8A00]'},
+        {label:'Coin Karşılaştırma',href:'/karsilastir/',desc:'İkili ve çoklu kripto varlıkları canlı kıyaslayın',icon:ArrowRightLeft,color:'text-[#2962FF]'},
         {label:'Portföy & Fiyat Alarmları',href:'/portfoy/',desc:'Hedef fiyat uyarıları ve cihazınızda portföy takibi',icon:Layers,color:'text-[#00E699]'},
 
         {
