@@ -12,6 +12,7 @@ import { GA_MEASUREMENT_ID } from '../lib/analytics';
 import { getSiteSettings, getAnnouncements, getAdsConfig } from '../lib/site-content';
 import ConsentBanner from '../components/ConsentBanner';
 import PwaRegister from '../components/PwaRegister';
+import NotificationManager from '../components/NotificationManager';
 
 export const metadata: Metadata = {
   title: {
@@ -168,6 +169,7 @@ d.setAttribute('data-blur',p.reduceBlur?'reduced':'full');
           <AdsenseScript client={adsClient} />
         )}
         <TickerProvider>
+          <NotificationManager />
           <Header announcements={announcements} />
           <main id="main-content" className="flex-1 w-full max-w-7xl mx-auto px-4 py-6 pb-20 md:pb-6">
             {children}

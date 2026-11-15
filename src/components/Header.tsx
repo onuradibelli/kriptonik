@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useBinanceTickers } from '../lib/useBinanceTickers';
 import ThemeToggle from './ThemeToggle';
 import PreferencesPanel from './PreferencesPanel';
+import WatchlistDropdown from './WatchlistDropdown';
 import BreakingNewsTicker from './BreakingNewsTicker';
 import {
   BookOpen,
@@ -214,7 +215,7 @@ export default function Header({ announcements = [] }: HeaderProps) {
           <Link href="/" className={'nav-item '+(pathname==='/'?'is-active':'')}>Genel Bakış</Link><Link href="/bulten/" className={'nav-item '+(pathname==='/bulten/'?'is-active':'')}>Piyasa Özeti</Link>
           {navGroups.map(group=><button key={group.id} type="button" aria-expanded={activeDropdown===group.id} aria-controls={'nav-'+group.id} className={'nav-item '+(activeDropdown===group.id||group.items.some(item=>pathname.startsWith(item.href.split('?')[0]))?'is-active':'')} onMouseEnter={()=>setActiveDropdown(group.id)} onClick={()=>setActiveDropdown(group.id)}>{shortTitles[group.id]??group.title}<ChevronDown className={'h-3.5 w-3.5 transition-transform '+(activeDropdown===group.id?'rotate-180':'')}/></button>)}
         </nav>
-        <div className="flex shrink-0 items-center gap-2"><button type="button" onClick={handleOpenSearch} aria-label="Varlık veya araç ara" className="nav-search"><Search className="h-4 w-4"/><span className="hidden xl:inline">Ara</span><kbd className="hidden xl:inline text-[10px] opacity-60">⌘K</kbd></button><ThemeToggle/><PreferencesPanel/><button type="button" className="nav-search lg:hidden" aria-expanded={mobileMenuOpen} aria-controls="mobile-main-menu" aria-label={mobileMenuOpen?'Menüyü Kapat':'Menüyü Aç'} onClick={()=>setMobileMenuOpen(!mobileMenuOpen)}>{mobileMenuOpen?<X className="h-4 w-4"/>:<Menu className="h-4 w-4"/>}</button></div>
+        <div className="flex shrink-0 items-center gap-2"><button type="button" onClick={handleOpenSearch} aria-label="Varlık veya araç ara" className="nav-search"><Search className="h-4 w-4"/><span className="hidden xl:inline">Ara</span><kbd className="hidden xl:inline text-[10px] opacity-60">⌘K</kbd></button><WatchlistDropdown/><ThemeToggle/><PreferencesPanel/><button type="button" className="nav-search lg:hidden" aria-expanded={mobileMenuOpen} aria-controls="mobile-main-menu" aria-label={mobileMenuOpen?'Menüyü Kapat':'Menüyü Aç'} onClick={()=>setMobileMenuOpen(!mobileMenuOpen)}>{mobileMenuOpen?<X className="h-4 w-4"/>:<Menu className="h-4 w-4"/>}</button></div>
       </div>
       {chosenGroup&&<div id={'nav-'+chosenGroup.id} className="desktop-mega hidden lg:grid absolute left-4 right-4 top-full grid-cols-[220px_1fr] gap-5 p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
         <div className="rounded-xl bg-[var(--card-subtle)] p-5 flex flex-col justify-between gap-5"><div><chosenGroup.icon className="h-7 w-7 text-[#2962FF] mb-4"/><p className="text-lg font-black">{chosenGroup.title}</p><p className="mt-2 text-xs leading-relaxed text-[var(--card-muted)]">Piyasa verileri ve araştırma araçlarını tek yerden keşfedin.</p></div><span className="text-[10px] font-mono uppercase tracking-wider text-[var(--card-muted)]">Kriptonik / Terminal</span></div>

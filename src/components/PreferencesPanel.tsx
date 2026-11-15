@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Settings, Monitor, Sun, Moon, BatteryFull, Check } from 'lucide-react';
+import { Settings, Monitor, Sun, Moon, BatteryFull, Check, Bell } from 'lucide-react';
 import { KriptonikPrefs, DEFAULT_PREFS, loadPrefs, savePrefs, applyPrefsToRoot, effectiveTheme } from '../lib/prefs';
 
 const THEME_OPTIONS: { value: KriptonikPrefs['theme']; label: string; icon: React.ReactNode }[] = [
@@ -34,6 +34,7 @@ export default function PreferencesPanel() {
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<KriptonikPrefs>(DEFAULT_PREFS);
   const [mounted, setMounted] = useState(false);
+  const [notifPermission, setNotifPermission] = useState<string>('default');
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,6 +42,9 @@ export default function PreferencesPanel() {
     const loaded = loadPrefs();
     setPrefs(loaded);
     applyPrefsToRoot(loaded);
+    if (typeof Notification !== 'undefined') {
+      setNotifPermission(Notification.permission);
+    }
 
     // Sistem teması değişince (theme=system iken) takip et
     const media = window.matchMedia('(prefers-color-scheme: light)');
@@ -75,6 +79,19 @@ export default function PreferencesPanel() {
     setPrefs(next);
     savePrefs(next);
     applyPrefsToRoot(next);
+  };
+
+  const handleRequestNotification = async () => {
+    if (typeof Notification === 'undefined') return;
+    try {
+      const res = await Notification.requestPermission();
+      setNotifPermission(res);
+      if (res === 'granted') {
+        update({ notificationsEnabled: true });
+      }
+    } catch {
+      // sessizce geç
+    }
   };
 
   if (!mounted) {
@@ -212,6 +229,48 @@ export default function PreferencesPanel() {
                 type="checkbox"
                 checked={prefs.reduceBlur}
                 onChange={(e) => update({ reduceBlur: e.target.checked })}
+                className="h-4 w-4 accent-[var(--primary)] cursor-pointer"
+              />
+            </label>
+          </div>
+
+          {/* Bildirimler ve Alarmlar */}
+          <div className="space-y-2 border-t border-[var(--border)] pt-3">
+            <div className="text-[12px] font-bold text-[var(--card-muted)] uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <Bell className="h-3.5 w-3.5 text-[#2962FF]" />
+              <span>Bildirimler ve Alarmlar</span>
+            </div>
+
+            <div className="flex items-center justify-between text-xs py-0.5">
+              <span className="font-semibold text-[var(--foreground)]">Tarayıcı Bildirimleri</span>
+              {notifPermission === 'granted' ? (
+                <span className="text-[11px] font-bold text-[#00E699] flex items-center gap-1">
+                  <Check className="h-3 w-3" /> Açık
+                </span>
+              ) : notifPermission === 'denied' ? (
+                <span className="text-[11px] text-[#FF3B56]">Engellendi</span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleRequestNotification}
+                  className="rounded-md bg-[#2962FF]/15 px-2 py-0.5 text-[11px] font-bold text-[#2962FF] hover:bg-[#2962FF]/25 cursor-pointer"
+                >
+                  İzin Ver
+                </button>
+              )}
+            </div>
+
+            <label className="flex items-center justify-between cursor-pointer">
+              <span className="text-xs font-semibold text-[var(--foreground)]">Büyük Tasfiye Uyarıları (&gt;$1M)</span>
+              <input
+                type="checkbox"
+                checked={prefs.liquidationAlerts}
+                onChange={(e) => {
+                  update({ liquidationAlerts: e.target.checked });
+                  if (e.target.checked && notifPermission === 'default') {
+                    void handleRequestNotification();
+                  }
+                }}
                 className="h-4 w-4 accent-[var(--primary)] cursor-pointer"
               />
             </label>

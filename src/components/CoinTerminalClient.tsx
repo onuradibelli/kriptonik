@@ -15,7 +15,9 @@ import CoinMarketQuotes from './CoinMarketQuotes';
 import LiquidationHeatmap from './LiquidationHeatmap';
 import Sparkline from './Sparkline';
 import CoinIcon from './CoinIcon';
+import { useWatchlist } from '../lib/useWatchlist';
 import {
+  Star,
   BookOpen,
   Flame,
   DollarSign,
@@ -58,6 +60,8 @@ interface CoinTerminalClientProps {
 
 export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTerminalClientProps) {
   const { tickers } = useBinanceTickers();
+  const { isWatchlisted, toggleWatchlist } = useWatchlist();
+  const isFav = isWatchlisted(coin.symbol);
   const kur = useLiveKurTr();
   const [activeTab, setActiveTab] = useState<'chart' | 'heatmap' | 'arbitrage' | 'markets'>('chart');
   const [copied, setCopied] = useState(false);
@@ -171,6 +175,20 @@ export default function CoinTerminalClient({ coin, glossaryTerms = [] }: CoinTer
                 <span className="h-1.5 w-1.5 rounded-full bg-[#00E699]" />
                 {liveTick?`${({'binance':'Binance','bybit':'Bybit','okx':'OKX','gate':'Gate','kucoin':'KuCoin','bitget':'Bitget','mexc':'MEXC'}[liveTick.source]??liveTick.source??'Borsa')} spot`:'Fiyat bekleniyor'}
               </span>
+              <button
+                type="button"
+                onClick={() => toggleWatchlist(coin.symbol)}
+                aria-label={isFav ? `${coin.name} takipten çıkar` : `${coin.name} takip listesine ekle`}
+                title={isFav ? 'İzleme Listesinden Çıkar' : 'İzleme Listeme Ekle'}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-xs font-bold transition-all border cursor-pointer ${
+                  isFav
+                    ? 'bg-amber-500/15 border-amber-500/30 text-amber-500 dark:text-amber-400'
+                    : 'bg-[var(--background)] border-[var(--border)] text-[var(--card-muted)] hover:text-[var(--foreground)] hover:border-[#2962FF]/50'
+                }`}
+              >
+                <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
+                <span>{isFav ? 'İzleniyor' : 'İzleme Listeme Ekle'}</span>
+              </button>
             </div>
             <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--card-muted)]">
               <span>Spot parite: <strong className="text-[var(--foreground)]">{coin.binanceSymbol}</strong></span>

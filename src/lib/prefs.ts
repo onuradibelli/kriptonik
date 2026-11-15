@@ -11,6 +11,10 @@ export interface KriptonikPrefs {
   reduceMotion: boolean;
   /** Cam efekti (backdrop-blur) azalt */
   reduceBlur: boolean;
+  /** Tarayıcı sistem bildirimleri */
+  notificationsEnabled: boolean;
+  /** $1M üzeri büyük tasfiye uyarıları */
+  liquidationAlerts: boolean;
 }
 
 export const DEFAULT_PREFS: KriptonikPrefs = {
@@ -20,6 +24,8 @@ export const DEFAULT_PREFS: KriptonikPrefs = {
   fontSize: 'md',
   reduceMotion: false,
   reduceBlur: false,
+  notificationsEnabled: false,
+  liquidationAlerts: false,
 };
 
 const STORAGE_KEY = 'kriptonik-prefs';
@@ -31,7 +37,16 @@ export function loadPrefs(): KriptonikPrefs {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return {theme:['system','light','dark','oled'].includes(parsed?.theme)?parsed.theme:DEFAULT_PREFS.theme,accent:['blue','teal','purple','orange'].includes(parsed?.accent)?parsed.accent:DEFAULT_PREFS.accent,palette:['default','colorblind','inverted'].includes(parsed?.palette)?parsed.palette:DEFAULT_PREFS.palette,fontSize:['sm','md','lg'].includes(parsed?.fontSize)?parsed.fontSize:DEFAULT_PREFS.fontSize,reduceMotion:parsed?.reduceMotion===true,reduceBlur:parsed?.reduceBlur===true};
+      return {
+        theme: ['system','light','dark','oled'].includes(parsed?.theme) ? parsed.theme : DEFAULT_PREFS.theme,
+        accent: ['blue','teal','purple','orange'].includes(parsed?.accent) ? parsed.accent : DEFAULT_PREFS.accent,
+        palette: ['default','colorblind','inverted'].includes(parsed?.palette) ? parsed.palette : DEFAULT_PREFS.palette,
+        fontSize: ['sm','md','lg'].includes(parsed?.fontSize) ? parsed.fontSize : DEFAULT_PREFS.fontSize,
+        reduceMotion: parsed?.reduceMotion === true,
+        reduceBlur: parsed?.reduceBlur === true,
+        notificationsEnabled: parsed?.notificationsEnabled === true,
+        liquidationAlerts: parsed?.liquidationAlerts === true,
+      };
     }
     // Eski tek-anahtar temasını migrasyonla devral
     const legacy = window.localStorage.getItem(LEGACY_THEME_KEY);

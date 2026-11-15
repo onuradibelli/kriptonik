@@ -20,6 +20,7 @@ import AdSlot from '../components/AdSlot';
 import CryptoMarketHeatmapGrid from '../components/CryptoMarketHeatmapGrid';
 import MajorAssetsPulseBar from '../components/MajorAssetsPulseBar';
 import MarketMoversBar from '../components/MarketMoversBar';
+import { useWatchlist } from '../lib/useWatchlist';
 import {
   TrendingUp,
   Flame,
@@ -46,7 +47,7 @@ interface HomeClientProps {
 export default function HomeClient({ ads }: HomeClientProps) {
   const [selectedCoinSlug, setSelectedCoinSlug] = useState('bitcoin');
   const kur = useLiveKurTr();
-  const [watchlist, setWatchlist] = useState<string[]>([]);
+  const { watchlist, toggleWatchlist: toggleFavorite } = useWatchlist();
   const [copiedBrief, setCopiedBrief] = useState(false);
 
 
@@ -66,34 +67,6 @@ export default function HomeClient({ ads }: HomeClientProps) {
   const fngValue=fngFresh?fng?.items?.[0]?.value??null:null;
   const liveFearGreed={value:fngValue,classification:fngValue===null?'Veri bekleniyor':fngValue<=25?'Aşırı Korku':fngValue<=45?'Korku':fngValue<=55?'Nötr':fngValue<=75?'Açgözlülük':'Aşırı Açgözlülük',yesterday:fngFresh?fng?.items?.[1]?.value??null:null};
   const [briefStatus,setBriefStatus]=useState('');
-
-  // Watchlist persistence
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('kriptonik_watchlist');
-      if (saved) {
-        setWatchlist(JSON.parse(saved));
-      } else {
-        setWatchlist(['BTC', 'ETH', 'SOL']);
-      }
-    } catch (e) {
-      // Ignore
-    }
-  }, []);
-
-  const toggleFavorite = (symbol: string) => {
-    setWatchlist((prev) => {
-      const next = prev.includes(symbol)
-        ? prev.filter((s) => s !== symbol)
-        : [...prev, symbol];
-      try {
-        localStorage.setItem('kriptonik_watchlist', JSON.stringify(next));
-      } catch (e) {
-        // Ignore
-      }
-      return next;
-    });
-  };
 
   // Rich Telegram / X / WhatsApp formatted market brief with clean double linebreaks and live data
   const handleCopyBrief = async() => {
