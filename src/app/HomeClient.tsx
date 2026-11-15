@@ -100,38 +100,13 @@ export default function HomeClient({ ads }: HomeClientProps) {
           {/* Quick Actions */}
           <div className="flex flex-wrap items-center gap-2.5">
             <button
-              onClick={handleCopyBrief}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#2962FF]/40 bg-[#2962FF]/10 hover:bg-[#2962FF]/20 px-3.5 py-2 text-xs font-bold text-[#2962FF] transition-all cursor-pointer shadow-xs"
-            >
-              {copiedBrief ? (
-                <>
-                  <CheckCircle2 className="h-4 w-4 text-[#00E699]" />
-                  <span className="text-[#00E699]">Bülten Kopyalandı! (Telegram / X)</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="h-4 w-4" />
-                  <span>30sn Günlük Özeti Kopyala</span>
-                </>
-              )}
-            </button>
-
-            <button
               onClick={() => setShareModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#00E699]/40 bg-[#00E699]/10 hover:bg-[#00E699]/20 px-3.5 py-2 text-xs font-bold text-[#00A86B] dark:text-[#00E699] transition-all cursor-pointer shadow-xs"
-              title="Piyasa özetini görsel kart olarak indir veya paylaş"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2962FF] to-[#00E699] hover:opacity-95 px-4 py-2.5 text-xs font-black text-white shadow-md shadow-[#2962FF]/20 transition-all cursor-pointer"
+              title="Piyasa özetini görsel kart olarak indir veya metin bültenini kopyala"
             >
-              <ImageIcon className="h-4 w-4" />
-              <span>Görsel Kartı Paylaş</span>
+              <Share2 className="h-4 w-4" />
+              <span>Günlük Piyasa Özeti & Paylaşım Kartı</span>
             </button>
-
-            <Link
-              href="/hesaplayici/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#00E699]/40 px-3.5 py-2 text-xs font-semibold text-[var(--card-muted)] hover:text-[var(--foreground)] transition-all shadow-xs"
-            >
-              <Calculator className="h-4 w-4 text-[#00E699]" />
-              <span>Komisyon Simülatörü</span>
-            </Link>
           </div>
         </div>
 

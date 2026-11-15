@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Download, Copy, Check, Share2, Sparkles, Smartphone, Square, TrendingUp } from 'lucide-react';
+import { X, Download, Copy, Check, Share2, Sparkles, Smartphone, Square, TrendingUp, FileText } from 'lucide-react';
 import { formatUsd, formatPercent, formatLargeUsd, formatTry } from '../lib/format';
 
 interface MarketShareCardModalProps {
@@ -12,6 +12,8 @@ interface MarketShareCardModalProps {
     usdtTry?: number | null;
     usdTry?: number | null;
     usdtPremiumPct?: number | null;
+    usdtSource?: string | null;
+    usdSource?: string | null;
   };
   fearGreed: {
     value: number | null;
@@ -33,6 +35,7 @@ export default function MarketShareCardModal({
 }: MarketShareCardModalProps) {
   const [format, setFormat] = useState<'square' | 'story'>('square');
   const [copied, setCopied] = useState(false);
+  const [textCopied, setTextCopied] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -500,6 +503,31 @@ export default function MarketShareCardModal({
 
   if (!isOpen) return null;
 
+  const handleCopyTextBrief = async () => {
+    const lines = [
+      '📊 Kriptonik Piyasa Özeti · ' + new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }),
+      '────────────────────────────',
+      ...['BTC', 'ETH', 'SOL', 'BNB', 'XRP'].map((s) => {
+        const q = tickers[s + 'USDT'];
+        return `${s}/USDT: ${formatUsd(q?.price)} · 24s ${formatPercent(q?.change24h)}`;
+      }),
+      '────────────────────────────',
+      `💵 USDT/TRY: ${formatTry(kur.usdtTry)} ${kur.usdtPremiumPct != null ? `(Prim: ${kur.usdtPremiumPct > 0 ? '+' : ''}${kur.usdtPremiumPct.toFixed(2)}%)` : ''}`,
+      `🏛️ USD/TRY: ${formatTry(kur.usdTry)}`,
+      `⚡ 24s Tasfiyeler: ${real24?.hasData ? formatLargeUsd(real24.total.longUsd + real24.total.shortUsd) : '—'}`,
+      `🧠 Piyasa Duyarlılığı: ${fearGreed.value ?? '—'} / 100 (${fearGreed.classification})`,
+      '────────────────────────────',
+      '🔗 https://kriptonik.com · Anlık Veri & Analiz Terminali'
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setTextCopied(true);
+      setTimeout(() => setTextCopied(false), 2500);
+    } catch {
+      // fallback
+    }
+  };
+
   const handleDownload = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -578,17 +606,25 @@ export default function MarketShareCardModal({
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center flex-wrap gap-2">
+            <button
+              onClick={handleCopyTextBrief}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-xs font-bold text-[#2962FF] dark:text-[#60A5FA] transition-all cursor-pointer"
+              title="Telegram ve X için hazır metin bülteni olarak panoya kopyala"
+            >
+              {textCopied ? <Check className="h-4 w-4 text-[#00F5A0]" /> : <FileText className="h-4 w-4 text-[#2962FF] dark:text-[#60A5FA]" />}
+              <span>{textCopied ? 'Metin Kopyalandı!' : 'Metin Kopyala (X / TG)'}</span>
+            </button>
             <button
               onClick={handleCopyImage}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-xs font-bold text-white transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-xs font-bold text-white transition-all cursor-pointer"
             >
               {copied ? <Check className="h-4 w-4 text-[#00F5A0]" /> : <Copy className="h-4 w-4 text-[#00D2FF]" />}
-              <span>{copied ? 'Kopyalandı!' : 'Panoya Kopyala'}</span>
+              <span>{copied ? 'Görsel Kopyalandı!' : 'Görseli Kopyala'}</span>
             </button>
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#00D2FF] hover:opacity-95 text-black text-xs font-black transition-all cursor-pointer shadow-[0_0_15px_rgba(0,245,160,0.3)]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#00D2FF] hover:opacity-95 text-black text-xs font-black transition-all cursor-pointer shadow-[0_0_15px_rgba(0,245,160,0.3)]"
             >
               <Download className="h-4 w-4" />
               <span>PNG İndir (HD)</span>
