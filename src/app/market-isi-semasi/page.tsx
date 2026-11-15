@@ -7,8 +7,8 @@ import MarketHeatmapPageClient from './MarketHeatmapPageClient';
 import { LayoutGrid, Sparkles, TrendingUp, HelpCircle } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Piyasa Isı Şeması — Hacim Ağırlıklı Kripto Heatmap | Kriptonik',
-  description: '135+ kripto varlığın 24 saatlik getiri ve hacim ağırlıklı tam ekran ısı şeması (treemap) — canlı Binance verisiyle.',
+  title: 'Piyasa Isı Şeması — Canlı Kripto Haritası | Kriptonik',
+  description: 'Kripto varlıkları 24 saatlik değişimlerine göre harita, petek ve yörünge görünümlerinde inceleyin.',
   path: '/market-isi-semasi/',
 });
 
