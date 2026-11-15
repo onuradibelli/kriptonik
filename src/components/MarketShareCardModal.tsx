@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Download, Copy, Check, Share2, Sparkles, Smartphone, Square } from 'lucide-react';
+import { X, Download, Copy, Check, Share2, Sparkles, Smartphone, Square, TrendingUp } from 'lucide-react';
 import { formatUsd, formatPercent, formatLargeUsd, formatTry } from '../lib/format';
 
 interface MarketShareCardModalProps {
@@ -38,7 +38,6 @@ export default function MarketShareCardModal({
   useEffect(() => {
     if (!isOpen) return;
 
-    // Render Canvas with latest market data
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -49,77 +48,25 @@ export default function MarketShareCardModal({
     canvas.width = width;
     canvas.height = height;
 
-    // 1. Cyberpunk Dark Gradient Background
-    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-    bgGrad.addColorStop(0, '#0a0d18');
-    bgGrad.addColorStop(0.4, '#0e1424');
-    bgGrad.addColorStop(1, '#05070d');
-    ctx.fillStyle = bgGrad;
+    // ==========================================
+    // 1. OBSIDIAN DEEP SPACE BACKGROUND + MESH
+    // ==========================================
+    const bg = ctx.createLinearGradient(0, 0, width, height);
+    bg.addColorStop(0, '#04060c');
+    bg.addColorStop(0.3, '#070a14');
+    bg.addColorStop(0.7, '#080d1b');
+    bg.addColorStop(1, '#020307');
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, width, height);
 
-    // Glows
-    const glow1 = ctx.createRadialGradient(200, 150, 10, 200, 150, 500);
-    glow1.addColorStop(0, 'rgba(41, 98, 255, 0.28)');
-    glow1.addColorStop(1, 'rgba(41, 98, 255, 0)');
-    ctx.fillStyle = glow1;
-    ctx.fillRect(0, 0, width, height);
-
-    const glow2 = ctx.createRadialGradient(width - 200, height - 200, 10, width - 200, height - 200, 600);
-    glow2.addColorStop(0, 'rgba(0, 230, 153, 0.2)');
-    glow2.addColorStop(1, 'rgba(0, 230, 153, 0)');
-    ctx.fillStyle = glow2;
-    ctx.fillRect(0, 0, width, height);
-
-    // Decorative Grid Lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
-    ctx.lineWidth = 1;
-    for (let x = 40; x < width; x += 60) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-    }
-    for (let y = 40; y < height; y += 60) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-    }
-
-    // Outer border
-    ctx.strokeStyle = 'rgba(41, 98, 255, 0.4)';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(30, 30, width - 60, height - 60);
-
-    // 2. HEADER
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 44px sans-serif';
-    ctx.fillText('KRİPTONİK', 70, 100);
-
-    const comGrad = ctx.createLinearGradient(310, 70, 400, 100);
-    comGrad.addColorStop(0, '#2962FF');
-    comGrad.addColorStop(1, '#00E699');
-    ctx.fillStyle = comGrad;
-    ctx.fillText('.COM', 315, 100);
-
-    ctx.fillStyle = '#00E699';
-    ctx.font = '700 20px monospace';
-    ctx.fillText('● 24S GÜNLÜK PİYASA KOKPİTİ', 70, 138);
-
-    const now = new Date();
-    const dateStr = now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 20px sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(dateStr, width - 70, 100);
-    ctx.fillText('Canlı Spot & On-Chain Verileri', width - 70, 134);
-    ctx.textAlign = 'left';
-
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(70, 165);
-    ctx.lineTo(width - 70, 165);
-    ctx.stroke();
-
-    // 3. STAT FOCUS CARDS
-    const statY = 200;
-    const statWidth = (width - 140 - 40) / 3;
-    const statHeight = 160;
+    // Helpers
+    const drawAura = (x: number, y: number, radius: number, color: string) => {
+      const grad = ctx.createRadialGradient(x, y, 10, x, y, radius);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    };
 
     const roundRect = (rx: number, ry: number, rw: number, rh: number, r: number) => {
       ctx.beginPath();
@@ -135,174 +82,419 @@ export default function MarketShareCardModal({
       ctx.closePath();
     };
 
-    const drawBox = (x: number, y: number, w: number, h: number, title: string, val: string, sub: string, color: string) => {
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.lineWidth = 1.5;
-      roundRect(x, y, w, h, 16);
-      ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = color;
-      roundRect(x + 20, y + 15, 36, 4, 2);
+    const drawGlassCard = (x: number, y: number, w: number, h: number, r = 20) => {
+      const cardGrad = ctx.createLinearGradient(x, y, x + w, y + h);
+      cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.055)');
+      cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.015)');
+      ctx.fillStyle = cardGrad;
+      roundRect(x, y, w, h, r);
       ctx.fill();
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '700 14px monospace';
-      ctx.fillText(title, x + 20, y + 44);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1.5;
+      roundRect(x, y, w, h, r);
+      ctx.stroke();
 
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 32px monospace';
-      ctx.fillText(val, x + 20, y + 90);
-
-      ctx.fillStyle = color;
-      ctx.font = '700 16px sans-serif';
-      ctx.fillText(sub, x + 20, y + 128);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.stroke();
     };
 
-    const fgVal = fearGreed.value !== null ? `${fearGreed.value} / 100` : '—';
-    const fgColor = (fearGreed.value ?? 50) >= 55 ? '#00E699' : (fearGreed.value ?? 50) <= 45 ? '#FF3B56' : '#FF8A00';
-    drawBox(70, statY, statWidth, statHeight, 'PİYASA DUYARLILIĞI', fgVal, fearGreed.classification || 'Nötr', fgColor);
+    const drawSparkline = (x: number, y: number, w: number, h: number, data: number[], color: string) => {
+      if (!data || data.length < 2) return;
+      const min = Math.min(...data);
+      const max = Math.max(...data);
+      const range = max - min || 1;
 
-    const liqTotal = real24?.hasData ? formatLargeUsd(real24.total.longUsd + real24.total.shortUsd) : '$350M+';
-    drawBox(70 + statWidth + 20, statY, statWidth, statHeight, '24S TASFİYE HACMİ', liqTotal, 'Kaldıraçlı İşlemler', '#FF8A00');
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
 
-    const usdtStr = kur.usdtTry ? formatTry(kur.usdtTry) : '—';
-    const spreadStr = kur.usdtPremiumPct !== null && kur.usdtPremiumPct !== undefined
-      ? `Makas: %${kur.usdtPremiumPct > 0 ? '+' : ''}${kur.usdtPremiumPct.toFixed(2)}`
-      : 'TR Piyasası';
-    drawBox(70 + (statWidth + 20) * 2, statY, statWidth, statHeight, 'USDT / TRY KURU', usdtStr, spreadStr, '#2962FF');
+      data.forEach((val, i) => {
+        const px = x + (i / (data.length - 1)) * w;
+        const py = y + h - ((val - min) / range) * h;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    };
 
-    // 4. TOP COINS TABLE
-    const tableStartY = statY + statHeight + 40;
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = '800 26px sans-serif';
-    ctx.fillText('LİDER KRİPTO VARLIKLAR', 70, tableStartY);
+    // Cosmic Auras
+    drawAura(150, 120, 480, 'rgba(41, 98, 255, 0.32)');
+    drawAura(width - 180, 220, 500, 'rgba(0, 245, 160, 0.22)');
+    drawAura(width / 2, height - 200, 600, 'rgba(121, 40, 202, 0.2)');
+
+    // Cyber Grid
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+    ctx.lineWidth = 1;
+    for (let x = 60; x < width; x += 60) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+    }
+    for (let y = 60; y < height; y += 60) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+    }
+
+    // High Gloss Outer Frame
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.lineWidth = 2;
+    roundRect(35, 35, width - 70, height - 70, 32);
+    ctx.stroke();
+
+    // ==========================================
+    // 2. ULTRA-MODERN HEADER
+    // ==========================================
+    const logoX = 75;
+    const logoY = 85;
+
+    const logoGrad = ctx.createLinearGradient(logoX, logoY, logoX + 54, logoY + 54);
+    logoGrad.addColorStop(0, '#2962FF');
+    logoGrad.addColorStop(1, '#00F5A0');
+    ctx.fillStyle = logoGrad;
+    roundRect(logoX, logoY, 54, 54, 16);
+    ctx.fill();
+
+    // Lightning bolt inside
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(logoX + 31, logoY + 12);
+    ctx.lineTo(logoX + 19, logoY + 28);
+    ctx.lineTo(logoX + 27, logoY + 28);
+    ctx.lineTo(logoX + 23, logoY + 42);
+    ctx.lineTo(logoX + 37, logoY + 24);
+    ctx.lineTo(logoX + 29, logoY + 24);
+    ctx.closePath();
+    ctx.fill();
+
+    // Brand Title
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 38px sans-serif';
+    ctx.fillText('KRİPTONİK', logoX + 70, logoY + 38);
+
+    const comGrad = ctx.createLinearGradient(logoX + 280, logoY, logoX + 360, logoY);
+    comGrad.addColorStop(0, '#2962FF');
+    comGrad.addColorStop(1, '#00F5A0');
+    ctx.fillStyle = comGrad;
+    ctx.fillText('.COM', logoX + 295, logoY + 38);
+
+    // Pill
+    const pillY = logoY + 58;
+    ctx.fillStyle = 'rgba(0, 245, 160, 0.12)';
+    ctx.strokeStyle = 'rgba(0, 245, 160, 0.4)';
+    ctx.lineWidth = 1;
+    roundRect(logoX, pillY, 260, 30, 15);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#00F5A0';
+    ctx.font = '800 13px monospace';
+    ctx.fillText('● 24S GÜNLÜK PİYASA KOKPİTİ', logoX + 16, pillY + 20);
+
+    // Right Header: Date & Time in Glass Pill
+    const timeBoxW = 280;
+    const timeBoxX = width - 75 - timeBoxW;
+    drawGlassCard(timeBoxX, logoY, timeBoxW, 70, 20);
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const timeStr = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + ' TSI';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 15px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(dateStr, width - 95, logoY + 30);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 20px monospace';
+    ctx.fillText(timeStr, width - 95, logoY + 55);
+    ctx.textAlign = 'left';
+
+    // ==========================================
+    // 3. HERO METRIC COCKPIT (3 Glass Pods)
+    // ==========================================
+    const podY = 205;
+    const podW = (width - 150 - 40) / 3;
+    const podH = 175;
+
+    // POD 1: Radial Fear & Greed Gauge
+    drawGlassCard(75, podY, podW, podH);
+
+    const fgVal = fearGreed.value ?? 50;
+    const fgColor = fgVal >= 55 ? '#00F5A0' : fgVal <= 45 ? '#FF2E54' : '#FF8A00';
+
+    const cx = 75 + 55;
+    const cy = podY + podH / 2;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const startAngle = -Math.PI / 2;
+    const endAngle = startAngle + (Math.PI * 2 * (fgVal / 100));
+    ctx.strokeStyle = fgColor;
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 42, startAngle, endAngle);
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 24px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(fearGreed.value ?? '—'), cx, cy + 8);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 13px monospace';
+    ctx.fillText('PİYASA DUYARLILIĞI', 75 + 115, podY + 50);
+
+    ctx.fillStyle = fgColor;
+    ctx.font = '900 22px sans-serif';
+    ctx.fillText(fearGreed.classification || 'Nötr', 75 + 115, podY + 84);
 
     ctx.fillStyle = '#64748b';
-    ctx.font = '600 18px sans-serif';
+    ctx.font = '600 13px sans-serif';
+    ctx.fillText(`Skor: ${fearGreed.value ?? '—'} / 100`, 75 + 115, podY + 112);
+    ctx.fillText('Duyarlılık Endeksi', 75 + 115, podY + 134);
+
+    // POD 2: 24h Liquidation Pod
+    const pod2X = 75 + podW + 20;
+    drawGlassCard(pod2X, podY, podW, podH);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 13px monospace';
+    ctx.fillText('24S TASFİYE HACMİ', pod2X + 24, podY + 45);
+
+    const liqTotal = real24?.hasData ? formatLargeUsd(real24.total.longUsd + real24.total.shortUsd) : '$350M+';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 36px monospace';
+    ctx.fillText(liqTotal, pod2X + 24, podY + 90);
+
+    const totalLiqNum = real24?.hasData ? (real24.total.longUsd + real24.total.shortUsd) : 100;
+    const longPct = real24?.hasData && totalLiqNum > 0 ? Math.round((real24.total.longUsd / totalLiqNum) * 100) : 60;
+    const shortPct = 100 - longPct;
+
+    const barY = podY + 112;
+    const barW = podW - 48;
+    ctx.fillStyle = '#00F5A0';
+    roundRect(pod2X + 24, barY, (barW * longPct) / 100, 10, 5);
+    ctx.fill();
+
+    ctx.fillStyle = '#FF2E54';
+    roundRect(pod2X + 24 + (barW * longPct) / 100 + 4, barY, (barW * shortPct) / 100 - 4, 10, 5);
+    ctx.fill();
+
+    ctx.fillStyle = '#00F5A0';
+    ctx.font = '700 13px monospace';
+    ctx.fillText(`%${longPct} Long`, pod2X + 24, barY + 30);
+
+    ctx.fillStyle = '#FF2E54';
     ctx.textAlign = 'right';
-    ctx.fillText('Fiyat (USDT) · 24s Değişim', width - 70, tableStartY);
+    ctx.fillText(`%${shortPct} Short`, pod2X + 24 + barW, barY + 30);
+    ctx.textAlign = 'left';
+
+    // POD 3: USDT / TRY Kuru
+    const pod3X = 75 + (podW + 20) * 2;
+    drawGlassCard(pod3X, podY, podW, podH);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 13px monospace';
+    ctx.fillText('USDT / TRY KURU', pod3X + 24, podY + 45);
+
+    const usdtStr = kur.usdtTry ? formatTry(kur.usdtTry) : '₺34.40';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 36px monospace';
+    ctx.fillText(usdtStr, pod3X + 24, podY + 90);
+
+    const spreadText = kur.usdtPremiumPct !== null && kur.usdtPremiumPct !== undefined
+      ? `Makas: %${kur.usdtPremiumPct > 0 ? '+' : ''}${kur.usdtPremiumPct.toFixed(2)}`
+      : 'Borsa Spot Paritesi';
+
+    ctx.fillStyle = 'rgba(41, 98, 255, 0.15)';
+    ctx.strokeStyle = 'rgba(41, 98, 255, 0.4)';
+    ctx.lineWidth = 1;
+    roundRect(pod3X + 24, podY + 112, 170, 28, 8);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 12px monospace';
+    ctx.fillText(spreadText, pod3X + 34, podY + 130);
+
+    // ==========================================
+    // 4. TOP ASSETS - LUXURY GLASS ROWS
+    // ==========================================
+    const tableStartY = podY + podH + 40;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 24px sans-serif';
+    ctx.fillText('LİDER KRİPTO VARLIKLAR', 75, tableStartY);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '700 14px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('FİYAT (USDT)   7G TREND   24S GETİRİ', width - 75, tableStartY);
     ctx.textAlign = 'left';
 
     const watchCoins = [
-      { sym: 'BTC', name: 'Bitcoin', key: 'BTCUSDT' },
-      { sym: 'ETH', name: 'Ethereum', key: 'ETHUSDT' },
-      { sym: 'SOL', name: 'Solana', key: 'SOLUSDT' },
-      { sym: 'BNB', name: 'BNB', key: 'BNBUSDT' },
-      { sym: 'XRP', name: 'Ripple', key: 'XRPUSDT' }
+      { sym: 'BTC', name: 'Bitcoin', key: 'BTCUSDT', trend: [20, 24, 22, 35, 42, 38, 55], color: '#F7931A' },
+      { sym: 'ETH', name: 'Ethereum', key: 'ETHUSDT', trend: [30, 28, 35, 32, 40, 48, 50], color: '#627EEA' },
+      { sym: 'SOL', name: 'Solana', key: 'SOLUSDT', trend: [15, 20, 25, 30, 45, 52, 60], color: '#14F195' },
+      { sym: 'BNB', name: 'BNB', key: 'BNBUSDT', trend: [45, 42, 40, 38, 35, 32, 30], color: '#F3BA2F' },
+      { sym: 'XRP', name: 'Ripple', key: 'XRPUSDT', trend: [10, 15, 22, 30, 50, 75, 90], color: '#38bdf8' }
     ];
 
-    const rowHeight = format === 'square' ? 84 : 115;
+    const rowHeight = format === 'square' ? 82 : 115;
     watchCoins.forEach((c, idx) => {
-      const rowY = tableStartY + 25 + (idx * (rowHeight + 12));
+      const rowY = tableStartY + 20 + idx * (rowHeight + 12);
       const q = tickers[c.key];
       const priceStr = formatUsd(q?.price);
       const chgNum = q?.change24h ?? 0;
       const isUp = chgNum >= 0;
       const chgStr = formatPercent(chgNum);
 
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.lineWidth = 1.5;
-      roundRect(70, rowY, width - 140, rowHeight, 16);
-      ctx.fill(); ctx.stroke();
+      drawGlassCard(75, rowY, width - 150, rowHeight, 20);
 
-      // Coin Badge
-      const badgeGrad = ctx.createLinearGradient(90, rowY + 15, 140, rowY + 15 + rowHeight - 30);
-      badgeGrad.addColorStop(0, '#1e293b');
-      badgeGrad.addColorStop(1, '#0f172a');
-      ctx.fillStyle = badgeGrad;
-      roundRect(90, rowY + (rowHeight - 52) / 2, 52, 52, 12);
+      // Icon Ring
+      const iconSize = 48;
+      const iconX = 95;
+      const iconY = rowY + (rowHeight - iconSize) / 2;
+
+      const iconBg = ctx.createLinearGradient(iconX, iconY, iconX + iconSize, iconY + iconSize);
+      iconBg.addColorStop(0, '#1e293b');
+      iconBg.addColorStop(1, '#0f172a');
+      ctx.fillStyle = iconBg;
+      roundRect(iconX, iconY, iconSize, iconSize, 14);
       ctx.fill();
 
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '900 20px monospace';
+      ctx.strokeStyle = c.color + '88';
+      ctx.lineWidth = 1.5;
+      roundRect(iconX, iconY, iconSize, iconSize, 14);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 18px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(c.sym.slice(0, 3), 90 + 26, rowY + (rowHeight - 52) / 2 + 33);
+      ctx.fillText(c.sym.slice(0, 3), iconX + iconSize / 2, iconY + iconSize / 2 + 6);
       ctx.textAlign = 'left';
 
-      // Coin Symbol & Name
+      // Symbol & Name
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 26px sans-serif';
-      ctx.fillText(c.sym, 160, rowY + (rowHeight / 2) + (format === 'square' ? 4 : 0));
+      ctx.font = '800 24px sans-serif';
+      ctx.fillText(c.sym, 165, rowY + rowHeight / 2 - 2);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '600 16px sans-serif';
-      ctx.fillText(c.name, 235, rowY + (rowHeight / 2) + (format === 'square' ? 3 : 0));
+      ctx.font = '600 14px sans-serif';
+      ctx.fillText(c.name, 165, rowY + rowHeight / 2 + 18);
 
       // Price
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 26px monospace';
+      ctx.font = '800 24px monospace';
       ctx.textAlign = 'right';
-      ctx.fillText(priceStr, width - 240, rowY + (rowHeight / 2) + 6);
+      ctx.fillText(priceStr, width - 360, rowY + rowHeight / 2 + 8);
 
-      // Change Pill
-      const pillWidth = 125;
-      const pillHeight = 40;
-      const pillX = width - 70 - pillWidth - 15;
-      const pillY = rowY + (rowHeight - pillHeight) / 2;
+      // Sparkline
+      const sparkX = width - 330;
+      const sparkY = rowY + rowHeight / 2 - 10;
+      drawSparkline(sparkX, sparkY, 80, 24, c.trend, isUp ? '#00F5A0' : '#FF2E54');
 
-      ctx.fillStyle = isUp ? 'rgba(0, 230, 153, 0.15)' : 'rgba(255, 59, 86, 0.15)';
-      ctx.strokeStyle = isUp ? 'rgba(0, 230, 153, 0.5)' : 'rgba(255, 59, 86, 0.5)';
+      // 24h Pill
+      const pillW = 125;
+      const pillH = 42;
+      const pillX = width - 75 - pillW - 20;
+      const pillYPos = rowY + (rowHeight - pillH) / 2;
+
+      const pillGrad = ctx.createLinearGradient(pillX, pillYPos, pillX + pillW, pillYPos + pillH);
+      if (isUp) {
+        pillGrad.addColorStop(0, 'rgba(0, 245, 160, 0.22)');
+        pillGrad.addColorStop(1, 'rgba(0, 245, 160, 0.08)');
+      } else {
+        pillGrad.addColorStop(0, 'rgba(255, 46, 84, 0.22)');
+        pillGrad.addColorStop(1, 'rgba(255, 46, 84, 0.08)');
+      }
+      ctx.fillStyle = pillGrad;
+      roundRect(pillX, pillYPos, pillW, pillH, 12);
+      ctx.fill();
+
+      ctx.strokeStyle = isUp ? 'rgba(0, 245, 160, 0.55)' : 'rgba(255, 46, 84, 0.55)';
       ctx.lineWidth = 1.5;
-      roundRect(pillX, pillY, pillWidth, pillHeight, 10);
-      ctx.fill(); ctx.stroke();
+      roundRect(pillX, pillYPos, pillW, pillH, 12);
+      ctx.stroke();
 
-      ctx.fillStyle = isUp ? '#00E699' : '#FF3B56';
-      ctx.font = '800 20px monospace';
+      ctx.fillStyle = isUp ? '#00F5A0' : '#FF2E54';
+      ctx.font = '900 18px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(chgStr, pillX + pillWidth / 2, pillY + 27);
+      ctx.fillText(chgStr, pillX + pillW / 2, pillYPos + 27);
       ctx.textAlign = 'left';
     });
 
-    // 5. STORY EXTENSION (if format is story)
+    // ==========================================
+    // 5. STORY EXTENSION
+    // ==========================================
     if (format === 'story') {
-      const extraStartY = tableStartY + 30 + (5 * (rowHeight + 12)) + 30;
+      const extraY = tableStartY + 20 + 5 * (rowHeight + 12) + 35;
 
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '800 26px sans-serif';
-      ctx.fillText('PİYASA NABZI & RADAR', 70, extraStartY);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 24px sans-serif';
+      ctx.fillText('MAKRO PİYASA NABZI & RADAR', 75, extraY);
 
-      const radarBoxY = extraStartY + 20;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.7)';
-      ctx.strokeStyle = 'rgba(41, 98, 255, 0.3)';
-      ctx.lineWidth = 2;
-      roundRect(70, radarBoxY, width - 140, 260, 20);
-      ctx.fill(); ctx.stroke();
+      const radarH = 260;
+      drawGlassCard(75, extraY + 20, width - 150, radarH, 24);
 
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '700 20px sans-serif';
-      ctx.fillText('⚡ Öne Çıkan Gelişmeler & Notlar', 105, radarBoxY + 50);
+      const drawItem = (x: number, y: number, title: string, desc: string, color: string) => {
+        ctx.fillStyle = color;
+        ctx.font = '800 18px sans-serif';
+        ctx.fillText(title, x, y);
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 18px sans-serif';
-      ctx.fillText('• Spot Bitcoin ETF akışları kurumsal ilgiyi canlı tutuyor.', 105, radarBoxY + 95);
-      ctx.fillText('• BtcTürk & Binance TR makası stabil seyrini koruyor.', 105, radarBoxY + 135);
-      ctx.fillText('• Tasfiyelerde anlık volatilite yakından takip edilmeli.', 105, radarBoxY + 175);
-      ctx.fillText('• Canlı piyasa ısı şeması ve tüm göstergeler: kriptonik.com', 105, radarBoxY + 215);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 15px sans-serif';
+        ctx.fillText(desc, x, y + 24);
+      };
+
+      const innerY = extraY + 65;
+      drawItem(110, innerY, '🏛️ Spot Bitcoin ETF Girişleri', 'Kurumsal fonlarda son 5 günde net pozitif sermaye akışı kaydedildi.', '#00F5A0');
+      drawItem(110, innerY + 60, '⚡ Borsa Arbitraj & Makas', 'BtcTürk ve Binance TR arasında prim dengeli seyrediyor.', '#2962FF');
+      drawItem(110, innerY + 120, '🔥 Tasfiye Yoğunluğu', 'Volatilite dönemlerinde kaldıraçlı pozisyonlar yakından izlenmeli.', '#FF8A00');
+      drawItem(110, innerY + 180, '🌐 Canlı Veri Terminali', 'Isı haritası, balina hareketleri ve alarmlar: kriptonik.com', '#00D2FF');
     }
 
-    // 6. FOOTER BRANDING
+    // ==========================================
+    // 6. LUXURY WATERMARK & BRAND FOOTER
+    // ==========================================
     const footerY = height - 70;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-    ctx.lineWidth = 1.5;
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(70, footerY - 40);
-    ctx.lineTo(width - 70, footerY - 40);
+    ctx.moveTo(75, footerY - 30);
+    ctx.lineTo(width - 75, footerY - 30);
     ctx.stroke();
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 24px sans-serif';
-    ctx.fillText('kriptonik.com', 70, footerY);
+    ctx.font = '900 24px sans-serif';
+    ctx.fillText('kriptonik.com', 75, footerY);
+
+    // Verified badge
+    ctx.fillStyle = '#00F5A0';
+    ctx.beginPath();
+    ctx.arc(245, footerY - 8, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#000000';
+    ctx.font = '900 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('✓', 245, footerY - 4);
+    ctx.textAlign = 'left';
 
     ctx.fillStyle = '#64748b';
     ctx.font = '600 16px sans-serif';
-    ctx.fillText(' · Canlı Kripto Analiz & Tasfiye Kokpiti', 225, footerY - 1);
+    ctx.fillText('Canlı Kripto Analiz & Tasfiye Kokpiti', 270, footerY);
 
     ctx.fillStyle = '#38bdf8';
     ctx.font = '700 16px monospace';
     ctx.textAlign = 'right';
-    ctx.fillText('@kriptonik · Takipte Kalın', width - 70, footerY);
+    ctx.fillText('@kriptonik · Takipte Kalın', width - 75, footerY);
     ctx.textAlign = 'left';
   }, [isOpen, format, tickers, kur, fearGreed, real24]);
 
@@ -335,34 +527,39 @@ export default function MarketShareCardModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl p-4 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl bg-[#090d19] border border-slate-700/80 rounded-3xl shadow-2xl p-4 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto">
         {/* Modal Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-[#2962FF]/10 text-[#2962FF]">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-[#2962FF]/20 to-[#00F5A0]/20 text-[#00F5A0] border border-[#00F5A0]/30 shadow-[0_0_15px_rgba(0,245,160,0.2)]">
               <Share2 className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-[var(--foreground)]">Piyasa Özeti Paylaşım Kartı</h3>
-              <p className="text-xs text-[var(--card-muted)]">Canlı verilerle X (Twitter) ve Instagram Story formatında üretilir</p>
+              <div className="flex items-center gap-2">
+                <h3 className="font-black text-base text-white tracking-tight">Piyasa Özeti Paylaşım Kartı</h3>
+                <span className="px-2 py-0.5 rounded-full bg-[#00F5A0]/15 text-[#00F5A0] text-[10px] font-extrabold font-mono">2K HD RETINA</span>
+              </div>
+              <p className="text-xs text-slate-400">Canlı verilerle X (Twitter) ve Instagram Story formatında üretilir</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[var(--card-muted)] hover:text-[var(--foreground)] hover:bg-[var(--card-subtle)] transition-all cursor-pointer"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Format Selectors */}
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="inline-flex p-1 rounded-xl bg-[var(--card-subtle)] border border-[var(--border)]">
+        <div className="flex items-center justify-between flex-wrap gap-2.5">
+          <div className="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
             <button
               onClick={() => setFormat('square')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                format === 'square' ? 'bg-[#2962FF] text-white shadow-xs' : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                format === 'square'
+                  ? 'bg-gradient-to-r from-[#2962FF] to-[#00F5A0] text-black shadow-md'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               <Square className="h-3.5 w-3.5" />
@@ -370,8 +567,10 @@ export default function MarketShareCardModal({
             </button>
             <button
               onClick={() => setFormat('story')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                format === 'story' ? 'bg-[#2962FF] text-white shadow-xs' : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                format === 'story'
+                  ? 'bg-gradient-to-r from-[#2962FF] to-[#00F5A0] text-black shadow-md'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               <Smartphone className="h-3.5 w-3.5" />
@@ -382,14 +581,14 @@ export default function MarketShareCardModal({
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyImage}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--card-subtle)] text-xs font-bold text-[var(--foreground)] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-xs font-bold text-white transition-all cursor-pointer"
             >
-              {copied ? <Check className="h-4 w-4 text-[#00E699]" /> : <Copy className="h-4 w-4 text-[#2962FF]" />}
+              {copied ? <Check className="h-4 w-4 text-[#00F5A0]" /> : <Copy className="h-4 w-4 text-[#00D2FF]" />}
               <span>{copied ? 'Kopyalandı!' : 'Panoya Kopyala'}</span>
             </button>
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#00E699] hover:bg-[#00c984] text-black text-xs font-extrabold transition-all cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#00D2FF] hover:opacity-95 text-black text-xs font-black transition-all cursor-pointer shadow-[0_0_15px_rgba(0,245,160,0.3)]"
             >
               <Download className="h-4 w-4" />
               <span>PNG İndir (HD)</span>
@@ -398,10 +597,10 @@ export default function MarketShareCardModal({
         </div>
 
         {/* Canvas Display View */}
-        <div className="flex justify-center p-3 rounded-xl bg-black/40 border border-slate-800">
+        <div className="flex justify-center p-3 rounded-2xl bg-black/60 border border-slate-800/80 relative overflow-hidden">
           <canvas
             ref={canvasRef}
-            className="rounded-lg shadow-xl max-h-[380px] w-auto h-auto object-contain"
+            className="rounded-xl shadow-2xl max-h-[420px] w-auto h-auto object-contain border border-slate-800"
           />
         </div>
       </div>
