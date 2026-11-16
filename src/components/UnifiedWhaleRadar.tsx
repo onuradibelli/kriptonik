@@ -98,16 +98,16 @@ export default function UnifiedWhaleRadar() {
 
   // Filters & Controls
   const [selectedChain, setSelectedChain] = useState<string>('Tümü');
-  const [selectedTxType, setSelectedTxType] = useState<string>('Tümü');
+  const [selectedTxType, setSelectedTxType] = useState<string>('Piyasa Sinyalleri');
   const [minAmountFilter, setMinAmountFilter] = useState<number>(500_000);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [displayLimit, setDisplayLimit] = useState<number>(20);
   const [viewMode, setViewMode] = useState<'compact' | 'detailed'>('compact');
 
-  // Bildirim ve Ses Ayarları
+  // Bildirim ve Ses Ayarları (Varsayılan: $5M İdeal Eşik)
   const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
   const [popupEnabled, setPopupEnabled] = useState<boolean>(true);
-  const [notifMinThreshold, setNotifMinThreshold] = useState<number>(2_500_000);
+  const [notifMinThreshold, setNotifMinThreshold] = useState<number>(5_000_000);
   const [browserNotifPermission, setBrowserNotifPermission] =
     useState<NotificationPermission>('default');
   const [activeToast, setActiveToast] = useState<UnifiedWhaleTx | null>(null);
@@ -447,13 +447,21 @@ export default function UnifiedWhaleRadar() {
       // 1. Ağ Filtresi
       if (selectedChain !== 'Tümü' && tx.chain !== selectedChain) return false;
 
-      // 2. İşlem Tipi Filtresi
-      if (selectedTxType !== 'Tümü') {
+      // 2. İşlem Tipi Filtresi (Piyasa Sinyalleri varsayılan: Gürültüyü eler)
+      if (selectedTxType === 'Piyasa Sinyalleri') {
+        const isActionable =
+          tx.txType === 'deposit' ||
+          tx.txType === 'withdraw' ||
+          tx.txType === 'mint' ||
+          tx.txType === 'burn' ||
+          tx.amountUsd >= 5_000_000; // Ufak anonim cüzdan transferlerini eler, yalnızca devasa OTC transferlerini tutar
+        if (!isActionable) return false;
+      } else if (selectedTxType !== 'Tümü') {
         if (selectedTxType === 'Borsaya Giriş' && tx.txType !== 'deposit') return false;
         if (selectedTxType === 'Borsadan Çıkış' && tx.txType !== 'withdraw') return false;
-        if (selectedTxType === 'Cüzdandan Cüzdana' && tx.txType !== 'transfer') return false;
         if (selectedTxType === 'Basım & Yakım' && tx.txType !== 'mint' && tx.txType !== 'burn')
           return false;
+        if (selectedTxType === 'Cüzdandan Cüzdana' && tx.txType !== 'transfer') return false;
       }
 
       // 3. Tutar Eşiği
@@ -705,7 +713,7 @@ export default function UnifiedWhaleRadar() {
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Bildirim Eşiği:
             </span>
-            {[1_000_000, 2_500_000, 5_000_000, 10_000_000].map((th) => (
+            {[2_500_000, 5_000_000, 10_000_000, 20_000_000].map((th) => (
               <button
                 key={th}
                 onClick={() => setNotifMinThreshold(th)}
@@ -715,13 +723,15 @@ export default function UnifiedWhaleRadar() {
                     : 'bg-[var(--background)] text-[var(--card-muted)] hover:text-[var(--foreground)] border border-[var(--border)]'
                 }`}
               >
-                ≥ {formatLargeUsd(th)}
+                {th === 5_000_000 ? '≥ $5M (İdeal)' : `≥ ${formatLargeUsd(th)}`}
               </button>
             ))}
           </div>
 
           <div className="text-[11px] text-[var(--card-muted)] font-mono">
-            Eşik üstü her yeni transferde alarm tetiklenir.
+            {notifMinThreshold === 5_000_000
+              ? 'Önerilen: $5M ve üzeri kritik balina hareketlerinde ses & pop-up çalar.'
+              : 'Eşik üstü her yeni transferde alarm tetiklenir.'}
           </div>
         </div>
       </div>
@@ -775,23 +785,28 @@ export default function UnifiedWhaleRadar() {
 
         {/* İkincil Filtreler (İşlem Tipi, Tutar, Arama) */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
-          {/* İşlem Tipi */}
+          {/* İşlem Tipi Filtre Hapları */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-            {['Tümü', 'Borsaya Giriş', 'Borsadan Çıkış', 'Cüzdandan Cüzdana', 'Basım & Yakım'].map(
-              (type) => (
-                <button
-                  key={type}
-                  onClick={() => setSelectedTxType(type)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                    selectedTxType === type
-                      ? 'bg-[var(--card-subtle)] text-[#2962FF] border border-[#2962FF]/40'
-                      : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
-                  }`}
-                >
-                  {type}
-                </button>
-              )
-            )}
+            {[
+              { id: 'Piyasa Sinyalleri', label: '🎯 Piyasa Sinyalleri (Net Akış)' },
+              { id: 'Borsaya Giriş', label: 'Borsaya Giriş (Deposit)' },
+              { id: 'Borsadan Çıkış', label: 'Borsadan Çıkış (Withdraw)' },
+              { id: 'Basım & Yakım', label: 'Basım & Yakım (Mint/Burn)' },
+              { id: 'Cüzdandan Cüzdana', label: 'Cüzdandan Cüzdana' },
+              { id: 'Tümü', label: 'Tüm Kayıtlar' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setSelectedTxType(item.id)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  selectedTxType === item.id
+                    ? 'bg-[var(--card-subtle)] text-[#2962FF] border border-[#2962FF]/40 shadow-2xs'
+                    : 'text-[var(--card-muted)] hover:text-[var(--foreground)]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
           {/* Tutar Eşiği */}
