@@ -1,5 +1,5 @@
 import {loadWhaleEvm} from './src/lib/whale-evm.ts';
-import {buildDailyBriefPayload, sendTelegramMessage, sendTweet} from './src/lib/broadcast.ts';
+import {buildDailyBriefPayload, sendTelegramMessage, sendTweet, sendIftttWebhook} from './src/lib/broadcast.ts';
 export {LiquidationCollector} from './src/lib/liquidation-collector.ts';
 import {loadServerLiquidations} from './src/lib/server-liquidations.ts';
 import {lighterProxy} from './src/lib/lighter-proxy.ts';
@@ -595,7 +595,8 @@ export default {
     if (nowUtc.getUTCHours() === 6 && nowUtc.getUTCMinutes() < 10) {
       ctx.waitUntil((async () => {
         try {
-          if (!env.TELEGRAM_BOT_TOKEN && !env.TWITTER_API_KEY) return;
+          const iftttKey = (env as any).IFTTT_WEBHOOK_KEY || 'jqJI-QGRRbrDrLjrHLwEKw9LPikNz-V6BDqjG--2_Xt';
+          if (!env.TELEGRAM_BOT_TOKEN && !env.TWITTER_API_KEY && !iftttKey) return;
           await env.LIQ_DB.prepare('CREATE TABLE IF NOT EXISTS broadcast_history (day TEXT PRIMARY KEY, sent_at INTEGER)').run();
           const today = nowUtc.toISOString().slice(0, 10);
           const already = await env.LIQ_DB.prepare('SELECT day FROM broadcast_history WHERE day = ?').bind(today).first();
@@ -605,7 +606,9 @@ export default {
           if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
             await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN, env.TELEGRAM_CHAT_ID, payload.telegramHtml, 'HTML');
           }
-          if (env.TWITTER_API_KEY && env.TWITTER_API_SECRET && env.TWITTER_ACCESS_TOKEN && env.TWITTER_ACCESS_SECRET) {
+          if (iftttKey) {
+            await sendIftttWebhook(iftttKey, 'kriptonik_tweet', payload.twitterText);
+          } else if (env.TWITTER_API_KEY && env.TWITTER_API_SECRET && env.TWITTER_ACCESS_TOKEN && env.TWITTER_ACCESS_SECRET) {
             await sendTweet({
               apiKey: env.TWITTER_API_KEY,
               apiSecret: env.TWITTER_API_SECRET,
@@ -623,7 +626,27 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if(url.pathname==='/api/broadcast/daily-brief'){try{const payload=await buildDailyBriefPayload('https://kriptonik.com');return Response.json({ok:true,...payload},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=60'}})}catch(e:any){return Response.json({ok:false,error:e?.message||'Bülten oluşturulamadı'},{status:500,headers:JSON_HEADERS})}}
-    if(url.pathname==='/api/broadcast/trigger'){const secret=url.searchParams.get('secret')||request.headers.get('x-broadcast-secret');if(env.BROADCAST_SECRET&&secret!==env.BROADCAST_SECRET)return Response.json({ok:false,error:'Yetkisiz işlem: geçersiz BROADCAST_SECRET'},{status:401,headers:JSON_HEADERS});const payload=await buildDailyBriefPayload('https://kriptonik.com');const results:any={time:new Date().toISOString(),telegram:null,twitter:null};if(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID){results.telegram=await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN,env.TELEGRAM_CHAT_ID,payload.telegramHtml,'HTML');}else{results.telegram={ok:false,error:'TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlanmamış'};}if(env.TWITTER_API_KEY&&env.TWITTER_API_SECRET&&env.TWITTER_ACCESS_TOKEN&&env.TWITTER_ACCESS_SECRET){results.twitter=await sendTweet({apiKey:env.TWITTER_API_KEY,apiSecret:env.TWITTER_API_SECRET,accessToken:env.TWITTER_ACCESS_TOKEN,accessSecret:env.TWITTER_ACCESS_SECRET},payload.twitterText);}else{results.twitter={ok:false,error:'Twitter API anahtarları tanımlanmamış'};}return Response.json({ok:true,results,payload},{headers:JSON_HEADERS});}
+    if(url.pathname==='/api/broadcast/trigger'){
+      const secret=url.searchParams.get('secret')||request.headers.get('x-broadcast-secret');
+      if(env.BROADCAST_SECRET&&secret!==env.BROADCAST_SECRET)return Response.json({ok:false,error:'Yetkisiz işlem: geçersiz BROADCAST_SECRET'},{status:401,headers:JSON_HEADERS});
+      const payload=await buildDailyBriefPayload('https://kriptonik.com');
+      const results:any={time:new Date().toISOString(),telegram:null,twitter:null};
+      if(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID){
+        results.telegram=await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN,env.TELEGRAM_CHAT_ID,payload.telegramHtml,'HTML');
+      }else{
+        results.telegram={ok:false,error:'TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlanmamış'};
+      }
+      const iftttKey=(env as any).IFTTT_WEBHOOK_KEY||'jqJI-QGRRbrDrLjrHLwEKw9LPikNz-V6BDqjG--2_Xt';
+      if(iftttKey){
+        const iftttRes=await sendIftttWebhook(iftttKey,'kriptonik_tweet',payload.twitterText);
+        results.twitter=iftttRes.ok?{ok:true,channel:'ifttt_webhook'}:iftttRes;
+      }else if(env.TWITTER_API_KEY&&env.TWITTER_API_SECRET&&env.TWITTER_ACCESS_TOKEN&&env.TWITTER_ACCESS_SECRET){
+        results.twitter=await sendTweet({apiKey:env.TWITTER_API_KEY,apiSecret:env.TWITTER_API_SECRET,accessToken:env.TWITTER_ACCESS_TOKEN,accessSecret:env.TWITTER_ACCESS_SECRET},payload.twitterText);
+      }else{
+        results.twitter={ok:false,error:'Twitter veya IFTTT anahtarı tanımlanmamış'};
+      }
+      return Response.json({ok:true,results,payload},{headers:JSON_HEADERS});
+    }
     if(url.pathname==='/api/internal/lighter-proxy')return lighterProxy(request,env,ctx);
     if(['/api/likidasyon-durumu','/api/likidasyon-gecmis','/api/liquidation-sources','/api/liquidation-recent'].includes(url.pathname)){const path=url.pathname==='/api/likidasyon-gecmis'?'history':url.pathname==='/api/liquidation-recent'?'recent':'snapshot';const hours=Number(url.searchParams.get('hours'))||24;try{return Response.json(await loadServerLiquidations(path,hours),{headers:{'Cache-Control':'no-store'}})}catch{return Response.json({ok:false,error:'Sunucu verisi şu anda doğrulanamıyor'},{status:503,headers:{'Cache-Control':'no-store'}})}}
     if(url.pathname==='/api/internal/liquidation-ingest')return ingestServerLiquidations(request,env).catch(e=>Response.json({ok:false,error:String(e).slice(0,300)},{status:503,headers:{'Cache-Control':'no-store'}}));

@@ -375,6 +375,31 @@ export async function sendTelegramMessage(
 }
 
 /**
+ * IFTTT Webhook üzerinden Twitter'a (veya diğer servislere) otomatik mesaj iletir
+ */
+export async function sendIftttWebhook(
+  key: string,
+  eventName: string = 'kriptonik_tweet',
+  value1: string
+): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const url = `https://maker.ifttt.com/trigger/${encodeURIComponent(eventName)}/with/key/${encodeURIComponent(key)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value1 })
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      return { ok: false, error: txt || `HTTP ${res.status}` };
+    }
+    return { ok: true };
+  } catch (e: any) {
+    return { ok: false, error: e?.message || 'IFTTT bağlantı hatası' };
+  }
+}
+
+/**
  * Twitter API v2 (OAuth 1.0a HMAC-SHA1) üzerinden doğrudan tweet gönderir
  */
 export async function sendTweet(
