@@ -2,9 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { buildPageMetadata } from '../../lib/seo';
-import WhaleTracker from '../../components/WhaleTracker';
-import EvmWhaleSnapshot from '../../components/EvmWhaleSnapshot';
-import { Activity, ShieldAlert, Sparkles, HelpCircle } from 'lucide-react';
+import UnifiedWhaleRadar from '../../components/UnifiedWhaleRadar';
+import { HelpCircle } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Balina Takibi — Bitcoin ve Stablecoin Transferleri | Kriptonik',
@@ -73,11 +72,8 @@ export default function WhaleTrackerPage() {
         </div>
       </header>
 
-      {/* EVM Stablecoin Tracker */}
-      <EvmWhaleSnapshot />
-
-      {/* Bitcoin Mempool Whale Tracker */}
-      <WhaleTracker />
+      {/* Unified Multi-Chain Whale Radar */}
+      <UnifiedWhaleRadar />
 
       {/* FAQ & Bilgilendirme */}
       <section className="cockpit-card p-6 space-y-4">

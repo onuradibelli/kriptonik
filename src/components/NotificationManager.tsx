@@ -174,7 +174,7 @@ export default function NotificationManager() {
     }
   }, [liq.display.count, liq.display.totalUsd, liq.display.mode, addToast]);
 
-  // Büyük Balina Transfer Uyarısı (≥ 50 BTC) Kontrolü
+  // Büyük Balina Transfer Uyarısı (≥ 50 BTC veya ≥ $5M Stablecoin) Kontrolü
   const seenTxRef = useRef<Set<string>>(new Set());
   useEffect(() => {
     let active = true;
@@ -183,44 +183,80 @@ export default function NotificationManager() {
       if (!prefs.whaleAlerts) return;
 
       try {
+        // 1. Bitcoin Mempool
         const res = await fetch('/api/mempool?kind=recent', {
           headers: { Accept: 'application/json' },
           signal: AbortSignal.timeout(6000),
         });
-        if (!res.ok) return;
-        const j = await res.json();
-        const items = j.items;
-        if (!Array.isArray(items) || !active) return;
+        if (res.ok) {
+          const j = await res.json();
+          const items = j.items;
+          if (Array.isArray(items) && active) {
+            for (const tx of items.slice(0, 10)) {
+              const btc = tx.value ? tx.value / 1e8 : 0;
+              if (btc >= 50 && !seenTxRef.current.has(tx.txid)) {
+                seenTxRef.current.add(tx.txid);
+                const title = `🐋 Kriptonik · Mega Balina Transferi (${btc.toFixed(1)} BTC)`;
+                const body = `Zincir üzerinde onaysız büyük transfer tespit edildi: ${btc.toFixed(1)} BTC.`;
 
-        for (const tx of items.slice(0, 10)) {
-          const btc = tx.value ? tx.value / 1e8 : 0;
-          if (btc >= 50 && !seenTxRef.current.has(tx.txid)) {
-            seenTxRef.current.add(tx.txid);
-            const title = `🐋 Kriptonik · Mega Balina Transferi (${btc.toFixed(1)} BTC)`;
-            const body = `Zincir üzerinde onaysız büyük transfer tespit edildi: ${btc.toFixed(1)} BTC.`;
+                if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+                  try {
+                    new Notification(title, { body, icon: '/icon-192.png', tag: 'whale-' + tx.txid });
+                  } catch {}
+                }
 
-            if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-              try {
-                new Notification(title, { body, icon: '/icon-192.png', tag: 'whale-' + tx.txid });
-              } catch {}
+                addToast({
+                  id: 'whale-' + tx.txid,
+                  title,
+                  message: body,
+                  slug: 'balina-takibi',
+                  type: 'whale',
+                  timestamp: Date.now(),
+                });
+                break;
+              }
             }
+          }
+        }
 
-            addToast({
-              id: 'whale-' + tx.txid,
-              title,
-              message: body,
-              slug: 'balina-takibi',
-              type: 'whale',
-              timestamp: Date.now(),
-            });
-            break;
+        // 2. EVM Stablecoin
+        const evmRes = await fetch('/api/whale-evm', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (evmRes.ok && active) {
+          const evmJ = await evmRes.json();
+          if (Array.isArray(evmJ.items)) {
+            for (const item of evmJ.items.slice(0, 5)) {
+              if (item.amount >= 5_000_000 && !seenTxRef.current.has(item.id)) {
+                seenTxRef.current.add(item.id);
+                const title = `🐋 Kriptonik · Mega Balina ($${(item.amount / 1e6).toFixed(1)}M ${item.symbol})`;
+                const body = `${item.chain} üzerinde $${(item.amount / 1e6).toFixed(1)}M ${item.symbol} hareketi tespit edildi.`;
+
+                if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+                  try {
+                    new Notification(title, { body, icon: '/icon-192.png', tag: 'whale-' + item.id });
+                  } catch {}
+                }
+
+                addToast({
+                  id: 'whale-' + item.id,
+                  title,
+                  message: body,
+                  slug: 'balina-takibi',
+                  type: 'whale',
+                  timestamp: Date.now(),
+                });
+                break;
+              }
+            }
           }
         }
       } catch {}
     };
 
     checkWhales();
-    const interval = setInterval(checkWhales, 30000);
+    const interval = setInterval(checkWhales, 25000);
     return () => {
       active = false;
       clearInterval(interval);
