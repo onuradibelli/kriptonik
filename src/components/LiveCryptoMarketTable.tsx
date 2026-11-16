@@ -214,59 +214,167 @@ export default function LiveCryptoMarketTable({
       </div>
 
       {/* 3. The Live Table Screener */}
-      <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-        <table className="w-full text-left text-xs font-mono">
+      <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+        <table className="w-full min-w-[680px] text-left text-xs font-mono">
           <thead>
             <tr className="border-b border-[var(--border)] bg-[var(--card-subtle)] text-xs text-[var(--card-muted)] select-none">
-              <th aria-sort={sortField === 'rank' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('rank')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('rank')}}}>
-                <div className="flex items-center gap-1 font-semibold">
+              <th
+                aria-sort={sortField === 'rank' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'}
+                scope="col"
+                className="py-3 px-3.5 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap"
+                onClick={() => handleSort('rank')}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSort('rank');
+                  }
+                }}
+              >
+                <div className="flex items-center gap-1.5 font-bold">
                   <span># Varlık</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th aria-sort={sortField === 'price' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('price')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('price')}}}>
-                <div className="flex items-center gap-1 font-semibold">
+              <th
+                aria-sort={sortField === 'price' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'}
+                scope="col"
+                className="py-3 px-3.5 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap"
+                onClick={() => handleSort('price')}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSort('price');
+                  }
+                }}
+              >
+                <div className="flex items-center gap-1.5 font-bold">
                   <span>Canlı Fiyat ($ / ₺)</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th aria-sort={sortField === 'change' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)]" onClick={() => handleSort('change')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('change')}}}>
-                <div className="flex items-center gap-1 font-semibold">
+              <th
+                aria-sort={sortField === 'change' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'}
+                scope="col"
+                className="py-3 px-3.5 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap"
+                onClick={() => handleSort('change')}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSort('change');
+                  }
+                }}
+              >
+                <div className="flex items-center gap-1.5 font-bold">
                   <span>24s Değişim</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th scope="col" className="py-3 px-3 hidden lg:table-cell">24s Fiyat Aralığı</th>
-              <th aria-sort={sortField === 'liquidation' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden md:table-cell" onClick={() => handleSort('liquidation')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('liquidation')}}}>
-                <div className="flex items-center gap-1 font-semibold">
+              <th scope="col" className="py-3 px-3.5 hidden lg:table-cell whitespace-nowrap font-bold">
+                24s Fiyat Aralığı
+              </th>
+              <th
+                aria-sort={sortField === 'liquidation' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'}
+                scope="col"
+                className="py-3 px-3.5 cursor-pointer hover:text-[var(--foreground)] hidden md:table-cell whitespace-nowrap"
+                onClick={() => handleSort('liquidation')}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSort('liquidation');
+                  }
+                }}
+              >
+                <div className="flex items-center gap-1.5 font-bold">
                   <span>24s Likidasyon</span>
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th aria-sort={sortField === 'funding' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell" onClick={() => handleSort('funding')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('funding')}}} title={derivsLive ? 'Dönemi doğrulanmış borsa fonlama oranının yıllık karşılığı' : 'Doğrulanmış fonlama verisi bekleniyor'}>
-                <div className="flex items-center gap-1 font-semibold">
+              <th
+                aria-sort={sortField === 'funding' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'}
+                scope="col"
+                className="py-3 px-3.5 cursor-pointer hover:text-[var(--foreground)] hidden sm:table-cell whitespace-nowrap"
+                onClick={() => handleSort('funding')}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSort('funding');
+                  }
+                }}
+                title={
+                  derivsLive
+                    ? 'Dönemi doğrulanmış borsa fonlama oranının yıllık karşılığı'
+                    : 'Doğrulanmış fonlama verisi bekleniyor'
+                }
+              >
+                <div className="flex items-center gap-1.5 font-bold">
                   <span>Fonlama (APR)</span>
                   {derivsLive ? (
-                    <span className="rounded bg-[#00E699]/15 px-1 text-[8px] font-black text-[#00E699] border border-[#00E699]/30" title="Gerçek borsa verisi">CANLI</span>
+                    <span
+                      className="rounded bg-[#00E699]/15 px-1 text-[8px] font-black text-[#00E699] border border-[#00E699]/30"
+                      title="Gerçek borsa verisi"
+                    >
+                      CANLI
+                    </span>
                   ) : (
-                    <span className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30" title="Model tahmini">M</span>
+                    <span
+                      className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30"
+                      title="Model tahmini"
+                    >
+                      M
+                    </span>
                   )}
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th aria-sort={sortField === 'oi' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'} scope="col" className="py-3 px-3 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell" onClick={() => handleSort('oi')} tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handleSort('oi')}}} title={derivsLive ? 'Bybit borsa API\u2019sinin gerçek açık pozisyon verisi' : 'Doğrulanmış fonlama verisi bekleniyor'}>
-                <div className="flex items-center gap-1 font-semibold">
+              <th
+                aria-sort={sortField === 'oi' ? (sortOrder === 'asc' ? 'ascending' : 'descending') : 'none'}
+                scope="col"
+                className="py-3 px-3.5 cursor-pointer hover:text-[var(--foreground)] hidden xl:table-cell whitespace-nowrap"
+                onClick={() => handleSort('oi')}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSort('oi');
+                  }
+                }}
+                title={
+                  derivsLive
+                    ? 'Bybit borsa API’sinin gerçek açık pozisyon verisi'
+                    : 'Doğrulanmış fonlama verisi bekleniyor'
+                }
+              >
+                <div className="flex items-center gap-1.5 font-bold">
                   <span>Açık Pozisyon (OI)</span>
                   {derivsLive ? (
-                    <span className="rounded bg-[#00E699]/15 px-1 text-[8px] font-black text-[#00E699] border border-[#00E699]/30" title="Gerçek borsa verisi">CANLI</span>
+                    <span
+                      className="rounded bg-[#00E699]/15 px-1 text-[8px] font-black text-[#00E699] border border-[#00E699]/30"
+                      title="Gerçek borsa verisi"
+                    >
+                      CANLI
+                    </span>
                   ) : (
-                    <span className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30" title="Model tahmini">M</span>
+                    <span
+                      className="rounded bg-amber-400/15 px-1 text-[8px] font-black text-amber-500 border border-amber-400/30"
+                      title="Model tahmini"
+                    >
+                      M
+                    </span>
                   )}
                   <ArrowUpDown className="h-3 w-3 opacity-60" />
                 </div>
               </th>
-              <th scope="col" className="py-3 px-3 hidden sm:table-cell text-center">24s Trend</th>
-              <th scope="col" className="py-3 px-3 text-right">İşlem</th>
+              <th scope="col" className="py-3 px-3.5 hidden sm:table-cell text-center whitespace-nowrap font-bold">
+                24s Trend
+              </th>
+              <th scope="col" className="py-3 px-3.5 text-right whitespace-nowrap font-bold">
+                İşlem
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
@@ -277,16 +385,18 @@ export default function LiveCryptoMarketTable({
 
               const high24 = coin.currentHigh;
               const low24 = coin.currentLow;
-              const rangePercent = high24>low24?Math.min(100, Math.max(0, ((coin.effectivePrice - low24) / (high24 - low24)) * 100)):0;
+              const rangePercent =
+                high24 > low24
+                  ? Math.min(100, Math.max(0, ((coin.effectivePrice - low24) / (high24 - low24)) * 100))
+                  : 0;
 
               // Canlı türev verisi (worker) — gerçek veri; yoksa '—' gösterilir
               const liveDeriv = liveDerivs[normalizePair(coin.binanceSymbol)];
-              const fundingQuote=fundingComparison(liveDeriv).quotes.find(q=>q.rate!==null);
-              const fundingRate=fundingQuote?.raw??null;
-              const fundingApr = annualizeFunding(fundingRate,fundingQuote?.hours)?.toFixed(2)??null;
+              const fundingQuote = fundingComparison(liveDeriv).quotes.find((q) => q.rate !== null);
+              const fundingRate = fundingQuote?.raw ?? null;
+              const fundingApr = annualizeFunding(fundingRate, fundingQuote?.hours)?.toFixed(2) ?? null;
               const isFundingPos = (fundingRate ?? 0) >= 0;
               const oiUsd: number | null = liveDeriv?.openInterestUsd ?? null;
-              const liqTotal = liveDeriv ? null : null;
 
               return (
                 <tr
@@ -295,20 +405,20 @@ export default function LiveCryptoMarketTable({
                   className="hover:bg-[var(--card-hover)] transition-colors cursor-pointer group"
                 >
                   {/* # Rank & Asset */}
-                  <td className="py-3.5 px-3">
+                  <td className="py-3 px-3.5 whitespace-nowrap">
                     <div className="flex items-center gap-2.5">
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
                           onToggleWatchlist(coin.symbol);
                         }}
-                        className="text-[var(--card-muted)] hover:text-amber-400 transition-colors cursor-pointer"
+                        className="text-[var(--card-muted)] hover:text-amber-400 transition-colors cursor-pointer p-0.5"
                         title={isFav ? 'Takip listesinden çıkar' : 'Takip listesine sabitle'}
                       >
                         <Star className={`h-4 w-4 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
                       </button>
 
-                      <span className="font-mono text-xs text-[var(--card-muted)] w-4 text-center">
+                      <span className="font-mono text-xs text-[var(--card-muted)] w-5 text-center shrink-0">
                         {coin.marketCapRank}
                       </span>
 
@@ -317,15 +427,15 @@ export default function LiveCryptoMarketTable({
                         name={coin.name}
                         imageUrl={coin.imageUrl}
                         size={32}
-                        className="border border-[var(--border)] shadow-2xs group-hover:scale-105 transition-transform"
+                        className="border border-[var(--border)] rounded-full shadow-2xs group-hover:scale-105 transition-transform shrink-0"
                       />
 
-                      <div>
-                        <div className="font-bold text-sm text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors flex items-center gap-1.5 font-sans">
+                      <div className="min-w-0">
+                        <div className="font-bold text-sm text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors flex items-center gap-1.5 font-sans whitespace-nowrap">
                           <span>{coin.name}</span>
                           <span className="font-mono text-xs text-[var(--card-muted)]">{coin.symbol}</span>
                         </div>
-                        <div className="text-[12px] text-[var(--card-muted)] font-mono">
+                        <div className="text-[11px] text-[var(--card-muted)] font-mono whitespace-nowrap">
                           {coin.binanceSymbol}
                         </div>
                       </div>
@@ -333,29 +443,33 @@ export default function LiveCryptoMarketTable({
                   </td>
 
                   {/* Price ($ and ₺) */}
-                  <td className="py-3.5 px-3">
-                    <div className="font-mono font-bold text-sm sm:text-base text-[var(--foreground)] inline-block">
+                  <td className="py-3 px-3.5 whitespace-nowrap">
+                    <div className="font-mono font-bold text-sm sm:text-base text-[var(--foreground)] tabular-nums">
                       {formatUsd(coin.effectivePrice)}
                     </div>
-                    <div className="text-xs font-mono text-[var(--card-muted)]">
+                    <div className="text-[11px] font-mono text-[var(--card-muted)] tabular-nums">
                       {formatTry(tryPrice)}
                     </div>
                   </td>
 
                   {/* 24h Change */}
-                  <td className="py-3 px-3">
-                    <span className={`inline-flex items-center gap-0.5 rounded-lg px-2 py-0.5 font-mono text-xs font-bold ${
-                      isPos ? 'bg-[#00E699]/15 text-[#00E699]' : 'bg-[#FF3B56]/15 text-[#FF3B56]'
-                    }`}>
-                      {isPos ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
-                      {coin.hasQuote?`${isPos?'+':''}${coin.effectiveChange.toFixed(2)}%`:'—'}
+                  <td className="py-3 px-3.5 whitespace-nowrap">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-xs font-bold tabular-nums ${
+                        isPos
+                          ? 'bg-[#00E699]/15 text-[#00A86B] dark:text-[#00E699]'
+                          : 'bg-[#FF3B56]/15 text-[#FF3B56]'
+                      }`}
+                    >
+                      {isPos ? <TrendingUp className="h-3 w-3 shrink-0" /> : <TrendingDown className="h-3 w-3 shrink-0" />}
+                      <span>{coin.hasQuote ? `${isPos ? '+' : ''}${coin.effectiveChange.toFixed(2)}%` : '—'}</span>
                     </span>
                   </td>
 
                   {/* 24h Price Range Slider */}
-                  <td className="py-3 px-3 hidden lg:table-cell">
+                  <td className="py-3 px-3.5 hidden lg:table-cell whitespace-nowrap">
                     <div className="space-y-1 w-32">
-                      <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)]">
+                      <div className="flex justify-between text-[11px] font-mono text-[var(--card-muted)] tabular-nums">
                         <span>{formatUsd(low24)}</span>
                         <span>{formatUsd(high24)}</span>
                       </div>
@@ -369,7 +483,7 @@ export default function LiveCryptoMarketTable({
                   </td>
 
                   {/* 24h Liquidation Pool — gerçek veri (Bybit/Binance WS + OKX) */}
-                  <td className="py-3 px-3 hidden md:table-cell">
+                  <td className="py-3 px-3.5 hidden md:table-cell whitespace-nowrap">
                     {(() => {
                       const bucket = realLiq.symbols[normalizePair(coin.binanceSymbol)];
                       if (!bucket || (!bucket.longUsd && !bucket.shortUsd)) {
@@ -379,10 +493,10 @@ export default function LiveCryptoMarketTable({
                       const shortPct = total > 0 ? (bucket.shortUsd / total) * 100 : 0;
                       return (
                         <div className="space-y-1">
-                          <div className="font-mono font-bold text-[var(--foreground)]">
+                          <div className="font-mono font-bold text-[var(--foreground)] tabular-nums">
                             {formatUsd(total)}
                           </div>
-                          <div className="flex items-center gap-1 text-[11px] font-mono">
+                          <div className="flex items-center gap-1 text-[11px] font-mono tabular-nums">
                             <span className="text-[#FF3B56]">S:%{shortPct.toFixed(0)}</span>
                             <span className="text-[var(--border)]">•</span>
                             <span className="text-[#00E699]">L:%{(100 - shortPct).toFixed(0)}</span>
@@ -393,20 +507,24 @@ export default function LiveCryptoMarketTable({
                   </td>
 
                   {/* Funding Rate (APR) */}
-                  <td className="py-3 px-3 hidden sm:table-cell">
-                    <span className={`font-mono font-bold text-[12px] ${
-                      isFundingPos ? 'text-[#00E699]' : 'text-[#FF3B56]'
-                    }`}>
+                  <td className="py-3 px-3.5 hidden sm:table-cell whitespace-nowrap">
+                    <span
+                      className={`font-mono font-bold text-[12px] tabular-nums ${
+                        isFundingPos ? 'text-[#00A86B] dark:text-[#00E699]' : 'text-[#FF3B56]'
+                      }`}
+                    >
                       {fundingApr !== null ? `${isFundingPos ? '+' : ''}${fundingApr}%` : '—'}
                     </span>
-                    <div className="text-[11px] text-[var(--card-muted)] font-mono">
-                      {fundingRate===null?'Veri yok':`${fundingQuote?.name} · ${fundingQuote?.hours}s · ${isFundingPos?'Long öder':'Short öder'}`}
+                    <div className="text-[11px] text-[var(--card-muted)] font-mono whitespace-nowrap">
+                      {fundingRate === null
+                        ? 'Veri yok'
+                        : `${fundingQuote?.name} · ${fundingQuote?.hours}s · ${isFundingPos ? 'Long öder' : 'Short öder'}`}
                     </div>
                   </td>
 
                   {/* Open Interest */}
-                  <td className="py-3 px-3 hidden xl:table-cell">
-                    <div className="font-mono font-bold text-[var(--foreground)]">
+                  <td className="py-3 px-3.5 hidden xl:table-cell whitespace-nowrap">
+                    <div className="font-mono font-bold text-[var(--foreground)] tabular-nums">
                       {oiUsd !== null ? `$${(oiUsd / 1_000_000_000).toFixed(2)}B` : '—'}
                     </div>
                     {liveDeriv?.openInterestUsd != null ? (
@@ -417,21 +535,26 @@ export default function LiveCryptoMarketTable({
                   </td>
 
                   {/* Sparkline */}
-                  <td className="py-3 px-3 hidden sm:table-cell text-center">
+                  <td className="py-3 px-3.5 hidden sm:table-cell text-center whitespace-nowrap">
                     <div className="flex justify-center">
-                      <KlinesSparkline symbol={coin.binanceSymbol} change24h={coin.effectiveChange} width={100} height={26} />
+                      <KlinesSparkline
+                        symbol={coin.binanceSymbol}
+                        change24h={coin.effectiveChange}
+                        width={100}
+                        height={26}
+                      />
                     </div>
                   </td>
 
                   {/* Terminal Button */}
-                  <td className="py-3 px-3 text-right">
+                  <td className="py-3 px-3.5 text-right whitespace-nowrap">
                     <Link
                       href={`/kripto/${coin.slug}/`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] hover:border-[#2962FF] hover:bg-[#2962FF] hover:text-white px-2.5 py-1 text-[12px] font-bold text-[var(--foreground)] transition-all font-sans"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card-subtle)] hover:border-[#2962FF] hover:bg-[#2962FF] hover:text-white px-2.5 py-1.5 text-xs font-bold text-[var(--foreground)] transition-all font-sans whitespace-nowrap shadow-2xs"
                     >
                       <span>Terminal</span>
-                      <ArrowUpRight className="h-3 w-3" />
+                      <ArrowUpRight className="h-3 w-3 shrink-0" />
                     </Link>
                   </td>
                 </tr>
