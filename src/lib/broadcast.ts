@@ -23,6 +23,7 @@ export interface DailyBriefContent {
     bnbChange?: number | null;
     xrpPrice?: number | null;
     xrpChange?: number | null;
+    usdTry?: number | null;
     usdtTry: number | null;
     fngValue: number | null;
     fngLabel: string;
@@ -118,19 +119,36 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     }
   } catch {}
 
-  // 2. USDT/TRY Kuru (Bybit TR)
+  // 2. Kurlar: Resmî Dolar (USD/TRY) & Kripto Dolar (USDT/TRY)
   let usdtTry: number | null = null;
+  let usdTry: number | null = null;
+
   try {
-    const res = await fetch('https://api.bybit.tr/v5/market/tickers?category=spot&symbol=USDTTRY', {
+    const kurRes = await fetch('https://kriptonik.com/api/kur-tr', {
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(4000)
     });
-    if (res.ok) {
-      const j = await res.json();
-      const row = j.result?.list?.[0];
-      if (row?.lastPrice) usdtTry = parseFloat(row.lastPrice);
+    if (kurRes.ok) {
+      const kurJson = await kurRes.json();
+      if (kurJson.usdTry) usdTry = parseFloat(kurJson.usdTry);
+      if (kurJson.usdtTry) usdtTry = parseFloat(kurJson.usdtTry);
     }
   } catch {}
+
+  // Bybit TR yedeği
+  if (!usdtTry) {
+    try {
+      const res = await fetch('https://api.bybit.tr/v5/market/tickers?category=spot&symbol=USDTTRY', {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(4000)
+      });
+      if (res.ok) {
+        const j = await res.json();
+        const row = j.result?.list?.[0];
+        if (row?.lastPrice) usdtTry = parseFloat(row.lastPrice);
+      }
+    } catch {}
+  }
 
   // 3. Global Veriler (Piyasa Değeri & BTC Dominansı)
   let totalMcap: number | null = null;
@@ -245,17 +263,18 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     ...(bnbPrice != null
       ? [`• <b>BNB:</b> <code>${formatUsd(bnbPrice)}</code> ${dirEmoji(bnbChange)} <code>${sign(bnbChange)}${bnbChange?.toFixed(2)}%</code>`]
       : []),
-    `• <b>Dolar/TL (USDT/TRY):</b> <code>${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}</code>`,
+    `• <b>Resmî Dolar (USD/TL):</b> <code>${usdTry ? '₺' + usdTry.toFixed(2) : '—'}</code>`,
+    `• <b>Kripto Dolar (USDT/TL):</b> <code>${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}</code>`,
     ``,
     `🌐 <b>GLOBAL GÖSTERGELER</b>`,
     `• <b>Kripto Piyasa Değeri:</b> <code>${totalMcap ? '$' + (totalMcap / 1e12).toFixed(2) + ' Trilyon' : '—'}</code>`,
     `• <b>Bitcoin Hakimiyeti (BTC.D):</b> <code>${btcD ? '%' + btcD.toFixed(1) : '—'}</code>`,
     `• <b>Duyarlılık (F&amp;G):</b> <code>${fngValue ?? '—'}/100</code> ${fngEmoji} <b>${fngLabel}</b>`,
     ``,
-    `⚡ <b>24s TASFİYE &amp; TÜREV TABLOSU</b>`,
-    `• <b>Toplam Tasfiye:</b> <code>${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'}</code>`,
-    `  ├ 🟢 <b>Long:</b> <code>${liq24hLong ? formatLargeUsd(liq24hLong) : '—'} (%${longPct})</code>`,
-    `  └ 🔴 <b>Short:</b> <code>${liq24hShort ? formatLargeUsd(liq24hShort) : '—'} (%${shortPct})</code>`
+    `⚡ <b>24s LİKİDASYON &amp; TÜREV TABLOSU</b>`,
+    `• <b>Toplam Likidasyon:</b> <code>${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'}</code>`,
+    `  ├ 🟢 <b>Long Likidasyonları:</b> <code>${liq24hLong ? formatLargeUsd(liq24hLong) : '—'} (%${longPct})</code>`,
+    `  └ 🔴 <b>Short Likidasyonları:</b> <code>${liq24hShort ? formatLargeUsd(liq24hShort) : '—'} (%${shortPct})</code>`
   ];
 
   if (topGainers.length > 0 || topLosers.length > 0) {
@@ -275,26 +294,30 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     ``,
     `━━━━━━━━━━━━━━━━━━━━`,
     `🔗 <b>Canlı Analizler &amp; Veri Kokpiti:</b>`,
-    `👉 <a href="https://kriptonik.com/bulten/">kriptonik.com/bulten</a>`,
-    `👉 <a href="https://kriptonik.com/balina-takibi/">Balina Hareketleri</a> | <a href="https://kriptonik.com/likidasyon/">Tasfiye Haritası</a>`
+    `👉 <a href="https://kriptonik.com">kriptonik.com (Canlı Veri Takibi)</a>`,
+    `👉 <a href="https://kriptonik.com/bulten/">Günlük Bülten</a> | <a href="https://kriptonik.com/likidasyon/">Likidasyon Haritası</a>`
   );
 
   const telegramHtml = telegramLines.join('\n');
 
-  // B. Twitter / X (280 Karakter Sınırına Tam Uyumlu & Şık)
+  // B. Twitter / X (Sosyal Medyaya Özel, Göz Alıcı & 280 Karakter Sınırına Tam Uyumlu)
   const shortDate = dateObj.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+  const fmtP = (p: number | null) => (p ? '$' + Math.round(p).toLocaleString('tr-TR') : '—');
+  const fmtSol = (p: number | null) => (p ? '$' + p.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) : '—');
+
   const twitterText = [
-    `📊 Kriptonik Piyasa Özeti · ${shortDate}`,
+    `⚡️ KRİPTONİK PİYASA BÜLTENİ · ${shortDate}`,
     ``,
-    `• BTC: ${formatUsd(btcPrice)} (${sign(btcChange)}${btcChange?.toFixed(2)}%)`,
-    `• ETH: ${formatUsd(ethPrice)} (${sign(ethChange)}${ethChange?.toFixed(2)}%)`,
-    `• SOL: ${formatUsd(solPrice)} (${sign(solChange)}${solChange?.toFixed(2)}%)`,
-    `• USDT/TRY: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
-    `• Duyarlılık: ${fngValue ?? '—'}/100 (${fngLabel})`,
-    `• 24s Tasfiye: ${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'} (Long %${longPct})`,
+    `${dirEmoji(btcChange)} BTC: ${fmtP(btcPrice)} (${sign(btcChange)}${btcChange?.toFixed(1)}%)`,
+    `${dirEmoji(ethChange)} ETH: ${fmtP(ethPrice)} (${sign(ethChange)}${ethChange?.toFixed(1)}%)`,
+    `${dirEmoji(solChange)} SOL: ${fmtSol(solPrice)} (${sign(solChange)}${solChange?.toFixed(1)}%)`,
+    `🇹🇷 Dolar: ${usdTry ? '₺' + usdTry.toFixed(2) : '—'} · USDT: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
     ``,
-    `Canlı kokpit:`,
-    `👉 https://kriptonik.com/bulten/`,
+    `🧠 Duyarlılık: ${fngValue ?? '—'}/100 (${fngLabel})`,
+    `💥 24s Likidasyon: ${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'}`,
+    ``,
+    `Canlı veri & grafikler:`,
+    `👉 https://kriptonik.com`,
     `#Bitcoin #Kripto`
   ].join('\n');
 
@@ -304,12 +327,13 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     `BTC: ${formatUsd(btcPrice)} (${sign(btcChange)}${btcChange?.toFixed(2)}%)`,
     `ETH: ${formatUsd(ethPrice)} (${sign(ethChange)}${ethChange?.toFixed(2)}%)`,
     `SOL: ${formatUsd(solPrice)} (${sign(solChange)}${solChange?.toFixed(2)}%)`,
-    `USDT/TRY: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
+    `Dolar/TL: ${usdTry ? '₺' + usdTry.toFixed(2) : '—'}`,
+    `USDT/TL: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
     `Piyasa Değeri: ${totalMcap ? '$' + (totalMcap / 1e12).toFixed(2) + 'T' : '—'}`,
     `BTC.D: ${btcD ? '%' + btcD.toFixed(1) : '—'}`,
     `Duyarlılık: ${fngValue ?? '—'}/100 (${fngLabel})`,
-    `24s Tasfiyeler: ${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'} (Long %${longPct} / Short %${shortPct})`,
-    `Detay: https://kriptonik.com/bulten/`
+    `24s Toplam Likidasyon: ${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'} (Long %${longPct} / Short %${shortPct})`,
+    `Detay: https://kriptonik.com`
   ].join('\n');
 
   return {
@@ -328,6 +352,7 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
       bnbChange,
       xrpPrice,
       xrpChange,
+      usdTry,
       usdtTry,
       fngValue,
       fngLabel,
