@@ -167,8 +167,33 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
           </span>
         </div>
 
-        {/* Orta alan: Akıcı Fading / Sliding Haber Kartı */}
-        <div className="flex-1 min-w-0 overflow-hidden">
+        {/* Mobil: Kayan Yazı (Marquee Ticker) — Yazının hiçbir kısmı kırpılmaz, kesintisiz kayar */}
+        <div className="sm:hidden flex-1 min-w-0 overflow-hidden relative [mask-image:linear-gradient(to_right,transparent,black_6px,black_calc(100%-6px),transparent)]">
+          <Link
+            href={currentNews.link}
+            className={`block py-0.5 transition-opacity duration-150 ${
+              isTransitioning ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
+            <div
+              key={currentIndex}
+              className={`ticker-marquee-track ${isPaused ? 'is-paused' : ''}`}
+            >
+              <span className="text-[12px] font-semibold text-[var(--foreground)] pr-10 inline-block">
+                {currentNews.title}
+              </span>
+              <span
+                className="text-[12px] font-semibold text-[var(--foreground)] pr-10 inline-block"
+                aria-hidden="true"
+              >
+                {currentNews.title}
+              </span>
+            </div>
+          </Link>
+        </div>
+
+        {/* Masaüstü: Standart Akıcı Fading / Sliding Haber Kartı */}
+        <div className="hidden sm:block flex-1 min-w-0 overflow-hidden">
           <Link
             href={currentNews.link}
             className={`group flex items-center gap-2 py-0.5 transition-all duration-150 transform ${
@@ -177,17 +202,15 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
                 : 'opacity-100 translate-y-0 scale-100'
             }`}
           >
-            {/* Desktop: Tag Badge */}
             <span
-              className={`hidden sm:inline-block rounded-md border px-2 py-0.5 font-mono text-[11px] font-black uppercase tracking-wider shrink-0 shadow-2xs ${getTagBadgeStyle(
+              className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-black uppercase tracking-wider shrink-0 shadow-2xs ${getTagBadgeStyle(
                 currentNews.tag
               )}`}
             >
               {currentNews.tag}
             </span>
 
-            {/* Başlık ve Vurgu: Mobilde geniş alanda ferah ve okunaklı metin */}
-            <span className="truncate text-[12px] sm:text-[13px] font-semibold text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors tracking-tight">
+            <span className="truncate text-[13px] font-semibold text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors tracking-tight">
               {currentNews.title}
               {currentNews.highlight && (
                 <span className="hidden xl:inline text-[var(--card-muted)] font-normal ml-2">

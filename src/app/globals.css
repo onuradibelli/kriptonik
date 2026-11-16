@@ -506,6 +506,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {o
 @media(max-width:420px){.nav-shell .nav-search{min-width:32px;padding:6px}.nav-shell>div:first-child{gap:8px}.nav-shell img{max-width:166px}}
 .desktop-mega{background:#fff;backdrop-filter:blur(24px)}
 .dark .desktop-mega{background:#0f1626}
+@keyframes ticker-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.ticker-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker-marquee 18s linear infinite;
+  will-change: transform;
+}
+.ticker-marquee-track.is-paused,
+.news-strip:hover .ticker-marquee-track,
+.news-strip:active .ticker-marquee-track {
+  animation-play-state: paused;
+}
 @keyframes liq-arrive { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes liq-glow { 0%,100% { background-color: rgba(245,158,11,.08); } 50% { background-color: rgba(245,158,11,.25); } }
 .liq-enter { animation: liq-arrive .45s ease-out both; }
