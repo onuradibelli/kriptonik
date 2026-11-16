@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 
@@ -36,6 +36,23 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    setIsPaused(true);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) prevItem();
+      else nextItem();
+    }
+    touchStartX.current = null;
+    setIsPaused(false);
+  };
 
   // Canlı otomatik haberleri ve Korku & Açgözlülük verisini arka planda çek
   useEffect(() => {
@@ -118,19 +135,35 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
       className="news-strip w-full border-b border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-md select-none transition-colors duration-200"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       role="region"
       aria-label="Piyasa Gündemi Ticker"
     >
-      <div className="max-w-7xl mx-auto flex items-center gap-3 px-3 sm:px-6 py-2 text-xs">
-        {/* Sol rozet: Canlı Gündem Sinyali */}
-        <div className="flex items-center gap-2 shrink-0">
+      <div className="max-w-7xl mx-auto flex items-center gap-2 sm:gap-3 px-2.5 sm:px-6 py-1.5 sm:py-2 text-xs">
+        {/* Desktop: PİYASA GÜNDEMİ Rozeti */}
+        <div className="hidden sm:flex items-center gap-2 shrink-0">
           <span className="flex items-center gap-1.5 rounded-lg bg-[#2962FF]/10 dark:bg-[#2962FF]/15 px-2.5 py-1 font-mono font-black text-[#2962FF] border border-[#2962FF]/25 shadow-xs">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E699] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00E699]" />
             </span>
-            <span className="hidden sm:inline text-[11px] tracking-wide">PİYASA GÜNDEMİ</span>
-            <span className="sm:hidden text-[11px] font-bold">GÜNDEM</span>
+            <span className="text-[11px] tracking-wide">PİYASA GÜNDEMİ</span>
+          </span>
+        </div>
+
+        {/* Mobil: Kompakt Canlı Rozet (Yeşil Sinyal Noktası + Kategori) */}
+        <div className="sm:hidden flex items-center shrink-0">
+          <span
+            className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider shadow-2xs ${getTagBadgeStyle(
+              currentNews.tag
+            )}`}
+          >
+            <span className="relative flex h-1.5 w-1.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E699] opacity-75" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#00E699]" />
+            </span>
+            <span>{currentNews.tag}</span>
           </span>
         </div>
 
@@ -138,23 +171,23 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
         <div className="flex-1 min-w-0 overflow-hidden">
           <Link
             href={currentNews.link}
-            className={`group flex items-center gap-2.5 py-0.5 transition-all duration-150 transform ${
+            className={`group flex items-center gap-2 py-0.5 transition-all duration-150 transform ${
               isTransitioning
                 ? 'opacity-0 -translate-y-1 scale-[0.99]'
                 : 'opacity-100 translate-y-0 scale-100'
             }`}
           >
-            {/* Tag Badge */}
+            {/* Desktop: Tag Badge */}
             <span
-              className={`rounded-md border px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wider shrink-0 shadow-2xs ${getTagBadgeStyle(
+              className={`hidden sm:inline-block rounded-md border px-2 py-0.5 font-mono text-[11px] font-black uppercase tracking-wider shrink-0 shadow-2xs ${getTagBadgeStyle(
                 currentNews.tag
               )}`}
             >
               {currentNews.tag}
             </span>
 
-            {/* Başlık ve Vurgu */}
-            <span className="truncate text-[12px] sm:text-[13px] font-semibold text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors">
+            {/* Başlık ve Vurgu: Mobilde geniş alanda ferah ve okunaklı metin */}
+            <span className="truncate text-[12px] sm:text-[13px] font-semibold text-[var(--foreground)] group-hover:text-[#2962FF] transition-colors tracking-tight">
               {currentNews.title}
               {currentNews.highlight && (
                 <span className="hidden xl:inline text-[var(--card-muted)] font-normal ml-2">
@@ -198,11 +231,11 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
         )}
 
         {/* Sağ: Ticker Navigasyon Kontrolü */}
-        <div className="flex items-center gap-1.5 shrink-0 text-xs font-mono text-[var(--card-muted)]">
-          <span className="hidden md:inline text-[11px] font-medium text-[var(--card-muted)]">
+        <div className="flex items-center gap-1 shrink-0 text-xs font-mono text-[var(--card-muted)]">
+          <span className="hidden md:inline text-[11px] font-medium text-[var(--card-muted)] mr-1">
             {currentNews.date}
           </span>
-          <div className="flex items-center gap-0.5 border-l border-[var(--border)] pl-1.5 sm:pl-2">
+          <div className="flex items-center gap-0.5 sm:border-l sm:border-[var(--border)] sm:pl-2">
             <button
               onClick={prevItem}
               className="p-1 rounded-md hover:bg-[var(--card-subtle)] text-[var(--card-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
@@ -210,7 +243,7 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
-            <span className="text-[11px] font-bold px-1 tabular-nums text-[var(--foreground)]">
+            <span className="text-[10px] sm:text-[11px] font-bold px-0.5 sm:px-1 tabular-nums text-[var(--foreground)]">
               {(currentIndex + 1).toString().padStart(2, '0')}/{news.length.toString().padStart(2, '0')}
             </span>
             <button

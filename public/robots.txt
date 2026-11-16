@@ -1,10 +1,20 @@
+# Kriptonik.com — Search Engine Crawl Directives
 User-agent: *
 Allow: /
-Disallow: /admin
+Allow: /_next/static/
+Allow: /*.js$
+Allow: /*.css$
+Allow: /*.svg$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.webp$
+Allow: /*.ico$
+
+# Sensitive and Internal API paths
 Disallow: /api/
-
-Sitemap: https://kriptonik.com/sitemap.xml
-
-# RSS
-# https://kriptonik.com/rss.xml
+Disallow: /admin
+Disallow: /cdn-cgi/
 Disallow: /embed/
+
+# Sitemaps
+Sitemap: https://kriptonik.com/sitemap.xml

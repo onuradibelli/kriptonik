@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Activity, Flame, BarChart3, Calculator, Search } from 'lucide-react';
+import { Activity, Flame, BarChart3, Newspaper, Search } from 'lucide-react';
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
@@ -22,6 +22,12 @@ export default function MobileBottomNav() {
       isActive: pathname === '/'
     },
     {
+      label: 'Bülten',
+      href: '/bulten/',
+      icon: Newspaper,
+      isActive: pathname.startsWith('/bulten')
+    },
+    {
       label: 'Likidasyon',
       href: '/likidasyon/',
       icon: Flame,
@@ -32,12 +38,6 @@ export default function MobileBottomNav() {
       href: '/etf/',
       icon: BarChart3,
       isActive: pathname.startsWith('/etf')
-    },
-    {
-      label: 'Hesapla',
-      href: '/hesaplayici/',
-      icon: Calculator,
-      isActive: pathname.startsWith('/hesaplayici')
     }
   ];
 

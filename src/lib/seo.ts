@@ -14,8 +14,10 @@ export function buildPageMetadata(opts: {
   path: string; // örn. '/etf/'
   ogType?: 'website' | 'article';
   publishedTime?: string;
+  image?: string;
 }): Metadata {
   const url = `${SITE_URL}${opts.path}`;
+  const ogImg = opts.image || OG_IMAGE;
   return {
     title: opts.title,
     description: opts.description,
@@ -26,14 +28,14 @@ export function buildPageMetadata(opts: {
       url,
       type: opts.ogType || 'website',
       siteName: 'Kriptonik',
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: opts.title }],
+      images: [{ url: ogImg, width: 1200, height: 630, alt: opts.title }],
       ...(opts.publishedTime ? { publishedTime: opts.publishedTime } : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: opts.title,
       description: opts.description,
-      images: [OG_IMAGE],
+      images: [ogImg],
     },
   };
 }

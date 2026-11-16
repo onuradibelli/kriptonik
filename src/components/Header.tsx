@@ -38,17 +38,44 @@ export default function Header({ announcements = [] }: HeaderProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const closeTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const handleNavMouseEnter = (groupId: string) => {
+    clearCloseTimer();
+    setActiveDropdown(groupId);
+  };
+
+  const handleNavMouseLeave = () => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setActiveDropdown(null);
+    }, 200);
+  };
+
+  const handleDropdownMouseEnter = () => {
+    clearCloseTimer();
+  };
 
   // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
         setActiveDropdown(null);
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      clearCloseTimer();
+    };
   }, []);
 
   // Close mobile menu on route change
@@ -212,25 +239,201 @@ export default function Header({ announcements = [] }: HeaderProps) {
     }
   ];
 
-  const chosenGroup=navGroups.find(group=>group.id===activeDropdown);
-  const shortTitles:Record<string,string>={derivatives:'Piyasalar',institutional:'ETF & On-chain',calculators:'Araçlar',resources:'Kaynaklar'};
-  return <header className="site-header sticky top-0 z-50 w-full">
-    <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-[#2962FF] focus:p-3 focus:text-white">Ana İçeriğe Atla</a>
-    <div ref={dropdownRef} className="nav-shell relative mx-auto max-w-7xl px-4 sm:px-6" onMouseLeave={()=>setActiveDropdown(null)} onKeyDown={event=>{if(event.key==='Escape'){setActiveDropdown(null);setMobileMenuOpen(false)}}}>
-      <div className="flex h-[72px] items-center justify-between gap-4">
-        <Link href="/" className="shrink-0" aria-label="Kriptonik ana sayfa"><img src="/logo-header-koyu.svg" alt="Kriptonik" className="hidden dark:block h-7 sm:h-8 w-auto"/><img src="/logo-header-acik.svg" alt="Kriptonik" className="block dark:hidden h-7 sm:h-8 w-auto"/></Link>
-        <nav aria-label="Ana menü" className="hidden lg:flex items-center gap-1">
-          <Link href="/" className={'nav-item '+(pathname==='/'?'is-active':'')}>Genel Bakış</Link><Link href="/bulten/" className={'nav-item '+(pathname==='/bulten/'?'is-active':'')}>Piyasa Özeti</Link>
-          {navGroups.map(group=><button key={group.id} type="button" aria-expanded={activeDropdown===group.id} aria-controls={'nav-'+group.id} className={'nav-item '+(activeDropdown===group.id||group.items.some(item=>pathname.startsWith(item.href.split('?')[0]))?'is-active':'')} onMouseEnter={()=>setActiveDropdown(group.id)} onClick={()=>setActiveDropdown(group.id)}>{shortTitles[group.id]??group.title}<ChevronDown className={'h-3.5 w-3.5 transition-transform '+(activeDropdown===group.id?'rotate-180':'')}/></button>)}
-        </nav>
-        <div className="flex shrink-0 items-center gap-2"><button type="button" onClick={handleOpenSearch} aria-label="Varlık veya araç ara" className="nav-search"><Search className="h-4 w-4"/><span className="hidden xl:inline">Ara</span><kbd className="hidden xl:inline text-[10px] opacity-60">⌘K</kbd></button><WatchlistDropdown/><ThemeToggle/><PreferencesPanel/><button type="button" className="nav-search lg:hidden" aria-expanded={mobileMenuOpen} aria-controls="mobile-main-menu" aria-label={mobileMenuOpen?'Menüyü Kapat':'Menüyü Aç'} onClick={()=>setMobileMenuOpen(!mobileMenuOpen)}>{mobileMenuOpen?<X className="h-4 w-4"/>:<Menu className="h-4 w-4"/>}</button></div>
+  const chosenGroup = navGroups.find((group) => group.id === activeDropdown);
+  const shortTitles: Record<string, string> = {
+    derivatives: 'Piyasalar',
+    institutional: 'ETF & On-chain',
+    calculators: 'Araçlar',
+    resources: 'Kaynaklar',
+  };
+
+  return (
+    <header
+      ref={headerRef}
+      className="site-header sticky top-0 z-50 w-full relative"
+      onMouseLeave={handleNavMouseLeave}
+      onMouseEnter={clearCloseTimer}
+    >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-[#2962FF] focus:p-3 focus:text-white"
+      >
+        Ana İçeriğe Atla
+      </a>
+      <div
+        className="nav-shell relative mx-auto max-w-7xl px-4 sm:px-6"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            setActiveDropdown(null);
+            setMobileMenuOpen(false);
+          }
+        }}
+      >
+        <div className="flex h-[72px] items-center justify-between gap-4">
+          <Link href="/" className="shrink-0" aria-label="Kriptonik ana sayfa">
+            <img
+              src="/logo-header-koyu.svg"
+              alt="Kriptonik"
+              className="hidden dark:block h-7 sm:h-8 w-auto"
+            />
+            <img
+              src="/logo-header-acik.svg"
+              alt="Kriptonik"
+              className="block dark:hidden h-7 sm:h-8 w-auto"
+            />
+          </Link>
+          <nav aria-label="Ana menü" className="hidden lg:flex items-center gap-1">
+            <Link
+              href="/"
+              className={'nav-item ' + (pathname === '/' ? 'is-active' : '')}
+            >
+              Genel Bakış
+            </Link>
+            <Link
+              href="/bulten/"
+              className={'nav-item ' + (pathname === '/bulten/' ? 'is-active' : '')}
+            >
+              Piyasa Özeti
+            </Link>
+            {navGroups.map((group) => (
+              <button
+                key={group.id}
+                type="button"
+                aria-expanded={activeDropdown === group.id}
+                aria-controls={'nav-' + group.id}
+                className={
+                  'nav-item ' +
+                  (activeDropdown === group.id ||
+                  group.items.some((item) => pathname.startsWith(item.href.split('?')[0]))
+                    ? 'is-active'
+                    : '')
+                }
+                onMouseEnter={() => handleNavMouseEnter(group.id)}
+                onClick={() =>
+                  setActiveDropdown(activeDropdown === group.id ? null : group.id)
+                }
+              >
+                {shortTitles[group.id] ?? group.title}
+                <ChevronDown
+                  className={
+                    'h-3.5 w-3.5 transition-transform ' +
+                    (activeDropdown === group.id ? 'rotate-180' : '')
+                  }
+                />
+              </button>
+            ))}
+          </nav>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={handleOpenSearch}
+              aria-label="Varlık veya araç ara"
+              className="nav-search"
+            >
+              <Search className="h-4 w-4" />
+              <span className="hidden xl:inline">Ara</span>
+              <kbd className="hidden xl:inline text-[10px] opacity-60">⌘K</kbd>
+            </button>
+            <WatchlistDropdown />
+            <ThemeToggle />
+            <PreferencesPanel />
+            <button
+              type="button"
+              className="nav-search lg:hidden"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-main-menu"
+              aria-label={mobileMenuOpen ? 'Menüyü Kapat' : 'Menüyü Aç'}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-main-menu"
+            aria-label="Mobil ana menü"
+            className="lg:hidden max-h-[calc(100dvh-140px)] overflow-y-auto pb-5 space-y-5"
+          >
+            <Link href="/" className="nav-item is-active">
+              Genel Bakış
+            </Link>
+            <Link
+              href="/bulten/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="nav-item"
+            >
+              Piyasa Özeti
+            </Link>
+            {navGroups.map((group) => (
+              <div key={group.id}>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--card-muted)] mb-2">
+                  {group.title}
+                </p>
+                <div className="grid sm:grid-cols-2 gap-1">
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="mega-link p-3"
+                    >
+                      <item.icon className={'h-4 w-4 shrink-0 ' + item.color} />
+                      <span className="text-xs font-semibold">{item.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </nav>
+        )}
       </div>
-      {chosenGroup&&<div id={'nav-'+chosenGroup.id} className="desktop-mega hidden lg:grid absolute left-4 right-4 top-full grid-cols-[220px_1fr] gap-5 p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
-        <div className="rounded-xl bg-[var(--card-subtle)] p-5 flex flex-col justify-between gap-5"><div><chosenGroup.icon className="h-7 w-7 text-[#2962FF] mb-4"/><p className="text-lg font-black">{chosenGroup.title}</p><p className="mt-2 text-xs leading-relaxed text-[var(--card-muted)]">Piyasa verileri ve araştırma araçlarını tek yerden keşfedin.</p></div><span className="text-[10px] font-mono uppercase tracking-wider text-[var(--card-muted)]">Kriptonik / Terminal</span></div>
-        <div className="grid grid-cols-2 gap-2">{chosenGroup.items.map(item=><Link href={item.href} key={item.href} onClick={()=>setActiveDropdown(null)} className="mega-link"><span className={'mega-icon '+item.color}><item.icon className="h-5 w-5"/></span><span className="min-w-0"><strong className="block text-sm">{item.label}</strong><span className="block mt-1 text-xs leading-relaxed text-[var(--card-muted)]">{item.desc}</span></span></Link>)}</div>
-      </div>}
-      {mobileMenuOpen&&<nav id="mobile-main-menu" aria-label="Mobil ana menü" className="lg:hidden max-h-[calc(100dvh-140px)] overflow-y-auto pb-5 space-y-5"><Link href="/" className="nav-item is-active">Genel Bakış</Link><Link href="/bulten/" onClick={()=>setMobileMenuOpen(false)} className="nav-item">Piyasa Özeti</Link>{navGroups.map(group=><div key={group.id}><p className="text-[10px] font-mono uppercase tracking-wider text-[var(--card-muted)] mb-2">{group.title}</p><div className="grid sm:grid-cols-2 gap-1">{group.items.map(item=><Link key={item.href} href={item.href} onClick={()=>setMobileMenuOpen(false)} className="mega-link p-3"><item.icon className={'h-4 w-4 shrink-0 '+item.color}/><span className="text-xs font-semibold">{item.label}</span></Link>)}</div></div>)}</nav>}
-    </div>
-    <BreakingNewsTicker items={announcements}/>
-  </header>;
+
+      <BreakingNewsTicker items={announcements} />
+
+      {/* Desktop Mega Menu Dropdown (Rendered directly under header so nothing overlaps it) */}
+      {chosenGroup && (
+        <div
+          id={'nav-' + chosenGroup.id}
+          className="desktop-mega hidden lg:grid absolute left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl top-full mt-1.5 grid-cols-[220px_1fr] gap-5 p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl z-[60] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3 before:content-['']"
+          onMouseEnter={handleDropdownMouseEnter}
+          onMouseLeave={handleNavMouseLeave}
+        >
+          <div className="rounded-xl bg-[var(--card-subtle)] p-5 flex flex-col justify-between gap-5">
+            <div>
+              <chosenGroup.icon className="h-7 w-7 text-[#2962FF] mb-4" />
+              <p className="text-lg font-black">{chosenGroup.title}</p>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--card-muted)]">
+                Piyasa verileri ve araştırma araçlarını tek yerden keşfedin.
+              </p>
+            </div>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--card-muted)]">
+              Kriptonik / Terminal
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {chosenGroup.items.map((item) => (
+              <Link
+                href={item.href}
+                key={item.href}
+                onClick={() => setActiveDropdown(null)}
+                className="mega-link"
+              >
+                <span className={'mega-icon ' + item.color}>
+                  <item.icon className="h-5 w-5" />
+                </span>
+                <span className="min-w-0">
+                  <strong className="block text-sm">{item.label}</strong>
+                  <span className="block mt-1 text-xs leading-relaxed text-[var(--card-muted)]">
+                    {item.desc}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
 }

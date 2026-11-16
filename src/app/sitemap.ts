@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'portfoy/', priority: 0.7, changeFrequency: 'weekly' },
     { path: 'karsilastirma/', priority: 0.6, changeFrequency: 'weekly' },
     { path: 'metodoloji/', priority: 0.5, changeFrequency: 'monthly' },
-    { path: 'bulten/', priority: 0.8, changeFrequency: 'daily' },
+    { path: 'bulten/', priority: 0.9, changeFrequency: 'hourly' },
     { path: 'hakkimizda/', priority: 0.5, changeFrequency: 'monthly' },
     { path: 'iletisim/', priority: 0.5, changeFrequency: 'monthly' },
     { path: 'kullanim-kosullari/', priority: 0.4, changeFrequency: 'monthly' },
@@ -92,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   // Unverified reference calendars remain noindex and outside sitemap.
-  // 2. Dynamic Coin Terminal Pages — yalnızca ilk 40 likit coin (P1-4: ince içerik riski)
+  // 2. Dynamic Coin Terminal & Derivative Pages — ilk 40 likit coin
   // Coin detay sayfaları canlı fiyat gösterir; statik lastModified verilmez.
   const INDEXABLE_COINS = COINS_DATA.slice(0, 40);
   INDEXABLE_COINS.forEach((coin) => {
@@ -100,6 +100,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/kripto/${coin.slug}/`,
       changeFrequency: 'daily',
       priority: 0.85
+    });
+    // Yüksek arama hacimli türev ve likidasyon sayfaları
+    sitemapEntries.push({
+      url: `${baseUrl}/likidasyon/${coin.slug}/`,
+      changeFrequency: 'hourly',
+      priority: 0.8
+    });
+    sitemapEntries.push({
+      url: `${baseUrl}/fonlama-oranlari/${coin.slug}/`,
+      changeFrequency: 'hourly',
+      priority: 0.8
+    });
+    sitemapEntries.push({
+      url: `${baseUrl}/acik-pozisyon/${coin.slug}/`,
+      changeFrequency: 'hourly',
+      priority: 0.75
     });
   });
 
