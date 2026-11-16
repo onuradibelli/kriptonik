@@ -137,7 +137,6 @@ export default async function OgImage() {
                 fontWeight: 700
               }}
             >
-              <span>{btcChange >= 0 ? '▲' : '▼'}</span>
               <span>{sign(btcChange)}{btcChange.toFixed(2)}% (24s)</span>
             </div>
           </div>
@@ -172,7 +171,6 @@ export default async function OgImage() {
                 fontWeight: 700
               }}
             >
-              <span>{ethChange >= 0 ? '▲' : '▼'}</span>
               <span>{sign(ethChange)}{ethChange.toFixed(2)}% (24s)</span>
             </div>
           </div>
@@ -207,7 +205,6 @@ export default async function OgImage() {
                 fontWeight: 700
               }}
             >
-              <span>{solChange >= 0 ? '▲' : '▼'}</span>
               <span>{sign(solChange)}{solChange.toFixed(2)}% (24s)</span>
             </div>
           </div>
@@ -229,7 +226,7 @@ export default async function OgImage() {
             }}
           >
             <span style={{ color: '#4E6182', fontSize: 12, fontWeight: 700 }}>RESMÎ DOLAR (USD/TRY)</span>
-            <span style={{ color: '#FFFFFF', fontSize: 22, fontWeight: 800 }}>₺{usdTry.toFixed(2)}</span>
+            <span style={{ color: '#FFFFFF', fontSize: 22, fontWeight: 800 }}>{usdTry.toFixed(2)} TL</span>
             <span style={{ color: '#00E699', fontSize: 11, fontWeight: 600 }}>TCMB Gösterge Kuru</span>
           </div>
 
@@ -247,7 +244,7 @@ export default async function OgImage() {
             }}
           >
             <span style={{ color: '#4E6182', fontSize: 12, fontWeight: 700 }}>KRİPTO DOLAR (USDT/TRY)</span>
-            <span style={{ color: '#26A17B', fontSize: 22, fontWeight: 800 }}>₺{usdtTry.toFixed(2)}</span>
+            <span style={{ color: '#26A17B', fontSize: 22, fontWeight: 800 }}>{usdtTry.toFixed(2)} TL</span>
             <span style={{ color: '#627D98', fontSize: 11, fontWeight: 600 }}>Spot TR Piyasası</span>
           </div>
 
