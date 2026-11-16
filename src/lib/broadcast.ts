@@ -375,6 +375,56 @@ export async function sendTelegramMessage(
 }
 
 /**
+ * Buffer GraphQL API üzerinden Twitter'a (X) tamamen ücretsiz ve kredisiz tweet gönderir
+ */
+export async function sendBufferPost(
+  token: string,
+  channelId: string,
+  text: string
+): Promise<{ ok: boolean; postId?: string; error?: string }> {
+  try {
+    const res = await fetch('https://api.buffer.com', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        query: `mutation CreatePost($input: CreatePostInput!) {
+          createPost(input: $input) {
+            ... on PostActionSuccess {
+              post { id status }
+            }
+            ... on LimitReachedError { message }
+            ... on InvalidInputError { message }
+          }
+        }`,
+        variables: {
+          input: {
+            channelId,
+            text,
+            mode: 'shareNow',
+            schedulingType: 'automatic',
+            needsApproval: false,
+            assets: []
+          }
+        }
+      })
+    });
+
+    const data = await res.json();
+    const payload = data?.data?.createPost;
+    if (payload?.post?.id) {
+      return { ok: true, postId: payload.post.id };
+    }
+    const err = payload?.message || data?.errors?.[0]?.message || 'Buffer paylaşım hatası';
+    return { ok: false, error: err };
+  } catch (e: any) {
+    return { ok: false, error: e?.message || 'Buffer bağlantı hatası' };
+  }
+}
+
+/**
  * IFTTT Webhook üzerinden Twitter'a (veya diğer servislere) otomatik mesaj iletir
  */
 export async function sendIftttWebhook(

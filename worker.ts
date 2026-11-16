@@ -1,5 +1,5 @@
 import {loadWhaleEvm} from './src/lib/whale-evm.ts';
-import {buildDailyBriefPayload, sendTelegramMessage, sendTweet, sendIftttWebhook} from './src/lib/broadcast.ts';
+import {buildDailyBriefPayload, sendTelegramMessage, sendTweet, sendIftttWebhook, sendBufferPost} from './src/lib/broadcast.ts';
 export {LiquidationCollector} from './src/lib/liquidation-collector.ts';
 import {loadServerLiquidations} from './src/lib/server-liquidations.ts';
 import {lighterProxy} from './src/lib/lighter-proxy.ts';
@@ -595,8 +595,10 @@ export default {
     if (nowUtc.getUTCHours() === 6 && nowUtc.getUTCMinutes() < 10) {
       ctx.waitUntil((async () => {
         try {
-          const iftttKey = (env as any).IFTTT_WEBHOOK_KEY || 'jqJI-QGRRbrDrLjrHLwEKw9LPikNz-V6BDqjG--2_Xt';
-          if (!env.TELEGRAM_BOT_TOKEN && !env.TWITTER_API_KEY && !iftttKey) return;
+          const bufferToken = (env as any).BUFFER_API_TOKEN || 'oJGStmn-jrbiB6qRMOAWqqNLP7mAM5mlvhuJK1cZP0i';
+          const bufferChannel = (env as any).BUFFER_CHANNEL_ID || '6afab208ece6dfde5fe0ae84';
+          const iftttKey = (env as any).IFTTT_WEBHOOK_KEY;
+          if (!env.TELEGRAM_BOT_TOKEN && !env.TWITTER_API_KEY && !iftttKey && !bufferToken) return;
           await env.LIQ_DB.prepare('CREATE TABLE IF NOT EXISTS broadcast_history (day TEXT PRIMARY KEY, sent_at INTEGER)').run();
           const today = nowUtc.toISOString().slice(0, 10);
           const already = await env.LIQ_DB.prepare('SELECT day FROM broadcast_history WHERE day = ?').bind(today).first();
@@ -606,7 +608,9 @@ export default {
           if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
             await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN, env.TELEGRAM_CHAT_ID, payload.telegramHtml, 'HTML');
           }
-          if (iftttKey) {
+          if (bufferToken && bufferChannel) {
+            await sendBufferPost(bufferToken, bufferChannel, payload.twitterText);
+          } else if (iftttKey) {
             await sendIftttWebhook(iftttKey, 'kriptonik_tweet', payload.twitterText);
           } else if (env.TWITTER_API_KEY && env.TWITTER_API_SECRET && env.TWITTER_ACCESS_TOKEN && env.TWITTER_ACCESS_SECRET) {
             await sendTweet({
@@ -636,14 +640,19 @@ export default {
       }else{
         results.telegram={ok:false,error:'TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlanmamış'};
       }
-      const iftttKey=(env as any).IFTTT_WEBHOOK_KEY||'jqJI-QGRRbrDrLjrHLwEKw9LPikNz-V6BDqjG--2_Xt';
-      if(iftttKey){
+      const bufferToken = (env as any).BUFFER_API_TOKEN || 'oJGStmn-jrbiB6qRMOAWqqNLP7mAM5mlvhuJK1cZP0i';
+      const bufferChannel = (env as any).BUFFER_CHANNEL_ID || '6afab208ece6dfde5fe0ae84';
+      const iftttKey=(env as any).IFTTT_WEBHOOK_KEY;
+      if(bufferToken && bufferChannel){
+        const bufRes = await sendBufferPost(bufferToken, bufferChannel, payload.twitterText);
+        results.twitter = bufRes.ok ? { ok: true, channel: 'buffer_official', postId: bufRes.postId } : bufRes;
+      }else if(iftttKey){
         const iftttRes=await sendIftttWebhook(iftttKey,'kriptonik_tweet',payload.twitterText);
         results.twitter=iftttRes.ok?{ok:true,channel:'ifttt_webhook'}:iftttRes;
       }else if(env.TWITTER_API_KEY&&env.TWITTER_API_SECRET&&env.TWITTER_ACCESS_TOKEN&&env.TWITTER_ACCESS_SECRET){
         results.twitter=await sendTweet({apiKey:env.TWITTER_API_KEY,apiSecret:env.TWITTER_API_SECRET,accessToken:env.TWITTER_ACCESS_TOKEN,accessSecret:env.TWITTER_ACCESS_SECRET},payload.twitterText);
       }else{
-        results.twitter={ok:false,error:'Twitter veya IFTTT anahtarı tanımlanmamış'};
+        results.twitter={ok:false,error:'Twitter, Buffer veya IFTTT anahtarı tanımlanmamış'};
       }
       return Response.json({ok:true,results,payload},{headers:JSON_HEADERS});
     }
