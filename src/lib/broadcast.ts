@@ -209,7 +209,7 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
   let shortPct: number = 50;
 
   try {
-    const res = await fetch('https://72-14-191-48.sslip.io/snapshot?hours=24', {
+    const res = await fetch('https://141-147-19-24.sslip.io/snapshot?hours=24', {
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(6000)
     });
