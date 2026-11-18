@@ -605,6 +605,11 @@ export default {
           if (already) return;
 
           const payload = await buildDailyBriefPayload('https://kriptonik.com');
+          // Güvenlik Bariyeri: BTC fiyatı doğrulanamadıysa bozuk/eksik mesaj gönderme
+          if (!payload.data.btcPrice || !Number.isFinite(payload.data.btcPrice)) {
+            console.error('Scheduled broadcast: BTC fiyatı doğrulanamadı, gönderim atlandı.');
+            return;
+          }
           if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
             await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN, env.TELEGRAM_CHAT_ID, payload.telegramHtml, 'HTML');
           }
@@ -634,6 +639,9 @@ export default {
       const secret=url.searchParams.get('secret')||request.headers.get('x-broadcast-secret');
       if(env.BROADCAST_SECRET&&secret!==env.BROADCAST_SECRET)return Response.json({ok:false,error:'Yetkisiz işlem: geçersiz BROADCAST_SECRET'},{status:401,headers:JSON_HEADERS});
       const payload=await buildDailyBriefPayload('https://kriptonik.com');
+      if (!payload.data.btcPrice || !Number.isFinite(payload.data.btcPrice)) {
+        return Response.json({ok:false,error:'Kritik piyasa verileri (BTC) doğrulanamadı, gönderim durduruldu'},{status:503,headers:JSON_HEADERS});
+      }
       const results:any={time:new Date().toISOString(),telegram:null,twitter:null};
       if(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID){
         results.telegram=await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN,env.TELEGRAM_CHAT_ID,payload.telegramHtml,'HTML');

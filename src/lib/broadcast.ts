@@ -119,6 +119,52 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     }
   } catch {}
 
+  // Binance 2. Yedek Fiyat Kaynağı (Bybit yanıt vermezse veya gecikirse)
+  if (!btcPrice) {
+    try {
+      const bSymbols = JSON.stringify(['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT']);
+      const bRes = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${encodeURIComponent(bSymbols)}`, {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(4000)
+      });
+      if (bRes.ok) {
+        const bList: any[] = await bRes.json();
+        for (const item of bList) {
+          const p = parseFloat(item.lastPrice);
+          const c = parseFloat(item.priceChangePercent);
+          if (item.symbol === 'BTCUSDT' && !isNaN(p)) { btcPrice = p; btcChange = c; }
+          if (item.symbol === 'ETHUSDT' && !isNaN(p)) { ethPrice = p; ethChange = c; }
+          if (item.symbol === 'SOLUSDT' && !isNaN(p)) { solPrice = p; solChange = c; }
+          if (item.symbol === 'BNBUSDT' && !isNaN(p)) { bnbPrice = p; bnbChange = c; }
+          if (item.symbol === 'XRPUSDT' && !isNaN(p)) { xrpPrice = p; xrpChange = c; }
+        }
+      }
+    } catch {}
+  }
+
+  // CoinLore 3. Yedek Fiyat Kaynağı (Bybit ve Binance yanıt vermezse)
+  if (!btcPrice) {
+    try {
+      const cRes = await fetch('https://api.coinlore.net/api/tickers/?limit=25', {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(4000)
+      });
+      if (cRes.ok) {
+        const cJson = await cRes.json();
+        const cList: any[] = cJson.data || [];
+        for (const item of cList) {
+          const p = parseFloat(item.price_usd);
+          const c = parseFloat(item.percent_change_24h);
+          if (item.symbol === 'BTC' && !isNaN(p)) { btcPrice = p; btcChange = c; }
+          if (item.symbol === 'ETH' && !isNaN(p)) { ethPrice = p; ethChange = c; }
+          if (item.symbol === 'SOL' && !isNaN(p)) { solPrice = p; solChange = c; }
+          if (item.symbol === 'BNB' && !isNaN(p)) { bnbPrice = p; bnbChange = c; }
+          if (item.symbol === 'XRP' && !isNaN(p)) { xrpPrice = p; xrpChange = c; }
+        }
+      }
+    } catch {}
+  }
+
   // 2. Kurlar: Resmî Dolar (USD/TRY) & Kripto Dolar (USDT/TRY)
   let usdtTry: number | null = null;
   let usdTry: number | null = null;
@@ -231,6 +277,8 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
   // Format Yardımcıları
   const sign = (n: number | null | undefined) => (n != null && n >= 0 ? '+' : '');
   const dirEmoji = (n: number | null | undefined) => (n == null ? '⚪' : n >= 0 ? '🟢' : '🔴');
+  const fmtPct = (n: number | null | undefined) => (n != null && Number.isFinite(n) ? `${sign(n)}${n.toFixed(2)}%` : '—');
+  const fmtPctShort = (n: number | null | undefined) => (n != null && Number.isFinite(n) ? `${sign(n)}${n.toFixed(1)}%` : '—');
 
   // Akıllı 30 Saniyelik Editoryal Yorum
   let summaryEditorial = '';
@@ -257,11 +305,11 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     `━━━━━━━━━━━━━━━━━━━━`,
     ``,
     `👑 <b>SPOT PİYASA &amp; KURLAR</b>`,
-    `• <b>Bitcoin (BTC):</b> <code>${formatUsd(btcPrice)}</code> ${dirEmoji(btcChange)} <code>${sign(btcChange)}${btcChange?.toFixed(2)}%</code>`,
-    `• <b>Ethereum (ETH):</b> <code>${formatUsd(ethPrice)}</code> ${dirEmoji(ethChange)} <code>${sign(ethChange)}${ethChange?.toFixed(2)}%</code>`,
-    `• <b>Solana (SOL):</b> <code>${formatUsd(solPrice)}</code> ${dirEmoji(solChange)} <code>${sign(solChange)}${solChange?.toFixed(2)}%</code>`,
+    `• <b>Bitcoin (BTC):</b> <code>${formatUsd(btcPrice)}</code> ${dirEmoji(btcChange)} <code>${fmtPct(btcChange)}</code>`,
+    `• <b>Ethereum (ETH):</b> <code>${formatUsd(ethPrice)}</code> ${dirEmoji(ethChange)} <code>${fmtPct(ethChange)}</code>`,
+    `• <b>Solana (SOL):</b> <code>${formatUsd(solPrice)}</code> ${dirEmoji(solChange)} <code>${fmtPct(solChange)}</code>`,
     ...(bnbPrice != null
-      ? [`• <b>BNB:</b> <code>${formatUsd(bnbPrice)}</code> ${dirEmoji(bnbChange)} <code>${sign(bnbChange)}${bnbChange?.toFixed(2)}%</code>`]
+      ? [`• <b>BNB:</b> <code>${formatUsd(bnbPrice)}</code> ${dirEmoji(bnbChange)} <code>${fmtPct(bnbChange)}</code>`]
       : []),
     `• <b>Resmî Dolar (USD/TL):</b> <code>${usdTry ? '₺' + usdTry.toFixed(2) : '—'}</code>`,
     `• <b>Kripto Dolar (USDT/TL):</b> <code>${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}</code>`,
@@ -308,9 +356,9 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
   const twitterText = [
     `⚡️ KRİPTONİK PİYASA BÜLTENİ · ${shortDate}`,
     ``,
-    `${dirEmoji(btcChange)} BTC: ${fmtP(btcPrice)} (${sign(btcChange)}${btcChange?.toFixed(1)}%)`,
-    `${dirEmoji(ethChange)} ETH: ${fmtP(ethPrice)} (${sign(ethChange)}${ethChange?.toFixed(1)}%)`,
-    `${dirEmoji(solChange)} SOL: ${fmtSol(solPrice)} (${sign(solChange)}${solChange?.toFixed(1)}%)`,
+    `${dirEmoji(btcChange)} BTC: ${fmtP(btcPrice)} (${fmtPctShort(btcChange)})`,
+    `${dirEmoji(ethChange)} ETH: ${fmtP(ethPrice)} (${fmtPctShort(ethChange)})`,
+    `${dirEmoji(solChange)} SOL: ${fmtSol(solPrice)} (${fmtPctShort(solChange)})`,
     `🇹🇷 Dolar: ${usdTry ? '₺' + usdTry.toFixed(2) : '—'} · USDT: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
     ``,
     `🧠 Duyarlılık: ${fngValue ?? '—'}/100 (${fngLabel})`,
@@ -324,9 +372,9 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
   // C. Düz Metin
   const plainText = [
     `KRİPTONİK PİYASA ÖZETİ · ${dateStr}`,
-    `BTC: ${formatUsd(btcPrice)} (${sign(btcChange)}${btcChange?.toFixed(2)}%)`,
-    `ETH: ${formatUsd(ethPrice)} (${sign(ethChange)}${ethChange?.toFixed(2)}%)`,
-    `SOL: ${formatUsd(solPrice)} (${sign(solChange)}${solChange?.toFixed(2)}%)`,
+    `BTC: ${formatUsd(btcPrice)} (${fmtPct(btcChange)})`,
+    `ETH: ${formatUsd(ethPrice)} (${fmtPct(ethChange)})`,
+    `SOL: ${formatUsd(solPrice)} (${fmtPct(solChange)})`,
     `Dolar/TL: ${usdTry ? '₺' + usdTry.toFixed(2) : '—'}`,
     `USDT/TL: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
     `Piyasa Değeri: ${totalMcap ? '$' + (totalMcap / 1e12).toFixed(2) + 'T' : '—'}`,
