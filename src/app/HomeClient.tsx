@@ -83,9 +83,6 @@ export default function HomeClient({ ads }: HomeClientProps) {
       {briefStatus&&<p role="status" className="text-sm">{briefStatus}</p>}
       {/* 1. VISUAL MARKET COCKPIT (Görsel ve Derli Toplu Piyasa Özeti) */}
       <section className="space-y-4">
-        {/* Canlı Kriptonik TV Yayını Varsa Dinamik Beliren Bant */}
-        <KriptonikTvBanner />
-
         {/* Cockpit Header Row */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
@@ -238,6 +235,9 @@ export default function HomeClient({ ads }: HomeClientProps) {
           {[{href:'/market-isi-semasi/',icon:Flame,color:'#F2C14E',title:'Piyasa Isı Şeması',description:'Tam ekran harita, yükselenler ve hacim liderleri'},
             {href:'/likidasyon/#toplu-tasfiye',icon:Flame,color:'#FF3B56',title:'Likidasyon Isı Haritası',description:'Toplu tasfiyeler, coin dağılımı ve uzun/kısa dengesi'}].map(item=><Link key={item.href} href={item.href} className="group flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-[var(--tab-active-bg)] transition-colors"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{backgroundColor:item.color+'18',color:item.color}}><item.icon className="h-5 w-5"/></span><span className="min-w-0 flex-1"><strong className="block text-sm font-bold">{item.title}</strong><span className="block mt-1 text-xs text-[var(--card-muted)]">{item.description}</span></span><ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--card-muted)] group-hover:text-[var(--tab-active-bg)]"/></Link>)}
         </div>
+
+        {/* Kriptonik TV Canlı Yayın Banner — Piyasa Isı Şeması & Likidasyon Isı Haritası Bölümünün Hemen Altı */}
+        <KriptonikTvBanner />
       </section>
 
       {/* E) CANLI KRİPTO VARLIKLAR TABLOSU */}

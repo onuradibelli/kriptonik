@@ -622,9 +622,18 @@ async function handleTvStatus() {
     isLive = html.includes('"isLive":true');
     const vMatch = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
     if (vMatch) videoId = vMatch[1];
-    const tMatch = html.match(/<title>(.*?)<\/title>/);
-    if (tMatch) {
-      title = tMatch[1].replace(' - YouTube', '').replace(/&amp;/g, '&');
+    const mTitle = html.match(/<meta\s+name="title"\s+content="([^"]+)"/i) || html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i);
+    if (mTitle && mTitle[1]?.trim()) {
+      title = mTitle[1].replace(/&amp;/g, '&').trim();
+    } else {
+      const tMatch = html.match(/<title>(.*?)<\/title>/);
+      if (tMatch && tMatch[1]?.trim()) {
+        const cleaned = tMatch[1].replace(' - YouTube', '').replace(/&amp;/g, '&').trim();
+        if (cleaned) title = cleaned;
+      }
+    }
+    if (!title || !title.trim()) {
+      title = 'Kriptonik TV — Canlı Kripto Veri & Likidasyon Terminali';
     }
   } catch (err) {
     console.error('[tv-status check error]', err);
