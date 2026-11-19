@@ -8,6 +8,7 @@ import ThemeToggle from './ThemeToggle';
 import PreferencesPanel from './PreferencesPanel';
 import WatchlistDropdown from './WatchlistDropdown';
 import BreakingNewsTicker from './BreakingNewsTicker';
+import { useKriptonikTv } from '../lib/useKriptonikTv';
 import {
   BookOpen,
   Flame,
@@ -36,6 +37,7 @@ interface HeaderProps {
 
 export default function Header({ announcements = [] }: HeaderProps) {
   const pathname = usePathname();
+  const tv = useKriptonikTv();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -324,6 +326,25 @@ export default function Header({ announcements = [] }: HeaderProps) {
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
+            {tv.isLive && (
+              <a
+                href={tv.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Kriptonik TV Canlı Yayını"
+                className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 bg-red-500/15 hover:bg-red-500/25 px-2.5 py-1 text-xs font-bold text-red-400 transition-all shadow-sm shadow-red-500/20 active:scale-95 animate-fadeIn"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
+                </span>
+                <span className="hidden sm:inline">Kriptonik TV</span>
+                <span className="sm:hidden">TV</span>
+                <span className="text-[9px] uppercase font-mono px-1 py-0.2 rounded bg-red-500 text-white font-black tracking-tight">
+                  CANLI
+                </span>
+              </a>
+            )}
             <button
               type="button"
               onClick={handleOpenSearch}
@@ -356,6 +377,26 @@ export default function Header({ announcements = [] }: HeaderProps) {
             aria-label="Mobil ana menü"
             className="lg:hidden max-h-[calc(100dvh-140px)] overflow-y-auto pb-5 space-y-5"
           >
+            {tv.isLive && (
+              <a
+                href={tv.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-3 rounded-xl border border-red-500/40 bg-red-500/15 text-red-400 font-bold text-sm shadow-sm"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                  </span>
+                  <span>Kriptonik TV Canlı Yayın</span>
+                </div>
+                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-red-500 text-white font-black tracking-wider">
+                  CANLI
+                </span>
+              </a>
+            )}
             <Link href="/" className="nav-item is-active">
               Genel Bakış
             </Link>

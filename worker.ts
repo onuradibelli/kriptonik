@@ -594,6 +594,64 @@ async function sourceStatus(env){
  const data={checkedAt:new Date().toISOString(),sources,note:'REST şema/erişim kontrolü. WebSocket abonelik ve olay testleri API denetim raporunda ayrı gösterilir.'};sourceHealthCache={at:Date.now(),data};return Response.json(data,{headers:{'Cache-Control':'no-store'}});
 }
 
+let tvStatusCache: { at: number; data: any } = { at: 0, data: null };
+
+async function handleTvStatus() {
+  const now = Date.now();
+  if (tvStatusCache.data && now - tvStatusCache.at < 90000) {
+    return Response.json(tvStatusCache.data, {
+      headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' }
+    });
+  }
+
+  const channelId = 'UCeBN_lWxcKGYqACIKjpS0pA';
+  let isLive = false;
+  let videoId: string | null = null;
+  let title = 'Kriptonik TV — Canlı Kripto Veri & Likidasyon Terminali';
+
+  try {
+    const liveRes = await fetch(`https://www.youtube.com/channel/${channelId}/live`, {
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+        'Accept-Language': 'tr,en;q=0.9'
+      },
+      signal: AbortSignal.timeout(4000)
+    });
+    const html = await liveRes.text();
+    isLive = html.includes('"isLive":true');
+    const vMatch = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+    if (vMatch) videoId = vMatch[1];
+    const tMatch = html.match(/<title>(.*?)<\/title>/);
+    if (tMatch) {
+      title = tMatch[1].replace(' - YouTube', '').replace(/&amp;/g, '&');
+    }
+  } catch (err) {
+    console.error('[tv-status check error]', err);
+  }
+
+  const data = {
+    isLive,
+    channelId,
+    videoId,
+    title,
+    channelUrl: 'https://www.youtube.com/@KriptonikCOM',
+    liveUrl: videoId
+      ? `https://www.youtube.com/watch?v=${videoId}`
+      : 'https://www.youtube.com/@KriptonikCOM/live',
+    embedUrl: videoId
+      ? `https://www.youtube.com/embed/${videoId}?autoplay=1`
+      : `https://www.youtube.com/embed/live_stream?channel=${channelId}`,
+    checkedAt: new Date().toISOString()
+  };
+
+  tvStatusCache = { at: now, data };
+
+  return Response.json(data, {
+    headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' }
+  });
+}
+
 function hashString(str: string): number {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
@@ -691,6 +749,7 @@ export default {
       }
       return Response.json({ ok: true, ...res }, { headers: JSON_HEADERS });
     }
+    if (url.pathname === '/api/tv/status') return handleTvStatus();
     if(url.pathname==='/api/internal/lighter-proxy')return lighterProxy(request,env,ctx);
     if(['/api/likidasyon-durumu','/api/likidasyon-gecmis','/api/liquidation-sources','/api/liquidation-recent'].includes(url.pathname)){const path=url.pathname==='/api/likidasyon-gecmis'?'history':url.pathname==='/api/liquidation-recent'?'recent':'snapshot';const hours=Number(url.searchParams.get('hours'))||24;try{return Response.json(await loadServerLiquidations(path,hours),{headers:{'Cache-Control':'no-store'}})}catch{return Response.json({ok:false,error:'Sunucu verisi şu anda doğrulanamıyor'},{status:503,headers:{'Cache-Control':'no-store'}})}}
     if(url.pathname==='/api/internal/liquidation-ingest')return ingestServerLiquidations(request,env).catch(e=>Response.json({ok:false,error:String(e).slice(0,300)},{status:503,headers:{'Cache-Control':'no-store'}}));

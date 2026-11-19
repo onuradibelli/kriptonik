@@ -21,6 +21,7 @@ import CryptoMarketHeatmapGrid from '../components/CryptoMarketHeatmapGrid';
 import MajorAssetsPulseBar from '../components/MajorAssetsPulseBar';
 import MarketMoversBar from '../components/MarketMoversBar';
 import MarketShareCardModal from '../components/MarketShareCardModal';
+import KriptonikTvBanner from '../components/KriptonikTvBanner';
 import { useWatchlist } from '../lib/useWatchlist';
 import {
   TrendingUp,
@@ -82,6 +83,9 @@ export default function HomeClient({ ads }: HomeClientProps) {
       {briefStatus&&<p role="status" className="text-sm">{briefStatus}</p>}
       {/* 1. VISUAL MARKET COCKPIT (Görsel ve Derli Toplu Piyasa Özeti) */}
       <section className="space-y-4">
+        {/* Canlı Kriptonik TV Yayını Varsa Dinamik Beliren Bant */}
+        <KriptonikTvBanner />
+
         {/* Cockpit Header Row */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
