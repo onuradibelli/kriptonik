@@ -679,7 +679,9 @@ async function handleTvStatus() {
             html.includes('"isLive":true') ||
             html.includes('"isLiveNow":true') ||
             html.includes('"isLiveBroadcast":true');
-          const vMatch = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+          const vMatch =
+            html.match(/<link\s+rel="canonical"\s+href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/i) ||
+            html.match(/<meta\s+property="og:url"\s+content="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/i);
           if (liveActive && vMatch) {
             isLive = true;
             videoId = vMatch[1];
@@ -694,6 +696,27 @@ async function handleTvStatus() {
       }
     } catch (err) {
       console.error('[tv-status fallback check error]', err);
+    }
+  }
+
+  // 3. Kesin Doğrulama: Google oEmbed Güvenlik Kilidi (Kriptonik değilse KESİNLİKLE REDDET)
+  if (isLive && videoId) {
+    try {
+      const oembedRes = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`, {
+        signal: AbortSignal.timeout(3000)
+      });
+      if (oembedRes.ok) {
+        const odata: any = await oembedRes.json();
+        const authorMatch = odata.author_name === 'Kriptonik' || odata.author_url?.includes('@KriptonikCOM');
+        if (!authorMatch) {
+          isLive = false;
+          videoId = null;
+        } else if (odata.title?.trim()) {
+          title = odata.title.trim();
+        }
+      }
+    } catch (err) {
+      console.error('[tv-status oembed check error]', err);
     }
   }
 
@@ -720,7 +743,7 @@ async function handleTvStatus() {
   tvStatusCache = { at: now, data };
 
   return Response.json(data, {
-    headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' }
+    headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store, no-cache, must-revalidate' }
   });
 }
 

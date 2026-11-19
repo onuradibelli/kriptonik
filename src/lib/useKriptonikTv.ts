@@ -30,7 +30,7 @@ export function useKriptonikTv(): KriptonikTvStatus {
 
     async function checkStatus() {
       try {
-        const res = await fetch('/api/tv/status', { cache: 'no-store' });
+        const res = await fetch('/api/tv/status?_t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           if (mounted) {
