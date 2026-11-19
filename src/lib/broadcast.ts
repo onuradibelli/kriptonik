@@ -1,11 +1,19 @@
 /**
  * Kriptonik Sosyal Medya ve Kanal Otomasyonu (Telegram & Twitter / X)
  * -------------------------------------------------------------------
- * Günlük piyasa bültenini ve mega balina transferlerini otomatik olarak
+ * Günlük piyasa bültenini ve veri odaklı otomatik piyasa zekası postlarını
  * Telegram kanalına ve Twitter/X hesabına yayınlayan bağımsız motor.
  */
 
 import { formatUsd, formatLargeUsd } from './format.ts';
+
+export type BroadcastJobKey =
+  | 'morning_cockpit'
+  | 'etf_flow'
+  | 'funding_radar'
+  | 'liquidation_pulse'
+  | 'top_movers'
+  | 'whale_roundup';
 
 export interface DailyBriefContent {
   dateStr: string;
@@ -34,18 +42,63 @@ export interface DailyBriefContent {
     totalMcap?: number | null;
     topGainers?: Array<{ sym: string; pct: number }>;
     topLosers?: Array<{ sym: string; pct: number }>;
+    btcEtfInflow?: number | null;
+    ethEtfInflow?: number | null;
   };
 }
 
-/**
- * Güncel piyasa verilerini toplayıp Telegram ve Twitter için biçimlendirir
- */
-export async function buildDailyBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<DailyBriefContent> {
+export interface BroadcastContent {
+  jobKey: BroadcastJobKey;
+  dateStr: string;
+  telegramHtml: string;
+  twitterText: string;
+  plainText: string;
+  data: any;
+}
+
+// --------------------------------------------------------------------------
+// Yardımcı Formatlayıcılar
+// --------------------------------------------------------------------------
+function getIstanbulDateInfo() {
   const dateObj = new Date();
   const dayName = dateObj.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', weekday: 'long' });
   const dateOnly = dateObj.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' });
   const timeOnly = dateObj.toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' });
+  const shortDate = dateObj.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short' });
   const dateStr = `${dateOnly} ${dayName} · ${timeOnly} TSİ`;
+  return { dateObj, dayName, dateOnly, timeOnly, shortDate, dateStr };
+}
+
+const sign = (n: number | null | undefined) => (n != null && n >= 0 ? '+' : '');
+const dirEmoji = (n: number | null | undefined) => (n == null ? '⚪' : n >= 0 ? '🟢' : '🔴');
+const fmtPct = (n: number | null | undefined) => (n != null && Number.isFinite(n) ? `${sign(n)}${n.toFixed(2)}%` : '—');
+const fmtPctShort = (n: number | null | undefined) => (n != null && Number.isFinite(n) ? `${sign(n)}${n.toFixed(1)}%` : '—');
+
+function fmtEtfFlow(val: number | null | undefined): string {
+  if (val == null || !Number.isFinite(val)) return '—';
+  const abs = Math.abs(val);
+  const s = val >= 0 ? '+' : '-';
+  if (abs >= 1e9) {
+    return `${s}$${(abs / 1e9).toFixed(2)}B`;
+  }
+  return `${s}$${(abs / 1e6).toFixed(1)}M`;
+}
+
+function fmtBillionUsd(val: number | null | undefined): string {
+  if (val == null || !Number.isFinite(val)) return '—';
+  return `$${(val / 1e9).toFixed(2)} Milyar`;
+}
+
+function fmtBillionUsdShort(val: number | null | undefined): string {
+  if (val == null || !Number.isFinite(val)) return '—';
+  return `$${(val / 1e9).toFixed(1)}B`;
+}
+
+// --------------------------------------------------------------------------
+// 1. Sabah Piyasa Bülteni (09:00 TSİ / 06:00 UTC)
+// --------------------------------------------------------------------------
+export async function buildDailyBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<DailyBriefContent> {
+  const { dateObj, shortDate, dateStr } = getIstanbulDateInfo();
 
   // 1. Bybit Spot Fiyatları & En Çok Hareket Edenler
   let btcPrice: number | null = null;
@@ -81,7 +134,6 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
         if (item.symbol === 'XRPUSDT') { xrpPrice = p; xrpChange = c; }
       }
 
-      // Hacimli ve geçerli çiftleri sırala (Kaldıraçlı ve stabilcoin filtreli)
       const valid = list.filter((x: any) => {
         const sym = x.symbol || '';
         const turnover = parseFloat(x.turnover24h || '0');
@@ -119,7 +171,7 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     }
   } catch {}
 
-  // Binance 2. Yedek Fiyat Kaynağı (Bybit yanıt vermezse veya gecikirse)
+  // Binance 2. Yedek Fiyat Kaynağı
   if (!btcPrice) {
     try {
       const bSymbols = JSON.stringify(['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT']);
@@ -142,7 +194,7 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     } catch {}
   }
 
-  // CoinLore 3. Yedek Fiyat Kaynağı (Bybit ve Binance yanıt vermezse)
+  // CoinLore 3. Yedek Fiyat Kaynağı
   if (!btcPrice) {
     try {
       const cRes = await fetch('https://api.coinlore.net/api/tickers/?limit=25', {
@@ -181,7 +233,6 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     }
   } catch {}
 
-  // Bybit TR yedeği
   if (!usdtTry) {
     try {
       const res = await fetch('https://api.bybit.tr/v5/market/tickers?category=spot&symbol=USDTTRY', {
@@ -274,31 +325,29 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     }
   } catch {}
 
-  // Format Yardımcıları
-  const sign = (n: number | null | undefined) => (n != null && n >= 0 ? '+' : '');
-  const dirEmoji = (n: number | null | undefined) => (n == null ? '⚪' : n >= 0 ? '🟢' : '🔴');
-  const fmtPct = (n: number | null | undefined) => (n != null && Number.isFinite(n) ? `${sign(n)}${n.toFixed(2)}%` : '—');
-  const fmtPctShort = (n: number | null | undefined) => (n != null && Number.isFinite(n) ? `${sign(n)}${n.toFixed(1)}%` : '—');
-
-  // Akıllı 30 Saniyelik Editoryal Yorum
-  let summaryEditorial = '';
-  if (fngValue != null && fngValue <= 25) {
-    if (liq24hLong && liq24hShort && liq24hLong > liq24hShort * 1.3) {
-      summaryEditorial = 'Piyasada aşırı korku baskısı sürerken tasfiyelerin ağırlıklı olarak long yönlü pozisyonlarda toplandığı görülüyor. BTC kritik destek hatlarında tutunma çabasında.';
-    } else {
-      summaryEditorial = 'Aşırı korku bölgesinde yatay konsolidasyon sürüyor. Yatırımcılar makro gelişmeler öncesi risk iştahını düşük tutarak temkinli bekleyişini koruyor.';
+  // 6. Spot ETF Net Akış Verileri
+  let btcEtfInflow: number | null = null;
+  let ethEtfInflow: number | null = null;
+  try {
+    const etfRes = await fetch('https://kriptonik.com/api/etf-overview', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (etfRes.ok) {
+      const etfJson = await etfRes.json();
+      const items: any[] = etfJson.items || [];
+      const btcItem = items.find((x) => x.symbol === 'BTC');
+      const ethItem = items.find((x) => x.symbol === 'ETH');
+      if (btcItem?.netInflow1d != null && Number.isFinite(btcItem.netInflow1d)) {
+        btcEtfInflow = btcItem.netInflow1d;
+      }
+      if (ethItem?.netInflow1d != null && Number.isFinite(ethItem.netInflow1d)) {
+        ethEtfInflow = ethItem.netInflow1d;
+      }
     }
-  } else if (fngValue != null && fngValue >= 70) {
-    summaryEditorial = 'Piyasa açgözlülük bölgesinde güçlü alıcı iştahını koruyor. Yüksek kaldıraçlı işlemlerde olası ani volatilite fitillerine karşı dikkatli olunmalıdır.';
-  } else if (btcChange != null && btcChange >= 2) {
-    summaryEditorial = 'Bitcoin öncülüğünde spot piyasada yukarı yönlü ivme güçleniyor. Altcoinlerde seçici hacim artışları dikkat çekiyor.';
-  } else if (btcChange != null && btcChange <= -2) {
-    summaryEditorial = 'Satıcıların baskısıyla majör varlıklarda geri çekilme gözleniyor. Türev piyasada kısa vadeli kaldıraç temizliği yaşanıyor.';
-  } else {
-    summaryEditorial = 'Piyasa genelinde dengeli bir akış hakim. Majör kripto varlıklarda yatay bant hareketleri ve seçici altcoin rotasyonları öne çıkıyor.';
-  }
+  } catch {}
 
-  // A. Telegram Zengin HTML Mesajı (Göz Alıcı & Yüksek Değerli)
+  // Telegram Zengin HTML Mesajı (Editoryal yorumsuz, salt ve doğrulanmış veri)
   const telegramLines: string[] = [
     `⚡️ <b>KRİPTONİK GÜNLÜK PİYASA KOKPİTİ</b>`,
     `🗓 <i>${dateStr}</i>`,
@@ -313,6 +362,10 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
       : []),
     `• <b>Resmî Dolar (USD/TL):</b> <code>${usdTry ? '₺' + usdTry.toFixed(2) : '—'}</code>`,
     `• <b>Kripto Dolar (USDT/TL):</b> <code>${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}</code>`,
+    ``,
+    `🏛 <b>KURUMSAL SPOT ETF AKIŞLARI (Son Gün)</b>`,
+    `• <b>Bitcoin ETF:</b> <code>${fmtEtfFlow(btcEtfInflow)}</code> ${dirEmoji(btcEtfInflow)}`,
+    `• <b>Ethereum ETF:</b> <code>${fmtEtfFlow(ethEtfInflow)}</code> ${dirEmoji(ethEtfInflow)}`,
     ``,
     `🌐 <b>GLOBAL GÖSTERGELER</b>`,
     `• <b>Kripto Piyasa Değeri:</b> <code>${totalMcap ? '$' + (totalMcap / 1e12).toFixed(2) + ' Trilyon' : '—'}</code>`,
@@ -337,39 +390,34 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
 
   telegramLines.push(
     ``,
-    `💡 <b>30 SANİYELİK PİYASA NOTU</b>`,
-    `${summaryEditorial}`,
-    ``,
     `━━━━━━━━━━━━━━━━━━━━`,
     `🔗 <b>Canlı Analizler &amp; Veri Kokpiti:</b>`,
     `👉 <a href="https://kriptonik.com">kriptonik.com (Canlı Veri Takibi)</a>`,
-    `👉 <a href="https://kriptonik.com/bulten/">Günlük Bülten</a> | <a href="https://kriptonik.com/likidasyon/">Likidasyon Haritası</a>`
+    `👉 <a href="https://kriptonik.com/etf/">Spot ETF</a> | <a href="https://kriptonik.com/likidasyon/">Likidasyon Haritası</a>`
   );
 
   const telegramHtml = telegramLines.join('\n');
 
-  // B. Twitter / X (Sosyal Medyaya Özel, Göz Alıcı & 280 Karakter Sınırına Tam Uyumlu)
-  const shortDate = dateObj.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+  // Twitter / X (260 Karakter Güvenli Sınırına Tam Uyumlu)
   const fmtP = (p: number | null) => (p ? '$' + Math.round(p).toLocaleString('tr-TR') : '—');
-  const fmtSol = (p: number | null) => (p ? '$' + p.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) : '—');
+  const fmtSol = (p: number | null) => (p ? '$' + Math.round(p).toLocaleString('tr-TR') : '—');
 
   const twitterText = [
-    `⚡️ KRİPTONİK PİYASA BÜLTENİ · ${shortDate}`,
+    `⚡️ KRİPTONİK BÜLTEN · ${shortDate}`,
     ``,
     `${dirEmoji(btcChange)} BTC: ${fmtP(btcPrice)} (${fmtPctShort(btcChange)})`,
     `${dirEmoji(ethChange)} ETH: ${fmtP(ethPrice)} (${fmtPctShort(ethChange)})`,
     `${dirEmoji(solChange)} SOL: ${fmtSol(solPrice)} (${fmtPctShort(solChange)})`,
-    `🇹🇷 Dolar: ${usdTry ? '₺' + usdTry.toFixed(2) : '—'} · USDT: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
+    `🇹🇷 USD: ${usdTry ? '₺' + usdTry.toFixed(2) : '—'} · USDT: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
+    `🏛 ETF: BTC ${fmtEtfFlow(btcEtfInflow)} · ETH ${fmtEtfFlow(ethEtfInflow)}`,
+    `💥 Tasfiye: ${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'} · F&G: ${fngValue ?? '—'}/100`,
     ``,
-    `🧠 Duyarlılık: ${fngValue ?? '—'}/100 (${fngLabel})`,
-    `💥 24s Likidasyon: ${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'}`,
-    ``,
-    `Canlı veri & grafikler:`,
+    `Canlı piyasa kokpiti:`,
     `👉 https://kriptonik.com`,
     `#Bitcoin #Kripto`
   ].join('\n');
 
-  // C. Düz Metin
+  // Düz Metin
   const plainText = [
     `KRİPTONİK PİYASA ÖZETİ · ${dateStr}`,
     `BTC: ${formatUsd(btcPrice)} (${fmtPct(btcChange)})`,
@@ -377,6 +425,7 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     `SOL: ${formatUsd(solPrice)} (${fmtPct(solChange)})`,
     `Dolar/TL: ${usdTry ? '₺' + usdTry.toFixed(2) : '—'}`,
     `USDT/TL: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
+    `ETF Net Akış: BTC ${fmtEtfFlow(btcEtfInflow)} | ETH ${fmtEtfFlow(ethEtfInflow)}`,
     `Piyasa Değeri: ${totalMcap ? '$' + (totalMcap / 1e12).toFixed(2) + 'T' : '—'}`,
     `BTC.D: ${btcD ? '%' + btcD.toFixed(1) : '—'}`,
     `Duyarlılık: ${fngValue ?? '—'}/100 (${fngLabel})`,
@@ -410,14 +459,685 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
       btcD,
       totalMcap,
       topGainers,
-      topLosers
+      topLosers,
+      btcEtfInflow,
+      ethEtfInflow
     }
   };
 }
 
-/**
- * Telegram Bot API üzerinden bir kanala veya gruba mesaj gönderir
- */
+// --------------------------------------------------------------------------
+// 2. Kurumsal Spot ETF Akış Raporu (11:00 TSİ / 08:00 UTC)
+// --------------------------------------------------------------------------
+export async function buildEtfBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<BroadcastContent> {
+  const { shortDate, dateStr } = getIstanbulDateInfo();
+
+  let btcItem: any = null;
+  let ethItem: any = null;
+
+  try {
+    const res = await fetch(`${originUrl}/api/etf-overview`, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (res.ok) {
+      const j = await res.json();
+      const items: any[] = j.items || [];
+      btcItem = items.find((x) => x.symbol === 'BTC');
+      ethItem = items.find((x) => x.symbol === 'ETH');
+    }
+  } catch {}
+
+  // Yedek doğrudan kriptonik.com
+  if (!btcItem) {
+    try {
+      const res = await fetch('https://kriptonik.com/api/etf-overview', {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(5000)
+      });
+      if (res.ok) {
+        const j = await res.json();
+        const items: any[] = j.items || [];
+        btcItem = items.find((x) => x.symbol === 'BTC');
+        ethItem = items.find((x) => x.symbol === 'ETH');
+      }
+    } catch {}
+  }
+
+  const btcFlow = fmtEtfFlow(btcItem?.netInflow1d);
+  const btcCum = fmtBillionUsd(btcItem?.cumNetInflowUsd);
+  const btcAum = fmtBillionUsd(btcItem?.netAssetsUsd);
+  const btcCumShort = fmtBillionUsdShort(btcItem?.cumNetInflowUsd);
+  const btcAumShort = fmtBillionUsdShort(btcItem?.netAssetsUsd);
+
+  const ethFlow = fmtEtfFlow(ethItem?.netInflow1d);
+  const ethCum = fmtBillionUsd(ethItem?.cumNetInflowUsd);
+  const ethAum = fmtBillionUsd(ethItem?.netAssetsUsd);
+  const ethCumShort = fmtBillionUsdShort(ethItem?.cumNetInflowUsd);
+  const ethAumShort = fmtBillionUsdShort(ethItem?.netAssetsUsd);
+
+  const telegramHtml = [
+    `🏛 <b>KURUMSAL SPOT ETF AKIŞ RAPORU</b>`,
+    `🗓 <i>${dateStr}</i>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    ``,
+    `📊 <b>BITCOIN SPOT ETF (ABD)</b>`,
+    `• <b>Günlük Net Akış:</b> <code>${btcFlow}</code> ${dirEmoji(btcItem?.netInflow1d)}`,
+    `• <b>Kümülatif Net Giriş:</b> <code>${btcCum}</code>`,
+    `• <b>Toplam Fon Büyüklüğü (AUM):</b> <code>${btcAum}</code>`,
+    ``,
+    `📊 <b>ETHEREUM SPOT ETF (ABD)</b>`,
+    `• <b>Günlük Net Akış:</b> <code>${ethFlow}</code> ${dirEmoji(ethItem?.netInflow1d)}`,
+    `• <b>Kümülatif Net Giriş:</b> <code>${ethCum}</code>`,
+    `• <b>Toplam Fon Büyüklüğü (AUM):</b> <code>${ethAum}</code>`,
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🔗 <b>Canlı Kurumsal Fon Akış Tablosu:</b>`,
+    `👉 <a href="https://kriptonik.com/etf/">kriptonik.com/etf/</a>`
+  ].join('\n');
+
+  const twitterText = [
+    `🏛 SPOT ETF AKIŞ RAPORU · ${shortDate}`,
+    ``,
+    `📊 Bitcoin ETF:`,
+    `• Günlük Net: ${btcFlow} ${dirEmoji(btcItem?.netInflow1d)}`,
+    `• Kümülatif: ${btcCumShort} · AUM: ${btcAumShort}`,
+    ``,
+    `📊 Ethereum ETF:`,
+    `• Günlük Net: ${ethFlow} ${dirEmoji(ethItem?.netInflow1d)}`,
+    `• Kümülatif: ${ethCumShort} · AUM: ${ethAumShort}`,
+    ``,
+    `Canlı fon tablosu:`,
+    `👉 https://kriptonik.com/etf/`,
+    `#Bitcoin #ETF`
+  ].join('\n');
+
+  const plainText = [
+    `SPOT ETF AKIŞ RAPORU · ${dateStr}`,
+    `BTC ETF Net Akış: ${btcFlow} | Kümülatif: ${btcCum} | AUM: ${btcAum}`,
+    `ETH ETF Net Akış: ${ethFlow} | Kümülatif: ${ethCum} | AUM: ${ethAum}`,
+    `Detay: https://kriptonik.com/etf/`
+  ].join('\n');
+
+  return {
+    jobKey: 'etf_flow',
+    dateStr,
+    telegramHtml,
+    twitterText,
+    plainText,
+    data: { btcItem, ethItem }
+  };
+}
+
+// --------------------------------------------------------------------------
+// 3. Fonlama Oranları & Kaldıraç Radarı (14:00 TSİ / 11:00 UTC)
+// --------------------------------------------------------------------------
+export async function buildFundingBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<BroadcastContent> {
+  const { shortDate, dateStr } = getIstanbulDateInfo();
+
+  let ratesList: Array<{ sym: string; rate8h: number; rateAnn: number }> = [];
+
+  // 1. Binance Futures REST
+  try {
+    const res = await fetch('https://fapi.binance.com/fapi/v1/premiumIndex', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (res.ok) {
+      const list: any[] = await res.json();
+      ratesList = list
+        .filter((x: any) => {
+          const sym = x.symbol || '';
+          return (
+            sym.endsWith('USDT') &&
+            !sym.includes('UP') &&
+            !sym.includes('DOWN') &&
+            !isNaN(parseFloat(x.lastFundingRate))
+          );
+        })
+        .map((x: any) => {
+          const r = parseFloat(x.lastFundingRate);
+          return {
+            sym: x.symbol.replace('USDT', ''),
+            rate8h: parseFloat((r * 100).toFixed(4)),
+            rateAnn: parseFloat((r * 3 * 365 * 100).toFixed(1))
+          };
+        });
+    }
+  } catch {}
+
+  // 2. Bybit linear yedeği
+  if (ratesList.length === 0) {
+    try {
+      const res = await fetch('https://api.bybit.com/v5/market/tickers?category=linear', {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(5000)
+      });
+      if (res.ok) {
+        const j = await res.json();
+        const list: any[] = j.result?.list || [];
+        ratesList = list
+          .filter((x: any) => {
+            const sym = x.symbol || '';
+            return sym.endsWith('USDT') && !isNaN(parseFloat(x.fundingRate));
+          })
+          .map((x: any) => {
+            const r = parseFloat(x.fundingRate);
+            return {
+              sym: x.symbol.replace('USDT', ''),
+              rate8h: parseFloat((r * 100).toFixed(4)),
+              rateAnn: parseFloat((r * 3 * 365 * 100).toFixed(1))
+            };
+          });
+      }
+    } catch {}
+  }
+
+  ratesList.sort((a, b) => b.rate8h - a.rate8h);
+  const topPos = ratesList.slice(0, 3);
+  const topNeg = ratesList.slice(-3).reverse();
+
+  const telegramHtml = [
+    `⚡️ <b>TÜREV PİYASA FONLAMA RADARI</b>`,
+    `🗓 <i>${dateStr}</i>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    ``,
+    `📈 <b>EN YÜKSEK POZİTİF FONLAMA (Long Primli)</b>`,
+    ...topPos.map(
+      (x) => `• <b>${x.sym}:</b> <code>+${x.rate8h}%</code> (8s) / <code>+${x.rateAnn}%</code> (Yıllık)`
+    ),
+    ``,
+    `📉 <b>EN DÜŞÜK / NEGATİF FONLAMA (Short Baskılı)</b>`,
+    ...topNeg.map(
+      (x) => `• <b>${x.sym}:</b> <code>${x.rate8h}%</code> (8s) / <code>${x.rateAnn}%</code> (Yıllık)`
+    ),
+    ``,
+    `💡 <i>Pozitif fonlama long pozisyonların prim ödediğini, negatif oranlar short baskısını gösterir.</i>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🔗 <b>Vadeli Borsalar Canlı Fonlama Tablosu:</b>`,
+    `👉 <a href="https://kriptonik.com/fonlama-oranlari/">kriptonik.com/fonlama-oranlari/</a>`
+  ].join('\n');
+
+  const twitterText = [
+    `⚡️ VADELİ FONLAMA RADARI · ${shortDate}`,
+    ``,
+    `🟢 Long Primli (En Yüksek):`,
+    topPos[0] ? `• ${topPos[0].sym}: +%${topPos[0].rate8h}` : `• —`,
+    topPos[1] ? `• ${topPos[1].sym}: +%${topPos[1].rate8h}` : `• —`,
+    ``,
+    `🔴 Short Baskılı (En Düşük):`,
+    topNeg[0] ? `• ${topNeg[0].sym}: %${topNeg[0].rate8h}` : `• —`,
+    topNeg[1] ? `• ${topNeg[1].sym}: %${topNeg[1].rate8h}` : `• —`,
+    ``,
+    `Canlı oranlar & arbitraj:`,
+    `👉 https://kriptonik.com/fonlama-oranlari/`,
+    `#Futures #Bitcoin`
+  ].join('\n');
+
+  const plainText = [
+    `FONLAMA RADARI · ${dateStr}`,
+    `En Yüksek Positif: ${topPos.map((x) => `${x.sym}: +${x.rate8h}%`).join(', ')}`,
+    `En Düşük Negatif: ${topNeg.map((x) => `${x.sym}: ${x.rate8h}%`).join(', ')}`,
+    `Detay: https://kriptonik.com/fonlama-oranlari/`
+  ].join('\n');
+
+  return {
+    jobKey: 'funding_radar',
+    dateStr,
+    telegramHtml,
+    twitterText,
+    plainText,
+    data: { topPos, topNeg }
+  };
+}
+
+// --------------------------------------------------------------------------
+// 4. Tasfiye & Likidasyon Nabzı (17:00 TSİ / 14:00 UTC)
+// --------------------------------------------------------------------------
+export async function buildLiquidationBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<BroadcastContent> {
+  const { shortDate, dateStr } = getIstanbulDateInfo();
+
+  let liq24hLong = 0;
+  let liq24hShort = 0;
+  let liqCount = 0;
+  const topCoins: Array<{ sym: string; usd: number }> = [];
+
+  try {
+    const res = await fetch('https://141-147-19-24.sslip.io/snapshot?hours=24', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(6000)
+    });
+    if (res.ok) {
+      const j = await res.json();
+      const payload = j.payload || j;
+      if (payload.total) {
+        liq24hLong = payload.total.longUsd || 0;
+        liq24hShort = payload.total.shortUsd || 0;
+        liqCount = payload.total.count || 0;
+      }
+      if (payload.symbols && typeof payload.symbols === 'object') {
+        const entries = Object.entries(payload.symbols) as [string, any][];
+        entries.sort((a, b) => {
+          const totalA = (a[1].longUsd || 0) + (a[1].shortUsd || 0);
+          const totalB = (b[1].longUsd || 0) + (b[1].shortUsd || 0);
+          return totalB - totalA;
+        });
+        for (const [sym, d] of entries.slice(0, 5)) {
+          topCoins.push({
+            sym: sym.replace('USDT', ''),
+            usd: (d.longUsd || 0) + (d.shortUsd || 0)
+          });
+        }
+      }
+    }
+  } catch {}
+
+  const totalLiq = liq24hLong + liq24hShort;
+  const longPct = totalLiq > 0 ? Math.round((liq24hLong / totalLiq) * 100) : 50;
+  const shortPct = 100 - longPct;
+
+  const countStr = liqCount > 0 ? `(${liqCount.toLocaleString('tr-TR')} İşlem)` : '';
+
+  const telegramHtml = [
+    `💥 <b>24 SAATLİK LİKİDASYON &amp; TASFİYE NABZI</b>`,
+    `🗓 <i>${dateStr}</i>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    ``,
+    `📊 <b>GENEL TASFİYE ÖZETİ</b>`,
+    `• <b>Toplam Likidasyon:</b> <code>${formatLargeUsd(totalLiq)}</code> ${countStr}`,
+    `  ├ 🟢 <b>Long Tasfiyeleri:</b> <code>${formatLargeUsd(liq24hLong)} (%${longPct})</code>`,
+    `  └ 🔴 <b>Short Tasfiyeleri:</b> <code>${formatLargeUsd(liq24hShort)} (%${shortPct})</code>`,
+    ``,
+    `🔥 <b>EN ÇOK TASFİYE EDİLEN 5 VARLIK</b>`,
+    ...topCoins.map((c, i) => `${i + 1}. <b>${c.sym}:</b> <code>${formatLargeUsd(c.usd)}</code>`),
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🔗 <b>Canlı Likidasyon Haritası &amp; Isı Grafiği:</b>`,
+    `👉 <a href="https://kriptonik.com/likidasyon/">kriptonik.com/likidasyon/</a>`
+  ].join('\n');
+
+  const twitterText = [
+    `💥 24s LİKİDASYON RAPORU · ${shortDate}`,
+    ``,
+    `📊 Toplam: ${formatLargeUsd(totalLiq)} (Long %${longPct} / Short %${shortPct})`,
+    `• 🟢 Long: ${formatLargeUsd(liq24hLong)}`,
+    `• 🔴 Short: ${formatLargeUsd(liq24hShort)}`,
+    ``,
+    `🔥 En Çok Tasfiye:`,
+    topCoins[0] ? `1. ${topCoins[0].sym}: ${formatLargeUsd(topCoins[0].usd)}` : `1. BTC: —`,
+    topCoins[1] ? `2. ${topCoins[1].sym}: ${formatLargeUsd(topCoins[1].usd)}` : `2. ETH: —`,
+    topCoins[2] ? `3. ${topCoins[2].sym}: ${formatLargeUsd(topCoins[2].usd)}` : `3. SOL: —`,
+    ``,
+    `Canlı ısı haritası:`,
+    `👉 https://kriptonik.com/likidasyon/`,
+    `#Liquidation #BTC`
+  ].join('\n');
+
+  const plainText = [
+    `LİKİDASYON RAPORU · ${dateStr}`,
+    `Toplam: ${formatLargeUsd(totalLiq)} (Long: ${formatLargeUsd(liq24hLong)}, Short: ${formatLargeUsd(liq24hShort)})`,
+    `En çok tasfiye: ${topCoins.map((c) => `${c.sym}: ${formatLargeUsd(c.usd)}`).join(', ')}`,
+    `Detay: https://kriptonik.com/likidasyon/`
+  ].join('\n');
+
+  return {
+    jobKey: 'liquidation_pulse',
+    dateStr,
+    telegramHtml,
+    twitterText,
+    plainText,
+    data: { totalLiq, liq24hLong, liq24hShort, topCoins }
+  };
+}
+
+// --------------------------------------------------------------------------
+// 5. Piyasa Isı Haritası & Günün Öne Çıkanları (20:00 TSİ / 17:00 UTC)
+// --------------------------------------------------------------------------
+export async function buildTopMoversBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<BroadcastContent> {
+  const { shortDate, dateStr } = getIstanbulDateInfo();
+
+  const topGainers: Array<{ sym: string; pct: number }> = [];
+  const topLosers: Array<{ sym: string; pct: number }> = [];
+
+  try {
+    const res = await fetch('https://api.bybit.com/v5/market/tickers?category=spot', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (res.ok) {
+      const j = await res.json();
+      const list: any[] = j.result?.list || [];
+      const valid = list.filter((x: any) => {
+        const sym = x.symbol || '';
+        const turnover = parseFloat(x.turnover24h || '0');
+        return (
+          sym.endsWith('USDT') &&
+          !sym.includes('3L') &&
+          !sym.includes('3S') &&
+          !sym.includes('2L') &&
+          !sym.includes('2S') &&
+          !sym.startsWith('USDC') &&
+          !sym.startsWith('FDUSD') &&
+          !sym.startsWith('EUR') &&
+          turnover >= 400000
+        );
+      });
+
+      valid.sort((a, b) => parseFloat(b.price24hPcnt) - parseFloat(a.price24hPcnt));
+
+      if (valid.length >= 6) {
+        for (const b of valid.slice(0, 3)) {
+          topGainers.push({
+            sym: b.symbol.replace('USDT', ''),
+            pct: parseFloat((parseFloat(b.price24hPcnt) * 100).toFixed(1))
+          });
+        }
+        for (const w of valid.slice(-3).reverse()) {
+          topLosers.push({
+            sym: w.symbol.replace('USDT', ''),
+            pct: parseFloat((parseFloat(w.price24hPcnt) * 100).toFixed(1))
+          });
+        }
+      }
+    }
+  } catch {}
+
+  let totalMcap: number | null = null;
+  let btcD: number | null = null;
+  try {
+    const gRes = await fetch('https://api.coinlore.net/api/global/', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(4000)
+    });
+    if (gRes.ok) {
+      const gJson = await gRes.json();
+      if (Array.isArray(gJson) && gJson[0]) {
+        if (gJson[0].total_mcap) totalMcap = parseFloat(gJson[0].total_mcap);
+        if (gJson[0].btc_d) btcD = parseFloat(gJson[0].btc_d);
+      }
+    }
+  } catch {}
+
+  const mcapStr = totalMcap ? '$' + (totalMcap / 1e12).toFixed(2) + ' Trilyon' : '—';
+  const mcapShort = totalMcap ? '$' + (totalMcap / 1e12).toFixed(2) + 'T' : '—';
+  const btcDStr = btcD ? '%' + btcD.toFixed(1) : '—';
+
+  const telegramHtml = [
+    `🌡 <b>PİYASA HAREKETLİLİK &amp; ISI RAPORU</b>`,
+    `🗓 <i>${dateStr}</i>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    ``,
+    `🚀 <b>GÜNÜN EN ÇOK YÜKSELENLERİ (24s)</b>`,
+    ...topGainers.map((g) => `• <b>${g.sym}:</b> <code>+${g.pct}%</code>`),
+    ``,
+    `🧊 <b>GÜNÜN EN ÇOK DÜŞENLERİ (24s)</b>`,
+    ...topLosers.map((l) => `• <b>${l.sym}:</b> <code>${l.pct}%</code>`),
+    ``,
+    `🌐 <b>PİYASA GENELİ</b>`,
+    `• <b>Kripto Piyasa Değeri:</b> <code>${mcapStr}</code>`,
+    `• <b>Bitcoin Hakimiyeti (BTC.D):</b> <code>${btcDStr}</code>`,
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🔗 <b>İnteraktif Piyasa Isı Haritası:</b>`,
+    `👉 <a href="https://kriptonik.com/market-isi-semasi/">kriptonik.com/market-isi-semasi/</a>`
+  ].join('\n');
+
+  const twitterText = [
+    `🌡 PİYASA HAREKETLİLİK · ${shortDate}`,
+    ``,
+    `🚀 24s Yükselenler:`,
+    topGainers[0] ? `• ${topGainers[0].sym}: +${topGainers[0].pct}%` : `• —`,
+    topGainers[1] ? `• ${topGainers[1].sym}: +${topGainers[1].pct}%` : `• —`,
+    ``,
+    `🧊 24s Düşenler:`,
+    topLosers[0] ? `• ${topLosers[0].sym}: ${topLosers[0].pct}%` : `• —`,
+    topLosers[1] ? `• ${topLosers[1].sym}: ${topLosers[1].pct}%` : `• —`,
+    ``,
+    `🌐 Mcap: ${mcapShort} · BTC.D: ${btcDStr}`,
+    ``,
+    `İnteraktif harita:`,
+    `👉 https://kriptonik.com/market-isi-semasi/`,
+    `#Altcoins`
+  ].join('\n');
+
+  const plainText = [
+    `PİYASA HAREKETLİLİK RAPORU · ${dateStr}`,
+    `Yükselenler: ${topGainers.map((g) => `${g.sym} +${g.pct}%`).join(', ')}`,
+    `Düşenler: ${topLosers.map((l) => `${l.sym} ${l.pct}%`).join(', ')}`,
+    `Piyasa Değeri: ${mcapStr} | BTC.D: ${btcDStr}`,
+    `Detay: https://kriptonik.com/market-isi-semasi/`
+  ].join('\n');
+
+  return {
+    jobKey: 'top_movers',
+    dateStr,
+    telegramHtml,
+    twitterText,
+    plainText,
+    data: { topGainers, topLosers, totalMcap, btcD }
+  };
+}
+
+// --------------------------------------------------------------------------
+// 6. On-Chain Balina Özeti (22:00 TSİ / 19:00 UTC)
+// --------------------------------------------------------------------------
+export async function buildWhaleBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<BroadcastContent> {
+  const { shortDate, dateStr } = getIstanbulDateInfo();
+
+  let items: any[] = [];
+  try {
+    const res = await fetch('https://141-147-19-24.sslip.io/whale', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(6000)
+    });
+    if (res.ok) {
+      const j = await res.json();
+      const payload = j.payload || j;
+      items = payload.items || [];
+    }
+  } catch {}
+
+  const txCount = items.length;
+  let totalVol = 0;
+  for (const it of items) {
+    if (it.amount && !isNaN(it.amount)) {
+      totalVol += it.amount;
+    }
+  }
+
+  // En büyük 3 işlemi seç
+  const sorted = [...items].sort((a, b) => (b.amount || 0) - (a.amount || 0));
+  const topWhales = sorted.slice(0, 3).map((w) => ({
+    chain: w.chain || 'EVM',
+    symbol: w.symbol || 'USD',
+    amountStr: formatLargeUsd(w.amount),
+    amountShort: w.amount >= 1e6 ? `$${(w.amount / 1e6).toFixed(1)}M` : formatLargeUsd(w.amount),
+    from: w.from ? `${w.from.slice(0, 6)}...${w.from.slice(-4)}` : 'Cüzdan',
+    to: w.to ? `${w.to.slice(0, 6)}...${w.to.slice(-4)}` : 'Borsa'
+  }));
+
+  const totalVolStr = formatLargeUsd(totalVol);
+  const totalVolShort = totalVol >= 1e9 ? `$${(totalVol / 1e9).toFixed(2)}B` : totalVol >= 1e6 ? `$${(totalVol / 1e6).toFixed(0)}M` : formatLargeUsd(totalVol);
+
+  const telegramHtml = [
+    `🐋 <b>ON-CHAIN BÜYÜK BALİNA İŞLEMLERİ (24s)</b>`,
+    `🗓 <i>${dateStr}</i>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    ``,
+    `📊 <b>24 SAATLİK BÜYÜK TRANSFER ÖZETİ</b>`,
+    `• <b>İzlenen Mega Transfer:</b> <code>${txCount}+ İşlem</code>`,
+    `• <b>Toplam Balina Hacmi:</b> <code>${totalVolStr}</code>`,
+    ``,
+    `🌊 <b>EN BÜYÜK ON-CHAIN TRANSFERLER</b>`,
+    ...topWhales.map((w, i) => `${i + 1}. <b>${w.chain}:</b> <code>${w.amountStr} ${w.symbol}</code> (${w.from} ➔ ${w.to})`),
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🔗 <b>Anlık On-Chain Balina Radarı &amp; Cüzdan Takibi:</b>`,
+    `👉 <a href="https://kriptonik.com/balina-takibi/">kriptonik.com/balina-takibi/</a>`
+  ].join('\n');
+
+  const twitterText = [
+    `🐋 24s ON-CHAIN BALİNA ÖZETİ · ${shortDate}`,
+    ``,
+    `📊 ${txCount}+ Büyük Transfer · ${totalVolShort} Hacim`,
+    ``,
+    `🌊 Son Büyük Transferler:`,
+    topWhales[0] ? `• ${topWhales[0].chain}: ${topWhales[0].amountShort} ${topWhales[0].symbol}` : `• —`,
+    topWhales[1] ? `• ${topWhales[1].chain}: ${topWhales[1].amountShort} ${topWhales[1].symbol}` : `• —`,
+    ``,
+    `Canlı on-chain takip:`,
+    `👉 https://kriptonik.com/balina-takibi/`,
+    `#WhaleAlert #Crypto`
+  ].join('\n');
+
+  const plainText = [
+    `ON-CHAIN BALİNA ÖZETİ · ${dateStr}`,
+    `İşlem Sayısı: ${txCount} | Toplam Hacim: ${totalVolStr}`,
+    `En büyükler: ${topWhales.map((w) => `${w.chain} ${w.amountStr} ${w.symbol}`).join(', ')}`,
+    `Detay: https://kriptonik.com/balina-takibi/`
+  ].join('\n');
+
+  return {
+    jobKey: 'whale_roundup',
+    dateStr,
+    telegramHtml,
+    twitterText,
+    plainText,
+    data: { txCount, totalVol, topWhales }
+  };
+}
+
+// --------------------------------------------------------------------------
+// Payload Seçici (Router)
+// --------------------------------------------------------------------------
+export async function getBroadcastPayload(
+  jobKey: BroadcastJobKey,
+  originUrl: string = 'https://kriptonik.com'
+): Promise<DailyBriefContent | BroadcastContent> {
+  switch (jobKey) {
+    case 'morning_cockpit':
+      return buildDailyBriefPayload(originUrl);
+    case 'etf_flow':
+      return buildEtfBriefPayload(originUrl);
+    case 'funding_radar':
+      return buildFundingBriefPayload(originUrl);
+    case 'liquidation_pulse':
+      return buildLiquidationBriefPayload(originUrl);
+    case 'top_movers':
+      return buildTopMoversBriefPayload(originUrl);
+    case 'whale_roundup':
+      return buildWhaleBriefPayload(originUrl);
+    default:
+      return buildDailyBriefPayload(originUrl);
+  }
+}
+
+// --------------------------------------------------------------------------
+// Otomatik Zamanlanmış Gönderici ve Dağıtıcı (Worker Scheduled Handler)
+// --------------------------------------------------------------------------
+export async function dispatchScheduledBroadcast(
+  env: any,
+  jobKey: BroadcastJobKey,
+  originUrl: string = 'https://kriptonik.com',
+  force: boolean = false
+): Promise<{ ok: boolean; skipped?: boolean; error?: string; results?: any; payload?: any }> {
+  const nowUtc = new Date();
+  const today = nowUtc.toISOString().slice(0, 10);
+  const dedupeKey = `${today}:${jobKey}`;
+
+  // 1. Yinelenen Gönderimi Engelle (Deduplication)
+  if (!force && env.LIQ_DB) {
+    try {
+      await env.LIQ_DB.prepare(
+        'CREATE TABLE IF NOT EXISTS broadcast_history (day TEXT PRIMARY KEY, sent_at INTEGER)'
+      ).run();
+      const existing = await env.LIQ_DB.prepare(
+        'SELECT day FROM broadcast_history WHERE day = ? OR (day = ? AND ? = "morning_cockpit")'
+      )
+        .bind(dedupeKey, today, jobKey)
+        .first();
+      if (existing) {
+        return { ok: true, skipped: true };
+      }
+    } catch (e: any) {
+      console.error('[broadcast dedupe error]', e);
+    }
+  }
+
+  // 2. İlgili İşin Verisini Çek ve Mesajları Üret
+  const payload = await getBroadcastPayload(jobKey, originUrl);
+
+  // 3. Kritik Güvenlik Bariyerleri (Eksik veya bozuk veriyle tweet atmama)
+  if (jobKey === 'morning_cockpit') {
+    const d = (payload as DailyBriefContent).data;
+    if (!d.btcPrice || !Number.isFinite(d.btcPrice)) {
+      return { ok: false, error: 'Sabah kokpiti: BTC fiyatı doğrulanamadı' };
+    }
+  }
+
+  const results: any = { time: nowUtc.toISOString(), jobKey, telegram: null, twitter: null };
+
+  // 4. Telegram Gönderimi
+  if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
+    results.telegram = await sendTelegramMessage(
+      env.TELEGRAM_BOT_TOKEN,
+      env.TELEGRAM_CHAT_ID,
+      payload.telegramHtml,
+      'HTML'
+    );
+  } else {
+    results.telegram = { ok: false, error: 'TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlanmamış' };
+  }
+
+  // 5. Twitter / X Gönderimi (Buffer -> IFTTT -> Twitter API v2)
+  const bufferToken = env.BUFFER_API_TOKEN || 'oJGStmn-jrbiB6qRMOAWqqNLP7mAM5mlvhuJK1cZP0i';
+  const bufferChannel = env.BUFFER_CHANNEL_ID || '6afab208ece6dfde5fe0ae84';
+  const iftttKey = env.IFTTT_WEBHOOK_KEY;
+
+  if (bufferToken && bufferChannel) {
+    const bufRes = await sendBufferPost(bufferToken, bufferChannel, payload.twitterText);
+    results.twitter = bufRes.ok ? { ok: true, channel: 'buffer_official', postId: bufRes.postId } : bufRes;
+  } else if (iftttKey) {
+    const iftttRes = await sendIftttWebhook(iftttKey, 'kriptonik_tweet', payload.twitterText);
+    results.twitter = iftttRes.ok ? { ok: true, channel: 'ifttt_webhook' } : iftttRes;
+  } else if (
+    env.TWITTER_API_KEY &&
+    env.TWITTER_API_SECRET &&
+    env.TWITTER_ACCESS_TOKEN &&
+    env.TWITTER_ACCESS_SECRET
+  ) {
+    results.twitter = await sendTweet(
+      {
+        apiKey: env.TWITTER_API_KEY,
+        apiSecret: env.TWITTER_API_SECRET,
+        accessToken: env.TWITTER_ACCESS_TOKEN,
+        accessSecret: env.TWITTER_ACCESS_SECRET
+      },
+      payload.twitterText
+    );
+  } else {
+    results.twitter = { ok: false, error: 'Twitter, Buffer veya IFTTT kimlik bilgisi tanımlanmamış' };
+  }
+
+  // 6. Başarılı İşlemi Veritabanına Kaydet (Tekrarlanmayı önler)
+  if (env.LIQ_DB) {
+    try {
+      await env.LIQ_DB.prepare(
+        'INSERT OR REPLACE INTO broadcast_history (day, sent_at) VALUES (?, ?)'
+      )
+        .bind(dedupeKey, Date.now())
+        .run();
+    } catch (e: any) {
+      console.error('[broadcast record error]', e);
+    }
+  }
+
+  return { ok: true, results, payload };
+}
+
+// --------------------------------------------------------------------------
+// Kanal Gönderim Fonksiyonları (Telegram, Buffer, IFTTT, Twitter API)
+// --------------------------------------------------------------------------
 export async function sendTelegramMessage(
   botToken: string,
   chatId: string,
@@ -447,9 +1167,6 @@ export async function sendTelegramMessage(
   }
 }
 
-/**
- * Buffer GraphQL API üzerinden Twitter'a (X) tamamen ücretsiz ve kredisiz tweet gönderir
- */
 export async function sendBufferPost(
   token: string,
   channelId: string,
@@ -497,9 +1214,6 @@ export async function sendBufferPost(
   }
 }
 
-/**
- * IFTTT Webhook üzerinden Twitter'a (veya diğer servislere) otomatik mesaj iletir
- */
 export async function sendIftttWebhook(
   key: string,
   eventName: string = 'kriptonik_tweet',
@@ -522,9 +1236,6 @@ export async function sendIftttWebhook(
   }
 }
 
-/**
- * Twitter API v2 (OAuth 1.0a HMAC-SHA1) üzerinden doğrudan tweet gönderir
- */
 export async function sendTweet(
   creds: {
     apiKey: string;
@@ -549,7 +1260,6 @@ export async function sendTweet(
       oauth_version: '1.0'
     };
 
-    // Parametreleri sırala ve normalize et
     const paramString = Object.keys(oauthParams)
       .sort()
       .map((k) => `${encodeURIComponent(k)}=${encodeURIComponent(oauthParams[k])}`)
@@ -563,7 +1273,6 @@ export async function sendTweet(
 
     const signingKey = `${encodeURIComponent(creds.apiSecret)}&${encodeURIComponent(creds.accessSecret)}`;
 
-    // HMAC-SHA1 İmza Hesaplama (Web Crypto API)
     const encoder = new TextEncoder();
     const cryptoKey = await crypto.subtle.importKey(
       'raw',

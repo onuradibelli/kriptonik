@@ -1,5 +1,14 @@
 import {loadWhaleEvm} from './src/lib/whale-evm.ts';
-import {buildDailyBriefPayload, sendTelegramMessage, sendTweet, sendIftttWebhook, sendBufferPost} from './src/lib/broadcast.ts';
+import {
+  buildDailyBriefPayload,
+  getBroadcastPayload,
+  dispatchScheduledBroadcast,
+  sendTelegramMessage,
+  sendTweet,
+  sendIftttWebhook,
+  sendBufferPost,
+  type BroadcastJobKey
+} from './src/lib/broadcast.ts';
 export {LiquidationCollector} from './src/lib/liquidation-collector.ts';
 import {loadServerLiquidations} from './src/lib/server-liquidations.ts';
 import {lighterProxy} from './src/lib/lighter-proxy.ts';
@@ -590,79 +599,69 @@ export default {
     if(env.LIQ_COLLECTOR)ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/shutdown'));
     ctx.waitUntil(storeMarketHistory(env).catch(e=>console.error('market history',String(e))));
 
-    // Otomatik Sabah Bülteni Yayını (06:00 - 06:10 UTC / 09:00 - 09:10 TSI)
+    // Otomatik Çoklu Günlük Bülten ve Piyasa Zekası Yayınları
+    // 06:00 UTC (09:00 TSİ) -> Sabah Bülteni & Spot ETF (morning_cockpit)
+    // 08:00 UTC (11:00 TSİ) -> Kurumsal Spot ETF Akış Raporu (etf_flow)
+    // 11:00 UTC (14:00 TSİ) -> Vadeli Fonlama Radarı (funding_radar)
+    // 14:00 UTC (17:00 TSİ) -> 24s Likidasyon Nabzı (liquidation_pulse)
+    // 17:00 UTC (20:00 TSİ) -> Piyasa Isı Haritası & Hareketlilik (top_movers)
+    // 19:00 UTC (22:00 TSİ) -> On-Chain Balina Takibi (whale_roundup)
     const nowUtc = new Date();
-    if (nowUtc.getUTCHours() === 6 && nowUtc.getUTCMinutes() < 10) {
-      ctx.waitUntil((async () => {
-        try {
-          const bufferToken = (env as any).BUFFER_API_TOKEN || 'oJGStmn-jrbiB6qRMOAWqqNLP7mAM5mlvhuJK1cZP0i';
-          const bufferChannel = (env as any).BUFFER_CHANNEL_ID || '6afab208ece6dfde5fe0ae84';
-          const iftttKey = (env as any).IFTTT_WEBHOOK_KEY;
-          if (!env.TELEGRAM_BOT_TOKEN && !env.TWITTER_API_KEY && !iftttKey && !bufferToken) return;
-          await env.LIQ_DB.prepare('CREATE TABLE IF NOT EXISTS broadcast_history (day TEXT PRIMARY KEY, sent_at INTEGER)').run();
-          const today = nowUtc.toISOString().slice(0, 10);
-          const already = await env.LIQ_DB.prepare('SELECT day FROM broadcast_history WHERE day = ?').bind(today).first();
-          if (already) return;
+    const utcHour = nowUtc.getUTCHours();
+    const utcMin = nowUtc.getUTCMinutes();
 
-          const payload = await buildDailyBriefPayload('https://kriptonik.com');
-          // Güvenlik Bariyeri: BTC fiyatı doğrulanamadıysa bozuk/eksik mesaj gönderme
-          if (!payload.data.btcPrice || !Number.isFinite(payload.data.btcPrice)) {
-            console.error('Scheduled broadcast: BTC fiyatı doğrulanamadı, gönderim atlandı.');
-            return;
-          }
-          if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-            await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN, env.TELEGRAM_CHAT_ID, payload.telegramHtml, 'HTML');
-          }
-          if (bufferToken && bufferChannel) {
-            await sendBufferPost(bufferToken, bufferChannel, payload.twitterText);
-          } else if (iftttKey) {
-            await sendIftttWebhook(iftttKey, 'kriptonik_tweet', payload.twitterText);
-          } else if (env.TWITTER_API_KEY && env.TWITTER_API_SECRET && env.TWITTER_ACCESS_TOKEN && env.TWITTER_ACCESS_SECRET) {
-            await sendTweet({
-              apiKey: env.TWITTER_API_KEY,
-              apiSecret: env.TWITTER_API_SECRET,
-              accessToken: env.TWITTER_ACCESS_TOKEN,
-              accessSecret: env.TWITTER_ACCESS_SECRET,
-            }, payload.twitterText);
-          }
-          await env.LIQ_DB.prepare('INSERT INTO broadcast_history (day, sent_at) VALUES (?, ?)').bind(today, Date.now()).run();
-        } catch (err) {
-          console.error('Scheduled broadcast error:', err);
-        }
-      })());
+    if (utcMin < 10) {
+      let jobKey: BroadcastJobKey | null = null;
+      if (utcHour === 6) jobKey = 'morning_cockpit';
+      else if (utcHour === 8) jobKey = 'etf_flow';
+      else if (utcHour === 11) jobKey = 'funding_radar';
+      else if (utcHour === 14) jobKey = 'liquidation_pulse';
+      else if (utcHour === 17) jobKey = 'top_movers';
+      else if (utcHour === 19) jobKey = 'whale_roundup';
+
+      if (jobKey) {
+        ctx.waitUntil(
+          dispatchScheduledBroadcast(env, jobKey, 'https://kriptonik.com').catch((err) =>
+            console.error(`[scheduled broadcast ${jobKey}] error:`, err)
+          )
+        );
+      }
     }
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if(url.pathname==='/api/broadcast/daily-brief'){try{const payload=await buildDailyBriefPayload('https://kriptonik.com');return Response.json({ok:true,...payload},{headers:{...JSON_HEADERS,'Cache-Control':'public, max-age=60'}})}catch(e:any){return Response.json({ok:false,error:e?.message||'Bülten oluşturulamadı'},{status:500,headers:JSON_HEADERS})}}
-    if(url.pathname==='/api/broadcast/trigger'){
-      const secret=url.searchParams.get('secret')||request.headers.get('x-broadcast-secret');
-      if(env.BROADCAST_SECRET&&secret!==env.BROADCAST_SECRET)return Response.json({ok:false,error:'Yetkisiz işlem: geçersiz BROADCAST_SECRET'},{status:401,headers:JSON_HEADERS});
-      const payload=await buildDailyBriefPayload('https://kriptonik.com');
-      if (!payload.data.btcPrice || !Number.isFinite(payload.data.btcPrice)) {
-        return Response.json({ok:false,error:'Kritik piyasa verileri (BTC) doğrulanamadı, gönderim durduruldu'},{status:503,headers:JSON_HEADERS});
+    if (url.pathname === '/api/broadcast/daily-brief') {
+      try {
+        const job = (url.searchParams.get('job') as BroadcastJobKey) || 'morning_cockpit';
+        const payload = await getBroadcastPayload(job, 'https://kriptonik.com');
+        return Response.json({ ok: true, job, ...payload }, {
+          headers: { ...JSON_HEADERS, 'Cache-Control': 'public, max-age=60' }
+        });
+      } catch (e: any) {
+        return Response.json({ ok: false, error: e?.message || 'Bülten oluşturulamadı' }, {
+          status: 500,
+          headers: JSON_HEADERS
+        });
       }
-      const results:any={time:new Date().toISOString(),telegram:null,twitter:null};
-      if(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID){
-        results.telegram=await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN,env.TELEGRAM_CHAT_ID,payload.telegramHtml,'HTML');
-      }else{
-        results.telegram={ok:false,error:'TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlanmamış'};
+    }
+    if (url.pathname === '/api/broadcast/trigger') {
+      const secret = url.searchParams.get('secret') || request.headers.get('x-broadcast-secret');
+      if (env.BROADCAST_SECRET && secret !== env.BROADCAST_SECRET) {
+        return Response.json({ ok: false, error: 'Yetkisiz işlem: geçersiz BROADCAST_SECRET' }, {
+          status: 401,
+          headers: JSON_HEADERS
+        });
       }
-      const bufferToken = (env as any).BUFFER_API_TOKEN || 'oJGStmn-jrbiB6qRMOAWqqNLP7mAM5mlvhuJK1cZP0i';
-      const bufferChannel = (env as any).BUFFER_CHANNEL_ID || '6afab208ece6dfde5fe0ae84';
-      const iftttKey=(env as any).IFTTT_WEBHOOK_KEY;
-      if(bufferToken && bufferChannel){
-        const bufRes = await sendBufferPost(bufferToken, bufferChannel, payload.twitterText);
-        results.twitter = bufRes.ok ? { ok: true, channel: 'buffer_official', postId: bufRes.postId } : bufRes;
-      }else if(iftttKey){
-        const iftttRes=await sendIftttWebhook(iftttKey,'kriptonik_tweet',payload.twitterText);
-        results.twitter=iftttRes.ok?{ok:true,channel:'ifttt_webhook'}:iftttRes;
-      }else if(env.TWITTER_API_KEY&&env.TWITTER_API_SECRET&&env.TWITTER_ACCESS_TOKEN&&env.TWITTER_ACCESS_SECRET){
-        results.twitter=await sendTweet({apiKey:env.TWITTER_API_KEY,apiSecret:env.TWITTER_API_SECRET,accessToken:env.TWITTER_ACCESS_TOKEN,accessSecret:env.TWITTER_ACCESS_SECRET},payload.twitterText);
-      }else{
-        results.twitter={ok:false,error:'Twitter, Buffer veya IFTTT anahtarı tanımlanmamış'};
+      const job = (url.searchParams.get('job') as BroadcastJobKey) || 'morning_cockpit';
+      const force = url.searchParams.get('force') === 'true';
+      const res = await dispatchScheduledBroadcast(env, job, 'https://kriptonik.com', force);
+      if (!res.ok) {
+        return Response.json({ ok: false, error: res.error || 'Gönderim başarısız' }, {
+          status: 503,
+          headers: JSON_HEADERS
+        });
       }
-      return Response.json({ok:true,results,payload},{headers:JSON_HEADERS});
+      return Response.json({ ok: true, ...res }, { headers: JSON_HEADERS });
     }
     if(url.pathname==='/api/internal/lighter-proxy')return lighterProxy(request,env,ctx);
     if(['/api/likidasyon-durumu','/api/likidasyon-gecmis','/api/liquidation-sources','/api/liquidation-recent'].includes(url.pathname)){const path=url.pathname==='/api/likidasyon-gecmis'?'history':url.pathname==='/api/liquidation-recent'?'recent':'snapshot';const hours=Number(url.searchParams.get('hours'))||24;try{return Response.json(await loadServerLiquidations(path,hours),{headers:{'Cache-Control':'no-store'}})}catch{return Response.json({ok:false,error:'Sunucu verisi şu anda doğrulanamıyor'},{status:503,headers:{'Cache-Control':'no-store'}})}}
