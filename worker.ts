@@ -668,28 +668,19 @@ async function handleTvStatus() {
       });
       if (liveRes.ok) {
         const html = await liveRes.text();
-        const isOurChannel =
-          html.includes(`"channelId":"${channelId}"`) ||
-          html.includes(`"externalChannelId":"${channelId}"`) ||
-          html.includes('/@KriptonikCOM') ||
-          html.includes('"author":"Kriptonik"');
+        const vdIdx = html.indexOf('"videoDetails":{');
+        if (vdIdx !== -1) {
+          const slice = html.slice(vdIdx, vdIdx + 1500);
+          const vMatch = slice.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+          const cMatch = slice.match(/"channelId":"([^"]+)"/);
+          const lMatch = slice.match(/"isLive":(true|false)/);
+          const tMatch = slice.match(/"title":"([^"]+)"/);
 
-        if (isOurChannel) {
-          const liveActive =
-            html.includes('"isLive":true') ||
-            html.includes('"isLiveNow":true') ||
-            html.includes('"isLiveBroadcast":true');
-          const vMatch =
-            html.match(/<link\s+rel="canonical"\s+href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/i) ||
-            html.match(/<meta\s+property="og:url"\s+content="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/i);
-          if (liveActive && vMatch) {
+          if (vMatch && cMatch && cMatch[1] === channelId && lMatch && lMatch[1] === 'true') {
             isLive = true;
             videoId = vMatch[1];
-            const mTitle =
-              html.match(/<meta\s+name="title"\s+content="([^"]+)"/i) ||
-              html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i);
-            if (mTitle && mTitle[1]?.trim()) {
-              title = mTitle[1].replace(/&amp;/g, '&').trim();
+            if (tMatch && tMatch[1]) {
+              title = tMatch[1].replace(/\\u0026/g, '&').replace(/&amp;/g, '&').trim();
             }
           }
         }
