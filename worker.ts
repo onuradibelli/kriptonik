@@ -607,36 +607,99 @@ async function handleTvStatus() {
   const channelId = 'UCeBN_lWxcKGYqACIKjpS0pA';
   let isLive = false;
   let videoId: string | null = null;
-  let title = 'Kriptonik TV — Canlı Kripto Veri & Likidasyon Terminali';
+  let title = '🔴 CANLI: BITCOIN & ETHEREUM | CANLI GRAFİK 7/24 | Kriptonik TV';
 
+  // 1. Resmi YouTube Kanal Atom/RSS Akışı (Asla consent / öneri / başka kanal karıştırmaz)
   try {
-    const liveRes = await fetch(`https://www.youtube.com/channel/${channelId}/live`, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-        'Accept-Language': 'tr,en;q=0.9'
-      },
-      signal: AbortSignal.timeout(4000)
+    const rssRes = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; KriptonikBot/1.0)' },
+      signal: AbortSignal.timeout(3500)
     });
-    const html = await liveRes.text();
-    isLive = html.includes('"isLive":true');
-    const vMatch = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
-    if (vMatch) videoId = vMatch[1];
-    const mTitle = html.match(/<meta\s+name="title"\s+content="([^"]+)"/i) || html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i);
-    if (mTitle && mTitle[1]?.trim()) {
-      title = mTitle[1].replace(/&amp;/g, '&').trim();
-    } else {
-      const tMatch = html.match(/<title>(.*?)<\/title>/);
-      if (tMatch && tMatch[1]?.trim()) {
-        const cleaned = tMatch[1].replace(' - YouTube', '').replace(/&amp;/g, '&').trim();
-        if (cleaned) title = cleaned;
+    if (rssRes.ok) {
+      const xml = await rssRes.text();
+      const vMatch = xml.match(/<yt:videoId>([a-zA-Z0-9_-]{11})<\/yt:videoId>/);
+      const entryTitle = xml.match(/<entry>[\s\S]*?<title>([\s\S]*?)<\/title>/);
+      if (vMatch) {
+        const candidateId = vMatch[1];
+        const watchRes = await fetch(`https://www.youtube.com/watch?v=${candidateId}`, {
+          headers: {
+            'User-Agent':
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+            'Accept-Language': 'tr,en;q=0.9'
+          },
+          signal: AbortSignal.timeout(3500)
+        });
+        if (watchRes.ok) {
+          const wHtml = await watchRes.text();
+          const isOurChannel =
+            wHtml.includes(`"channelId":"${channelId}"`) ||
+            wHtml.includes(`"externalChannelId":"${channelId}"`) ||
+            wHtml.includes('/@KriptonikCOM') ||
+            wHtml.includes('"author":"Kriptonik"');
+          const liveActive =
+            wHtml.includes('"isLive":true') ||
+            wHtml.includes('"isLiveNow":true') ||
+            wHtml.includes('"isLiveBroadcast":true');
+
+          if (isOurChannel && liveActive) {
+            isLive = true;
+            videoId = candidateId;
+            if (entryTitle && entryTitle[1]?.trim()) {
+              title = entryTitle[1].replace(/&amp;/g, '&').trim();
+            }
+          }
+        }
       }
     }
-    if (!title || !title.trim()) {
-      title = 'Kriptonik TV — Canlı Kripto Veri & Likidasyon Terminali';
-    }
   } catch (err) {
-    console.error('[tv-status check error]', err);
+    console.error('[tv-status rss check error]', err);
+  }
+
+  // 2. Yedek Doğrulama: /live kanonik adresi (Yalnızca ve yalnızca Kriptonik kanalı teyit edilirse kabul edilir)
+  if (!isLive) {
+    try {
+      const liveRes = await fetch(`https://www.youtube.com/channel/${channelId}/live`, {
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+          'Accept-Language': 'tr,en;q=0.9'
+        },
+        signal: AbortSignal.timeout(3500)
+      });
+      if (liveRes.ok) {
+        const html = await liveRes.text();
+        const isOurChannel =
+          html.includes(`"channelId":"${channelId}"`) ||
+          html.includes(`"externalChannelId":"${channelId}"`) ||
+          html.includes('/@KriptonikCOM') ||
+          html.includes('"author":"Kriptonik"');
+
+        if (isOurChannel) {
+          const liveActive =
+            html.includes('"isLive":true') ||
+            html.includes('"isLiveNow":true') ||
+            html.includes('"isLiveBroadcast":true');
+          const vMatch = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+          if (liveActive && vMatch) {
+            isLive = true;
+            videoId = vMatch[1];
+            const mTitle =
+              html.match(/<meta\s+name="title"\s+content="([^"]+)"/i) ||
+              html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i);
+            if (mTitle && mTitle[1]?.trim()) {
+              title = mTitle[1].replace(/&amp;/g, '&').trim();
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.error('[tv-status fallback check error]', err);
+    }
+  }
+
+  // Kesin Güvenlik: Canlı değilse videoId null kalmalı
+  if (!isLive) {
+    videoId = null;
   }
 
   const data = {

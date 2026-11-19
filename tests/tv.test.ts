@@ -4,7 +4,22 @@ import assert from 'node:assert/strict';
 test('YouTube live stream detection resolves channel status and stream metadata', async () => {
   const channelId = 'UCeBN_lWxcKGYqACIKjpS0pA';
 
-  const res = await fetch(`https://www.youtube.com/channel/${channelId}/live`, {
+  // 1. YouTube RSS Akışı Testi
+  const rssRes = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; KriptonikBot/1.0)' },
+    signal: AbortSignal.timeout(6000)
+  });
+
+  assert.equal(rssRes.ok, true, 'YouTube RSS response should be ok');
+  const xml = await rssRes.text();
+  assert.ok(xml.includes(channelId) || xml.includes('eBN_lWxcKGYqACIKjpS0pA'), 'RSS feed must belong to Kriptonik');
+
+  const vMatch = xml.match(/<yt:videoId>([a-zA-Z0-9_-]{11})<\/yt:videoId>/);
+  assert.ok(vMatch, 'Should find candidate videoId in RSS feed');
+  const videoId = vMatch[1];
+
+  // 2. Canlı Video Sayfası ve Kanal Aidiyet Doğrulaması
+  const watchRes = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
     headers: {
       'User-Agent':
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
@@ -13,18 +28,14 @@ test('YouTube live stream detection resolves channel status and stream metadata'
     signal: AbortSignal.timeout(6000)
   });
 
-  assert.equal(res.ok, true, 'YouTube response should be ok');
-  const html = await res.text();
-  assert.ok(html.length > 500, 'HTML content should be non-empty');
+  assert.equal(watchRes.ok, true, 'Watch page response should be ok');
+  const wHtml = await watchRes.text();
 
-  const isLive = html.includes('"isLive":true');
-  const vMatch = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
-  const tMatch = html.match(/<title>(.*?)<\/title>/);
+  const isOurChannel =
+    wHtml.includes(`"channelId":"${channelId}"`) ||
+    wHtml.includes(`"externalChannelId":"${channelId}"`) ||
+    wHtml.includes('/@KriptonikCOM') ||
+    wHtml.includes('"author":"Kriptonik"');
 
-  // Doğrulama: Kanal başlığı ve video ID bulunabilmeli
-  assert.ok(tMatch, 'Should match channel or stream title');
-  if (isLive) {
-    assert.ok(vMatch, 'If live, should extract valid 11-char videoId');
-    assert.equal(vMatch[1].length, 11, 'Video ID length must be 11');
-  }
+  assert.equal(isOurChannel, true, 'Video MUST belong to Kriptonik channel only');
 });
