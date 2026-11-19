@@ -7,6 +7,7 @@ import {
   buildLiquidationBriefPayload,
   buildTopMoversBriefPayload,
   buildWhaleBriefPayload,
+  buildEduSpotlightPayload,
   getBroadcastPayload,
   type BroadcastJobKey
 } from '../src/lib/broadcast.ts';
@@ -110,14 +111,40 @@ test('6. Whale Roundup Brief (22:00 TSİ) compiles EVM whale transfers and safe 
   assert.ok(brief.twitterText.includes('https://kriptonik.com/balina-takibi/'), 'Must link to whale tracker');
 });
 
-test('7. getBroadcastPayload router resolves all 6 job keys correctly', async () => {
+test('7. Edu Spotlight Brief compiles guides and glossary terms with safe lengths', async () => {
+  // Test Guide
+  const guideBrief = await buildEduSpotlightPayload('https://kriptonik.com', 'acik-pozisyon-oi-nedir');
+  assert.equal(guideBrief.jobKey, 'edu_spotlight');
+  assert.ok(guideBrief.dateStr);
+  assert.ok(guideBrief.telegramHtml);
+  assert.ok(guideBrief.twitterText);
+  assert.equal(guideBrief.telegramHtml.includes('undefined'), false);
+  assert.equal(guideBrief.twitterText.includes('undefined'), false);
+  assert.ok(guideBrief.twitterText.length <= 265, `Guide tweet too long: ${guideBrief.twitterText.length}`);
+  assert.ok(guideBrief.data.imageUrl.includes('kriptonik.com'), 'Guide image must have origin URL');
+  assert.ok(guideBrief.twitterText.includes('https://kriptonik.com/rehber/acik-pozisyon-oi-nedir/'));
+
+  // Test Glossary
+  const glossBrief = await buildEduSpotlightPayload('https://kriptonik.com', 'likidasyon');
+  assert.equal(glossBrief.jobKey, 'edu_spotlight');
+  assert.ok(glossBrief.telegramHtml);
+  assert.ok(glossBrief.twitterText);
+  assert.equal(glossBrief.telegramHtml.includes('undefined'), false);
+  assert.equal(glossBrief.twitterText.includes('undefined'), false);
+  assert.ok(glossBrief.twitterText.length <= 265, `Glossary tweet too long: ${glossBrief.twitterText.length}`);
+  assert.ok(glossBrief.data.imageUrl.includes('kriptonik.com'), 'Glossary image must have origin URL');
+  assert.ok(glossBrief.twitterText.includes('https://kriptonik.com/sozluk/likidasyon/'));
+});
+
+test('8. getBroadcastPayload router resolves all 7 job keys correctly', async () => {
   const jobs: BroadcastJobKey[] = [
     'morning_cockpit',
     'etf_flow',
     'funding_radar',
     'liquidation_pulse',
     'top_movers',
-    'whale_roundup'
+    'whale_roundup',
+    'edu_spotlight'
   ];
 
   for (const job of jobs) {

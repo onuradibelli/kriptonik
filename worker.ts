@@ -594,6 +594,15 @@ async function sourceStatus(env){
  const data={checkedAt:new Date().toISOString(),sources,note:'REST şema/erişim kontrolü. WebSocket abonelik ve olay testleri API denetim raporunda ayrı gösterilir.'};sourceHealthCache={at:Date.now(),data};return Response.json(data,{headers:{'Cache-Control':'no-store'}});
 }
 
+function hashString(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
+
 export default {
   async scheduled(event, env, ctx) {
     if(env.LIQ_COLLECTOR)ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/shutdown'));
@@ -623,6 +632,25 @@ export default {
         ctx.waitUntil(
           dispatchScheduledBroadcast(env, jobKey, 'https://kriptonik.com').catch((err) =>
             console.error(`[scheduled broadcast ${jobKey}] error:`, err)
+          )
+        );
+      }
+    }
+
+    // 7. Otomatik Rastgele Gün & Saatlerde Eğitici İçerik Yayını (Rehberler & Kripto Sözlük)
+    // 100 parçalık Kriptonik Rehber & Sözlük kütüphanesinden organik, rastgele paylaşım
+    const today = nowUtc.toISOString().slice(0, 10);
+    const daySeed = hashString(`${today}:kriptonik_edu`);
+    const postToday = (daySeed % 7) !== 0; // Haftada ~6 gün aktif
+    if (postToday) {
+      const availableHoursUtc = [9, 10, 12, 13, 15, 16]; // TSİ: 12, 13, 15, 16, 18, 19
+      const targetUtcHour = availableHoursUtc[daySeed % availableHoursUtc.length];
+      const targetUtcMin = (Math.abs(daySeed >> 3) % 45) + 5; // 5..50 arası rastgele dakika
+
+      if (utcHour === targetUtcHour && Math.abs(utcMin - targetUtcMin) <= 2) {
+        ctx.waitUntil(
+          dispatchScheduledBroadcast(env, 'edu_spotlight', 'https://kriptonik.com').catch((err) =>
+            console.error('[scheduled broadcast edu_spotlight] error:', err)
           )
         );
       }

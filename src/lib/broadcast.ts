@@ -6,6 +6,7 @@
  */
 
 import { formatUsd, formatLargeUsd } from './format.ts';
+import { ALL_EDU_ITEMS, type EduItem } from './edu-catalog.ts';
 
 export type BroadcastJobKey =
   | 'morning_cockpit'
@@ -13,7 +14,8 @@ export type BroadcastJobKey =
   | 'funding_radar'
   | 'liquidation_pulse'
   | 'top_movers'
-  | 'whale_roundup';
+  | 'whale_roundup'
+  | 'edu_spotlight';
 
 export interface DailyBriefContent {
   dateStr: string;
@@ -1008,6 +1010,129 @@ export async function buildWhaleBriefPayload(originUrl: string = 'https://kripto
 }
 
 // --------------------------------------------------------------------------
+// 7. Rastgele Eğitici İçerik Yayını (Rehberler & Kripto Sözlük)
+// --------------------------------------------------------------------------
+export async function buildEduSpotlightPayload(
+  originUrl: string = 'https://kriptonik.com',
+  targetSlug?: string,
+  recentSlugs?: string[]
+): Promise<BroadcastContent> {
+  const { dateStr } = getIstanbulDateInfo();
+
+  let item: EduItem | undefined;
+
+  if (targetSlug) {
+    item = ALL_EDU_ITEMS.find((x) => x.slug === targetSlug);
+  }
+
+  if (!item) {
+    const candidates =
+      recentSlugs && recentSlugs.length > 0
+        ? ALL_EDU_ITEMS.filter((x) => !recentSlugs.includes(x.slug))
+        : ALL_EDU_ITEMS;
+    const pool = candidates.length > 0 ? candidates : ALL_EDU_ITEMS;
+
+    // Gün ve zamana dayalı deterministik seçim
+    const now = new Date();
+    const seed = now.getUTCDate() * 37 + now.getUTCHours() * 11 + now.getUTCMinutes();
+    item = pool[seed % pool.length] || pool[0];
+  }
+
+  let telegramHtml = '';
+  let twitterText = '';
+  let plainText = '';
+  const imageUrl = item.image.startsWith('http')
+    ? item.image
+    : `${originUrl}${item.image.startsWith('/') ? item.image : '/' + item.image}`;
+
+  if (item.type === 'guide') {
+    const rawTitle = item.title.length > 50 ? item.title.slice(0, 47) + '...' : item.title;
+    const rawDesc = item.description.length > 65 ? item.description.slice(0, 62) + '...' : item.description;
+
+    telegramHtml = [
+      `📚 <b>KRİPTONİK REHBER KÜTÜPHANESİ</b>`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `💡 <b>${item.title}</b>`,
+      ``,
+      `📌 <i>${item.description}</i>`,
+      ``,
+      `⏱ <b>Okuma Süresi:</b> <code>${item.readMinutes} dk</code> · <b>Kategori:</b> <code>${item.category}</code>`,
+      ``,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `🔗 <b>Rehberin Tamamı ve Detaylı Analiz:</b>`,
+      `👉 <a href="${item.url}">${item.url}</a>`
+    ].join('\n');
+
+    twitterText = [
+      `📚 KRİPTONİK AKADEMİ`,
+      ``,
+      `💡 ${rawTitle}`,
+      rawDesc,
+      ``,
+      `Rehberin tamamı:`,
+      `👉 ${item.url}`,
+      `#KriptoRehber`
+    ].join('\n');
+
+    plainText = [
+      `KRİPTONİK REHBER · ${dateStr}`,
+      `Başlık: ${item.title}`,
+      `Özet: ${item.description}`,
+      `Kategori: ${item.category} (${item.readMinutes} dk)`,
+      `Detay: ${item.url}`
+    ].join('\n');
+  } else {
+    // Sözlük Terimi
+    const header = `💡 ${item.term} (${item.en}) Nedir?`;
+    const shortHeader = header.length > 48 ? header.slice(0, 45) + '...' : header;
+    const rawDef = item.shortDef.length > 70 ? item.shortDef.slice(0, 67) + '...' : item.shortDef;
+
+    telegramHtml = [
+      `📖 <b>KRİPTONİK KRİPTO SÖZLÜĞÜ</b>`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `💡 <b>${item.term}</b> <i>(${item.en})</i>`,
+      `🏷 <b>Kategori:</b> <code>${item.category}</code>`,
+      ``,
+      `📌 <b>Tanım:</b>`,
+      `${item.shortDef}`,
+      ...(item.example ? [``, `🎯 <b>Pratik Örnek:</b>`, `<i>${item.example}</i>`] : []),
+      ``,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `🔗 <b>Terim Detayı &amp; İpuçları:</b>`,
+      `👉 <a href="${item.url}">${item.url}</a>`
+    ].join('\n');
+
+    twitterText = [
+      `📖 KRİPTO SÖZLÜĞÜ`,
+      ``,
+      shortHeader,
+      rawDef,
+      ``,
+      `Detaylı inceleme:`,
+      `👉 ${item.url}`,
+      `#KriptoSözlük`
+    ].join('\n');
+
+    plainText = [
+      `KRİPTO SÖZLÜĞÜ · ${dateStr}`,
+      `Terim: ${item.term} (${item.en})`,
+      `Tanım: ${item.shortDef}`,
+      `Kategori: ${item.category}`,
+      `Detay: ${item.url}`
+    ].join('\n');
+  }
+
+  return {
+    jobKey: 'edu_spotlight',
+    dateStr,
+    telegramHtml,
+    twitterText,
+    plainText,
+    data: { item, imageUrl }
+  };
+}
+
+// --------------------------------------------------------------------------
 // Payload Seçici (Router)
 // --------------------------------------------------------------------------
 export async function getBroadcastPayload(
@@ -1027,6 +1152,8 @@ export async function getBroadcastPayload(
       return buildTopMoversBriefPayload(originUrl);
     case 'whale_roundup':
       return buildWhaleBriefPayload(originUrl);
+    case 'edu_spotlight':
+      return buildEduSpotlightPayload(originUrl);
     default:
       return buildDailyBriefPayload(originUrl);
   }
@@ -1064,8 +1191,24 @@ export async function dispatchScheduledBroadcast(
     }
   }
 
+  // edu_spotlight için son paylaşılan içerikleri filtrele
+  let recentSlugs: string[] = [];
+  if (jobKey === 'edu_spotlight' && env.LIQ_DB) {
+    try {
+      const rows = await env.LIQ_DB.prepare(
+        "SELECT day FROM broadcast_history WHERE day LIKE 'edu_slug:%' ORDER BY sent_at DESC LIMIT 80"
+      ).all();
+      if (rows?.results) {
+        recentSlugs = rows.results.map((r: any) => String(r.day).replace('edu_slug:', ''));
+      }
+    } catch {}
+  }
+
   // 2. İlgili İşin Verisini Çek ve Mesajları Üret
-  const payload = await getBroadcastPayload(jobKey, originUrl);
+  const payload =
+    jobKey === 'edu_spotlight'
+      ? await buildEduSpotlightPayload(originUrl, undefined, recentSlugs)
+      : await getBroadcastPayload(jobKey, originUrl);
 
   // 3. Kritik Güvenlik Bariyerleri (Eksik veya bozuk veriyle tweet atmama)
   if (jobKey === 'morning_cockpit') {
@@ -1077,14 +1220,36 @@ export async function dispatchScheduledBroadcast(
 
   const results: any = { time: nowUtc.toISOString(), jobKey, telegram: null, twitter: null };
 
-  // 4. Telegram Gönderimi
+  // 4. Telegram Gönderimi (Görseli varsa sendPhoto, yoksa sendMessage)
+  const imageUrl = payload.data?.imageUrl;
   if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-    results.telegram = await sendTelegramMessage(
-      env.TELEGRAM_BOT_TOKEN,
-      env.TELEGRAM_CHAT_ID,
-      payload.telegramHtml,
-      'HTML'
-    );
+    if (imageUrl && jobKey === 'edu_spotlight') {
+      const photoRes = await sendTelegramPhoto(
+        env.TELEGRAM_BOT_TOKEN,
+        env.TELEGRAM_CHAT_ID,
+        imageUrl,
+        payload.telegramHtml,
+        'HTML'
+      );
+      if (photoRes.ok) {
+        results.telegram = photoRes;
+      } else {
+        // Fallback to text message
+        results.telegram = await sendTelegramMessage(
+          env.TELEGRAM_BOT_TOKEN,
+          env.TELEGRAM_CHAT_ID,
+          payload.telegramHtml,
+          'HTML'
+        );
+      }
+    } else {
+      results.telegram = await sendTelegramMessage(
+        env.TELEGRAM_BOT_TOKEN,
+        env.TELEGRAM_CHAT_ID,
+        payload.telegramHtml,
+        'HTML'
+      );
+    }
   } else {
     results.telegram = { ok: false, error: 'TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlanmamış' };
   }
@@ -1095,7 +1260,7 @@ export async function dispatchScheduledBroadcast(
   const iftttKey = env.IFTTT_WEBHOOK_KEY;
 
   if (bufferToken && bufferChannel) {
-    const bufRes = await sendBufferPost(bufferToken, bufferChannel, payload.twitterText);
+    const bufRes = await sendBufferPost(bufferToken, bufferChannel, payload.twitterText, imageUrl);
     results.twitter = bufRes.ok ? { ok: true, channel: 'buffer_official', postId: bufRes.postId } : bufRes;
   } else if (iftttKey) {
     const iftttRes = await sendIftttWebhook(iftttKey, 'kriptonik_tweet', payload.twitterText);
@@ -1127,6 +1292,14 @@ export async function dispatchScheduledBroadcast(
       )
         .bind(dedupeKey, Date.now())
         .run();
+
+      if (jobKey === 'edu_spotlight' && payload.data?.item?.slug) {
+        await env.LIQ_DB.prepare(
+          'INSERT OR REPLACE INTO broadcast_history (day, sent_at) VALUES (?, ?)'
+        )
+          .bind(`edu_slug:${payload.data.item.slug}`, Date.now())
+          .run();
+      }
     } catch (e: any) {
       console.error('[broadcast record error]', e);
     }
@@ -1167,10 +1340,41 @@ export async function sendTelegramMessage(
   }
 }
 
+export async function sendTelegramPhoto(
+  botToken: string,
+  chatId: string,
+  photoUrl: string,
+  caption: string,
+  parseMode: 'HTML' | 'MarkdownV2' | 'None' = 'HTML'
+): Promise<{ ok: boolean; error?: string; messageId?: number }> {
+  try {
+    const url = `https://api.telegram.org/bot${botToken}/sendPhoto`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        photo: photoUrl,
+        caption,
+        parse_mode: parseMode === 'None' ? undefined : parseMode
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      return { ok: false, error: data.description || `HTTP ${res.status}` };
+    }
+    return { ok: true, messageId: data.result?.message_id };
+  } catch (e: any) {
+    return { ok: false, error: e?.message || 'Telegram fotoğraf gönderim hatası' };
+  }
+}
+
 export async function sendBufferPost(
   token: string,
   channelId: string,
-  text: string
+  text: string,
+  imageUrl?: string
 ): Promise<{ ok: boolean; postId?: string; error?: string }> {
   try {
     const res = await fetch('https://api.buffer.com', {
@@ -1196,7 +1400,7 @@ export async function sendBufferPost(
             mode: 'shareNow',
             schedulingType: 'automatic',
             needsApproval: false,
-            assets: []
+            assets: imageUrl ? [{ type: 'image', url: imageUrl }] : []
           }
         }
       })
