@@ -1046,78 +1046,66 @@ export async function buildEduSpotlightPayload(
     : `${originUrl}${item.image.startsWith('/') ? item.image : '/' + item.image}`;
 
   if (item.type === 'guide') {
-    const rawTitle = item.title.length > 50 ? item.title.slice(0, 47) + '...' : item.title;
-    const rawDesc = item.description.length > 65 ? item.description.slice(0, 62) + '...' : item.description;
+    const rawTitle = item.title.length > 42 ? item.title.slice(0, 39) + '...' : item.title;
+    const descTw = item.description.length > 80 ? item.description.slice(0, 77) + '...' : item.description;
 
     telegramHtml = [
-      `📚 <b>KRİPTONİK REHBER KÜTÜPHANESİ</b>`,
-      `━━━━━━━━━━━━━━━━━━━━`,
-      `💡 <b>${item.title}</b>`,
+      `📚 <b>Günün Kripto Rehberi: ${item.title}</b>`,
       ``,
-      `📌 <i>${item.description}</i>`,
+      `${item.description}`,
       ``,
-      `⏱ <b>Okuma Süresi:</b> <code>${item.readMinutes} dk</code> · <b>Kategori:</b> <code>${item.category}</code>`,
-      ``,
-      `━━━━━━━━━━━━━━━━━━━━`,
-      `🔗 <b>Rehberin Tamamı ve Detaylı Analiz:</b>`,
+      `Kripto piyasalarında doğru analiz ve risk yönetimi için hazırladığımız adım adım inceleme:`,
       `👉 <a href="${item.url}">${item.url}</a>`
     ].join('\n');
 
     twitterText = [
-      `📚 KRİPTONİK AKADEMİ`,
+      `📚 Günün Rehberi: ${rawTitle}`,
       ``,
-      `💡 ${rawTitle}`,
-      rawDesc,
+      descTw,
       ``,
-      `Rehberin tamamı:`,
-      `👉 ${item.url}`,
-      `#KriptoRehber`
+      `Rehber ve ipuçları:`,
+      `👉 ${item.url}`
     ].join('\n');
 
     plainText = [
-      `KRİPTONİK REHBER · ${dateStr}`,
-      `Başlık: ${item.title}`,
-      `Özet: ${item.description}`,
-      `Kategori: ${item.category} (${item.readMinutes} dk)`,
-      `Detay: ${item.url}`
+      `GÜNÜN REHBERİ: ${item.title}`,
+      ``,
+      item.description,
+      ``,
+      `Detaylı inceleme: ${item.url}`
     ].join('\n');
   } else {
-    // Sözlük Terimi
-    const header = `💡 ${item.term} (${item.en}) Nedir?`;
-    const shortHeader = header.length > 48 ? header.slice(0, 45) + '...' : header;
-    const rawDef = item.shortDef.length > 70 ? item.shortDef.slice(0, 67) + '...' : item.shortDef;
+    // Sözlük Terimi — Doğal, akıcı, kategorisiz ve insani üslup
+    const enLabel = item.en && item.en.toLowerCase() !== item.term.toLowerCase() ? ` (${item.en})` : '';
+    const exampleBlock = item.example ? `\n\n🎯 <b>Örnek:</b> <i>${item.example}</i>` : '';
+    const rawTerm = item.term.length > 30 ? item.term.slice(0, 27) + '...' : item.term;
+    const enLabelTw = enLabel.length > 25 ? enLabel.slice(0, 22) + '...)' : enLabel;
+    const defTw = item.shortDef.length > 85 ? item.shortDef.slice(0, 82) + '...' : item.shortDef;
 
     telegramHtml = [
-      `📖 <b>KRİPTONİK KRİPTO SÖZLÜĞÜ</b>`,
-      `━━━━━━━━━━━━━━━━━━━━`,
-      `💡 <b>${item.term}</b> <i>(${item.en})</i>`,
-      `🏷 <b>Kategori:</b> <code>${item.category}</code>`,
+      `💡 <b>Kripto Terimleri: ${item.term}${enLabel} Nedir?</b>`,
       ``,
-      `📌 <b>Tanım:</b>`,
-      `${item.shortDef}`,
-      ...(item.example ? [``, `🎯 <b>Pratik Örnek:</b>`, `<i>${item.example}</i>`] : []),
+      `${item.shortDef}${exampleBlock}`,
       ``,
-      `━━━━━━━━━━━━━━━━━━━━`,
-      `🔗 <b>Terim Detayı &amp; İpuçları:</b>`,
-      `👉 <a href="${item.url}">${item.url}</a>`
+      `👉 <b>Detaylı inceleme ve pratik ipuçları:</b>`,
+      `<a href="${item.url}">${item.url}</a>`
     ].join('\n');
 
     twitterText = [
-      `📖 KRİPTO SÖZLÜĞÜ`,
+      `💡 ${rawTerm}${enLabelTw} Nedir?`,
       ``,
-      shortHeader,
-      rawDef,
+      defTw,
       ``,
       `Detaylı inceleme:`,
-      `👉 ${item.url}`,
-      `#KriptoSözlük`
+      `👉 ${item.url}`
     ].join('\n');
 
     plainText = [
-      `KRİPTO SÖZLÜĞÜ · ${dateStr}`,
-      `Terim: ${item.term} (${item.en})`,
-      `Tanım: ${item.shortDef}`,
-      `Kategori: ${item.category}`,
+      `KRİPTO TERİMLERİ: ${item.term}${enLabel}`,
+      ``,
+      item.shortDef,
+      ...(item.example ? [`Örnek: ${item.example}`] : []),
+      ``,
       `Detay: ${item.url}`
     ].join('\n');
   }
@@ -1261,27 +1249,36 @@ export async function dispatchScheduledBroadcast(
 
   if (bufferToken && bufferChannel) {
     const bufRes = await sendBufferPost(bufferToken, bufferChannel, payload.twitterText, imageUrl);
-    results.twitter = bufRes.ok ? { ok: true, channel: 'buffer_official', postId: bufRes.postId } : bufRes;
-  } else if (iftttKey) {
-    const iftttRes = await sendIftttWebhook(iftttKey, 'kriptonik_tweet', payload.twitterText);
-    results.twitter = iftttRes.ok ? { ok: true, channel: 'ifttt_webhook' } : iftttRes;
-  } else if (
-    env.TWITTER_API_KEY &&
-    env.TWITTER_API_SECRET &&
-    env.TWITTER_ACCESS_TOKEN &&
-    env.TWITTER_ACCESS_SECRET
-  ) {
-    results.twitter = await sendTweet(
-      {
-        apiKey: env.TWITTER_API_KEY,
-        apiSecret: env.TWITTER_API_SECRET,
-        accessToken: env.TWITTER_ACCESS_TOKEN,
-        accessSecret: env.TWITTER_ACCESS_SECRET
-      },
-      payload.twitterText
-    );
-  } else {
-    results.twitter = { ok: false, error: 'Twitter, Buffer veya IFTTT kimlik bilgisi tanımlanmamış' };
+    if (bufRes.ok) {
+      results.twitter = { ok: true, channel: 'buffer_official', postId: bufRes.postId };
+    } else {
+      console.warn('[broadcast] Buffer failed, falling back:', bufRes.error);
+    }
+  }
+
+  // Buffer başarısız olursa veya tanımlı değilse IFTTT / Twitter API fallback
+  if (!results.twitter?.ok) {
+    if (iftttKey) {
+      const iftttRes = await sendIftttWebhook(iftttKey, 'kriptonik_tweet', payload.twitterText);
+      results.twitter = iftttRes.ok ? { ok: true, channel: 'ifttt_webhook' } : iftttRes;
+    } else if (
+      env.TWITTER_API_KEY &&
+      env.TWITTER_API_SECRET &&
+      env.TWITTER_ACCESS_TOKEN &&
+      env.TWITTER_ACCESS_SECRET
+    ) {
+      results.twitter = await sendTweet(
+        {
+          apiKey: env.TWITTER_API_KEY,
+          apiSecret: env.TWITTER_API_SECRET,
+          accessToken: env.TWITTER_ACCESS_TOKEN,
+          accessSecret: env.TWITTER_ACCESS_SECRET
+        },
+        payload.twitterText
+      );
+    } else if (!results.twitter) {
+      results.twitter = { ok: false, error: 'Twitter, Buffer veya IFTTT kimlik bilgisi tanımlanmamış' };
+    }
   }
 
   // 6. Başarılı İşlemi Veritabanına Kaydet (Tekrarlanmayı önler)
@@ -1400,7 +1397,7 @@ export async function sendBufferPost(
             mode: 'shareNow',
             schedulingType: 'automatic',
             needsApproval: false,
-            assets: imageUrl ? [{ type: 'image', url: imageUrl }] : []
+            assets: imageUrl ? [{ image: { url: imageUrl } }] : []
           }
         }
       })
