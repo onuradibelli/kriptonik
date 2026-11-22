@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: SITE_URL + '/og-image.png',
+        url: SITE_URL + '/og-image.png?v=2',
         width: 1200,
         height: 630,
         type: 'image/png',
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Kriptonik — Finansal Kripto Analiz Terminali',
     description: 'Canlı Likidasyon Isı Haritası, Spot ETF Girişleri, Fonlama Oranları ve Açık Pozisyon Radarı.',
-    images: [SITE_URL + '/og-image.png']
+    images: [SITE_URL + '/og-image.png?v=2']
   },
   robots: {
     index: true,

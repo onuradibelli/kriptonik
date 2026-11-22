@@ -2,7 +2,7 @@ import { SITE_URL } from './site-url';
 import { Metadata } from 'next';
 
 
-const OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGE = `${SITE_URL}/og-image.png?v=2`;
 
 /**
  * P1-2: Sayfa bazlı OG/Twitter meta — layout'taki genel başlığı miras alma,
