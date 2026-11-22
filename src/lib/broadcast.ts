@@ -414,8 +414,8 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     `🏛 ETF: BTC ${fmtEtfFlow(btcEtfInflow)} · ETH ${fmtEtfFlow(ethEtfInflow)}`,
     `💥 Tasfiye: ${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'} · F&G: ${fngValue ?? '—'}/100`,
     ``,
-    `Canlı piyasa kokpiti:`,
-    `👉 https://kriptonik.com`,
+    `Canlı kokpit:`,
+    `👉 https://kriptonik.com/?v=2`,
     `#Bitcoin #Kripto`
   ].join('\n');
 
@@ -550,7 +550,7 @@ export async function buildEtfBriefPayload(originUrl: string = 'https://kriptoni
     `• Kümülatif: ${ethCumShort} · AUM: ${ethAumShort}`,
     ``,
     `Canlı fon tablosu:`,
-    `👉 https://kriptonik.com/etf/`,
+    `👉 https://kriptonik.com/etf/?v=2`,
     `#Bitcoin #ETF`
   ].join('\n');
 
@@ -696,7 +696,7 @@ export async function buildFundingBriefPayload(originUrl: string = 'https://krip
     topNeg[1] ? `• ${topNeg[1].sym}: %${topNeg[1].rate8h}` : `• —`,
     ``,
     `Canlı oranlar & arbitraj:`,
-    `👉 https://kriptonik.com/fonlama-oranlari/`,
+    `👉 https://kriptonik.com/fonlama-oranlari/?v=2`,
     `#Futures #Bitcoin`
   ].join('\n');
 
@@ -795,7 +795,7 @@ export async function buildLiquidationBriefPayload(originUrl: string = 'https://
     topCoins[2] ? `3. ${topCoins[2].sym}: ${formatLargeUsd(topCoins[2].usd)}` : `3. SOL: —`,
     ``,
     `Canlı ısı haritası:`,
-    `👉 https://kriptonik.com/likidasyon/`,
+    `👉 https://kriptonik.com/likidasyon/?v=2`,
     `#Liquidation #BTC`
   ].join('\n');
 
@@ -922,7 +922,7 @@ export async function buildTopMoversBriefPayload(originUrl: string = 'https://kr
     `🌐 Mcap: ${mcapShort} · BTC.D: ${btcDStr}`,
     ``,
     `İnteraktif harita:`,
-    `👉 https://kriptonik.com/market-isi-semasi/`,
+    `👉 https://kriptonik.com/market-isi-semasi/?v=2`,
     `#Altcoins`
   ].join('\n');
 
@@ -1012,7 +1012,7 @@ export async function buildWhaleBriefPayload(originUrl: string = 'https://kripto
     topWhales[1] ? `• ${topWhales[1].chain}: ${topWhales[1].amountShort} ${topWhales[1].symbol}` : `• —`,
     ``,
     `Canlı on-chain takip:`,
-    `👉 https://kriptonik.com/balina-takibi/`,
+    `👉 https://kriptonik.com/balina-takibi/?v=2`,
     `#WhaleAlert #Crypto`
   ].join('\n');
 
