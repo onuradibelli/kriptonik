@@ -635,6 +635,30 @@ export async function buildFundingBriefPayload(originUrl: string = 'https://krip
     } catch {}
   }
 
+  // 3. Kriptonik İç Derivatives API Yedeği (Edge / REST engeli durumunda WebSocket & Cache destekli)
+  if (ratesList.length === 0) {
+    try {
+      const res = await fetch(`${originUrl}/api/derivatives`, {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(6000)
+      });
+      if (res.ok) {
+        const j: any = await res.json();
+        const list: any[] = j.items || [];
+        ratesList = list
+          .filter((x: any) => typeof x.fundingRate === 'number' && !isNaN(x.fundingRate))
+          .map((x: any) => {
+            const r = x.fundingRate;
+            return {
+              sym: (x.symbol || '').replace('USDT', ''),
+              rate8h: parseFloat((r * 100).toFixed(4)),
+              rateAnn: parseFloat((x.annualizedRate || r * 3 * 365 * 100).toFixed(1))
+            };
+          });
+      }
+    } catch {}
+  }
+
   ratesList.sort((a, b) => b.rate8h - a.rate8h);
   const topPos = ratesList.slice(0, 3);
   const topNeg = ratesList.slice(-3).reverse();
@@ -1205,8 +1229,17 @@ export async function dispatchScheduledBroadcast(
       return { ok: false, error: 'Sabah kokpiti: BTC fiyatı doğrulanamadı' };
     }
   }
+  if (jobKey === 'funding_radar') {
+    const d = payload.data as any;
+    if (!d?.topPos?.length || !d?.topNeg?.length) {
+      return { ok: false, error: 'Fonlama radarı: Oranlar temin edilemedi, boş gönderim engellendi' };
+    }
+  }
 
   const results: any = { time: nowUtc.toISOString(), jobKey, telegram: null, twitter: null };
+
+  const defaultOgImage = `${originUrl.replace(/\/$/, '')}/og-image.png?v=2`;
+  const tweetImageUrl = payload.data?.imageUrl || defaultOgImage;
 
   // 4. Telegram Gönderimi (Görseli varsa sendPhoto, yoksa sendMessage)
   const imageUrl = payload.data?.imageUrl;
@@ -1248,7 +1281,7 @@ export async function dispatchScheduledBroadcast(
   const iftttKey = env.IFTTT_WEBHOOK_KEY;
 
   if (bufferToken && bufferChannel) {
-    const bufRes = await sendBufferPost(bufferToken, bufferChannel, payload.twitterText, imageUrl);
+    const bufRes = await sendBufferPost(bufferToken, bufferChannel, payload.twitterText, tweetImageUrl);
     if (bufRes.ok) {
       results.twitter = { ok: true, channel: 'buffer_official', postId: bufRes.postId };
     } else {
