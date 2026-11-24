@@ -11,7 +11,7 @@ export default function AdsenseScript({ client }: { client: string }) {
     // Let the document finish loading and painting before AdSense mutates head.
     const schedule = () => {
       timer = setTimeout(() => {
-        if (document.getElementById('kriptonik-adsense')) return;
+        if (document.getElementById('kriptonik-adsense') || document.querySelector('script[src*="pagead2.googlesyndication.com"]')) return;
         const script = document.createElement('script');
         script.id = 'kriptonik-adsense';
         script.async = true;
