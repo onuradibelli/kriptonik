@@ -28,6 +28,9 @@
     ]
   },
   "keep_vars": true,
+  "vars": {
+    "ADMIN_TELEGRAM_CHAT_ID": "815835342"
+  },
   "durable_objects": {
     "bindings": [
       {

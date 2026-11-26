@@ -1208,7 +1208,7 @@ export async function dispatchScheduledBroadcast(
   if (jobKey === 'edu_spotlight' && env.LIQ_DB) {
     try {
       const rows = await env.LIQ_DB.prepare(
-        "SELECT day FROM broadcast_history WHERE day LIKE 'edu_slug:%' ORDER BY sent_at DESC LIMIT 80"
+        "SELECT day FROM broadcast_history WHERE day LIKE 'edu_slug:%' ORDER BY sent_at DESC LIMIT 160"
       ).all();
       if (rows?.results) {
         recentSlugs = rows.results.map((r: any) => String(r.day).replace('edu_slug:', ''));
