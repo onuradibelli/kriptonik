@@ -26,6 +26,75 @@ const JOB_LABELS: Record<BroadcastJobKey, string> = {
   edu_spotlight: '📚 Rehber / Sözlük Spotu',
 };
 
+const FIXED_SCHEDULES: Array<{ key: BroadcastJobKey; tsiHour: number; tsiMin: number }> = [
+  { key: 'morning_cockpit', tsiHour: 9, tsiMin: 0 },
+  { key: 'etf_flow', tsiHour: 11, tsiMin: 0 },
+  { key: 'funding_radar', tsiHour: 14, tsiMin: 0 },
+  { key: 'liquidation_pulse', tsiHour: 17, tsiMin: 0 },
+  { key: 'top_movers', tsiHour: 20, tsiMin: 0 },
+  { key: 'whale_roundup', tsiHour: 22, tsiMin: 0 },
+];
+
+export function hashStringDeterministic(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash << 5) - hash + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
+
+export function getTodayEduSchedule(todayUtc: string): { active: boolean; utcHour: number; utcMin: number; tsiTime: string } {
+  const daySeed = hashStringDeterministic(`${todayUtc}:kriptonik_edu`);
+  const active = daySeed % 7 !== 0;
+  const availableHoursUtc = [9, 10, 12, 13, 15, 16];
+  const utcHour = availableHoursUtc[daySeed % availableHoursUtc.length];
+  const utcMin = (Math.abs(daySeed >> 3) % 45) + 5;
+  const tsiHour = (utcHour + 3) % 24;
+  const tsiTime = `${String(tsiHour).padStart(2, '0')}:${String(utcMin).padStart(2, '0')}`;
+  return { active, utcHour, utcMin, tsiTime };
+}
+
+export async function ensureBroadcastSettingsTable(db: any) {
+  await db
+    .prepare(
+      'CREATE TABLE IF NOT EXISTS broadcast_settings (job_key TEXT PRIMARY KEY, enabled INTEGER DEFAULT 1, updated_at INTEGER)'
+    )
+    .run();
+}
+
+export async function getAutomationStates(db: any): Promise<Record<BroadcastJobKey, boolean>> {
+  const states: Record<BroadcastJobKey, boolean> = {
+    morning_cockpit: true,
+    etf_flow: true,
+    funding_radar: true,
+    liquidation_pulse: true,
+    top_movers: true,
+    whale_roundup: true,
+    edu_spotlight: true,
+  };
+  try {
+    await ensureBroadcastSettingsTable(db);
+    const rows = await db.prepare('SELECT job_key, enabled FROM broadcast_settings').all();
+    for (const r of rows?.results || []) {
+      const k = String(r.job_key) as BroadcastJobKey;
+      if (k in states) states[k] = Number(r.enabled) !== 0;
+    }
+  } catch {}
+  return states;
+}
+
+export async function isAutomationEnabled(db: any, jobKey: BroadcastJobKey): Promise<boolean> {
+  try {
+    await ensureBroadcastSettingsTable(db);
+    const row = await db.prepare('SELECT enabled FROM broadcast_settings WHERE job_key = ?').bind(jobKey).first();
+    if (!row) return true;
+    return Number(row.enabled) !== 0;
+  } catch {
+    return true;
+  }
+}
+
 function escapeHtml(s: string): string {
   return String(s || '')
     .replace(/&/g, '&amp;')
@@ -171,17 +240,18 @@ export function mainMenuKeyboard() {
         { text: '🗂️ Haberleri Yönet', callback_data: 'cb:haberler' },
       ],
       [
+        { text: '⏰ Otomasyonlar', callback_data: 'cb:otomasyon' },
+        { text: '📢 Manuel Paylaş', callback_data: 'cb:yayin_menu' },
+      ],
+      [
         { text: '📊 Canlı Piyasa Özeti', callback_data: 'cb:ozet' },
         { text: '🌐 Sistem & API Sağlığı', callback_data: 'cb:sistem' },
       ],
       [
-        { text: '📢 Bülten & Rehber Paylaş', callback_data: 'cb:yayin_menu' },
         { text: '🚀 Deploy Durumu', callback_data: 'cb:deploy' },
-      ],
-      [
         { text: '📩 İletişim Kutusu', callback_data: 'cb:mesajlar' },
-        { text: '🌐 Siteye Git', url: 'https://kriptonik.com/haber/' },
       ],
+      [{ text: '🌐 Siteye Git', url: 'https://kriptonik.com/haber/' }],
     ],
   };
 }
@@ -198,6 +268,79 @@ function broadcastMenuKeyboard() {
   }
   rows.push([{ text: '⬅️ Ana Menü', callback_data: 'cb:menu' }]);
   return { inline_keyboard: rows };
+}
+
+async function sendAutomationsPanel(token: string, chatId: string, env: TelegramAdminEnv, messageId?: number) {
+  const now = new Date();
+  const todayUtc = now.toISOString().slice(0, 10);
+  const states = await getAutomationStates(env.LIQ_DB);
+  const edu = getTodayEduSchedule(todayUtc);
+
+  const sentMap: Record<string, number> = {};
+  try {
+    const rows = await env.LIQ_DB.prepare(
+      'SELECT day, sent_at FROM broadcast_history WHERE day = ? OR day LIKE ?'
+    )
+      .bind(todayUtc, `${todayUtc}:%`)
+      .all();
+    for (const r of rows?.results || []) {
+      const d = String(r.day);
+      const key = d === todayUtc ? 'morning_cockpit' : d.split(':')[1];
+      if (key) sentMap[key] = Number(r.sent_at);
+    }
+  } catch {}
+
+  const tsiNowStr = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+
+  const lines: string[] = [];
+  const kbRows: any[] = [];
+
+  for (const item of FIXED_SCHEDULES) {
+    const enabled = states[item.key];
+    const sentAt = sentMap[item.key];
+    const timeLabel = `${String(item.tsiHour).padStart(2, '0')}:00`;
+    let statusBadge = enabled ? '⏳ Bekliyor' : '⏸️ Duraklatıldı';
+    if (sentAt) {
+      const sentTsi = new Date(sentAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+      statusBadge = `✅ Gönderildi (${sentTsi})`;
+    }
+    lines.push(`${enabled ? '🟢' : '⏸️'} <b>${timeLabel}</b> · ${JOB_LABELS[item.key]} — <i>${statusBadge}</i>`);
+    kbRows.push([
+      { text: `${enabled ? '⏸️ Duraklat' : '▶️ Aç'}: ${JOB_LABELS[item.key]}`, callback_data: `cb:auto_toggle:${item.key}` },
+      { text: '👁️ Önizle', callback_data: `cb:auto_prev:${item.key}` },
+    ]);
+  }
+
+  // 7. Rastgele Edu Spotlight
+  const eduEnabled = states.edu_spotlight;
+  const eduSent = sentMap.edu_spotlight;
+  let eduBadge = !eduEnabled ? '⏸️ Duraklatıldı' : !edu.active ? '🛌 Bugün dinlenme günü' : `🎲 ${edu.tsiTime} TSİ planlı`;
+  if (eduSent) {
+    const sentTsi = new Date(eduSent).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+    eduBadge = `✅ Gönderildi (${sentTsi})`;
+  }
+  lines.push(`${eduEnabled ? '🟢' : '⏸️'} <b>Rastgele</b> · ${JOB_LABELS.edu_spotlight} — <i>${eduBadge}</i>`);
+  kbRows.push([
+    { text: `${eduEnabled ? '⏸️ Duraklat' : '▶️ Aç'}: Rehber/Sözlük`, callback_data: 'cb:auto_toggle:edu_spotlight' },
+    { text: '👁️ Önizle', callback_data: 'cb:auto_prev:edu_spotlight' },
+  ]);
+
+  kbRows.push([
+    { text: '▶️ Tümünü Aç', callback_data: 'cb:auto_all:1' },
+    { text: '⏸️ Tümünü Duraklat', callback_data: 'cb:auto_all:0' },
+  ]);
+  kbRows.push([
+    { text: '🔄 Yenile', callback_data: 'cb:otomasyon' },
+    { text: '⬅️ Ana Menü', callback_data: 'cb:menu' },
+  ]);
+
+  await sendOrEdit(
+    token,
+    chatId,
+    messageId,
+    `⏰ <b>Günlük Otomasyon Takvimi</b> (Şu an: ${tsiNowStr} TSİ)\n\n${lines.join('\n')}\n\n<i>İstediğiniz otomasyonu duraklatabilir veya "Önizle" ile bir sonraki içeriği görebilirsiniz.</i>`,
+    { inline_keyboard: kbRows }
+  );
 }
 
 async function sendDeploySummary(token: string, chatId: string, env: TelegramAdminEnv, messageId?: number) {
@@ -511,6 +654,51 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
       await sendMarketSummary(token, chatId, msgId);
     } else if (data === 'cb:sistem') {
       await sendSystemHealth(token, chatId, msgId);
+    } else if (data === 'cb:otomasyon') {
+      await sendAutomationsPanel(token, chatId, env, msgId);
+    } else if (data.startsWith('cb:auto_toggle:')) {
+      const jobKey = data.slice('cb:auto_toggle:'.length) as BroadcastJobKey;
+      await ensureBroadcastSettingsTable(env.LIQ_DB);
+      const cur = await isAutomationEnabled(env.LIQ_DB, jobKey);
+      await env.LIQ_DB.prepare('INSERT OR REPLACE INTO broadcast_settings (job_key, enabled, updated_at) VALUES (?, ?, ?)')
+        .bind(jobKey, cur ? 0 : 1, Date.now())
+        .run();
+      await sendAutomationsPanel(token, chatId, env, msgId);
+    } else if (data.startsWith('cb:auto_all:')) {
+      const val = data.endsWith(':1') ? 1 : 0;
+      await ensureBroadcastSettingsTable(env.LIQ_DB);
+      const allKeys = [...FIXED_SCHEDULES.map((s) => s.key), 'edu_spotlight'] as BroadcastJobKey[];
+      await env.LIQ_DB.batch(
+        allKeys.map((k) =>
+          env.LIQ_DB.prepare('INSERT OR REPLACE INTO broadcast_settings (job_key, enabled, updated_at) VALUES (?, ?, ?)').bind(k, val, Date.now())
+        )
+      );
+      await sendAutomationsPanel(token, chatId, env, msgId);
+    } else if (data.startsWith('cb:auto_prev:')) {
+      const jobKey = data.slice('cb:auto_prev:'.length) as BroadcastJobKey;
+      await tgCall(token, 'sendChatAction', { chat_id: chatId, action: 'typing' });
+      try {
+        const payload = await getBroadcastPayload(jobKey, 'https://kriptonik.com');
+        await sendOrEdit(
+          token,
+          chatId,
+          msgId,
+          `👁️ <b>Önizleme: ${escapeHtml(JOB_LABELS[jobKey] || jobKey)}</b>\n\n${payload.telegramHtml}`,
+          {
+            inline_keyboard: [
+              [
+                { text: '📢 Şimdi Kanala Gönder', callback_data: `cb:run:${jobKey}` },
+                { text: '🔄 Yeniden Oluştur', callback_data: `cb:auto_prev:${jobKey}` },
+              ],
+              [{ text: '⬅️ Otomasyonlara Dön', callback_data: 'cb:otomasyon' }],
+            ],
+          }
+        );
+      } catch (e: any) {
+        await sendOrEdit(token, chatId, msgId, `❌ Önizleme oluşturulamadı: ${escapeHtml(e?.message || 'Hata')}`, {
+          inline_keyboard: [[{ text: '⬅️ Otomasyonlara Dön', callback_data: 'cb:otomasyon' }]],
+        });
+      }
     } else if (data === 'cb:mesajlar') {
       await sendRecentContacts(token, chatId, env, msgId);
     } else if (data === 'cb:haberler') {
@@ -676,6 +864,8 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     await sendMarketSummary(token, chatId);
   } else if (cmd === '/sistem') {
     await sendSystemHealth(token, chatId);
+  } else if (cmd === '/otomasyon' || cmd === '/otomasyonlar') {
+    await sendAutomationsPanel(token, chatId, env);
   } else if (cmd === '/mesajlar') {
     await sendRecentContacts(token, chatId, env);
   } else if (cmd === '/haberler') {
@@ -767,6 +957,7 @@ export async function setupTelegramAdminBot(env: TelegramAdminEnv): Promise<Resp
   const commandsRes = await tgCall(env.TELEGRAM_BOT_TOKEN, 'setMyCommands', {
     commands: [
       { command: 'menu', description: 'Yönetici kokpitini aç' },
+      { command: 'otomasyon', description: 'Günlük otomasyon takvimini yönet' },
       { command: 'haber', description: 'Görselli yeni haber / içerik ekle' },
       { command: 'haberler', description: 'Eklenen haberleri yönet' },
       { command: 'duyuru', description: 'Hızlı son dakika haberi gir' },

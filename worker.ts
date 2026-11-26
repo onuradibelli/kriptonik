@@ -5,6 +5,8 @@ import {
   getNewsArticleBySlug,
   getNewsList,
   mainMenuKeyboard,
+  isAutomationEnabled,
+  getTodayEduSchedule,
 } from './src/lib/telegram-admin.ts';
 import {loadWhaleEvm} from './src/lib/whale-evm.ts';
 import {
@@ -801,30 +803,28 @@ export default {
 
       if (jobKey) {
         ctx.waitUntil(
-          dispatchScheduledBroadcast(env, jobKey, 'https://kriptonik.com').catch((err) =>
-            console.error(`[scheduled broadcast ${jobKey}] error:`, err)
-          )
+          isAutomationEnabled(env.LIQ_DB, jobKey).then((enabled) => {
+            if (!enabled) return;
+            return dispatchScheduledBroadcast(env, jobKey, 'https://kriptonik.com').catch((err) =>
+              console.error(`[scheduled broadcast ${jobKey}] error:`, err)
+            );
+          })
         );
       }
     }
 
     // 7. Otomatik Rastgele Gün & Saatlerde Eğitici İçerik Yayını (Rehberler & Kripto Sözlük)
-    // 100 parçalık Kriptonik Rehber & Sözlük kütüphanesinden organik, rastgele paylaşım
     const today = nowUtc.toISOString().slice(0, 10);
-    const daySeed = hashString(`${today}:kriptonik_edu`);
-    const postToday = (daySeed % 7) !== 0; // Haftada ~6 gün aktif
-    if (postToday) {
-      const availableHoursUtc = [9, 10, 12, 13, 15, 16]; // TSİ: 12, 13, 15, 16, 18, 19
-      const targetUtcHour = availableHoursUtc[daySeed % availableHoursUtc.length];
-      const targetUtcMin = (Math.abs(daySeed >> 3) % 45) + 5; // 5..50 arası rastgele dakika
-
-      if (utcHour === targetUtcHour && Math.abs(utcMin - targetUtcMin) <= 2) {
-        ctx.waitUntil(
-          dispatchScheduledBroadcast(env, 'edu_spotlight', 'https://kriptonik.com').catch((err) =>
+    const eduSched = getTodayEduSchedule(today);
+    if (eduSched.active && utcHour === eduSched.utcHour && Math.abs(utcMin - eduSched.utcMin) <= 2) {
+      ctx.waitUntil(
+        isAutomationEnabled(env.LIQ_DB, 'edu_spotlight').then((enabled) => {
+          if (!enabled) return;
+          return dispatchScheduledBroadcast(env, 'edu_spotlight', 'https://kriptonik.com').catch((err) =>
             console.error('[scheduled broadcast edu_spotlight] error:', err)
-          )
-        );
-      }
+          );
+        })
+      );
     }
   },
   async fetch(request, env, ctx) {
