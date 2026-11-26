@@ -60,6 +60,8 @@ export interface Env {
   BUFFER_CHANNEL_ID?: string;
   CF_API_TOKEN?: string;
   CF_ZONE_ID?: string;
+  AI?: any;
+  GEMINI_API_KEY?: string;
   TWITTER_API_KEY?: string;
   TWITTER_API_SECRET?: string;
   TWITTER_ACCESS_TOKEN?: string;

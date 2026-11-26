@@ -18,6 +18,8 @@ export interface TelegramAdminEnv {
   BUFFER_CHANNEL_ID?: string;
   CF_API_TOKEN?: string;
   CF_ZONE_ID?: string;
+  AI?: any;
+  GEMINI_API_KEY?: string;
   TWITTER_API_KEY?: string;
   TWITTER_API_SECRET?: string;
   TWITTER_ACCESS_TOKEN?: string;
@@ -170,9 +172,11 @@ export async function ensureNewsTables(db: any) {
       )`
     )
     .run();
-  // Safe migrations for pre-existing news_articles table
+  // Safe migrations for pre-existing tables
   await db.prepare("ALTER TABLE news_articles ADD COLUMN status TEXT DEFAULT 'published'").run().catch(() => {});
   await db.prepare('ALTER TABLE news_articles ADD COLUMN scheduled_at INTEGER').run().catch(() => {});
+  await db.prepare('ALTER TABLE news_articles ADD COLUMN tg_text TEXT').run().catch(() => {});
+  await db.prepare('ALTER TABLE news_articles ADD COLUMN x_text TEXT').run().catch(() => {});
   await db
     .prepare(
       `CREATE TABLE IF NOT EXISTS bot_drafts (
@@ -183,10 +187,97 @@ export async function ensureNewsTables(db: any) {
         category TEXT,
         image_file_id TEXT,
         is_breaking INTEGER DEFAULT 1,
+        tg_text TEXT,
+        x_text TEXT,
+        raw_source TEXT,
         updated_at INTEGER NOT NULL
       )`
     )
     .run();
+  await db.prepare('ALTER TABLE bot_drafts ADD COLUMN tg_text TEXT').run().catch(() => {});
+  await db.prepare('ALTER TABLE bot_drafts ADD COLUMN x_text TEXT').run().catch(() => {});
+  await db.prepare('ALTER TABLE bot_drafts ADD COLUMN raw_source TEXT').run().catch(() => {});
+}
+
+interface AiNewsResult {
+  title: string;
+  category: string;
+  summary: string;
+  content: string;
+  tgText: string;
+  xText: string;
+  provider: string;
+}
+
+async function generateAiNewsDraft(env: TelegramAdminEnv, rawSource: string): Promise<AiNewsResult> {
+  const systemPrompt = `Sen Kriptonik Kripto Analitik Terminali'nin Kıdemli Editörüsün.
+Görevin: Kullanıcının verdiği ham haber/kaynak metnini (İngilizce veya Türkçe olabilir) analiz edip, akıcı, profesyonel, %100 Türkçe ve KESİNLİKLE yatırım tavsiyesi veya fiyat tahmini içermeyen bilgilendirici bir haber paketine dönüştürmektir.
+
+SADECE geçerli bir JSON objesi döndür, başka hiçbir açıklama yazma:
+{
+  "title": "Kısa, vurucu, SEO dostu Türkçe haber başlığı (en fazla 90 karakter)",
+  "category": "Son Dakika | Piyasa | ETF & Kurumsal | Düzenleme | Teknoloji | Zincir Üstü seçeneklerinden biri",
+  "summary": "130-155 karakter arası net haber özeti",
+  "content": "Sitedeki makale sayfası için 3-4 paragraflık akıcı, doyurucu ve kaynak sadakatli Türkçe haber metni (paragrafları \\n\\n ile ayır)",
+  "tgText": "Telegram kanalı için HTML (<b>, <i>) destekli, madde işaretli, akıcı kanal özeti (en fazla 550 karakter, link koyma)",
+  "xText": "X (Twitter) için dikkat çekici, kısa ve net Türkçe tweet metni (en fazla 205 karakter, link ve hashtag koyma)"
+}`;
+
+  let rawJson = '';
+  let provider = 'Cloudflare AI';
+
+  if (env.GEMINI_API_KEY) {
+    provider = 'Gemini 2.5 Flash';
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: rawSource.slice(0, 8000) }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.4 },
+        }),
+        signal: AbortSignal.timeout(20000),
+      }
+    );
+    const j: any = await res.json();
+    rawJson = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!rawJson) throw new Error(j?.error?.message || 'Gemini boş yanıt döndü');
+  } else if (env.AI) {
+    const runModel = async (model: string) =>
+      env.AI.run(model, {
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: rawSource.slice(0, 6000) },
+        ],
+        max_tokens: 1400,
+        temperature: 0.4,
+      });
+    let aiRes: any = null;
+    try {
+      aiRes = await runModel('@cf/meta/llama-3.3-70b-instruct-fp8-fast');
+    } catch {
+      aiRes = await runModel('@cf/meta/llama-3.1-8b-instruct');
+    }
+    rawJson = typeof aiRes?.response === 'string' ? aiRes.response : JSON.stringify(aiRes?.response || '');
+  } else {
+    throw new Error('AI binding veya GEMINI_API_KEY tanımlı değil');
+  }
+
+  const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
+  const match = cleaned.match(/\{[\s\S]*\}/);
+  const parsed = JSON.parse(match ? match[0] : cleaned);
+
+  return {
+    title: String(parsed.title || rawSource.slice(0, 80)).slice(0, 160),
+    category: String(parsed.category || 'Son Dakika').slice(0, 40),
+    summary: String(parsed.summary || parsed.content || '').replace(/\s+/g, ' ').slice(0, 160),
+    content: String(parsed.content || rawSource).trim(),
+    tgText: String(parsed.tgText || '').trim(),
+    xText: String(parsed.xText || '').trim(),
+    provider,
+  };
 }
 
 export async function getAutomationStates(db: any): Promise<Record<BroadcastJobKey, boolean>> {
@@ -284,11 +375,12 @@ async function postNewsToX(
   title: string,
   summary: string,
   fullUrl: string,
-  imageUrl?: string
+  imageUrl?: string,
+  customXText?: string
 ): Promise<{ ok: boolean; error?: string }> {
   const maxBody = 210;
-  const snippet = summary.length > maxBody ? summary.slice(0, maxBody - 3) + '...' : summary;
-  const tweetText = `🚨 ${title}\n\n${snippet}\n\n👉 ${fullUrl}\n#Kripto #Bitcoin`;
+  const body = customXText && customXText.trim() ? customXText.trim().slice(0, maxBody) : `🚨 ${title}\n\n${summary.length > 140 ? summary.slice(0, 137) + '...' : summary}`;
+  const tweetText = `${body}\n\n👉 ${fullUrl}\n#Kripto #Bitcoin`;
 
   const bufferToken = env.BUFFER_API_TOKEN || 'oJGStmn-jrbiB6qRMOAWqqNLP7mAM5mlvhuJK1cZP0i';
   const bufferChannel = env.BUFFER_CHANNEL_ID || '6afab208ece6dfde5fe0ae84';
@@ -316,26 +408,29 @@ export function mainMenuKeyboard() {
   return {
     inline_keyboard: [
       [
-        { text: '📰 Yeni Haber / İçerik', callback_data: 'cb:news_new' },
+        { text: '🤖 AI Haber Editörü', callback_data: 'cb:ai_new' },
+        { text: '📰 Manuel Haber Ekle', callback_data: 'cb:news_new' },
+      ],
+      [
         { text: '🗂️ Haberleri Yönet', callback_data: 'cb:haberler' },
-      ],
-      [
         { text: '⏰ Otomasyonlar', callback_data: 'cb:otomasyon' },
-        { text: '📢 Manuel Paylaş', callback_data: 'cb:yayin_menu' },
       ],
       [
-        { text: '📊 Canlı Piyasa Özeti', callback_data: 'cb:ozet' },
+        { text: '📢 Manuel Paylaş', callback_data: 'cb:yayin_menu' },
         { text: '📌 Sabit Pano', callback_data: 'cb:pano' },
       ],
       [
+        { text: '📊 Canlı Piyasa Özeti', callback_data: 'cb:ozet' },
         { text: '🌐 Sistem & API Sağlığı', callback_data: 'cb:sistem' },
-        { text: '🧹 Önbellek Temizle', callback_data: 'cb:purge' },
       ],
       [
         { text: '🚀 Deploy Durumu', callback_data: 'cb:deploy' },
-        { text: '📩 İletişim Kutusu', callback_data: 'cb:mesajlar' },
+        { text: '🧹 Önbellek Temizle', callback_data: 'cb:purge' },
       ],
-      [{ text: '🌐 Siteye Git', url: 'https://kriptonik.com/haber/' }],
+      [
+        { text: '📩 İletişim Kutusu', callback_data: 'cb:mesajlar' },
+        { text: '🌐 Siteye Git', url: 'https://kriptonik.com/haber/' },
+      ],
     ],
   };
 }
@@ -492,14 +587,15 @@ export async function processScheduledNews(env: TelegramAdminEnv) {
     const fullUrl = `https://kriptonik.com/haber/${row.slug}/`;
     const imgFull = row.image_url ? `https://kriptonik.com${row.image_url}` : undefined;
     if (token && env.TELEGRAM_CHAT_ID) {
-      const caption = `🚨 <b>${escapeHtml(String(row.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>\n\n<b>${escapeHtml(String(row.title))}</b>\n\n${escapeHtml(String(row.content).slice(0, 450))}\n\n🔗 ${fullUrl}`;
+      const tgBody = row.tg_text ? String(row.tg_text) : `<b>${escapeHtml(String(row.title))}</b>\n\n${escapeHtml(String(row.content).slice(0, 450))}`;
+      const caption = `🚨 <b>${escapeHtml(String(row.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>\n\n${tgBody}\n\n🔗 ${fullUrl}`;
       if (imgFull) {
         await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, imgFull, caption);
       } else {
         await sendTelegramMessage(token, env.TELEGRAM_CHAT_ID, caption);
       }
     }
-    await postNewsToX(env, String(row.title), String(row.summary), fullUrl, imgFull).catch(() => {});
+    await postNewsToX(env, String(row.title), String(row.summary), fullUrl, imgFull, row.x_text ? String(row.x_text) : undefined).catch(() => {});
     if (token) {
       await tgCall(token, 'sendMessage', {
         chat_id: adminId,
@@ -882,6 +978,10 @@ async function showDraftPreview(token: string, chatId: string, draft: any, messa
     inline_keyboard: [
       [{ text: `🚨 Son Dakika Bandı: ${draft.is_breaking ? 'AÇIK' : 'KAPALI'}`, callback_data: 'cb:draft_toggle_brk' }],
       [
+        ...(draft.raw_source ? [{ text: '🔄 AI ile Yeniden Yaz', callback_data: 'cb:ai_regen' }] : []),
+        { text: draft.image_file_id ? '🖼️ Görseli Değiştir' : '🖼️ Görsel Ekle', callback_data: 'cb:ai_add_img' },
+      ],
+      [
         { text: '✅ Sitede Yayınla', callback_data: 'cb:draft_pub:site' },
         { text: '📢 Site + Kanal', callback_data: 'cb:draft_pub:channel' },
       ],
@@ -890,18 +990,22 @@ async function showDraftPreview(token: string, chatId: string, draft: any, messa
       [{ text: '❌ Taslağı İptal Et', callback_data: 'cb:draft_cancel' }],
     ],
   };
-  const previewText = [
+  const parts = [
     `📝 <b>Haber Önizleme</b>`,
-    ``,
     `<b>Başlık:</b> ${escapeHtml(draft.title || '')}`,
-    `<b>Kategori:</b> ${escapeHtml(draft.category || 'Son Dakika')}`,
-    `<b>Görsel:</b> ${imgLabel}`,
+    `<b>Kategori:</b> ${escapeHtml(draft.category || 'Son Dakika')} · ${imgLabel}`,
     `<b>Üst Bant:</b> ${brkLabel}`,
     ``,
-    `<b>İçerik Özeti:</b>`,
-    escapeHtml(String(draft.content || '').slice(0, 380)) + (String(draft.content || '').length > 380 ? '...' : ''),
-  ].join('\n');
-  await sendOrEdit(token, chatId, messageId, previewText, kb);
+    `🌐 <b>Site Makalesi:</b>`,
+    escapeHtml(String(draft.content || '').slice(0, 320)) + (String(draft.content || '').length > 320 ? '...' : ''),
+  ];
+  if (draft.tg_text) {
+    parts.push('', `📢 <b>Telegram Önizleme:</b>`, String(draft.tg_text).slice(0, 320));
+  }
+  if (draft.x_text) {
+    parts.push('', `🐦 <b>X (Twitter) Önizleme:</b>`, `<code>${escapeHtml(String(draft.x_text))}</code>`);
+  }
+  await sendOrEdit(token, chatId, messageId, parts.join('\n'), kb);
 }
 
 async function publishDraft(
@@ -925,7 +1029,7 @@ async function publishDraft(
   const status = scheduledAt ? 'scheduled' : 'published';
 
   await env.LIQ_DB.prepare(
-    'INSERT INTO news_articles (slug, title, summary, content, category, image_file_id, image_url, is_breaking, status, scheduled_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO news_articles (slug, title, summary, content, category, image_file_id, image_url, is_breaking, status, scheduled_at, tg_text, x_text, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
   )
     .bind(
       slug,
@@ -938,6 +1042,8 @@ async function publishDraft(
       draft.is_breaking ? 1 : 0,
       status,
       scheduledAt || null,
+      draft.tg_text || null,
+      draft.x_text || null,
       Date.now()
     )
     .run();
@@ -961,12 +1067,13 @@ async function publishDraft(
   let xStatus = '';
 
   if ((mode === 'channel' || mode === 'all') && env.TELEGRAM_CHAT_ID) {
+    const tgBody = draft.tg_text
+      ? String(draft.tg_text)
+      : `<b>${escapeHtml(String(draft.title))}</b>\n\n${escapeHtml(String(draft.content).slice(0, 500))}${String(draft.content).length > 500 ? '...' : ''}`;
     const channelCaption = [
       `🚨 <b>${escapeHtml(String(draft.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>`,
       ``,
-      `<b>${escapeHtml(String(draft.title))}</b>`,
-      ``,
-      escapeHtml(String(draft.content).slice(0, 500)) + (String(draft.content).length > 500 ? '...' : ''),
+      tgBody,
       ``,
       `🔗 Haberin Tamamı: ${fullUrl}`,
     ].join('\n');
@@ -979,7 +1086,14 @@ async function publishDraft(
   }
 
   if (mode === 'all') {
-    const xRes = await postNewsToX(env, String(draft.title), summary, fullUrl, imgFull);
+    const xRes = await postNewsToX(
+      env,
+      String(draft.title),
+      summary,
+      fullUrl,
+      imgFull,
+      draft.x_text ? String(draft.x_text) : undefined
+    );
     xStatus = xRes.ok ? '\n• 🐦 X (Twitter) gönderisi de paylaşıldı.' : `\n• ⚠️ X gönderilemedi: ${escapeHtml(xRes.error || '')}`;
   }
 
@@ -1139,6 +1253,57 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
         '📢 <b>Manuel Bülten &amp; Rehber Paylaşımı</b>\nSeçtiğiniz içerik anında Telegram kanalına ve X hesabına gönderilir:',
         broadcastMenuKeyboard()
       );
+    } else if (data === 'cb:ai_new') {
+      await ensureNewsTables(env.LIQ_DB);
+      await env.LIQ_DB.prepare(
+        'INSERT OR REPLACE INTO bot_drafts (chat_id, step, title, content, category, image_file_id, is_breaking, tg_text, x_text, raw_source, updated_at) VALUES (?, ?, NULL, NULL, ?, NULL, 1, NULL, NULL, NULL, ?)'
+      )
+        .bind(chatId, 'awaiting_ai_raw', 'Son Dakika', Date.now())
+        .run();
+      await sendOrEdit(
+        token,
+        chatId,
+        msgId,
+        '🤖 <b>AI Haber Editörü</b>\n\nElinizdeki ham haberi, tweet\'i veya kaynak metni (İngilizce/Türkçe fark etmez) <b>olduğu gibi</b> buraya yapıştırın.\n<i>(İsterseniz fotoğrafın altına metin ekleyip doğrudan fotoğraf olarak da atabilirsiniz!)</i>',
+        { inline_keyboard: [[{ text: '❌ İptal Et', callback_data: 'cb:draft_cancel' }]] }
+      );
+    } else if (data === 'cb:ai_regen') {
+      await ensureNewsTables(env.LIQ_DB);
+      const draft = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
+      if (!draft?.raw_source) {
+        await sendOrEdit(token, chatId, msgId, '⚠️ Yeniden yazılacak kaynak metin bulunamadı.', mainMenuKeyboard());
+        return Response.json({ ok: true });
+      }
+      await sendOrEdit(token, chatId, msgId, '🤖 <i>Yapay zeka haberi yeniden yazıyor (Site + Telegram + X)...</i>');
+      try {
+        const ai = await generateAiNewsDraft(env, String(draft.raw_source));
+        await env.LIQ_DB.prepare(
+          'UPDATE bot_drafts SET title = ?, category = ?, content = ?, tg_text = ?, x_text = ?, updated_at = ? WHERE chat_id = ?'
+        )
+          .bind(ai.title, ai.category, ai.content, ai.tgText, ai.xText, Date.now(), chatId)
+          .run();
+        const updated = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
+        if (updated) await showDraftPreview(token, chatId, updated, msgId);
+      } catch (e: any) {
+        await sendOrEdit(token, chatId, msgId, `❌ AI hatası: ${escapeHtml(e?.message || 'Hata')}`, mainMenuKeyboard());
+      }
+    } else if (data === 'cb:ai_add_img') {
+      await ensureNewsTables(env.LIQ_DB);
+      await env.LIQ_DB.prepare('UPDATE bot_drafts SET step = ?, updated_at = ? WHERE chat_id = ?')
+        .bind('awaiting_image', Date.now(), chatId)
+        .run();
+      await sendOrEdit(
+        token,
+        chatId,
+        msgId,
+        '🖼️ Habere eklemek istediğiniz <b>fotoğrafı</b> buraya gönderin:',
+        {
+          inline_keyboard: [
+            [{ text: '⬅️ Önizlemeye Dön', callback_data: 'cb:draft_skip_img' }],
+            [{ text: '❌ İptal Et', callback_data: 'cb:draft_cancel' }],
+          ],
+        }
+      );
     } else if (data === 'cb:news_new') {
       await ensureNewsTables(env.LIQ_DB);
       await env.LIQ_DB.prepare(
@@ -1286,6 +1451,30 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     await ensureNewsTables(env.LIQ_DB);
     const draft = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
     if (draft) {
+      if (draft.step === 'awaiting_ai_raw' && rawText) {
+        const photoId =
+          Array.isArray(msg.photo) && msg.photo.length > 0 ? String(msg.photo[msg.photo.length - 1].file_id) : null;
+        await tgCall(token, 'sendChatAction', { chat_id: chatId, action: 'typing' });
+        const waitMsg = await tgCall(token, 'sendMessage', {
+          chat_id: chatId,
+          parse_mode: 'HTML',
+          text: '🤖 <i>Yapay zeka haberi analiz ediyor; Site, Telegram ve X formatları hazırlanıyor...</i>',
+        });
+        const waitMsgId = waitMsg?.result?.message_id as number | undefined;
+        try {
+          const ai = await generateAiNewsDraft(env, rawText);
+          await env.LIQ_DB.prepare(
+            'UPDATE bot_drafts SET step = ?, title = ?, category = ?, content = ?, tg_text = ?, x_text = ?, raw_source = ?, image_file_id = COALESCE(?, image_file_id), updated_at = ? WHERE chat_id = ?'
+          )
+            .bind('ready', ai.title, ai.category, ai.content, ai.tgText, ai.xText, rawText, photoId, Date.now(), chatId)
+            .run();
+          const updated = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
+          if (updated) await showDraftPreview(token, chatId, updated, waitMsgId);
+        } catch (e: any) {
+          await sendOrEdit(token, chatId, waitMsgId, `❌ AI dönüştürme hatası: ${escapeHtml(e?.message || 'Hata')}`, mainMenuKeyboard());
+        }
+        return Response.json({ ok: true });
+      }
       if (draft.step === 'awaiting_title' && rawText) {
         await env.LIQ_DB.prepare('UPDATE bot_drafts SET step = ?, title = ?, updated_at = ? WHERE chat_id = ?')
           .bind('awaiting_content', rawText.slice(0, 180), Date.now(), chatId)
@@ -1356,6 +1545,19 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     await sendRecentContacts(token, chatId, env);
   } else if (cmd === '/haberler') {
     await sendNewsManager(token, chatId, env);
+  } else if (cmd === '/ai') {
+    await ensureNewsTables(env.LIQ_DB);
+    await env.LIQ_DB.prepare(
+      'INSERT OR REPLACE INTO bot_drafts (chat_id, step, title, content, category, image_file_id, is_breaking, tg_text, x_text, raw_source, updated_at) VALUES (?, ?, NULL, NULL, ?, NULL, 1, NULL, NULL, NULL, ?)'
+    )
+      .bind(chatId, 'awaiting_ai_raw', 'Son Dakika', Date.now())
+      .run();
+    await tgCall(token, 'sendMessage', {
+      chat_id: chatId,
+      parse_mode: 'HTML',
+      text: '🤖 <b>AI Haber Editörü</b>\n\nElinizdeki ham haberi veya kaynak metni olduğu gibi yapıştırın; Site, Telegram ve X için öngösterim hazırlayayım:',
+      reply_markup: { inline_keyboard: [[{ text: '❌ İptal Et', callback_data: 'cb:draft_cancel' }]] },
+    });
   } else if (cmd === '/haber') {
     await ensureNewsTables(env.LIQ_DB);
     await env.LIQ_DB.prepare(
@@ -1443,6 +1645,7 @@ export async function setupTelegramAdminBot(env: TelegramAdminEnv): Promise<Resp
   const commandsRes = await tgCall(env.TELEGRAM_BOT_TOKEN, 'setMyCommands', {
     commands: [
       { command: 'menu', description: 'Yönetici kokpitini aç' },
+      { command: 'ai', description: 'Ham metni AI ile Site+TG+X haberine çevir' },
       { command: 'otomasyon', description: 'Günlük otomasyon takvimini yönet' },
       { command: 'haber', description: 'Görselli / planlı yeni haber ekle' },
       { command: 'haberler', description: 'Eklenen haberleri yönet' },
