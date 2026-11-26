@@ -1,0 +1,133 @@
+{
+  "slug": "blockchain-trilemma-nedir",
+  "title": "Blockchain Trilemma nedir? Ölçeklenebilirlik, güvenlik ve merkeziyetsizlik",
+  "description": "Blockchain trilemma (üçlem) kavramı nedir? Ağların ölçeklenebilirlik, güvenlik ve merkeziyetsizlik arasındaki dengeyi nasıl kurduğunu inceleyen rehber.",
+  "category": "Teknoloji",
+  "intro": "Her blokzincir ağı aynı anda hem çok hızlı hem son derece güvenli hem de herkesin katılabileceği kadar merkeziyetsiz olmak ister. Ancak Ethereum'un kurucularından Vitalik Buterin tarafından popülerleştirilen 'Blockchain Trilemma' (Blokzincir Üçlemi), tek katmanlı bir tasarımda bu üç özelliğin tamamını aynı anda en üst düzeye çıkarmanın ne kadar zor olduğunu ortaya koyar. Bir ağın mimari tercihlerini anlamak, teknik sınırlarını da doğru görmeyi sağlar.",
+  "sections": [
+    {
+      "heading": "Üçlemin kökeni ve temel kavramlar",
+      "paragraphs": [
+        "Geleneksel merkezi veri tabanları saniyede on binlerce işlemi kolayca işleyebilir çünkü veriyi doğrulayan tek bir sunucu veya kurum vardır. Buna karşılık açık bir blokzincirde her işlemin dünyanın dört bir yanındaki bağımsız düğümler tarafından doğrulanması ve mutabakata bağlanması gerekir. Bu gereklilik, tasarım aşamasında kaçınılmaz ödünleşimler (trade-offs) doğurur.",
+        "Blockchain Trilemma, bir ağın şu üç temel özellikten genellikle ikisini önceliklendirip üçüncüsünden belirli ölçüde ödün vermek zorunda kalmasını tanımlar: Merkeziyetsizlik (ağı tek bir merkezin kontrol etmemesi), Güvenlik (saldırılara ve sahte işlemlere karşı direnç) ve Ölçeklenebilirlik (artan kullanıcı ve işlem hacmini düşük maliyetle karşılayabilme)."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-scalability",
+        "binance-trilemma"
+      ]
+    },
+    {
+      "heading": "Mimari ödünleşimler nasıl çalışır?",
+      "paragraphs": [
+        "Bir blokzincirin blok boyutunu veya blok üretim hızını artırarak ölçeklenebilirliği yükseltmek teorik olarak mümkündür. Ancak bloklar büyüdüğünde ve saniyeler içinde dolduğunda, tüm zincir geçmişini indirip doğrulayabilecek düğümlerin yüksek depolama, RAM ve internet bant genişliğine sahip olması gerekir. Bu donanım maliyeti arttıkça sıradan kullanıcılar düğüm çalıştırmaktan vazgeçer ve ağ daha az sayıda güçlü sunucunun elinde merkezileşmeye başlar.",
+        "Varsayımsal bir karşılaştırma yapalım: Bir ağ ortalama 10 saniyede bir 1 MB blok üretiyorsa, yıllık ham veri artışı yaklaşık 3,15 TB olur ve standart bir ev bilgisayarı bu veriyi doğrulayabilir. Aynı ağ kapasiteyi 20 katına çıkarıp saniyede 2 MB veri üretirse, yıllık veri yükü 63 TB'ı aşar ve düğüm işletimi yalnızca kurumsal veri merkezlerinin yapabileceği bir işe dönüşür. Tersi durumda, düğüm gereksinimini çok düşük tutan ağlar ise yüksek merkeziyetsizlik ve güvenlik sağlarken saniyede yalnızca sınırlı sayıda işlem onaylayabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-scalability",
+        "coinbase-trilemma"
+      ]
+    },
+    {
+      "heading": "Farklı blokzincirler bu üçlemi nasıl aşmaya çalışır?",
+      "paragraphs": [
+        "Modern kripto ekosistemi, trilemma kısıtını tek bir katmanda zorlamak yerine farklı mimari yaklaşımlarla çözmeye yönelmiştir. Ağları değerlendirirken hangi özelliğin ana katmanda korunduğuna ve ölçeklenmenin nerede sağlandığına bakmak gerekir.",
+        "Sektörde öne çıkan başlıca çözüm stratejileri şunlardır:"
+      ],
+      "bullets": [
+        "Katman-2 (Layer-2) Rollup Mimarisi: Güvenlik ve merkeziyetsizliği ana zincire (örneğin Ethereum) bırakıp, işlemlerin yürütülmesini üst katmana taşıyarak ölçeklenebilirlik sağlar.",
+        "Parçalama (Sharding) ve Veri Örnekleme: Ağdaki veriyi ve doğrulama yükünü tüm düğümlere tek tek yüklemek yerine alt parçalara veya veri erişilebilirliği katmanlarına böler.",
+        "Paralel Yürütme ve Yüksek Donanım: Solana gibi monolitik ağlar, donanım gereksinimini yükselterek ve işlemleri paralel çekirdeklere dağıtarak tek katmanda yüksek hız hedefler.",
+        "Uygulamaya Özel Zincirler (Appchains): Yoğun kullanılan uygulamaların kendi özel blokzincirlerini kurarak ana ağdaki tıkanıklıktan etkilenmemesini sağlar."
+      ],
+      "sourceIds": [
+        "eth-scalability",
+        "binance-trilemma"
+      ]
+    },
+    {
+      "heading": "Değerlendirme hataları ve dikkat edilmesi gereken sınırlar",
+      "paragraphs": [
+        "Bir blokzincir projesini incelerken yalnızca yüksek TPS (saniyedeki işlem sayısı) veya sıfıra yakın işlem ücreti vaatlerine odaklanmak sık yapılan bir hatadır. Çok yüksek hız sunan bir ağda toplam aktif doğrulayıcı sayısı düşükse veya doğrulayıcıların büyük bölümü aynı bulut sağlayıcısında barınıyorsa, ölçeklenebilirlik uğruna merkeziyetsizlikten ve sansür direncinden ciddi ödün verilmiş olabilir.",
+        "Benzer şekilde, Katman-2 ağları trilemmayı hafifletse de köprü sözleşmeleri veya merkezi sıralayıcı (sequencer) bileşenleri üzerinden yeni güven varsayımları ekleyebilir. Her mimarinin güçlü ve zayıf yönlerini teknik verilerle okumak önemlidir; bu rehber herhangi bir ağın veya varlığın tercih edilmesine yönelik yatırım tavsiyesi vermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-trilemma",
+        "coinbase-trilemma"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Blockchain Trilemma kesin bir doğa yasası mıdır?",
+      "answer": "Matematiksel bir imkansızlık teoremi değildir; mevcut dağıtık sistem teknolojilerinde tek bir katmanda karşılaşılan pratik mühendislik ödünleşimini ifade eder. Katman-2 ve modüler tasarımlar bu sınırı esnetmeyi amaçlar."
+    },
+    {
+      "question": "Bitcoin ve Ethereum trilemmanın hangi ayaklarını önceliklendirir?",
+      "answer": "Her iki ağ da ana katmanlarında (Layer-1) güvenlik ve merkeziyetsizliği önceliklendirir. Ölçeklenebilirlik ihtiyacını ise Lightning Network veya Rollup gibi katman-2 çözümleriyle karşılarlar."
+    },
+    {
+      "question": "Düğüm (node) çalıştırmanın zorlaşması neden bir sorundur?",
+      "answer": "Bağımsız kullanıcıların ağ kurallarını kendi cihazlarında doğrulaması zorlaştıkça, işlem geçerliliği konusunda az sayıdaki büyük operatöre güvenmek zorunda kalınır ve bu da merkeziyetsizliği zayıflatır."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/blockchain-trilemma-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/blockchain-trilemma-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/blockchain-trilemma-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Blockchain Trilemma nedir? Ölçeklenebilirlik, güvenlik ve merkeziyetsizlik — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "blockchain",
+  "sources": [
+    {
+      "id": "eth-scalability",
+      "title": "Ethereum.org — Scaling and the scalability trilemma",
+      "url": "https://ethereum.org/en/developers/docs/scaling/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-trilemma",
+      "title": "Binance Academy — What Is the Blockchain Trilemma?",
+      "url": "https://academy.binance.com/en/articles/what-is-the-blockchain-trilemma",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "coinbase-trilemma",
+      "title": "Coinbase Learn — What is the blockchain trilemma?",
+      "url": "https://www.coinbase.com/learn/crypto-basics/what-is-the-blockchain-trilemma",
+      "organization": "Coinbase",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Tüm kripto rehberleri"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "blockchain trilemma nedir",
+    "blokzincir üçlemi",
+    "ölçeklenebilirlik",
+    "merkeziyetsizlik",
+    "blokzincir güvenliği",
+    "katman 2 ölçekleme",
+    "tps nedir",
+    "vitalik buterin trilemma"
+  ],
+  "summary": "Blockchain Trilemma, bir ağın aynı anda ölçeklenebilirlik, güvenlik ve merkeziyetsizlik hedeflerini tek katmanda en üst düzeye çıkarırken karşılaştığı mühendislik dengesini açıklar. Modern ağlar bu kısıtı Rollup, modüler veri katmanı veya paralel yürütme gibi mimarilerle aşmaya çalışmaktadır.",
+  "relatedGuides": [
+    "katman-2-aglari-karsilastirma",
+    "bitcoin-nedir-nasil-calisir",
+    "staking-likit-staking-restaking"
+  ]
+}

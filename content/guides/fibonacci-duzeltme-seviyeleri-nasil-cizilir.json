@@ -1,0 +1,133 @@
+{
+  "slug": "fibonacci-duzeltme-seviyeleri-nasil-cizilir",
+  "title": "Fibonacci düzeltme seviyeleri nedir? 0.618 oranı nasıl yorumlanır?",
+  "description": "Fibonacci düzeltme seviyeleri nasıl çizilir? Kripto grafiklerinde 0.382, 0.5 ve 0.618 altın oran seviyelerinin teknik anlamı ve çizim hataları.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/fibonacci-duzeltme-seviyeleri-nasil-cizilir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/fibonacci-duzeltme-seviyeleri-nasil-cizilir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/fibonacci-duzeltme-seviyeleri-nasil-cizilir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Fibonacci düzeltme seviyeleri nedir? 0.618 oranı nasıl yorumlanır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "analysis",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/kripto/bitcoin/",
+    "label": "Bitcoin grafik ve verileri"
+  },
+  "keywords": [
+    "Fibonacci düzeltme seviyeleri",
+    "Fibonacci nasıl çizilir",
+    "0.618 altın oran",
+    "Fibonacci retracement kripto",
+    "0.382 ve 0.5 seviyeleri",
+    "kripto teknik analiz",
+    "swing high swing low",
+    "Fibonacci destek direnç"
+  ],
+  "summary": "Fibonacci düzeltme (retracement) seviyeleri, belirgin bir fiyat dalgasının ardından oluşabilecek geri çekilme bölgelerini oransal olarak haritalayan bir teknik analiz aracıdır. En çok izlenen 0.382, 0.5 ve 0.618 seviyeleri, fiyatın tepki verebileceği potansiyel alanları gösterir.",
+  "intro": "Bir kripto varlık sert bir yükseliş veya düşüş dalgası tamamladığında, ardından gelen karşı yönlü geri çekilmenin nerede dengelenebileceği en sık sorulan sorulardan biridir. Fibonacci düzeltme aracı, İtalyan matematikçi Leonardo Fibonacci'nin sayı dizisinden türetilen oranları kullanarak bu fiyat aralığını yatay seviyelere böler. Ancak bu oranların sihirli bir fizik kuralı değil, piyasa katılımcılarının ortak izleme noktaları olduğunu unutmamak gerekir.",
+  "sections": [
+    {
+      "heading": "Fibonacci düzeltmesi nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Fiyatlar hiçbir zaman düz bir çizgi halinde ilerlemez; her güçlü trend dalgasının ardından kâr realizasyonu veya tepki alımlarıyla oluşan düzeltme hareketleri gelir. Yatay destek-direnç bölgelerinin net olmadığı yeni fiyat keşfi alanlarında, geri çekilmenin derinliğini ölçmek için standart bir ölçeğe ihtiyaç duyulur.",
+        "Fibonacci düzeltme aracı, seçilen bir dip ile tepe arasındaki toplam mesafeyi yüzdelik dilimlere ayırarak olası tepki bölgelerini önceden görünür kılar. Birçok algoritmik sistemin ve teknik analistin aynı oranları izlemesi, bu seviyelerin kendi kendini gerçekleştiren bir referans çerçevesine dönüşmesine katkıda bulunur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-fib",
+        "tradingview-fib"
+      ]
+    },
+    {
+      "heading": "Oranların kaynağı ve varsayımsal sayısal örnek",
+      "paragraphs": [
+        "Fibonacci dizisinde (1, 1, 2, 3, 5, 8, 13, 21, 34...) her sayı kendisinden önceki iki sayının toplamıdır. Dizideki bir sayının kendisinden sonraki sayıya oranı 0.618'e (Altın Oran'ın tersi), iki sonraki sayıya oranı 0.382'ye ve üç sonraki sayıya oranı 0.236'ya yaklaşır. Teknik analizde bu oranlara ek olarak %50 geri çekilmeyi temsil eden 0.5 seviyesi ve derin düzeltmeler için 0.786 seviyesi de kullanılır.",
+        "Varsayımsal bir örnek üzerinden hesaplayalım: Bir kripto varlık 20.000 dolarlık belirgin bir dipten 30.000 dolarlık bir tepeye yükselmiş olsun. Toplam yükseliş aralığı 10.000 dolardır. Bu hareketin 0.382 düzeltmesi = 30.000 - (10.000 × 0,382) = 26.180 dolar; 0.5 düzeltmesi = 25.000 dolar; 0.618 düzeltmesi ise 30.000 - (10.000 × 0,618) = 23.820 dolar seviyesine denk gelir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-fib",
+        "binance-fib"
+      ]
+    },
+    {
+      "heading": "Doğru çizim yönü ve seviyelerin yorumlanması",
+      "paragraphs": [
+        "Fibonacci düzeltmesi çizilirken yön seçimi kritik önem taşır. Yükseliş dalgasının geri çekilmesi ölçülüyorsa çizim en belirgin dipten (Swing Low) tepeye (Swing High) doğru; düşüş dalgasının tepki yükselişi ölçülüyorsa tepeden dibe doğru yapılır. Çizimin fitil uçlarından mı yoksa mum gövdelerinden mi yapılacağı konusunda grafik boyunca tutarlı kalmak gerekir.",
+        "Piyasada her oranın ifade ettiği düzeltme derinliği farklı yorumlanır:"
+      ],
+      "bullets": [
+        "0.236 ve 0.382 seviyeleri: Güçlü trendlerde görülen sığ geri çekilme bölgelerini temsil eder; alıcı iştahının yüksek kaldığına işaret edebilir.",
+        "0.5 seviyesi: Teknik olarak bir Fibonacci oranı olmasa da hareketin tam yarısının geri alındığı psikolojik denge noktasıdır.",
+        "0.618 seviyesi (Altın Oran): Derin ama ana trend yapısını bozmayan en kritik düzeltme eşiği olarak yakından izlenir.",
+        "0.786 seviyesi: Derin geri çekilmelerde son savunma bölgesi olarak görülür; bunun altındaki kapanışlar trendin tamamen zayıfladığına işaret edebilir."
+      ],
+      "sourceIds": [
+        "tradingview-fib",
+        "binance-fib"
+      ]
+    },
+    {
+      "heading": "Öznel çizim hatası ve doğrulama eksikliği",
+      "paragraphs": [
+        "Fibonacci aracının en büyük zayıflığı öznelliktir. Aynı grafiğe bakan iki farklı kişi, farklı tepe ve dip noktalarını seçerek birbirinden tamamen farklı düzeltme seviyeleri çizebilir. Özellikle çok kısa zaman dilimlerinde (örneğin 5 dakikalık grafiklerde) oluşan gürültülü dalgalara Fibonacci çekmek yanıltıcı sonuçlar üretir.",
+        "Ayrıca 0.618 seviyesine gelen fiyatın mutlaka oradan döneceği varsayımı büyük bir hatadır. Fiyat bu seviyeyi hiçbir tepki vermeden kırıp geçebilir. Fibonacci seviyeleri tek başına bir işlem emri değil, yalnızca eski destek-direnç bölgeleri veya hacim profiliyle kesiştiğinde (konfluens) anlam kazanan referans çizgileridir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-fib",
+        "tradingview-fib"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Fibonacci çizerken mum fitilleri mi yoksa gövdeleri mi seçilmelidir?",
+      "answer": "Yaygın pratik en uç fitil (iğne) noktalarını seçmektir çünkü o noktalar piyasanın ulaştığı gerçek likidite sınırlarını gösterir. Ancak bazı analistler kapanış fiyatlarını esas alarak gövdeleri kullanır; önemli olan aynı grafikte tek bir yönteme sadık kalmaktır."
+    },
+    {
+      "question": "0.618 seviyesi kırılırsa ne olur?",
+      "answer": "Fiyatın 0.618 seviyesinin altında kalıcı kapanışlar yapması, önceki yükseliş dalgasının büyük ölçüde zayıfladığını ve düzeltmenin 0.786 seviyesine veya başlangıç noktasına kadar derinleşebileceğini düşündürür."
+    },
+    {
+      "question": "Fibonacci düzeltmesi hangi zaman dilimlerinde daha tutarlıdır?",
+      "answer": "Günlük, haftalık ve 4 saatlik gibi yüksek zaman dilimlerindeki belirgin dalgalar daha fazla piyasa katılımcısı tarafından izlendiği için düşük zaman dilimlerine kıyasla daha anlamlı referanslar sunar."
+    }
+  ],
+  "sources": [
+    {
+      "id": "investopedia-fib",
+      "title": "Investopedia — What Are Fibonacci Retracement Levels?",
+      "url": "https://www.investopedia.com/terms/f/fibonacciretracement.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "tradingview-fib",
+      "title": "TradingView — Fib Retracement Tool Guide",
+      "url": "https://www.tradingview.com/support/solutions/43000518162-fib-retracement/",
+      "organization": "TradingView",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-fib",
+      "title": "Binance Academy — A Guide to Mastering Fibonacci Retracement",
+      "url": "https://academy.binance.com/en/articles/a-guide-to-mastering-fibonacci-retracement",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto",
+    "temel-vs-teknik-analiz"
+  ]
+}

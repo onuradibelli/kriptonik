@@ -1,0 +1,133 @@
+{
+  "slug": "macd-indikatoru-nasil-okunur",
+  "title": "MACD indikatörü nasıl okunur? Sinyal çizgisi ve histogram",
+  "description": "MACD indikatörü nasıl okunur? Kripto grafiklerinde MACD çizgisi, sinyal çizgisi kesişimleri, sıfır hattı ve histogram çubuklarının anlamı.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/macd-indikatoru-nasil-okunur-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/macd-indikatoru-nasil-okunur-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/macd-indikatoru-nasil-okunur-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "MACD indikatörü nasıl okunur? Sinyal çizgisi ve histogram — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "analysis",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/performans/",
+    "label": "Varlık performans ısı haritası"
+  },
+  "keywords": [
+    "MACD indikatörü nasıl okunur",
+    "MACD nedir",
+    "sinyal çizgisi kesişimi",
+    "MACD histogram",
+    "hareketli ortalama yakınsama ıraksama",
+    "kripto teknik analiz",
+    "EMA 12 ve 26",
+    "MACD sıfır çizgisi"
+  ],
+  "summary": "MACD (Hareketli Ortalama Yakınsama Iraksama), iki farklı üssel hareketli ortalama arasındaki mesafeyi ölçerek trend yönünü ve momentum değişimlerini izleyen bir göstergedir. MACD çizgisi, sinyal çizgisi ve histogram bileşenlerinden oluşur.",
+  "intro": "Fiyat grafiklerinde yalnızca tek bir hareketli ortalamaya bakmak, trendin hızlanıp hızlanmadığını anlamak için çoğu zaman yetersiz kalır. Gerald Appel tarafından 1970'lerin sonunda geliştirilen MACD, kısa ve uzun vadeli iki hareketli ortalamanın birbirine yaklaşmasını veya uzaklaşmasını ölçerek hem trend takibini hem de momentum okumasını tek pencerede birleştirir. Ancak gecikmeli yapısı nedeniyle sinyallerin sınırlarını doğru kavramak kritik önem taşır.",
+  "sections": [
+    {
+      "heading": "MACD hangi sorunu çözer ve bileşenleri nelerdir?",
+      "paragraphs": [
+        "Hareketli ortalamalar fiyatın genel yönünü gösterse de, kısa vadeli ivmenin uzun vadeli ortalamadan ne kadar ayrıştığını görsel olarak okumak her zaman kolay değildir. MACD, bu iki ortalama arasındaki farkı sıfır merkezli bir osilatöre dönüştürerek yakınsama (birbirine yaklaşma) ve ıraksama (birbirinden uzaklaşma) dinamiklerini somutlaştırır.",
+        "Gösterge üç temel parçadan oluşur: Kısa ve uzun EMA farkını gösteren MACD çizgisi, bu çizginin kendi ortalaması olan sinyal çizgisi ve ikisi arasındaki farkı görselleştiren histogram çubukları. Bu üçlü yapı, trendin yalnızca yönünü değil, aynı zamanda ivme kazanıp kaybettiğini de izlemeye yardımcı olur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-macd",
+        "tradingview-macd"
+      ]
+    },
+    {
+      "heading": "Hesaplama mantığı ve varsayımsal sayısal örnek",
+      "paragraphs": [
+        "Standart MACD ayarları (12, 26, 9) olarak tanımlanır. İlk adımda 12 periyotluk Üssel Hareketli Ortalama (EMA 12) değerinden 26 periyotluk Üssel Hareketli Ortalama (EMA 26) değeri çıkarılır; elde edilen sonuç MACD çizgisidir. Ardından MACD çizgisinin 9 periyotluk EMA'sı hesaplanarak Sinyal Çizgisi oluşturulur. Histogram ise (MACD Çizgisi - Sinyal Çizgisi) farkıdır.",
+        "Varsayımsal bir örnek üzerinden bakalım: Bir kripto varlıkta güncel EMA 12 değeri 42.500 dolar, EMA 26 değeri ise 41.200 dolar olsun. Bu durumda MACD çizgisi 42.500 - 41.200 = +1.300 değerini alır. Eğer MACD çizgisinin 9 periyotluk ortalaması olan Sinyal Çizgisi +950 seviyesindeyse, Histogram = 1.300 - 950 = +350 olarak sıfırın üzerinde pozitif bir çubuk oluşturur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-macd",
+        "binance-macd"
+      ]
+    },
+    {
+      "heading": "Pratikte MACD nasıl okunur?",
+      "paragraphs": [
+        "Analistler MACD grafiğini okurken üç ana etkileşime odaklanır: çizgi kesişimleri, sıfır hattı geçişleri ve histogram çubuklarının eğimi. Kesişimler kısa vadeli momentum kaymalarını gösterirken, sıfır çizgisi geçişleri daha geniş kapsamlı trend değişimlerini teyit etmek için izlenir.",
+        "Histogram çubuklarının boyunun uzayıp kısalması ise kesişim henüz gerçekleşmeden momentumdaki yavaşlamayı fark etme imkanı tanır:"
+      ],
+      "bullets": [
+        "Sinyal çizgisi kesişimi: MACD çizgisinin sinyal çizgisini yukarı kesmesi pozitif momentum artışı, aşağı kesmesi ise negatif momentum artışı olarak okunur.",
+        "Sıfır hattı geçişi: MACD'nin sıfırın üzerine çıkması EMA 12'nin EMA 26'yı aştığını (pozitif trend eğilimi), altına inmesi ise tersini gösterir.",
+        "Histogram eğimi: Sıfırın üzerindeki çubukların boyu kısalmaya başlarsa yükseliş ivmesinin yavaşladığı, uzarsa hızlandığı anlaşılır.",
+        "Fiyat-MACD uyumsuzluğu: Fiyat yeni tepe yaparken MACD veya histogramın daha düşük tepe üretmesi ivme kaybına işaret edebilir."
+      ],
+      "sourceIds": [
+        "tradingview-macd",
+        "binance-macd"
+      ]
+    },
+    {
+      "heading": "Gecikme riski ve yatay piyasa sınırları",
+      "paragraphs": [
+        "MACD geçmiş fiyatların hareketli ortalamalarına dayandığı için doğası gereği gecikmeli (lagging) bir göstergedir. Sert ve ani fiyat sıçramalarında MACD kesişimi, hareketin büyük bir kısmı tamamlandıktan sonra gerçekleşebilir. Bu durum, kesişimi tek başına giriş-çıkış kuralı olarak kullanan kişilerde geç kalma sorununa yol açar.",
+        "İkinci önemli sınır ise yatay (range) piyasalarda görülür. Belirgin bir trendin olmadığı sıkışma dönemlerinde EMA 12 ve EMA 26 sık sık iç içe geçer; bu da MACD'nin çok sayıda hatalı ve kısa ömürlü kesişim (whipsaw) üretmesine neden olur. Bu nedenle göstergenin piyasa yapısı ve hacim verileriyle birlikte değerlendirilmesi gerekir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-macd",
+        "tradingview-macd"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "MACD neden 0 ile 100 arasında sabitlenmiş değildir?",
+      "answer": "RSI gibi sınırlı osilatörlerden farklı olarak MACD, iki hareketli ortalama arasındaki mutlak fiyat farkını ölçer. Varlığın fiyatı yükseldikçe veya volatilite arttıkça MACD değerleri teorik bir üst veya alt sınıra takılmadan genişleyebilir."
+    },
+    {
+      "question": "MACD (12, 26, 9) ayarları değiştirilmeli midir?",
+      "answer": "Standart (12, 26, 9) ayarı piyasadaki çoğu katılımcı tarafından izlendiği için ortak referans değeri taşır. Ayarları küçültmek daha erken ama daha gürültülü sinyaller üretirken, büyütmek sinyalleri geciktirir."
+    },
+    {
+      "question": "Histogram sıfıra yaklaştığında ne anlama gelir?",
+      "answer": "Histogramın sıfıra yaklaşması, MACD çizgisi ile sinyal çizgisi arasındaki farkın daraldığını ve kısa vadeli momentumun mevcut trend yönünde zayıfladığını gösterir; sıfır noktasına ulaştığında iki çizgi kesişir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "investopedia-macd",
+      "title": "Investopedia — Moving Average Convergence/Divergence (MACD)",
+      "url": "https://www.investopedia.com/terms/m/macd.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "tradingview-macd",
+      "title": "TradingView — Moving Average Convergence Divergence (MACD)",
+      "url": "https://www.tradingview.com/support/solutions/43000502344-macd-moving-average-convergence-divergence/",
+      "organization": "TradingView",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-macd",
+      "title": "Binance Academy — MACD Indicator Explained",
+      "url": "https://academy.binance.com/en/articles/macd-indicator-explained",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto",
+    "temel-vs-teknik-analiz"
+  ]
+}

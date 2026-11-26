@@ -1,0 +1,133 @@
+{
+  "slug": "limit-piyasa-ve-stop-emir-farklari",
+  "title": "Limit, piyasa (Market) ve stop-limit emir türleri farkları",
+  "description": "Limit, piyasa (market) ve stop-limit emir türleri nasıl çalışır? Kayma (slippage), maker/taker komisyon farkı ve emir defteri mantığını öğrenin.",
+  "category": "Risk Yönetimi",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Komisyon ve emir hesaplayıcı"
+  },
+  "intro": "Kripto borsalarında doğru emir türünü seçmek, yalnızca işlemi gerçekleştirmek değil aynı zamanda işlem maliyetini ve fiyat kaymasını (slippage) yönetmek anlamına gelir. Piyasa, limit ve stop-limit emirleri; emir defterinde (order book) farklı önceliklerle işlenir ve farklı komisyon dilimlerine tabi tutulur. Bu rehberde üç temel emir türünün mekanizmasını ve kullanım sınırlarını inceliyoruz.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Emir Türleri Hangi Sorunu Çözer?",
+      "paragraphs": [
+        "Bir dijital varlık piyasasında alıcılar ve satıcılar sürekli olarak fiyat ve miktar tekliflerini emir defterine iletir. Piyasa katılımcısının temel ikilemi hız ile fiyat kesinliği arasında bir tercih yapmaktır: İşlemin anında gerçekleşmesini mi istiyorsunuz, yoksa yalnızca belirlediğiniz fiyattan mı gerçekleşmesini bekleyeceksiniz?",
+        "Piyasa (Market) emri hız odaklıdır ve emir defterindeki mevcut en iyi karşı tekliflerle anında eşleşir. Limit emri ise fiyat kesinliği sunar; varlığı belirlediğiniz fiyattan veya daha avantajlı bir seviyeden alıp satmanıza olanak tanır ancak fiyat o seviyeye ulaşmazsa emir gerçekleşmez. Stop-limit emri ise belirli bir tetikleme (trigger) fiyatına ulaşıldığında otomatik olarak bir limit emri üreterek risk kontrolü veya kırılım takibi sağlar."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-orders",
+        "investopedia-orders"
+      ]
+    },
+    {
+      "heading": "Emir Defteri ve Komisyon Matematiği Nasıl İşler?",
+      "paragraphs": [
+        "Limit emirleri genellikle emir defterine likidite eklediği için 'Maker' (piyasa yapıcı) statüsünde değerlendirilir ve daha düşük komisyon oranıyla ücretlendirilir. Piyasa emirleri ise defterdeki mevcut likiditeyi tükettiği için 'Taker' (piyasa alıcı) komisyonuna tabidir. Ancak mevcut piyasa fiyatının üzerinde verilen bir alış limit emri veya altında verilen bir satış limit emri anında eşleşeceği için taker olarak işlenir.",
+        "Varsayımsal bir örnek üzerinden inceleyelim: Bir varlığın güncel fiyatı 50.000 dolar iken 10.000 dolarlık bir işlemde yüzde 0,02 maker ve yüzde 0,05 taker komisyonu uygulandığını düşünelim. Limit emriyle deftere yazılan işlemde 2 dolar komisyon ödenirken, piyasa emrinde 5 dolar komisyon kesilir. Ayrıca sığ bir emir defterinde verilen piyasa emri, birden fazla fiyat kademesini süpürerek ortalama giriş fiyatını kaydırabilir (slippage); bu da görünen fiyata ek gizli bir maliyet doğurur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-orders",
+        "bybit-orders"
+      ]
+    },
+    {
+      "heading": "Pratikte Hangi Emir Türü Ne Zaman Seçilir?",
+      "paragraphs": [
+        "Stop-limit emirleri iki ayrı fiyat parametresi gerektirir: Stop (tetikleme) fiyatı ve Limit (gerçekleşme) fiyatı. Fiyat tetikleme seviyesine dokunduğunda sistem emir defterine limit emri gönderir. Özellikle sert düşüşlerde stop ve limit fiyatlarını birebir aynı yazmak, fiyatın boşluk bırakarak (gap) limitin altına inmesine ve emrin hiç dolmamasına yol açabilir.",
+        "Bu nedenle pratikte emir türü seçimi piyasanın likidite derinliğine, oynaklığa ve işlemin aciliyetine göre şekillendirilir:"
+      ],
+      "bullets": [
+        "Piyasa (Market) Emri: Yüksek likiditeli paritelerde hızın fiyat hassasiyetinden önemli olduğu durumlarda kullanılır; düşük hacimli tahtalarda yüksek kayma riski taşır.",
+        "Limit Emri: Belirli bir destek/direnç seviyesinde sabırla beklemek ve maker komisyon avantajından yararlanmak için tercih edilir.",
+        "Stop-Limit Emri: Zarar durdurma (stop-loss) veya direnç kırılımında işlem açma senaryolarında kullanılır; limit fiyatı, tetikleme fiyatından bir miktar toleranslı belirlenir.",
+        "Post-Only (Sadece Yapıcı) Seçeneği: Limit emrinin yanlışlıkla anında eşleşip taker komisyonu ödemesini engellemek için aktif edilir."
+      ],
+      "sourceIds": [
+        "bybit-orders",
+        "investopedia-orders"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "En sık yapılan hatalardan biri, yüksek oynaklık anlarında piyasa emri kullanarak beklenenden çok daha kötü bir ortalama fiyattan eşleşmektir. Haber akışlarının yoğun olduğu dakikalarda alım-satım makası (spread) açılır ve piyasa emri defterdeki en uzak kademelere kadar ilerleyebilir.",
+        "Bir diğer kritik hata ise stop-limit emrini mutlak koruma sanmaktır. Fiyat sert bir mumla tetikleme ve limit aralığının dışına taşarsa stop-limit emri açık kalır ve zarar büyümeye devam eder. Mutlak çıkış garantisi aranan senaryolarda stop-limit yerine stop-market emri mekanizmasının farkını bilmek gerekir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-orders",
+        "investopedia-orders"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Limit emri verirsem her zaman maker komisyonu mu öderim?",
+      "answer": "Hayır. Limit emriniz mevcut en iyi karşı teklifle anında eşleşiyorsa (örneğin güncel piyasa fiyatından daha yüksek bir alış limiti girdiyseniz) emir defterine likidite eklemediğiniz için taker komisyonu uygulanır."
+    },
+    {
+      "question": "Stop-limit emrinde stop fiyatı ile limit fiyatı aynı olabilir mi?",
+      "answer": "Teknik olarak aynı yazılabilir ancak hızlı piyasa hareketlerinde fiyat limit seviyesini atlayabilir ve emir gerçekleşmeden askıda kalabilir. Satış stop-limit emirlerinde limit fiyatını tetikleme fiyatının biraz altında tutmak eşleşme olasılığını artırır."
+    },
+    {
+      "question": "Piyasa emri ile stop-market emri arasındaki fark nedir?",
+      "answer": "Piyasa emri gönderildiği anda doğrudan eşleşir. Stop-market emri ise önce fiyatın belirlenen tetikleme seviyesine ulaşmasını bekler, tetiklendiği anda piyasa emrine dönüşerek mevcut en iyi fiyatlardan işlemi kapatır veya açar."
+    }
+  ],
+  "hero": "/rehber-gorseller/limit-piyasa-ve-stop-emir-farklari-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/limit-piyasa-ve-stop-emir-farklari-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/limit-piyasa-ve-stop-emir-farklari-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Limit, piyasa (Market) ve stop-limit emir türleri farkları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "limit emir nedir",
+    "piyasa emri nedir",
+    "stop limit emir nasıl verilir",
+    "market emri farkı",
+    "slippage nedir",
+    "maker taker komisyon",
+    "kripto emir türleri",
+    "emir defteri mantığı",
+    "stop loss emri"
+  ],
+  "summary": "Limit, piyasa ve stop-limit emirleri; hız, fiyat kesinliği ve komisyon maliyeti açısından farklı mekanizmalara sahiptir. Doğru emir türünü seçmek, kayma (slippage) riskini ve gerçekleşmeme ihtimalini yönetmenin temelidir.",
+  "sources": [
+    {
+      "id": "binance-orders",
+      "title": "Binance Academy — Understanding Order Types",
+      "url": "https://academy.binance.com/en/articles/understanding-the-different-order-types",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bybit-orders",
+      "title": "Bybit Learn — Limit, Market and Conditional Orders",
+      "url": "https://learn.bybit.com/trading/types-of-orders-in-crypto-trading/",
+      "organization": "Bybit Learn",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-orders",
+      "title": "Investopedia — Market Order vs. Limit Order",
+      "url": "https://www.investopedia.com/ask/answers/100314/whats-difference-between-market-order-and-limit-order.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "kaldirac-pozisyon-boyutu",
+    "spot-ve-vadeli-farklari",
+    "kaldirac-ve-likidasyon-fiyati"
+  ]
+}

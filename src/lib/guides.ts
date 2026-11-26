@@ -39,6 +39,8 @@ export interface Guide {
   publishedAt?: string;
   updatedAt?: string;
   author?: string;
+  keywords?: string[];
+  summary?: string;
   sources?: GuideSource[];
 }
 

@@ -1,0 +1,134 @@
+{
+  "slug": "slippage-ve-fiyat-etkisi-defi",
+  "title": "DeFi havuzlarında slippage (kayma) ve fiyat etkisi nasıl yönetilir?",
+  "description": "DeFi takaslarında slippage (kayma) ve fiyat etkisi (price impact) arasındaki fark nedir? Kayma toleransı ayarlama ve MEV koruma yöntemleri rehberi.",
+  "category": "DeFi & Web3",
+  "intro": "Merkeziyetsiz borsalarda (DEX) takas yaparken ekranda görülen tahmini miktar ile cüzdana gerçekten geçen miktar arasında fark oluşabilir. Bu farkın arkasında çoğu zaman birbirine karıştırılan iki ayrı kavram yatar: fiyat etkisi (price impact) ve kayma (slippage). Her iki mekanizmayı doğru ayırt etmek, hem gereksiz maliyetleri azaltmak hem de MEV botlarının sandviç saldırılarından korunmak için temel bir beceridir.",
+  "sections": [
+    {
+      "heading": "Fiyat etkisi ve slippage arasındaki fark nedir?",
+      "paragraphs": [
+        "Fiyat etkisi (price impact), doğrudan sizin kendi işleminizin büyüklüğünün AMM likidite havuzundaki rezerv oranını değiştirmesinden kaynaklanan maliyet farkıdır. Havuzun derinliğine kıyasla büyük bir alım emri gönderdiğinizde, sabit çarpım eğrisi gereği aldığınız her ek birim varlık bir öncekinden daha pahalıya gelir; yani fiyat etkisi tamamen kendi emrinizin boyutuna ve havuz derinliğine bağlıdır.",
+        "Slippage (kayma) ise işleminizi cüzdandan imzalayıp ağa gönderdiğiniz an ile işlemin blokzincirdeki bir bloğa dahil edilip onaylandığı an arasında geçen sürede, diğer piyasa katılımcılarının işlemleri nedeniyle havuz fiyatının değişmesidir. Örneğin siz işleminizi gönderirken aynı havuzda başka bir kullanıcının veya arbitraj botunun işlemi sizinkinden önce onaylanırsa, sizin işleminiz yeni ve farklılaşmış fiyat seviyesinden gerçekleşir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "uniswap-slippage",
+        "binance-slippage"
+      ]
+    },
+    {
+      "heading": "Kayma toleransı mekanizması ve varsayımsal örnek",
+      "paragraphs": [
+        "DEX arayüzleri kullanıcıları beklenmedik fiyat hareketlerinden korumak için 'kayma toleransı' (slippage tolerance) adı verilen bir üst sınır ayarı sunar. Bu ayar, işlemin gerçekleşeceği minimum çıktı miktarını (minimum received) belirler; eğer blok onaylanana kadar fiyat bu sınırın dışına çıkarsa akıllı sözleşme işlemi iptal eder (revert) ve varlıklar cüzdanda kalır.",
+        "Varsayımsal bir örnek düşünelim: Bir kullanıcı 1.000 USDC karşılığında güncel fiyattan 100 adet X tokenı almak üzere %0,5 kayma toleransı belirlediğini varsayalım. Bu durumda akıllı sözleşmeye iletilen minimum kabul edilebilir çıktı miktarı 99,5 X tokenı olur. İşlem mempool'da (bekleme havuzunda) beklerken başka bir büyük alım nedeniyle havuz fiyatı yükselir ve 1.000 USDC karşılığında alınabilecek miktar 98 X'e düşerse, sözleşme 99,5 alt sınırını koruyamadığı için işlemi başarısız sayar ve kullanıcı yalnızca ağ gas ücretini öder."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "uniswap-slippage",
+        "chainlink-slippage"
+      ]
+    },
+    {
+      "heading": "Pratikte slippage ve fiyat etkisi nasıl yönetilir?",
+      "paragraphs": [
+        "Düşük likiditeli havuzlarda veya sert piyasa oynaklığı dönemlerinde varsayılan kayma ayarlarını körü körüne kullanmak yüksek maliyetlere yol açabilir. Öte yandan toleransı gereğinden fazla kısmak da işlemin sürekli başarısız olmasına ve boşa gas ücreti ödenmesine neden olur.",
+        "DEX işlemlerinde maliyeti optimize etmek için uygulanabilecek temel yöntemler şunlardır:"
+      ],
+      "bullets": [
+        "DEX toplayıcı (aggregator) kullanmak: Büyük tutarlı emirleri tek bir havuz yerine birden fazla havuza ve Katman-2 kaynağına bölerek fiyat etkisini düşürür.",
+        "Emri parçalara bölmek: Derinliği sığ havuzlarda tek büyük işlem yerine zaman aralıklarıyla daha küçük işlemler göndermek arbitrajcıların fiyatı dengelemesine imkân tanır.",
+        "Varlık çiftine göre tolerans seçmek: Stablecoin çiftlerinde %0,05-%0,1 gibi dar bir tolerans yeterli olurken, oynak tokenlarda %0,5-%1 aralığı gerekebilir.",
+        "MEV korumalı RPC kullanmak: İşlemi herkese açık mempool yerine özel (private) RPC uç noktaları üzerinden göndererek sandviç saldırısı riskini azaltmak mümkündür."
+      ],
+      "sourceIds": [
+        "uniswap-slippage",
+        "binance-slippage",
+        "chainlink-slippage"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "En tehlikeli ve sık yapılan hata, işlem hata verdiğinde kayma toleransını %5, %10 veya daha yüksek seviyelere çıkarmaktır. Yüksek kayma toleransı, mempool'u tarayan MEV botlarına açık bir davetiye çıkarır: Bot sizin işleminizin hemen önüne yüksek gas ücretiyle bir alım emri koyar (front-run), fiyatı belirlediğiniz maksimum tolerans sınırına kadar şişirir, sizin işleminizin pahalıdan gerçekleşmesini sağlar ve hemen ardından elindeki varlığı satarak (back-run) aradaki farkı kâr olarak alır. Buna sandviç saldırısı denir.",
+        "Bir diğer yaygın hata ise alım-satım vergisi (transfer tax) uygulayan tokenlarda vergi oranını kayma toleransı ile karıştırmaktır. Ayrıca fiyat etkisinin yüksek olduğu (%3-%5 üzeri) uyarısı görüldüğünde işlemi onaylamak, kayma toleransı düşük tutulsa bile doğrudan kötü bir ortalama fiyattan takas yapılmasına yol açar."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "uniswap-slippage",
+        "chainlink-slippage"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Slippage toleransını %0,5 seçersem her işlemde kesin %0,5 ek ücret mi öderim?",
+      "answer": "Hayır. Kayma toleransı ödenen sabit bir komisyon değil, işlemin iptal edilmeden önce kabul edeceğiniz maksimum olumsuz fiyat sapması sınırıdır. Fiyat değişmezse işleminiz beklenen fiyattan gerçekleşir."
+    },
+    {
+      "question": "Pozitif slippage (lehime kayma) gerçekleşebilir mi?",
+      "answer": "Evet. İşleminiz onaylanmayı beklerken başka bir kullanıcı havuza ters yönde büyük bir işlem yaparsa, sizin alacağınız token miktarı başlangıç tahmininden daha yüksek olabilir."
+    },
+    {
+      "question": "Fiyat etkisi yüksek uyarısı aldığımda kayma toleransını düşürmek sorunu çözer mi?",
+      "answer": "Hayır. Fiyat etkisi havuzun mevcut derinliğine göre sizin emrinizin büyüklüğünden kaynaklanır; kayma toleransını düşürmek bunu düzeltmez, yalnızca işlemin iptal olmasına yol açabilir. Çözüm emri küçültmek veya daha derin bir havuz/toplayıcı kullanmaktır."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/slippage-ve-fiyat-etkisi-defi-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/slippage-ve-fiyat-etkisi-defi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/slippage-ve-fiyat-etkisi-defi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "DeFi havuzlarında slippage (kayma) ve fiyat etkisi nasıl yönetilir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "slippage-defi",
+  "readMinutes": 5,
+  "keywords": [
+    "slippage nedir",
+    "kayma toleransı",
+    "fiyat etkisi price impact",
+    "DeFi takas maliyeti",
+    "sandviç saldırısı MEV",
+    "DEX toplayıcı",
+    "likidite derinliği",
+    "Uniswap slippage"
+  ],
+  "summary": "DeFi işlemlerinde fiyat etkisi kendi emir büyüklüğünüzün havuz oranını değiştirmesinden, slippage ise işlem onaylanana kadar geçen sürede diğer işlemlerin fiyatı kaydırmasından doğar. Doğru kayma toleransı ve toplayıcı kullanımı MEV riskini ve işlem maliyetini azaltır.",
+  "sources": [
+    {
+      "id": "uniswap-slippage",
+      "title": "Uniswap Docs — Swaps and Price Impact / Slippage",
+      "url": "https://docs.uniswap.org/concepts/protocol/swaps",
+      "organization": "Uniswap Labs",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-slippage",
+      "title": "Binance Academy — Bid-Ask Spread and Slippage Explained",
+      "url": "https://academy.binance.com/en/articles/bid-ask-spread-and-slippage-explained",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "chainlink-slippage",
+      "title": "Chainlink Education — What Is Maximal Extractable Value (MEV)?",
+      "url": "https://chain.link/education-hub/maximal-extractable-value-mev",
+      "organization": "Chainlink",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "slipaj-spread-fiyat-etkisi",
+    "gas-ucreti-optimizasyonu",
+    "token-approve-revoke-izinleri"
+  ],
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Maliyet ve komisyon hesaplayıcı"
+  }
+}

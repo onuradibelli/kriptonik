@@ -1,0 +1,140 @@
+{
+  "slug": "proof-of-work-ve-proof-of-stake-farki",
+  "title": "Proof of Work (PoW) ve Proof of Stake (PoS) arasındaki farklar",
+  "description": "Proof of Work (PoW) ve Proof of Stake (PoS) mutabakat mekanizmalarının enerji kullanımı, güvenlik modeli, doğrulayıcı yapısı ve temel farkları rehberi.",
+  "category": "Teknoloji",
+  "intro": "Merkezi bir yöneticisi olmayan dağıtık bir ağda, hangi işlemlerin geçerli olduğuna ve defterin son halinin ne olacağına tüm katılımcılar nasıl karar verir? Bu sorunun cevabını mutabakat (konsensüs) mekanizmaları verir. Kripto dünyasının en yaygın iki modeli olan Proof of Work (İş İspatı) ve Proof of Stake (Hisse İspatı), ağ güvenliğini tamamen farklı ekonomik ve teknik temeller üzerine kurar.",
+  "sections": [
+    {
+      "heading": "Mutabakat mekanizması nedir ve Sybil saldırısını nasıl önler?",
+      "paragraphs": [
+        "Açık bir ağda kötü niyetli bir aktörün binlerce sahte kimlik oluşturarak oy çoğunluğunu ele geçirmesine 'Sybil saldırısı' denir. Eğer blok üretme hakkı basitçe IP adresi veya hesap sayısına göre verilseydi, tek bir kişi ağın kontrolünü kolayca ele geçirebilirdi.",
+        "Bu saldırıyı önlemek için blok üretme hakkının taklit edilmesi pahalı gerçek bir kaynağa bağlanması gerekir. Proof of Work (PoW) bu maliyeti fiziksel elektrik enerjisi ve özel donanım gücüne bağlarken; Proof of Stake (PoS) doğrudan ağın kendi yerel kripto varlığını teminat olarak kilitlemeye (staking) bağlar."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-pos",
+        "btc-mining"
+      ]
+    },
+    {
+      "heading": "Çalışma mantığı ve güvenlik ekonomisi",
+      "paragraphs": [
+        "Bitcoin'in kullandığı PoW sisteminde madenciler, geçerli bir blok özeti (hash) bulabilmek için saniyede trilyonlarca kriptografik deneme yapar. İlk doğru sonucu bulan madenci bloğu ağa yayınlar ve blok ödülünü alır. Saldırganın geçmiş işlemleri değiştirebilmesi için tüm ağdaki toplam hesaplama gücünün %51'inden fazlasını fiziksel olarak kurması ve sürekli elektrik ödemesi gerekir.",
+        "Ethereum'un 2022'deki Merge geçişiyle benimsediği PoS sisteminde ise madencilik yarışı yoktur. Doğrulayıcılar belirli miktarda yerel tokeni akıllı sözleşmeye kilitler ve protokol tarafından sözde rastgele seçilerek blok önerir. Varsayımsal bir PoS ağında 32 birim teminat kilitleyen bir doğrulayıcı dürüst davranırsa getiri elde eder; ancak aynı anda iki çelişkili bloğu imzalayarak ağa saldırmaya çalışırsa 'slashing' (kesinti) kuralı devreye girer ve kilitlediği teminatın bir kısmı veya tamamı yakılarak ağdan atılır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-pos",
+        "investopedia-pow-pos"
+      ]
+    },
+    {
+      "heading": "PoW ve PoS arasındaki temel farkların karşılaştırması",
+      "paragraphs": [
+        "İki mekanizma yalnızca enerji tüketimi açısından değil, donanım erişilebilirliği, blok kesinleşme süresi ve yönetişim dinamikleri bakımından da birbirinden ayrılır. Bir ağı incelerken hangi güvenlik modelinin kullanıldığını bilmek, risk profilini anlamanın temelidir.",
+        "İki sistem arasındaki başlıca pratik farklar şunlardır:"
+      ],
+      "bullets": [
+        "Güvenlik Kaynağı: PoW güvenliği dış dünyadaki enerji ve ASIC donanım maliyetine dayanırken; PoS güvenliği zincir içinde kilitli sermaye (stake) değerine dayanır.",
+        "Enerji Tüketimi: PoW yoğun elektrik tüketimi gerektirir; PoS doğrulayıcıları standart sunucularda çalışabildiği için enerji tüketimi %99'un üzerinde daha düşüktür.",
+        "Ceza Mekanizması: PoW'da başarısız olan madenci yalnızca harcadığı elektriği kaybeder; PoS'ta kötü niyetli doğrulayıcının kilitli bakiyesi doğrudan protokol tarafından kesilir (slashing).",
+        "Kesinlik (Finality): PoS ağlarında blokların geri döndürülemez kesinliğe ulaşması genellikle birkaç dakika içinde matematiksel olarak garantilenirken, PoW'da olasılıksal onay sayısı arttıkça güvenlik yükselir."
+      ],
+      "sourceIds": [
+        "eth-pos",
+        "binance-pow-pos"
+      ]
+    },
+    {
+      "heading": "Riskler, merkezileşme tartışmaları ve sınırlar",
+      "paragraphs": [
+        "Her iki modelin de kendine özgü merkezileşme riskleri bulunur. PoW ağlarında ucuz elektriğe ve endüstriyel ASIC tesislerine erişebilen büyük madencilik havuzlarının hash gücünün önemli kısmını toplaması bir risk unsuru olarak izlenir. Öte yandan PoS ağlarında büyük miktarda token tutan borsaların veya likit staking protokollerinin doğrulayıcı oylarında aşırı ağırlık kazanması benzer bir yoğunlaşma tartışması yaratır.",
+        "Ayrıca yeni bir PoS ağında toplam stake değerinin düşük olması, saldırı maliyetini de düşürebilir. Bu nedenle bir mekanizmayı diğerine mutlak üstün ilan etmek yerine, her ağın kendi kullanım amacına göre kurduğu dengeyi incelemek gerekir. Bu rehber yalnızca teknik eğitim amaçlıdır ve herhangi bir yatırım tavsiyesi içermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-pow-pos",
+        "binance-pow-pos"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Proof of Stake sisteminde daha çok coini olan kişi ağı kontrol edebilir mi?",
+      "answer": "Tek başına çoğunluğu ele geçirmek için dolaşımdaki tüm kilitli varlıkların %51'inden fazlasını satın almak gerekir ki bu da fiyatı aşırı yükseltir. Üstelik saldırı tespit edildiğinde saldırganın kendi varlıkları slashing ile yakılır."
+    },
+    {
+      "question": "Bitcoin neden Proof of Stake'e geçmiyor?",
+      "answer": "Bitcoin topluluğu ve geliştiricileri, ağın güvenliğini dış dünyadaki fiziksel enerji maliyetine bağlayan PoW modelinin sansür direnci ve tarafsızlık açısından en sağlam temel olduğunu savunmaktadır."
+    },
+    {
+      "question": "Slashing (kesinti) tam olarak nedir?",
+      "answer": "PoS ağlarında bir doğrulayıcının protokol kurallarına aykırı davranması (örneğin çift imzalama yapması) veya uzun süre çevrimdışı kalması durumunda teminatından ceza kesilmesi mekanizmasıdır."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/proof-of-work-ve-proof-of-stake-farki-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/proof-of-work-ve-proof-of-stake-farki-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/proof-of-work-ve-proof-of-stake-farki-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Proof of Work (PoW) ve Proof of Stake (PoS) arasındaki farklar — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "consensus",
+  "sources": [
+    {
+      "id": "eth-pos",
+      "title": "Ethereum.org — Proof-of-stake (PoS)",
+      "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "btc-mining",
+      "title": "Bitcoin.org — How does Bitcoin mining work?",
+      "url": "https://bitcoin.org/en/faq#how-does-bitcoin-mining-work",
+      "organization": "Bitcoin.org",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-pow-pos",
+      "title": "Investopedia — Proof of Work vs. Proof of Stake",
+      "url": "https://www.investopedia.com/terms/p/proof-stake-pos.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-pow-pos",
+      "title": "Binance Academy — Proof of Work vs. Proof of Stake",
+      "url": "https://academy.binance.com/en/articles/proof-of-work-vs-proof-of-stake",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/karsilastir/",
+    "label": "Kripto karşılaştırma aracı"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "proof of work nedir",
+    "proof of stake nedir",
+    "pow ve pos farkları",
+    "mutabakat mekanizması",
+    "slashing nedir",
+    "kripto madencilik vs staking",
+    "51 saldırısı",
+    "blokzincir konsensüs"
+  ],
+  "summary": "Proof of Work ve Proof of Stake, dağıtık ağlarda işlem doğrulamasını sırasıyla fiziksel hesaplama gücüne ve kilitli kripto teminatına dayandıran iki temel mutabakat modelidir. Enerji verimliliği, ceza mekanizmaları ve merkezileşme dinamikleri açısından belirgin farklar taşırlar.",
+  "relatedGuides": [
+    "staking-likit-staking-restaking",
+    "bitcoin-nedir-nasil-calisir",
+    "katman-2-aglari-karsilastirma"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "slug": "spot-ve-vadeli-fiyat-makasi-basis",
+  "title": "Vadeli ve spot fiyat farkı (Basis / Contango) nasıl yorumlanır?",
+  "description": "Vadeli ve spot fiyat farkı (Basis), Contango ve Backwardation nedir? Yıllıklandırılmış baz getirisi hesaplama ve piyasa algısı okumalarını öğrenin.",
+  "category": "Türev Piyasası",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/fonlama-oranlari/",
+    "label": "Vadeli piyasa verileri"
+  },
+  "intro": "Belirli bir vade tarihine sahip vadeli işlem (Futures) sözleşmelerinin fiyatı, çoğu zaman aynı varlığın spot fiyatından farklı işlem görür. Spot fiyat ile vadeli fiyat arasındaki bu farka 'Basis' (baz) denir. Bazın pozitif veya negatif olması, piyasadaki sermaye maliyetini, kaldıraç talebini ve vade yapısı (term structure) beklentilerini yansıtır.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Basis, Contango ve Backwardation Nedir?",
+      "paragraphs": [
+        "Basis en basit haliyle 'Vadeli Fiyat - Spot Fiyat' formülüyle hesaplanır. Vadeli işlem sözleşmesinin fiyatı spot fiyattan yüksekse baz pozitiftir ve piyasa yapısının 'Contango' durumunda olduğu söylenir. Contango, genellikle yükseliş beklentisinin veya sermayeyi vadeye kadar bağlamanın faiz/fırsat maliyetinin pozitif olduğu dönemlerde görülür.",
+        "Tersine, vadeli sözleşme fiyatı spot fiyatın altında işlem görüyorsa baz negatiftir ve bu durum 'Backwardation' olarak adlandırılır. Kripto piyasalarında Backwardation genellikle sert düşüş dönemlerinde yoğun short baskısıyla veya spot varlığa acil erişim (örneğin airdrop ya da stake talebi) ihtiyacının arttığı anlarda ortaya çıkar."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-basis",
+        "investopedia-contango"
+      ]
+    },
+    {
+      "heading": "Yıllıklandırılmış Baz (Annualized Basis) Hesaplaması",
+      "paragraphs": [
+        "Farklı vadelere sahip sözleşmeleri (örneğin 1 aylık ile 3 aylık sözleşmeyi) sağlıklı karşılaştırabilmek için baz farkı yüzdelik olarak yıllıklandırılır. Formül: [(Vadeli Fiyat - Spot Fiyat) / Spot Fiyat] × (365 / Vadeye Kalan Gün Sayısı).",
+        "Varsayımsal bir örnek verelim: Spot Bitcoin fiyatı 60.000 dolar iken, vadesine 90 gün kalmış üç aylık vadeli sözleşmenin 61.500 dolardan işlem gördüğünü varsayalım. Mutlak baz +1.500 dolar, yüzdelik baz ise 1.500 / 60.000 = yüzde 2,5 olur. Bu oranı 365 / 90 ile çarptığımızda yıllıklandırılmış baz yaklaşık yüzde 10,14 seviyesinde çıkar. Vade tarihi yaklaştıkça vadeli ve spot fiyat birbirine yakınsar ve vade bitiminde baz sıfıra iner."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-basis",
+        "bybit-basis"
+      ]
+    },
+    {
+      "heading": "Pratikte Vade Eğrisi ve Piyasa Okuması",
+      "paragraphs": [
+        "Vadesiz sözleşmelerde baz farkı fonlama oranı mekanizmasıyla sürekli dengelenirken, belirli tarihli vadeli sözleşmelerde (quarterly futures) bu fark vade sonuna kadar serbestçe dalgalanır. Kurumsal katılımcılar bu eğriyi piyasa ısınmasını veya soğumasını ölçmek için kullanır.",
+        "Baz ve vade yapısını okurken dikkat edilen temel göstergeler şunlardır:"
+      ],
+      "bullets": [
+        "Aşırı Genişleyen Contango: Yıllıklandırılmış bazın kısa sürede olağan faiz oranlarının çok üzerine çıkması, vadeli tarafta aşırı kaldıraçlı long yığılmasına işaret edebilir.",
+        "Negatif Baz (Backwardation): Piyasa katılımcılarının düşüşten korunmak için yoğun şekilde vadeli satış yaptığı stres dönemlerinde görülür.",
+        "Cash-and-Carry Fırsatı: Spot alıp aynı miktarda tarihli vadeli sözleşme satarak vade sonunda bazın sıfırlanmasından sabit fark yakalamaya çalışan kurumsal stratejilerin temelidir.",
+        "Vade Yakınsaması: Vade tarihine son birkaç gün kala baz farkı hızla daralır; bu nedenle vade bitimine çok az kala baz yüzdesi yanıltıcı olabilir."
+      ],
+      "sourceIds": [
+        "bybit-basis",
+        "investopedia-contango"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "En sık yapılan hata, yüksek pozitif bazı kesin bir düşüş sinyali veya kesin bir yükseliş garantisi olarak okumaktır. Güçlü boğa trendlerinde yıllıklandırılmış baz haftalarca yüzde 15-20 bandında kalabilir ve bu durum tek başına fiyatın hemen döneceğini göstermez.",
+        "Baz ticareti (Cash-and-Carry) yapanlar açısından ise vade öncesinde pozisyondan çıkmak zorunda kalma riski önemlidir. Spot fiyat hızla yükselirken baz daha da açılırsa, vadeli short bacağında geçici gerçekleşmemiş zarar büyür ve yetersiz teminat durumunda tasfiye riski doğabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-basis",
+        "investopedia-contango"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Vade tarihinde spot ve vadeli fiyat neden eşitlenir?",
+      "answer": "Vadeli sözleşmeler vade bitiminde spot endeks fiyatından uzlaştığı için, vade anında aradaki farkın sıfırlanması arbitraj mekanizmasıyla garanti altına alınır."
+    },
+    {
+      "question": "Contango piyasa için her zaman olumlu mudur?",
+      "answer": "Contango, piyasanın gelecek vade için prim ödediğini gösterir ancak aşırı yüksek seviyelere çıkması kaldıracın aşırı şiştiğine ve olası bir geri çekilmede sert tasfiyeler yaşanabileceğine işaret edebilir."
+    },
+    {
+      "question": "Vadesiz sözleşmelerde (Perpetual) basis var mıdır?",
+      "answer": "Evet, anlık olarak vadeli ve spot arasında küçük bir fark oluşabilir; ancak vade tarihi olmadığı için bu farkı sıfıra yaklaştırmak amacıyla fonlama oranı (funding rate) mekanizması devreye girer."
+    }
+  ],
+  "hero": "/rehber-gorseller/spot-ve-vadeli-fiyat-makasi-basis-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/spot-ve-vadeli-fiyat-makasi-basis-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/spot-ve-vadeli-fiyat-makasi-basis-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Vadeli ve spot fiyat farkı (Basis / Contango) nasıl yorumlanır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "basis nedir",
+    "contango nedir",
+    "backwardation nedir",
+    "spot vadeli fiyat farkı",
+    "yıllıklandırılmış baz",
+    "cash and carry arbitrajı",
+    "vadeli işlem primi",
+    "vade yapısı term structure",
+    "kripto türev verileri"
+  ],
+  "summary": "Basis, vadeli işlem fiyatı ile spot fiyat arasındaki farkı ifade eder. Vadeli fiyatın yüksek olması Contango, düşük olması Backwardation olarak adlandırılır ve piyasadaki kaldıraç talebi ile sermaye maliyetini yansıtır.",
+  "sources": [
+    {
+      "id": "cme-basis",
+      "title": "CME Group — Understanding Futures Basis and Convergence",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/understanding-basis.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-contango",
+      "title": "Investopedia — Contango vs. Backwardation",
+      "url": "https://www.investopedia.com/terms/c/contango.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bybit-basis",
+      "title": "Bybit Learn — What Is Futures Basis?",
+      "url": "https://learn.bybit.com/trading/what-is-basis-trading/",
+      "organization": "Bybit Learn",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "spot-ve-vadeli-farklari",
+    "fonlama-orani-nedir",
+    "acik-pozisyon-oi-nedir"
+  ]
+}

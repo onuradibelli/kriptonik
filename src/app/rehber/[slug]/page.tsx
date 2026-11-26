@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: guide.title,
     description: guide.description,
+    keywords: guide.keywords,
     alternates: {
       canonical: `${SITE_URL}/rehber/${guide.slug}/`
     },

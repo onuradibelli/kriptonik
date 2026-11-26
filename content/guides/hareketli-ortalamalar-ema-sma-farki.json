@@ -1,0 +1,133 @@
+{
+  "slug": "hareketli-ortalamalar-ema-sma-farki",
+  "title": "Hareketli ortalamalar: EMA ve SMA farkı, Golden Cross nedir?",
+  "description": "EMA ve SMA farkı nedir? Kripto grafiklerinde hareketli ortalamaların hesaplama mantığı, Golden Cross ve Death Cross kesişimlerinin sınırları.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/hareketli-ortalamalar-ema-sma-farki-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/hareketli-ortalamalar-ema-sma-farki-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/hareketli-ortalamalar-ema-sma-farki-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Hareketli ortalamalar: EMA ve SMA farkı, Golden Cross nedir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "analysis",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/karsilastir/",
+    "label": "Kripto karşılaştırma aracı"
+  },
+  "keywords": [
+    "EMA ve SMA farkı",
+    "hareketli ortalamalar nedir",
+    "Golden Cross nedir",
+    "Death Cross nedir",
+    "üssel hareketli ortalama",
+    "basit hareketli ortalama",
+    "kripto trend analizi",
+    "50 ve 200 günlük ortalama"
+  ],
+  "summary": "Hareketli ortalamalar, kısa vadeli fiyat gürültüsünü filtreleyerek ana trend yönünü görünür kılan temel teknik göstergelerdir. SMA tüm verilere eşit ağırlık verirken, EMA son fiyat hareketlerine daha yüksek ağırlık tanıyarak değişimlere daha hızlı tepki verir.",
+  "intro": "Kripto para grafiklerinde dakika veya saat bazındaki sert fitiller, piyasanın genel yönünü görmeyi zorlaştırabilir. Hareketli ortalamalar, belirli bir zaman penceresindeki kapanış fiyatlarını yumuşatarak fiyatın üzerinde veya altında akan pürüzsüz bir eğri oluşturur. Ancak Basit (SMA) ve Üssel (EMA) ortalamaların farklı tepki hızlarına sahip olması, aynı grafikte farklı yorumlar doğurabilir.",
+  "sections": [
+    {
+      "heading": "Hareketli ortalama nedir ve neden kullanılır?",
+      "paragraphs": [
+        "Günlük veya saatlik fiyat dalgalanmaları, yatırımcıların ana eğilimi gözden kaçırmasına neden olan 'piyasa gürültüsü' yaratır. Hareketli ortalama, her yeni mum kapandığında pencereyi bir adım ileri kaydırarak geçmiş fiyatların ortalamasını günceller ve böylece yön algısını netleştirir.",
+        "Bu çizgiler yalnızca geçmiş veriyi özetlemekle kalmaz; piyasa katılımcıları tarafından sıkça takip edilen 50, 100 veya 200 günlük ortalamalar zamanla dinamik destek veya direnç bölgeleri olarak da izlenmeye başlanır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-ma",
+        "tradingview-ma"
+      ]
+    },
+    {
+      "heading": "EMA ve SMA arasındaki matematiksel fark ve varsayımsal örnek",
+      "paragraphs": [
+        "Basit Hareketli Ortalama (SMA), seçilen periyottaki tüm kapanış fiyatlarını toplar ve periyot sayısına böler; yani 20 gün önceki fiyat ile dünkü fiyat aynı ağırlığa sahiptir. Üssel Hareketli Ortalama (EMA) ise bir çarpan katsayısı [2 / (Periyot + 1)] kullanarak en güncel kapanışlara daha yüksek ağırlık verir.",
+        "Varsayımsal bir örnek düşünelim: Bir varlığın son 5 günlük kapanışları sırasıyla 100, 102, 101, 103 ve 114 dolar olsun. Son gün gelen sert sıçramaya rağmen 5 günlük SMA = (100 + 102 + 101 + 103 + 114) / 5 = 104 dolar olur. Oysa 5 periyotluk EMA'da son günün ağırlık katsayısı %33,3 [2 / (5 + 1)] olduğu için, 114 dolarlık son kapanış ortalamayı daha hızlı yukarı çeker ve EMA değeri yaklaşık 106,5 dolar seviyesinde oluşur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-ma",
+        "binance-ma"
+      ]
+    },
+    {
+      "heading": "Golden Cross, Death Cross ve pratik okuma",
+      "paragraphs": [
+        "Hareketli ortalamalar tek başına fiyatın çizginin üstünde veya altında olmasına göre okunabileceği gibi, farklı uzunluktaki iki ortalamanın birbirini kesmesiyle de yorumlanır. Günlük grafiklerde en çok takip edilen iki kesişim modeli Golden Cross ve Death Cross'tur.",
+        "Bununla birlikte, ortalamaların hangi periyotta ve hangi piyasa koşulunda kullanıldığı yorumun niteliğini doğrudan belirler:"
+      ],
+      "bullets": [
+        "Golden Cross (Altın Kesişim): 50 günlük ortalamanın 200 günlük ortalamayı aşağıdan yukarıya doğru kesmesidir; uzun vadeli pozitif trend değişimi olarak izlenir.",
+        "Death Cross (Ölüm Kesişimi): 50 günlük ortalamanın 200 günlük ortalamayı yukarıdan aşağıya doğru kesmesidir; uzun vadeli zayıflama işareti olarak takip edilir.",
+        "Kısa vadeli EMA'lar (9, 20): Hızlı momentum değişimlerini ve kısa süreli geri çekilmeleri izlemek için tercih edilir.",
+        "Uzun vadeli SMA'lar (100, 200): Kurumsal ve makro ölçekli trend yönünü belirlemede referans kabul edilir."
+      ],
+      "sourceIds": [
+        "tradingview-ma",
+        "binance-ma"
+      ]
+    },
+    {
+      "heading": "Gecikme faktörü ve sahte kesişim riski",
+      "paragraphs": [
+        "Hareketli ortalamaların en temel sınırı, tamamen geçmiş fiyatlara dayanmaları nedeniyle gecikmeli çalışmalarıdır. Örneğin bir Golden Cross kesişimi gerçekleştiğinde, fiyat dipten zaten önemli ölçüde yükselmiş olabilir. Bu yüzden kesişimi bir başlangıç noktası değil, mevcut trendin gecikmeli bir teyidi olarak görmek daha sağlıklıdır.",
+        "Ayrıca trendin olmadığı yatay piyasalarda fiyat hareketli ortalamanın etrafında sürekli aşağı ve yukarı salınır. Bu dönemlerde kısa vadeli EMA kesişimleri çok sayıda yanıltıcı sinyal üretebilir. Ortalamaların eğimi yataylaştığında bu göstergelerin güvenilirliğinin azaldığı unutulmamalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-ma",
+        "tradingview-ma"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Kripto grafiklerinde EMA mı yoksa SMA mı daha iyidir?",
+      "answer": "Tek bir doğru yoktur. Kısa vadeli hareketlere hızlı tepki görmek isteyenler EMA'yı, kısa süreli ani fitilleri filtreleyip daha sakin bir ana trend çizgisi izlemek isteyenler ise SMA'yı tercih eder."
+    },
+    {
+      "question": "Golden Cross oluştuğunda fiyat kesin olarak yükselir mi?",
+      "answer": "Hayır. Golden Cross geçmiş 50 ve 200 günlük fiyatların ortalamasına dayanan gecikmeli bir olaydır. Bazen kesişim gerçekleştiğinde kısa vadeli tepe oluşmuş olabilir ve fiyat sonrasında geri çekilebilir."
+    },
+    {
+      "question": "Hangi hareketli ortalama periyotları en yaygın kullanılır?",
+      "answer": "Günlük grafiklerde 20, 50, 100 ve 200 periyotları; saatlik ve daha kısa grafiklerde ise 9, 21 ve 50 periyotları en yaygın takip edilen standart değerlerdir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "investopedia-ma",
+      "title": "Investopedia — Moving Average (MA) Purpose and Types",
+      "url": "https://www.investopedia.com/terms/m/movingaverage.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "tradingview-ma",
+      "title": "TradingView — Moving Average Exponential (EMA) Documentation",
+      "url": "https://www.tradingview.com/support/solutions/43000592270-moving-average-exponential/",
+      "organization": "TradingView",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-ma",
+      "title": "Binance Academy — Moving Averages Explained",
+      "url": "https://academy.binance.com/en/articles/moving-averages-explained",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto",
+    "temel-vs-teknik-analiz"
+  ]
+}

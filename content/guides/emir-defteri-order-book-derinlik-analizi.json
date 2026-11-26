@@ -1,0 +1,133 @@
+{
+  "slug": "emir-defteri-order-book-derinlik-analizi",
+  "title": "Emir defteri (Order Book) ve piyasa derinliği nasıl okunur?",
+  "description": "Emir defteri (Order Book) nedir, nasıl okunur? Alış-satış (bid-ask) makası, piyasa derinliği, kayma riski ve sahte emir duvarları (spoofing) rehberi.",
+  "category": "Piyasa Verileri",
+  "hero": "/rehber-gorseller/emir-defteri-order-book-derinlik-analizi-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/emir-defteri-order-book-derinlik-analizi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/emir-defteri-order-book-derinlik-analizi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Emir defteri (Order Book) ve piyasa derinliği nasıl okunur? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/likidasyon/",
+    "label": "Canlı likidasyon haritası"
+  },
+  "keywords": [
+    "emir defteri nedir",
+    "order book nasıl okunur",
+    "piyasa derinliği analizi",
+    "bid ask spread nedir",
+    "alış satış duvarı",
+    "spoofing nedir",
+    "kripto likidite derinliği",
+    "kayma slippage riski"
+  ],
+  "summary": "Emir defteri (Order Book), bir borsada belirli fiyat seviyelerinde bekleyen tüm aktif limit alış ve satış emirlerinin gerçek zamanlı listesidir. Piyasanın anlık likidite yapısını, spread genişliğini ve büyük işlemlerin fiyat üzerindeki olası kayma etkisini anlamak için kullanılır.",
+  "intro": "Mum grafikleri yalnızca gerçekleşmiş işlemleri gösterir; oysa fiyatın bir sonraki adımda ne kadar dirençle karşılaşacağını belirleyen asıl unsur, henüz gerçekleşmemiş bekleyen emirlerdir. Emir defteri ve piyasa derinliği grafikleri, mevcut fiyatın hemen altında ve üstünde biriken likiditeyi şeffaf biçimde sunar. Ancak ekranda görünen her büyük emir bloğunun gerçek bir niyeti yansıtmadığını bilmek gerekir.",
+  "sections": [
+    {
+      "heading": "Emir defteri nedir ve hangi bilgi boşluğunu doldurur?",
+      "paragraphs": [
+        "Fiyat grafiğine bakarak bir varlığın o an ne kadar likit olduğunu veya büyük bir piyasa emrinin fiyatı yüzde kaç oynatacağını anlamak mümkün değildir. Emir defteri, borsadaki alıcıların (Bids) ve satıcıların (Asks) hangi fiyattan ne kadar miktar işlem yapmaya hazır olduğunu anlık olarak sıralar.",
+        "Bu tablo sayesinde bir piyasanın sığ mı yoksa derin mi olduğu ölçülebilir. Derin bir emir defterinde yüksek hacimli işlemler bile fiyatı fazla oynatmadan karşılanırken, sığ defterlerde görece küçük emirler bile sert iğnelere yol açabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-orderbook",
+        "cme-orderbook"
+      ]
+    },
+    {
+      "heading": "Bid-Ask makası, derinlik ve varsayımsal örnek",
+      "paragraphs": [
+        "Emir defterinin ortasında en yüksek alış teklifi (Best Bid) ile en düşük satış teklifi (Best Ask) arasındaki fark olan 'spread' yer alır. Piyasa derinliği (Depth Chart) ise bu emirlerin kümülatif toplamını görselleştirir. Piyasa emri (Market Order) gönderildiğinde, işlem defterdeki bekleyen limit emirlerini sırayla tüketerek ilerler; buna fiyat kayması (slippage) denir.",
+        "Varsayımsal bir örnek üzerinden inceleyelim: Bir kripto paranın satış tarafında 100,00 dolarda 50 adet, 100,50 dolarda 50 adet ve 102,00 dolarda 100 adet limit satış emri bekliyor olsun. Bir alıcı tek seferde 150 adetlik piyasa alış emri gönderirse, ilk 50 adedi 100,00 dolardan, sonraki 50 adedi 100,50 dolardan ve kalan 50 adedi 102,00 dolardan alır. İşlemin ortalama maliyeti 100,83 dolara çıkar ve son işlem fiyatı 102,00 dolara sıçrar."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-orderbook",
+        "binance-orderbook"
+      ]
+    },
+    {
+      "heading": "Emir defteri ve derinlik grafiği nasıl okunur?",
+      "paragraphs": [
+        "Emir defterini analiz ederken yalnızca tek bir fiyat kademesindeki miktara değil, kademeler arasındaki yoğunluk dağılımına ve emirlerin defterde ne kadar süre kaldığına dikkat edilir. Alış veya satış tarafında belirli bir fiyatta kümelenen büyük bloklar genellikle 'duvar' (buy/sell wall) olarak adlandırılır.",
+        "Pratikte emir defteri okumasında öne çıkan temel bileşenler şunlardır:"
+      ],
+      "bullets": [
+        "Bid-Ask Spread: En iyi alış ve satış fiyatı arasındaki farktır; dar spread yüksek likiditeye, geniş spread ise sığ veya stresli piyasaya işaret eder.",
+        "Kümülatif derinlik: Belirli bir yüzde aralığında (örneğin ±%2 derinlik) bekleyen toplam emir büyüklüğüdür; olası fiyat etkisini ölçer.",
+        "Alış/Satış duvarları: Tek bir fiyat kademesinde yoğunlaşan yüksek hacimli limit emirleridir; kısa vadeli psikolojik bariyer oluşturabilir.",
+        "Emir defteri dengesizliği: Kısa vadede alış kademelerindeki toplam hacmin satış kademelerine oranla belirgin biçimde ağır basmasıdır."
+      ],
+      "sourceIds": [
+        "binance-orderbook",
+        "cme-orderbook"
+      ]
+    },
+    {
+      "heading": "Spoofing, gizli emirler ve veri sınırları",
+      "paragraphs": [
+        "Emir defteri analizindeki en büyük tuzak, limit emirlerin gerçekleşmeden önce her an iptal edilebilmesidir. 'Spoofing' adı verilen manipülatif davranışta, büyük aktörler fiyat yaklaştığında iptal etmek üzere devasa alış veya satış duvarları koyarak diğer katılımcılarda sahte bir yön algısı yaratabilir.",
+        "Buna ek olarak, kurumsal yatırımcılar büyük işlemlerini gizlemek için 'iceberg' (buzdağı) emirleri kullanır; bu emirlerin yalnızca küçük bir kısmı defterde görünür. Ayrıca tek bir borsanın emir defterine bakmak, küresel likiditenin geri kalanını ve vadeli işlem piyasalarındaki baskıyı gözden kaçırmaya neden olur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-orderbook",
+        "cme-orderbook"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Büyük bir alış duvarı fiyatın düşmeyeceğini garanti eder mi?",
+      "answer": "Hayır. Emir defterindeki limit emirler bağlayıcı değildir; fiyatı koyan kişi emri saniyeler içinde iptal edebilir veya güçlü bir piyasa satışı bu duvarı tamamen tüketebilir."
+    },
+    {
+      "question": "±%2 piyasa derinliği ne anlama gelir?",
+      "answer": "Orta fiyatın %2 altına kadar bekleyen toplam alış emirleri ile %2 üstüne kadar bekleyen toplam satış emirlerinin dolar değerini ifade eder. Varlığın büyük emirleri ne kadar az kaymayla karşılayabildiğini gösterir."
+    },
+    {
+      "question": "Emir defteri ile işlem hacmi arasındaki fark nedir?",
+      "answer": "Emir defteri gelecekte gerçekleşmeyi bekleyen pasif limit emirlerini gösterirken, işlem hacmi geçmişte fiilen eşleşip tamamlanmış işlemlerin toplamını ifade eder."
+    }
+  ],
+  "sources": [
+    {
+      "id": "investopedia-orderbook",
+      "title": "Investopedia — Order Book Definition and How It Works",
+      "url": "https://www.investopedia.com/terms/o/order-book.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "cme-orderbook",
+      "title": "CME Group — Understanding Market Depth and Order Book Liquidity",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/understanding-market-depth.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-orderbook",
+      "title": "Binance Academy — What Is an Order Book and How Does It Work?",
+      "url": "https://academy.binance.com/en/articles/what-is-an-order-book-and-how-does-it-work",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "hacim-analizi-kripto",
+    "likidasyon-haritasi-nasil-okunur",
+    "destek-ve-direnc-nedir"
+  ]
+}

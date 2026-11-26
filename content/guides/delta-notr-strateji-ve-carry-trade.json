@@ -1,0 +1,133 @@
+{
+  "slug": "delta-notr-strateji-ve-carry-trade",
+  "title": "Delta-nötr pozisyon ve fonlama arbitrajı (Carry Trade) mantığı",
+  "description": "Delta-nötr strateji ve fonlama arbitrajı (Carry Trade) nasıl çalışır? Spot-vadeli hedge mekanizması, net delta hesabı ve likidasyon risklerini öğrenin.",
+  "category": "Türev Piyasası",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/fonlama-oranlari/",
+    "label": "Borsalar arası fonlama arbitrajı"
+  },
+  "intro": "Piyasanın yukarı mı yoksa aşağı mı gideceğini tahmin etmeden, yalnızca türev ve spot piyasalar arasındaki fiyatlama dengesizliğinden getiri elde etmeyi amaçlayan yaklaşımlara delta-nötr stratejiler denir. Kripto piyasalarında en yaygın örneği, spot alım ile vadesiz vadeli satış (short) pozisyonunu eşleştirerek pozitif fonlama oranı tahsil etmeye dayanan Carry Trade (fonlama arbitrajı) modelidir.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Delta-Nötr Yapı Hangi Sorunu Çözer?",
+      "paragraphs": [
+        "Finansal türevlerde 'Delta', dayanak varlığın fiyatındaki 1 birimlik değişime karşılık pozisyon değerinin ne kadar değiştiğini ölçer. Spot piyasada 1 BTC tuttuğunuzda pozisyonunuzun deltası +1'dir; BTC 1.000 dolar yükselirse 1.000 dolar kâr, düşerse 1.000 dolar zarar edersiniz.",
+        "Delta-nötr bir strateji, bu yönlü fiyat riskini (directional risk) sıfırlamayı hedefler. Aynı anda 1 BTC spot satın alıp, vadeli işlem piyasasında 1 BTC büyüklüğünde short (satış) pozisyonu açtığınızda toplam net delta (+1) + (-1) = 0 olur. Böylece varlık fiyatı yükselse de düşse de iki bacağın kâr ve zararı teorik olarak birbirini dengeler; odak noktası fiyat yönü değil, fonlama ödemeleri veya vadeli prim makası (basis) haline gelir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-arbitrage",
+        "investopedia-delta"
+      ]
+    },
+    {
+      "heading": "Fonlama Arbitrajı (Carry Trade) Matematiği ve Örnek",
+      "paragraphs": [
+        "Vadesiz vadeli sözleşmelerde (perpetual futures) piyasa yükseliş eğilimindeyken fonlama oranı (funding rate) genellikle pozitif seyreder. Pozitif fonlama, long pozisyon sahiplerinin her ödeme periyodunda (genellikle 8 saatte bir) short pozisyon sahiplerine ödeme yaptığı anlamına gelir. Delta-nötr bir katılımcı, short bacağı üzerinden bu ödemeyi tahsil ederken spot bacağı ile fiyat düşüş/yükseliş riskini nötralize eder.",
+        "Varsayımsal bir örnek kuralım: Spot fiyatı 50.000 dolar iken 10.000 dolarlık spot varlık (0,2 BTC) alıp, vadeli piyasada 1x kaldıraçla 10.000 dolarlık short (0,2 BTC) açtığınızı düşünelim. Toplam sermayeniz 20.000 dolardır (coin-margined teminatta 10.000 dolarla da kurulabilir). Fonlama oranı her 8 saatte bir yüzde 0,03 seviyesinde kalırsa, günlük 3 ödemede 10.000 × 0,0009 = 9 dolar brüt fonlama geliri oluşur. Ancak hem girişte hem çıkışta ödenen spot ve vadeli işlem komisyonları ile olası makas (spread) farkları bu brüt hesaptan düşülmelidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-arbitrage",
+        "bybit-arbitrage"
+      ]
+    },
+    {
+      "heading": "Pratikte Uygulama ve Dikkat Edilen Değişkenler",
+      "paragraphs": [
+        "Delta-nötr stratejiler yalnızca spot-vadeli arasında değil, iki farklı borsanın vadeli piyasaları arasında da (örneğin bir borsada düşük/negatif fonlamadan long, diğerinde yüksek pozitif fonlamadan short açarak) uygulanabilir. Ancak iki bacağın aynı anda eşit büyüklükte ve zıt yönde tutulması kritik önem taşır.",
+        "Uygulama sürecinde kontrol edilen temel operasyonel noktalar şunlardır:"
+      ],
+      "bullets": [
+        "Eş Zamanlı Emir İletimi: İki bacak arasındaki zaman gecikmesi (leg risk), fiyatın o saniyelerde kaymasına ve pozisyonun geçici olarak yöne açık kalmasına neden olabilir.",
+        "Komisyon Başabaş Noktası: Giriş ve çıkışta ödenen toplam 4 bacaklı komisyon maliyetinin, kaç günlük fonlama geliriyle amorti edileceği önceden hesaplanır.",
+        "Teminat Türü (USDT vs Coin-Margined): Coin teminatlı sözleşmelerde spot varlık doğrudan teminat olarak kullanılabildiği için sermaye verimliliği artar.",
+        "Fonlama Dönüşümü: Fonlama oranı pozitiftan negatife döndüğünde short bacağı ödeme yapmaya başlar; bu durumda pozisyonun kapatılması gerekebilir."
+      ],
+      "sourceIds": [
+        "bybit-arbitrage",
+        "binance-arbitrage"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Delta-nötr stratejilerin 'sıfır riskli' veya 'garanti getiri' olarak tanımlanması ciddi bir yanılgıdır. Fiyat yükselişi sırasında spot bacağınız kâr yazsa da, vadeli taraftaki short pozisyonunuz zarar yazar ve teminat gereksinimi artar. Eğer vadeli hesapta yeterli serbest teminat bulunmazsa, short pozisyon tasfiye (likidasyon) olabilir ve bir anda yönsüz değil, tamamen açık spot riskiyle baş başa kalırsınız.",
+        "Buna ek olarak, borsalar arası arbitrajda karşı taraf (borsa) riski, ağ tıkanıklığı nedeniyle teminat transferinin gecikmesi ve ani fonlama oranı değişimleri stratejinin beklenen net verimini hızla negatife çevirebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-delta",
+        "bybit-arbitrage"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Delta-nötr pozisyon tamamen risksiz midir?",
+      "answer": "Hayır. Fiyat yönü riski nötralize edilse de vadeli tarafta likidasyon riski, fonlama oranının eksiye dönme riski, işlem komisyonu maliyeti ve borsa karşı taraf riski devam eder."
+    },
+    {
+      "question": "Vadeli tarafta yüksek kaldıraç kullanmak kârı artırır mı?",
+      "answer": "Fonlama ödemesi teminata değil pozisyonun nominal büyüklüğüne göre hesaplanır. Yüksek kaldıraç kullanmak yalnızca vadeli tarafta likidasyon mesafesini daraltır ve ani yükselişlerde pozisyonun kapanma riskini artırır."
+    },
+    {
+      "question": "Fonlama oranı negatife dönerse ne olur?",
+      "answer": "Negatif fonlama oranında short pozisyon sahipleri long tarafa ödeme yapmaya başlar. Bu durum devam ederse arbitraj stratejisi gelir üretmek yerine düzenli maliyet yazmaya başlar."
+    }
+  ],
+  "hero": "/rehber-gorseller/delta-notr-strateji-ve-carry-trade-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/delta-notr-strateji-ve-carry-trade-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/delta-notr-strateji-ve-carry-trade-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Delta-nötr pozisyon ve fonlama arbitrajı (Carry Trade) mantığı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "delta nötr strateji nedir",
+    "fonlama arbitrajı",
+    "kripto carry trade",
+    "funding rate arbitrajı",
+    "spot vadeli hedge",
+    "net delta sıfırlama",
+    "piyasa nötr strateji",
+    "kripto arbitraj riskleri",
+    "likidasyon riski arbitraj"
+  ],
+  "summary": "Delta-nötr strateji, eşit büyüklükte zıt yönlü spot ve vadeli pozisyonlar kurarak fiyat yönü riskini sıfırlamayı hedefler. Fonlama arbitrajında amaç, pozitif fonlama ödemelerini tahsil ederken komisyon ve likidasyon sınırlarını yönetmektir.",
+  "sources": [
+    {
+      "id": "binance-arbitrage",
+      "title": "Binance Academy — What Is Funding Rate Arbitrage?",
+      "url": "https://academy.binance.com/en/articles/what-is-funding-rate-arbitrage-and-how-does-it-work",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bybit-arbitrage",
+      "title": "Bybit Learn — Delta-Neutral Strategy Explained",
+      "url": "https://learn.bybit.com/trading/what-is-a-delta-neutral-strategy/",
+      "organization": "Bybit Learn",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-delta",
+      "title": "Investopedia — Delta Neutral Definition and Hedging",
+      "url": "https://www.investopedia.com/terms/d/deltaneutral.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "fonlama-orani-nedir",
+    "spot-ve-vadeli-farklari",
+    "kaldirac-ve-likidasyon-fiyati"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "slug": "tokenomics-dagilim-cliff-vesting",
+  "title": "Bir projenin tokenomics yapısı nasıl incelenir? Cliff ve dağılım",
+  "description": "Tokenomics incelemesi nasıl yapılır? Arz dağılımı, cliff süresi, lineer vesting takvimi ve fayda (utility) mekanizmalarını adım adım analiz edin.",
+  "category": "Tokenomics",
+  "hero": "/rehber-gorseller/tokenomics-dagilim-cliff-vesting-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/tokenomics-dagilim-cliff-vesting-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/tokenomics-dagilim-cliff-vesting-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Bir projenin tokenomics yapısı nasıl incelenir? Cliff ve dağılım — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/token-kilit-acilimlari/",
+    "label": "Yaklaşan token kilit açılımları"
+  },
+  "keywords": [
+    "tokenomics nedir",
+    "tokenomics nasıl incelenir",
+    "cliff nedir",
+    "vesting takvimi",
+    "token dağılımı",
+    "tge nedir",
+    "arz enflasyonu",
+    "token ekonomisi",
+    "kilit açılım analizi"
+  ],
+  "summary": "Tokenomics incelemesi; bir kripto varlığın toplam arzının kimlere hangi oranlarda dağıtıldığını, kilitlerin hangi takvimle (cliff ve vesting) açılacağını ve token’ın protokol içinde ne işe yaradığını analiz etme sürecidir. Sağlıklı bir token ekonomisi, teşvikleri uzun vadeli ağ büyümesiyle hizalamayı hedefler.",
+  "intro": "Güçlü bir teknolojiye ve aktif bir geliştirici topluluğuna sahip kripto projeleri bile, hatalı tasarlanmış bir token ekonomisi (tokenomics) nedeniyle sürdürülebilirlik sorunları yaşayabilir. Token’ın arz yapısı, dağıtım adaleti ve kilit açılım takvimi, piyasadaki arz-talep dengesini doğrudan şekillendirir. Bir projenin beyaz bültenini (whitepaper) veya tokenomics sayfasını okurken hangi başlıklara odaklanılması gerektiğini bilmek, yüzeysel değerlendirmelerin önüne geçer.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Tokenomics Neyi Çözer?",
+      "paragraphs": [
+        "Tokenomics (Token + Economics), bir blokzincir protokolündeki ekonomik teşvik sistemini tanımlar. Ağ güvenliğini sağlayan doğrulayıcıların nasıl ödüllendirileceği, erken dönem yatırımcıların ve çekirdek ekibin kısa vadede çıkış yapmasını önlemek için nasıl kilitleneceği ve kullanıcıların token’ı elinde tutması için hangi kullanım alanlarının (utility) sunulacağı bu tasarımın parçasıdır.",
+        "İyi kurgulanmış bir tokenomics modeli, erken dönem sermaye sağlayıcılarının haklarını korurken bireysel katılımcıların ani arz şoklarına maruz kalmasını engellemeyi amaçlar. Bu denge özellikle Token Üretim Etkinliği (TGE) sonrasındaki ilk 12 ila 36 aylık süreçte kritik önem taşır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-tokenomics",
+        "coinmarketcap-tokenomics"
+      ]
+    },
+    {
+      "heading": "Dağılım, Cliff ve Vesting Mekaniği (Varsayımsal Örnek)",
+      "paragraphs": [
+        "Token kilit açılım yapısında iki temel terim öne çıkar: 'Cliff' (uçurum/bekleme süresi) ve 'Vesting' (hak ediş takvimi). Cliff, TGE tarihinden itibaren hiçbir token’ın açılmadığı tamamen kilitli bekleme süresidir. Vesting ise cliff süresi dolduktan sonra kilitli token’ların belirli periyotlarla (günlük, aylık veya blok bazlı) serbest bırakılma sürecidir.",
+        "Varsayımsal bir örnek üzerinden inceleyelim: Toplam 1 milyar arza sahip bir projenin %20’sinin (200 milyon token) erken dönem yatırımcılara ayrıldığını ve koşullarının 'TGE’de %0, 12 ay cliff, ardından 24 ay boyunca aylık lineer vesting' olduğunu varsayalım. Bu durumda ilk 12 ay boyunca yatırımcılar tek bir token bile alamaz. 12. ayın sonunda cliff biter ve 13. aydan 36. aya kadar her ay 200.000.000 / 24 = yaklaşık 8,33 milyon token düzenli olarak serbest kalır. Eğer cliff sonunda toplu bir ilk açılım (örneğin %10 cliff unlock) tanımlanmışsa, o tarihte tek seferde 20 milyon token dolaşıma girer."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-tokenomics",
+        "coingecko-tokenomics"
+      ]
+    },
+    {
+      "heading": "Pratikte Tokenomics İnceleme Kontrol Listesi",
+      "paragraphs": [
+        "Bir projenin tokenomics dokümanını incelerken yalnızca pasta grafiğindeki yüzdelere bakmak yeterli değildir; her bir dilimin hangi cüzdanlarda tutulduğu ve ne zaman dolaşıma gireceği de doğrulanmalıdır. Teorik olarak 'topluluk ve ekosistem' başlığı altında ayrılan %50’lik bir payın dahi hangi koşullarla dağıtılacağı şeffaf olmalıdır.",
+        "Analiz sırasında şu beş temel başlık mutlaka kontrol edilmelidir:"
+      ],
+      "bullets": [
+        "Arz Dağılım Dengesi: Ekip, danışmanlar ve özel yatırımcıların (insider) toplam payının %35-40’ın üzerine çıkıp çıkmadığına ve topluluk/likidite payının oranına bakılmalıdır.",
+        "Cliff ve Vesting Uyumu: Ekip ve erken yatırımcı kilitlerinin uzun vadeli (örneğin 1 yıl cliff + 2-3 yıl vesting) olması, projenin uzun soluklu taahhüdünü gösterir.",
+        "Aylık Arz Enflasyonu: Önümüzdeki 30 günde açılacak token miktarının mevcut dolaşımdaki arza oranı (%1-2’lik ılımlı artışlar ile %15-20’lik sert sıçramalar) kıyaslanmalıdır.",
+        "Token Faydası (Utility) ve Değer Yakalama: Token yalnızca yönetişim (oylama) için mi kullanılıyor, yoksa işlem ücreti ödemesi, staking güvenliği veya gelir paylaşımı/yakım gibi gerçek bir talep mekanizmasına sahip mi?",
+        "Zincir Üstü Doğrulama: Dokümanda belirtilen kilitli sözleşmelerin (vesting smart contracts) blokzincir gezgininde (Etherscan vb.) gerçekten kilitli olup olmadığı teyit edilmelidir."
+      ],
+      "sourceIds": [
+        "coingecko-tokenomics",
+        "coinmarketcap-tokenomics"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Tokenomics incelemelerinde en sık karşılaşılan tuzaklardan biri 'gizli arz' veya 'esnek hazine harcaması' riskidir. Ekosistem geliştirme veya pazarlama fonu olarak ayrılan ve TGE’de kilitsiz görünen hazine cüzdanları, proje yönetimi tarafından herhangi bir takvime bağlı kalmadan piyasaya sürülebilir. Ayrıca kilitli token’ların staking ödülü kazanmasına izin verilen bazı modellerde, anapara kilitli kalsa bile elde edilen ödüller kilitsiz olarak dolaşıma girebilir.",
+        "Bir diğer hata ise yüksek yıllık staking getirisi (APY) sunan projeleri cazip sanmaktır. Eğer bu yüksek getiri protokol gelirlerinden değil de yeni token basımından (enflasyondan) karşılanıyorsa, tüm katılımcıların elindeki token sayısı artarken birim değer seyrelmeye uğrayabilir. Bu nedenle nominal getiri oranı mutlaka net arz enflasyonuyla karşılaştırılmalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-tokenomics",
+        "coingecko-tokenomics"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Cliff ve Vesting arasındaki temel fark nedir?",
+      "answer": "Cliff, token’ların hiç açılmadığı mutlak bekleme süresidir. Vesting ise cliff süresi tamamlandıktan sonra token’ların belirli bir takvime (örneğin aylık veya günlük) yayılarak kademeli olarak serbest bırakılmasıdır."
+    },
+    {
+      "question": "TGE (Token Generation Event) ne demektir?",
+      "answer": "TGE, bir projenin token’larının akıllı sözleşme üzerinden ilk kez üretildiği ve ilk dolaşımdaki arzın piyasaya sunulduğu başlangıç tarihidir; tüm cliff ve vesting sayaçları genellikle bu tarihten itibaren işlemeye başlar."
+    },
+    {
+      "question": "Kilit açılımı her zaman fiyat düşüşüne yol açar mı?",
+      "answer": "Hayır. Kilitlerin açılması token’ların transfer edilebilir hale geldiğini gösterir; ancak hak sahiplerinin satıp satmayacağı, piyasa likiditesi ve projenin o anki talebi önceden kesin olarak bilinemez."
+    }
+  ],
+  "sources": [
+    {
+      "id": "binance-tokenomics",
+      "title": "Binance Academy — What Is Tokenomics and Why Does It Matter?",
+      "url": "https://academy.binance.com/en/articles/what-is-tokenomics-and-why-does-it-matter",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "coingecko-tokenomics",
+      "title": "CoinGecko — What Is Tokenomics? Key Metrics to Evaluate",
+      "url": "https://www.coingecko.com/learn/what-is-tokenomics",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "coinmarketcap-tokenomics",
+      "title": "CoinMarketCap Academy — Tokenomics 101: Cliff, Vesting and Supply",
+      "url": "https://coinmarketcap.com/academy/article/what-is-tokenomics",
+      "organization": "CoinMarketCap",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "token-unlock-vesting-nedir",
+    "emisyon-ve-enflasyon-kripto",
+    "on-chain-analiz-nedir"
+  ]
+}

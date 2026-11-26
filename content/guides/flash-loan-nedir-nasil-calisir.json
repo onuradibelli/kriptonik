@@ -1,0 +1,134 @@
+{
+  "slug": "flash-loan-nedir-nasil-calisir",
+  "title": "Flash Loan (anlık kredi) nedir? Teminatsız DeFi işlem mantığı",
+  "description": "Flash loan (anlık kredi) nedir, teminatsız olarak nasıl çalışır? Atomik blokzincir işlemleri, kullanım alanları ve güvenlik riskleri rehberi.",
+  "category": "DeFi & Web3",
+  "intro": "Geleneksel finans sisteminde teminatsız kredi almak kapsamlı kredi geçmişi ve yasal sözleşmeler gerektirirken, DeFi protokolleri aynı mekanizmayı saniyeler içinde ve sıfır teminatla çalıştırabilir. Flash loan (anlık kredi), tek bir blokzincir işlemi içinde borç alınıp yine aynı işlem tamamlanmadan iade edilen özel bir akıllı sözleşme kredisidir. Bu yapının arkasındaki atomik işlem kuralını kavramak, hem DeFi'ın teknik kapasitesini hem de bazı büyük protokol saldırılarının nasıl gerçekleştiğini anlamayı sağlar.",
+  "sections": [
+    {
+      "heading": "Flash Loan nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Çoğu DeFi borçlanma protokolü, borçlunun kimliğini bilmediği için kredileri aşırı teminatlandırma (overcollateralization) kuralıyla verir; örneğin 100 birim kredi almak için 150 birim teminat kilitlemek gerekir. Bu durum sermaye verimliliğini düşürür ve yalnızca anlık bir arbitraj veya borç yeniden yapılandırması yapacak kullanıcılar için yüksek giriş engeli oluşturur.",
+        "Flash loan bu engeli blokzincirin atomik (bölünemez) işlem özelliğini kullanarak ortadan kaldırır. Borç veren protokol, krediyi yalnızca borcun ve küçük bir protokol ücretinin aynı işlem bloğu içinde geri ödenmesi şartıyla verir; aksi halde tüm işlem hiç gerçekleşmemiş gibi geri alınır (revert). Böylece kredi verenin temerrüt riski teknik olarak sıfırlanır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "aave-flash",
+        "chainlink-flash"
+      ]
+    },
+    {
+      "heading": "Atomik işlem akışı ve varsayımsal örnek",
+      "paragraphs": [
+        "Bir flash loan işlemi üç temel adımdan oluşur ve bu adımların tamamı akıllı sözleşme çağrılarıyla tek bir işlem (transaction) içinde yürütülür. İlk adımda kullanıcının veya geliştiricinin yazdığı akıllı sözleşme, Aave veya benzeri bir likidite protokolünden belirli miktarda varlık talep eder. İkinci adımda alınan sermaye ile DEX arbitrajı, teminat takası veya likidasyon gibi zincir üstü adımlar icra edilir. Üçüncü adımda ise anapara artı flash loan ücreti borç veren havuza iade edilir.",
+        "Varsayımsal bir örnek düşünelim: X tokenının A DEX'inde 100 USDC, B DEX'inde ise 102 USDC fiyatla işlem gördüğünü varsayalım. Bir akıllı sözleşme, flash loan ile sıfır teminatla 100.000 USDC ödünç alır, A DEX'inden 1.000 X satın alır ve aynı işlem içinde B DEX'inde satarak 102.000 USDC elde eder. Ardından 100.000 USDC anaparayı ve örneğin %0,05 oranındaki 50 USDC protokol ücretini iade eder; kalan farktan ağ işlem ücreti (gas) düşüldükten sonra net arbitraj bakiyesi sözleşmede kalır. B DEX'indeki fiyat yeterli derinliği sunamaz ve geri ödeme başarısız olursa işlem iptal edilir, kullanıcı yalnızca gas ücreti öder."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "aave-flash",
+        "binance-flash"
+      ]
+    },
+    {
+      "heading": "Flash Loan pratikte hangi amaçlarla kullanılır?",
+      "paragraphs": [
+        "Flash loan mekanizması perakende kullanıcıların standart cüzdan arayüzlerinden tek tıkla yaptığı bir işlem olmaktan çok, geliştiriciler ve otomatik botlar tarafından akıllı sözleşme düzeyinde kurgulanır. Ancak bazı DeFi yönetim arayüzleri bu adımları arka planda paketleyerek kullanıcılara tek işlemde pozisyon taşıma imkânı sunabilir.",
+        "Meşru ekosistem kullanımları başlıca şu alanlarda yoğunlaşır:"
+      ],
+      "bullets": [
+        "DEX arası arbitraj: Farklı merkeziyetsiz borsalardaki geçici fiyat ayrışmalarını öz sermaye bağlamadan dengelemek için kullanılır.",
+        "Teminat takası (Collateral Swap): Borçlu bir pozisyonu kapatmadan, mevcut teminat varlığını tek işlemde başka bir varlıkla değiştirmeyi sağlar.",
+        "Kendi kendini likide etme: Borç pozisyonu risk eşiğine yaklaştığında teminatı satıp borcu kapatarak protokolün yüksek likidasyon cezasından kaçınmaya yardımcı olur.",
+        "Protokoller arası borç taşıma: Bir borçlanma protokolündeki krediyi kapatıp daha uygun koşullu başka bir protokole aktarmak için tercih edilir."
+      ],
+      "sourceIds": [
+        "aave-flash",
+        "chainlink-flash",
+        "binance-flash"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "Flash loan mekanizmasının kendisi bir güvenlik açığı değildir; ancak kötü tasarlanmış veya zayıf fiyat kahinlerine (oracle) dayanan DeFi protokollerindeki açıkları büyütmek için kullanılabilir. Saldırganlar anlık krediyle devasa sermaye çekerek düşük likiditeli bir AMM havuzunun spot fiyatını tek blok içinde yapay olarak bozabilir ve başka bir protokolün bu bozulmuş fiyatı referans alarak hatalı kredi vermesini sağlayabilir.",
+        "Sık yapılan yanlış yorumlardan biri, flash loan kullanan her işlemin saldırı olduğunu düşünmek ya da herkesin sıfır sermayeyle risksiz kâr elde edebileceğini sanmaktır. Gerçekte arbitraj fırsatları milisaniyeler içinde rekabetçi botlar tarafından kapatılır, başarısız işlemlerde bile ağ gas ücreti yanar ve akıllı sözleşme geliştirme bilgisi olmadan bu işlemleri kurgulamak mümkün değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "chainlink-flash",
+        "binance-flash"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Flash loan geri ödenmezse ne olur?",
+      "answer": "Blokzincir sanal makinesi işlemin sonunda borcun ve ücretin geri ödenmediğini tespit ederse tüm işlemi en baştan iptal eder (revert). Kredi hiç verilmemiş sayılır ve likidite havuzunun bakiyesi korunur."
+    },
+    {
+      "question": "Flash loan için kod yazmak şart mıdır?",
+      "answer": "Temel düzeyde evet; çünkü borç alma, kullanma ve geri ödeme adımlarının tek bir akıllı sözleşme çağrısı içinde zincirlenmesi gerekir. Yine de bazı DeFi otomasyon platformları teminat takası gibi belirli senaryolar için hazır arayüzler sunar."
+    },
+    {
+      "question": "Flash loan saldırıları nasıl önlenir?",
+      "answer": "Protokollerin tek bir spot AMM havuzundan anlık fiyat okumak yerine merkeziyetsiz oracle ağlarını veya zaman ağırlıklı ortalama fiyatları (TWAP) kullanması ve işlem içi fiyat manipülasyonuna karşı koruma mekanizmaları eklemesi gerekir."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/flash-loan-nedir-nasil-calisir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/flash-loan-nedir-nasil-calisir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/flash-loan-nedir-nasil-calisir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Flash Loan (anlık kredi) nedir? Teminatsız DeFi işlem mantığı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "flash-loan",
+  "readMinutes": 5,
+  "keywords": [
+    "flash loan nedir",
+    "anlık kredi DeFi",
+    "teminatsız kripto kredi",
+    "atomik işlem blokzincir",
+    "Aave flash loan",
+    "DeFi arbitraj",
+    "flash loan saldırısı",
+    "akıllı sözleşme kredisi"
+  ],
+  "summary": "Flash loan (anlık kredi), tek bir blokzincir işlemi içinde teminatsız olarak alınan ve işlem bitmeden geri ödenmesi gereken akıllı sözleşme kredisidir. Geri ödeme gerçekleşmezse tüm işlem iptal edilir; bu yapı arbitraj ve teminat takası gibi ileri seviye DeFi işlemlerini mümkün kılar.",
+  "sources": [
+    {
+      "id": "aave-flash",
+      "title": "Aave Docs — Flash Loans",
+      "url": "https://aave.com/docs/developers/flash-loans",
+      "organization": "Aave",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "chainlink-flash",
+      "title": "Chainlink Education — What Is a Flash Loan?",
+      "url": "https://chain.link/education-hub/what-is-a-flash-loan",
+      "organization": "Chainlink",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-flash",
+      "title": "Binance Academy — What Are Flash Loans in DeFi?",
+      "url": "https://academy.binance.com/en/articles/what-are-flash-loans-in-defi",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "gas-ucreti-optimizasyonu",
+    "token-approve-revoke-izinleri",
+    "slipaj-spread-fiyat-etkisi"
+  ],
+  "relatedTool": {
+    "href": "/balina-takibi/",
+    "label": "Zincir üstü hareketler"
+  }
+}

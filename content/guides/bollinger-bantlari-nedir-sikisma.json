@@ -1,0 +1,133 @@
+{
+  "slug": "bollinger-bantlari-nedir-sikisma",
+  "title": "Bollinger Bantları nedir? Volatilite sıkışması ve standart sapma",
+  "description": "Bollinger Bantları nedir ve nasıl çalışır? Standart sapma mantığı, volatilite sıkışması (Bollinger Squeeze) ve bant yürüyüşü okuma rehberi.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/bollinger-bantlari-nedir-sikisma-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/bollinger-bantlari-nedir-sikisma-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/bollinger-bantlari-nedir-sikisma-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Bollinger Bantları nedir? Volatilite sıkışması ve standart sapma — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "analysis",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/market-isi-semasi/",
+    "label": "Canlı piyasa ısı şeması"
+  },
+  "keywords": [
+    "Bollinger Bantları nedir",
+    "volatilite sıkışması",
+    "Bollinger Squeeze",
+    "standart sapma kripto",
+    "üst bant alt bant",
+    "kripto volatilite analizi",
+    "bant yürüyüşü",
+    "20 günlük SMA"
+  ],
+  "summary": "Bollinger Bantları, bir hareketli ortalamanın etrafına standart sapma eklenip çıkarılarak oluşturulan dinamik bir volatilite zarfıdır. Piyasadaki fiyat dalgalanmasının daraldığı sıkışma dönemlerini ve aşırı genişleme anlarını ölçmek için kullanılır.",
+  "intro": "Kripto para piyasaları durgun yatay seyirlerle sert kırılım dönemleri arasında sürekli gidip gelir. John Bollinger tarafından 1980'lerde geliştirilen Bollinger Bantları, fiyatın yalnızca yönünü değil, etrafındaki istatistiksel oynaklık alanını da dinamik olarak çizer. Bantların daralıp genişlemesi piyasadaki enerji birikimini görmeyi kolaylaştırsa da, fiyatın banda değmesi tek başına bir dönüş işareti sayılmaz.",
+  "sections": [
+    {
+      "heading": "Bollinger Bantları nedir ve hangi ihtiyaca yanıt verir?",
+      "paragraphs": [
+        "Sabit yüzdeli fiyat zarfları, piyasa sakinleştiğinde gereğinden geniş, oynaklık arttığında ise gereğinden dar kalır. Bollinger Bantları bu sorunu, bant genişliğini doğrudan standart sapmaya bağlayarak çözer. Oynaklık yükseldiğinde bantlar otomatik olarak açılır, piyasa durgunlaştığında ise daralır.",
+        "Bu yapı sayesinde analistler, fiyatın kendi yakın geçmişine kıyasla ne kadar uç noktalarda hareket ettiğini ve volatilitenin tarihsel olarak düşük bir sıkışma evresine girip girmediğini tek bakışta değerlendirebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-bb",
+        "tradingview-bb"
+      ]
+    },
+    {
+      "heading": "Standart sapma matematiği ve varsayımsal örnek",
+      "paragraphs": [
+        "Varsayılan ayarlarda gösterge üç çizgiden oluşur: Ortada 20 periyotluk Basit Hareketli Ortalama (SMA 20), üstte SMA 20 + (2 × Standart Sapma) ve altta SMA 20 - (2 × Standart Sapma). İstatistikte standart sapma, fiyatların ortalamadan ne kadar dağıldığını ölçer; 2 standart sapma kullanılması normal dağılım varsayımı altında fiyat hareketlerinin büyük kısmını bant içinde tutmayı amaçlar.",
+        "Varsayımsal bir örnek verelim: Bir varlığın son 20 günlük kapanış ortalaması (orta bant) 100 dolar, bu 20 günlük kapanışların standart sapması ise 4 dolar olsun. Bu durumda Üst Bant = 100 + (2 × 4) = 108 dolar, Alt Bant = 100 - (2 × 4) = 92 dolar olarak hesaplanır. Eğer ertesi hafta fiyatlar 99-101 dolar arasında sıkışır ve standart sapma 1 dolara düşerse, bantlar 98-102 dolar aralığına daralır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-bb",
+        "binance-bb"
+      ]
+    },
+    {
+      "heading": "Sıkışma (Squeeze) ve bant yürüyüşü nasıl yorumlanır?",
+      "paragraphs": [
+        "Bollinger Bantları yorumlanırken en çok dikkat edilen iki kavram 'volatilite sıkışması' ve 'bant yürüyüşü'dür. Bantların birbirine belirgin biçimde yaklaşması, fiyat oynaklığının geçici olarak düştüğünü ve piyasanın yön arayışında olduğunu gösterir.",
+        "Ancak sıkışma, kırılımın yukarı mı yoksa aşağı mı olacağını söylemez; yalnızca sonrasında daha geniş bir hareket potansiyeli biriktiğini ifade eder. Pratikte öne çıkan okuma başlıkları şunlardır:"
+      ],
+      "bullets": [
+        "Bollinger Squeeze (Sıkışma): Üst ve alt bandın birbirine tarihsel olarak çok yaklaşması, düşük volatilite döneminin ardından oynaklık artışının yaklaştığına işaret edebilir.",
+        "Bant yürüyüşü (Walking the Band): Güçlü yükseliş veya düşüş trendlerinde fiyat, orta banda dönmeden üst veya alt bandı takip ederek ilerleyebilir.",
+        "Orta bant (SMA 20): Trend yönündeki geri çekilmelerde dinamik denge bölgesi olarak izlenir.",
+        "Bant dışı kapanışlar: Fiyatın bandın dışına taşması anlık aşırı sapmayı gösterir, ancak tek başına ters yönlü dönüş garantisi vermez."
+      ],
+      "sourceIds": [
+        "tradingview-bb",
+        "binance-bb"
+      ]
+    },
+    {
+      "heading": "Yanlış yorumlamalar ve istatistiksel sınırlar",
+      "paragraphs": [
+        "En yaygın hata, fiyat üst banda değdiğinde otomatik olarak pahalı olduğu ve düşeceği, alt banda değdiğinde ise ucuz olduğu ve yükseleceği varsayımıdır. Güçlü bir trend sırasında fiyat defalarca üst banda temas ederek yükselmeye devam edebilir; bu durum 'bant yürüyüşü' olarak bilinir ve karşıt pozisyonlarda ciddi risk doğurur.",
+        "Ayrıca finansal varlık getirileri her zaman kusursuz bir normal dağılım izlemez; kripto piyasalarında 'kalın kuyruk' (fat tail) olarak adlandırılan ani ve sert fiyat sıçramaları sık görülür. Bu nedenle Bollinger Bantları, yön teyidi için hacim verileri veya momentum osilatörleriyle birlikte yorumlanmalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-bb",
+        "tradingview-bb"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Bollinger sıkışması fiyatın yukarı kırılacağı anlamına mı gelir?",
+      "answer": "Hayır. Sıkışma yalnızca volatilitenin düştüğünü ve ardından oynaklığın artma ihtimalinin yükseldiğini gösterir. Kırılımın yönü hakkında tek başına bilgi vermez."
+    },
+    {
+      "question": "Fiyatın üst bandın dışında kapanması ne ifade eder?",
+      "answer": "Kapanışın üst bandın dışında gerçekleşmesi, fiyatın son 20 periyotluk ortalamadan iki standart sapmadan fazla uzaklaştığını gösterir. Bu durum güçlü bir momentumun işareti olabileceği gibi kısa vadeli aşırı sapma olarak da değerlendirilebilir."
+    },
+    {
+      "question": "Standart (20, 2) ayarı neden tercih edilir?",
+      "answer": "20 periyot orta vadeli bir aylık işlem döngüsünü (geleneksel piyasalarda yaklaşık bir ay) temsil ederken, 2 standart sapma fiyat hareketlerinin yaklaşık %95'ini kapsamayı hedefler. Kripto gibi daha oynak piyasalarda bazı analistler 2,5 standart sapma da test edebilir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "investopedia-bb",
+      "title": "Investopedia — Bollinger Band Definition and How to Use Them",
+      "url": "https://www.investopedia.com/terms/b/bollingerbands.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "tradingview-bb",
+      "title": "TradingView — Bollinger Bands (BB) Indicator Guide",
+      "url": "https://www.tradingview.com/support/solutions/43000501840-bollinger-bands-bb/",
+      "organization": "TradingView",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-bb",
+      "title": "Binance Academy — Bollinger Bands Explained",
+      "url": "https://academy.binance.com/en/articles/bollinger-bands-explained",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto",
+    "temel-vs-teknik-analiz"
+  ]
+}

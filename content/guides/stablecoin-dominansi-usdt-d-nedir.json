@@ -1,0 +1,133 @@
+{
+  "slug": "stablecoin-dominansi-usdt-d-nedir",
+  "title": "Stablecoin dominansı (USDT.D) nedir? Piyasa likiditesiyle ilişkisi",
+  "description": "Stablecoin dominansı (USDT.D) nedir ve nasıl hesaplanır? Kripto piyasasında nakitte bekleme eğilimi, risk iştahı ve ters korelasyon sınırlarını öğrenin.",
+  "category": "Piyasa Verileri",
+  "hero": "/rehber-gorseller/stablecoin-dominansi-usdt-d-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/stablecoin-dominansi-usdt-d-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/stablecoin-dominansi-usdt-d-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Stablecoin dominansı (USDT.D) nedir? Piyasa likiditesiyle ilişkisi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 4,
+  "relatedTool": {
+    "href": "/market-isi-semasi/",
+    "label": "Piyasa ısı haritası"
+  },
+  "keywords": [
+    "usdt dominansı nedir",
+    "stablecoin dominansı",
+    "usdt.d analizi",
+    "kripto likidite göstergesi",
+    "toplam piyasa değeri",
+    "stablecoin arzı",
+    "risk iştahı kripto",
+    "ters korelasyon",
+    "piyasa hakimiyeti"
+  ],
+  "summary": "Stablecoin dominansı (özellikle USDT.D), sabit kripto paraların toplam kripto piyasa değeri içindeki yüzdesel payını gösterir. Piyasadaki katılımcıların riskli varlıklarda mı yoksa nakit benzeri sabit varlıklarda mı konumlandığını izlemek için kullanılan yapısal bir likidite oranıdır.",
+  "intro": "Kripto piyasalarında sermaye yalnızca fiyatlar yükselirken veya düşerken sisteme girip çıkmaz; çoğu zaman ekosistem içinde Bitcoin ve altcoin’ler ile stablecoin’ler arasında yer değiştirir. Yatırımcılar risk azaltmak istediğinde varlıklarını itibari paraya (fiat) çekmek yerine genellikle USDT veya USDC gibi sabit paralara geçer. Stablecoin dominansı (USDT.D), bu sermaye rotasyonunun toplam piyasa içindeki ağırlığını ölçen temel göstergelerden biridir.",
+  "sections": [
+    {
+      "heading": "Temel Kavram ve Çözdüğü Sorun",
+      "paragraphs": [
+        "Bitcoin dominansı (BTC.D) sermayenin Bitcoin ile altcoin’ler arasındaki dağılımını anlamaya yararken, stablecoin dominansı (USDT.D veya toplam stablecoin dominansı) sermayenin 'yatırımda olan riskli varlıklar' ile 'kenarda bekleyen sabit likidite' arasındaki oranını gösterir.",
+        "Bu metrik, piyasadaki genel risk iştahını ölçme sorununu çözer. Fiyatlar düşerken toplam kripto piyasa değeri daralır; ancak stablecoin’lerin fiyatı 1 dolara sabit kaldığı için toplam pasta içindeki payları (dominansları) matematiksel olarak yükselir. Tersine, risk iştahı arttığında yatırımcılar stablecoin’lerini harcayarak diğer varlıklara geçer ve stablecoin dominansı düşer."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "coinmarketcap-dominance",
+        "coingecko-stablecoin"
+      ]
+    },
+    {
+      "heading": "Matematiksel Hesaplama ve Varsayımsal Sayısal Örnek",
+      "paragraphs": [
+        "USDT Dominansı (USDT.D) şu formülle hesaplanır: USDT.D (%) = (USDT Piyasa Değeri / Toplam Kripto Piyasa Değeri) × 100. Benzer şekilde tüm büyük stablecoin’lerin (USDT, USDC, DAI vb.) toplam piyasa değeri bölünerek genişletilmiş Stablecoin Dominansı da izlenebilir.",
+        "Varsayımsal bir örnek üzerinden iki farklı senaryoyu inceleyelim: Toplam kripto piyasa değerinin 2,5 trilyon dolar, USDT piyasa değerinin ise 125 milyar dolar olduğunu varsayalım. Bu durumda USDT.D = (125 / 2.500) × 100 = %5,00 olur. Şimdi Bitcoin ve altcoin fiyatlarının düştüğünü ve toplam piyasa değerinin 2,0 trilyon dolara gerilediğini, USDT arzının ise aynı (125 milyar dolar) kaldığını varsayalım. Bu yeni durumda USDT.D = (125 / 2.000) × 100 = %6,25’e yükselir. Yani tek bir yeni USDT basılmasa bile diğer varlıkların değer kaybetmesi dominansı yukarı taşır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "coinmarketcap-dominance",
+        "binance-stablecoins"
+      ]
+    },
+    {
+      "heading": "Pratikte Nasıl Okunur ve Likiditeyle Nasıl İlişkilendirilir?",
+      "paragraphs": [
+        "Analistler USDT.D grafiğini sıklıkla Bitcoin veya Toplam Kripto Piyasa Değeri (TOTAL) grafiğiyle karşılaştırmalı olarak inceler. İki seri arasında yapısal olarak ters yönlü bir ilişki (negatif korelasyon) bulunur; ancak bu ilişkinin neden kaynaklandığını anlamak için dominans değişiminin arka planına bakmak gerekir.",
+        "Pratik okumalarda şu ayrımlar belirleyicidir:"
+      ],
+      "bullets": [
+        "Fiyatlar yatay seyrederken USDT piyasa değerinin (yeni basımların) artması ve USDT.D’nin yükselmesi, piyasaya taze kenar likiditesi girdiğini gösterebilir.",
+        "Yeni stablecoin basımı olmadan USDT.D’nin hızla yükselmesi, genellikle BTC ve altcoin fiyatlarındaki düşüşün matematiksel bir yansımasıdır.",
+        "Hem Bitcoin fiyatının hem de toplam stablecoin arzının aynı anda artması, piyasaya dışarıdan yeni sermaye girişi olduğuna dair daha güçlü bir likidite işaretidir.",
+        "Sadece USDT.D yerine USDC gibi kurumsal ağırlıklı diğer stablecoin’lerin toplam dominansını birlikte izlemek, piyasa payı kaymalarından doğan yanılgıları azaltır."
+      ],
+      "sourceIds": [
+        "coingecko-stablecoin",
+        "binance-stablecoins"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "USDT.D analizinde yapılan en yaygın hata, yalnızca USDT’nin pazar payındaki yapısal değişiklikleri genel piyasa risk iştahı sanmaktır. Örneğin yatırımcılar USDT yerine USDC’ye veya başka bir sabit paraya geçtiğinde USDT.D düşebilir; ancak bu durum kenarda bekleyen toplam nakit benzeri likiditenin azaldığı anlamına gelmez. Ayrıca kripto dışı ödeme sistemlerinde, sınır ötesi ticarette veya DeFi teminat havuzlarında tutulan USDT’ler de toplam arza dahildir ve doğrudan spot alım gücü olarak kullanılmaz.",
+        "Bir diğer sınır ise dominans oranlarının kendi başına bir destek veya direnç noktası gibi kesin dönüş sinyali üretmemesidir. Piyasaya sürekli yeni token’ların ve yüksek FDV’li projelerin eklenmesi toplam piyasa değerinin paydasını zaman içinde büyütür; bu nedenle yıllar önceki USDT.D yüzdelerini birebir bugünkü seviyelerle kıyaslamak yapısal kaymalara yol açabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "coingecko-stablecoin",
+        "coinmarketcap-dominance"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "USDT.D yükselirken kripto piyasası neden genellikle düşer?",
+      "answer": "USDT fiyatı 1 dolara sabit kaldığı için BTC ve altcoin fiyatları düştüğünde toplam piyasa değeri küçülür; bu da paydadaki küçülme nedeniyle USDT’nin toplam piyasa içindeki yüzdesel payını (USDT.D) otomatik olarak artırır."
+    },
+    {
+      "question": "Sadece USDT.D’ye bakmak yeterli midir?",
+      "answer": "Hayır. USDC ve diğer büyük stablecoin’lerin toplam dominansını ve net basım/yakım (mint/burn) verilerini birlikte incelemek, stablecoin’ler arası pazar payı geçişlerinden kaynaklanan yanılgıları önler."
+    },
+    {
+      "question": "Stablecoin arzının artması kesinlikle piyasanın yükseleceği anlamına mı gelir?",
+      "answer": "Hayır. Stablecoin arzı artışları ödeme amaçlı kullanım, türev teminatı veya saklama ihtiyaçlarından da kaynaklanabilir; tek başına fiyat yönü garantisi vermez."
+    }
+  ],
+  "sources": [
+    {
+      "id": "coinmarketcap-dominance",
+      "title": "CoinMarketCap Academy — What Is Market Dominance in Crypto?",
+      "url": "https://coinmarketcap.com/academy/glossary/bitcoin-dominance",
+      "organization": "CoinMarketCap",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "coingecko-stablecoin",
+      "title": "CoinGecko — Stablecoin Market Cap and Liquidity Analysis",
+      "url": "https://www.coingecko.com/learn/what-are-stablecoins",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-stablecoins",
+      "title": "Binance Academy — What Is a Stablecoin?",
+      "url": "https://academy.binance.com/en/articles/what-is-a-stablecoin",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "on-chain-analiz-nedir",
+    "usdt-try-primi-nedir",
+    "emisyon-ve-enflasyon-kripto"
+  ]
+}

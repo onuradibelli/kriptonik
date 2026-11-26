@@ -1,0 +1,133 @@
+{
+  "slug": "zero-knowledge-zk-rollups-nedir",
+  "title": "Zero-Knowledge (ZK) kanıtları ve ZK-Rollup teknolojisi nedir?",
+  "description": "Zero-Knowledge (sıfır bilgi) kanıtları ve ZK-Rollup mimarisi nasıl çalışır? Geçerlilik kanıtları, ZK-SNARK/STARK farkları ve ölçekleme mantığı rehberi.",
+  "category": "Teknoloji",
+  "intro": "Ana blokzincir ağlarında her işlemin tüm düğümler tarafından tek tek yeniden hesaplanması güvenlik sağlarken kapasiteyi sınırlar. Zero-Knowledge (Sıfır Bilgi) kriptografisi, bir hesaplamanın doğru yapıldığını verinin tamamını paylaşmadan veya aynı işi tekrarlamadan matematiksel olarak kanıtlamayı mümkün kılar. Bu yaklaşımı benimseyen ZK-Rollup ağları, Ethereum ölçeklenebilirliğinin en güçlü yapı taşlarından biri haline gelmiştir.",
+  "sections": [
+    {
+      "heading": "Sıfır bilgi kanıtı nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Zero-Knowledge Proof (ZKP), bir tarafın (kanıtlayıcı) karşı tarafa (doğrulayıcı) belirli bir bilginin doğru olduğunu, o bilginin içeriğini açıklamadan kanıtlayabildiği kriptografik bir protokoldür. Blokzincir ölçeklemesinde bu özelliğin en kritik yönü 'özlü' (succinct) olmasıdır: Binlerce karmaşık işlemin doğru yürütüldüğünü gösteren küçücük bir matematiksel kanıt, ana zincirdeki bir akıllı sözleşme tarafından milisaniyeler içinde doğrulanabilir.",
+        "ZK-Rollup ağları bu prensibi kullanarak yüzlerce veya binlerce işlemi ana zincirin dışında (off-chain) yürütür. Ardından bu işlemlerin sıkıştırılmış verilerini ve tüm durum geçişlerinin kurallara uygun olduğunu gösteren bir 'geçerlilik kanıtını' (validity proof) Katman-1 ağına gönderir. Böylece ana zincir tüm işlemleri tekrar çalıştırmak zorunda kalmadan sonucu kesin olarak onaylar."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-zk-rollups",
+        "l2beat-scaling"
+      ]
+    },
+    {
+      "heading": "ZK-SNARK, ZK-STARK ve teknik işleyiş",
+      "paragraphs": [
+        "ZK-Rollup mimarisinde geçerlilik kanıtı üretmek için yaygın olarak iki ana kriptografik sistem kullanılır: ZK-SNARK ve ZK-STARK. ZK-SNARK kanıtları çok küçük boyutludur ve doğrulama maliyeti düşüktür, ancak çoğu klasik kurulumunda başlangıçta 'güvenilir kurulum' (trusted setup) töreni gerektirir. ZK-STARK ise güvenilir kurulum gerektirmez ve kuantum bilgisayar saldırılarına karşı daha dirençli kabul edilir; buna karşılık ürettiği kanıt boyutu SNARK'lara göre daha büyüktür.",
+        "Varsayımsal bir ölçekleme örneği düşünelim: Bir ZK-Rollup ağı, katman-2 üzerinde 2.000 adet token transferini işleyip tek bir toplu paket (batch) halinde sıkıştırıyor. Her işlemin tam imzasını ve hesaplama geçmişini Ethereum üzerinde çalıştırmak yerine, bu 2.000 işlemin geçerli olduğunu kanıtlayan tek bir ZK kanıtı ve minimum durum farkı (state diff) verisi Katman-1'e yazılıyor. Sonuç olarak ana zincirdeki doğrulama maliyeti 2.000 kullanıcı arasında paylaşılıyor ve kanıt onaylandığı anda işlemler matematiksel kesinliğe (finality) ulaşıyor."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-zk-rollups",
+        "binance-zk"
+      ]
+    },
+    {
+      "heading": "ZK-Rollup ağlarını incelerken nelere bakılır?",
+      "paragraphs": [
+        "Her ZK-Rollup projesi aynı olgunluk ve merkeziyetsizlik seviyesinde değildir. L2BEAT gibi bağımsız analiz platformlarında bir ZK ağının mimarisini değerlendirirken yalnızca işlem hızına değil, güvenlik aşamalarına ve yükseltme yetkilerine bakmak gerekir.",
+        "Bir ZK-Rollup'ı teknik açıdan okurken öne çıkan temel başlıklar şunlardır:"
+      ],
+      "bullets": [
+        "zkEVM Uyumluluğu: Ağın Ethereum Sanal Makinesi (EVM) ile ne kadar uyumlu olduğu, mevcut Solidity akıllı sözleşmelerinin değişiklik gerektirmeden çalışıp çalışmadığını belirler.",
+        "Veri Erişilebilirliği (DA): İşlem verilerinin Ethereum ana zincirine mi (Rollup) yoksa harici bir komiteye/ağa mı (Validium) yazıldığı güvenlik varsayımını doğrudan değiştirir.",
+        "Kanıtlayıcı (Prover) Merkeziyetsizliği: Geçerlilik kanıtlarını üreten donanım altyapısının tek bir şirket tarafından mı yoksa dağıtık katılımcılar tarafından mı işletildiğidir.",
+        "Çıkış Penceresi (Exit Window): Ana köprü sözleşmesinde bir güncelleme yapılacaksa kullanıcıların varlıklarını güvenle çekebilmesi için tanınan zorunlu bekleme süresidir."
+      ],
+      "sourceIds": [
+        "l2beat-scaling",
+        "eth-zk-rollups"
+      ]
+    },
+    {
+      "heading": "Riskler, donanım maliyeti ve teknik sınırlar",
+      "paragraphs": [
+        "ZK-Rollup teknolojisi matematiksel kesinlik sunsa da uygulanması son derece karmaşık bir mühendislik alanıdır. Geçerlilik kanıtı üreten devrelerin (circuits) oluşturulması yoğun işlem gücü gerektirir ve karmaşık akıllı sözleşmeler için kanıt üretim süresi ile maliyeti yüksek olabilir. Ayrıca bu karmaşık matematiksel kodlardaki olası bir yazılım hatası (bug), geçersiz bir durum geçişinin onaylanmasına yol açma riski taşır.",
+        "Bir diğer yaygın yanılgı, 'ZK' ifadesinin her zaman tam gizlilik (mahremiyet) sağladığını düşünmektir. ZK-Rollup'ların büyük çoğunluğu gizlilik için değil, ölçeklenebilirlik için tasarlanmıştır ve adres bakiyeleri blok gezginlerinde hala açıkça görülebilir. Bu rehber yalnızca teknolojik altyapıyı açıklamayı amaçlar ve herhangi bir yatırım tavsiyesi içermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "l2beat-scaling",
+        "binance-zk"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "ZK-Rollup ağlarındaki işlemler tamamen gizli midir?",
+      "answer": "Çoğu ZK-Rollup'ta hayır. Buradaki sıfır bilgi kanıtı, gizlilikten ziyade binlerce işlemin geçerliliğini kısa bir matematiksel kanıta sıkıştırarak ölçekleme sağlamak için kullanılır."
+    },
+    {
+      "question": "ZK-Rollup'ta para çekmek neden Optimistic Rollup'tan daha hızlıdır?",
+      "answer": "ZK-Rollup'lar her paketle birlikte matematiksel bir geçerlilik kanıtı sunduğu için ana zincirde 7 günlük bir itiraz süresi beklemeye gerek kalmaz; kanıt doğrulandığında çekim kesinleşir."
+    },
+    {
+      "question": "Validium ile ZK-Rollup arasındaki fark nedir?",
+      "answer": "ZK-Rollup işlem verilerini güvenlik için doğrudan Katman-1'e (Ethereum) yazar. Validium ise sıfır bilgi kanıtlarını kullanmaya devam eder ancak ham veriyi zincir dışında tutarak maliyeti daha da düşürür, bunun karşılığında veri erişilebilirliği konusunda ek güven varsayımı ekler."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/zero-knowledge-zk-rollups-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/zero-knowledge-zk-rollups-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/zero-knowledge-zk-rollups-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Zero-Knowledge (ZK) kanıtları ve ZK-Rollup teknolojisi nedir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "zk",
+  "sources": [
+    {
+      "id": "eth-zk-rollups",
+      "title": "Ethereum.org — Zero-knowledge rollups",
+      "url": "https://ethereum.org/en/developers/docs/scaling/zk-rollups/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "l2beat-scaling",
+      "title": "L2BEAT — Layer 2 Scaling Summary & Risk Framework",
+      "url": "https://l2beat.com/scaling/summary",
+      "organization": "L2BEAT",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-zk",
+      "title": "Binance Academy — What Are Zero-Knowledge Rollups?",
+      "url": "https://academy.binance.com/en/articles/what-are-zero-knowledge-rollups",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/sozluk/layer-2/",
+    "label": "Layer-2 sözlük maddesi"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "zk rollup nedir",
+    "zero knowledge proof",
+    "sıfır bilgi kanıtı",
+    "zkevm nedir",
+    "zk snark",
+    "zk stark",
+    "geçerlilik kanıtı",
+    "katman 2 ölçekleme"
+  ],
+  "summary": "ZK-Rollup'lar, işlemleri zincir dışında yürütüp ana ağa sıkıştırılmış veriyle birlikte matematiksel geçerlilik kanıtı gönderen Katman-2 ölçekleme çözümleridir. Hızlı kesinleşme ve düşük doğrulama maliyeti sunarken kanıtlayıcı karmaşıklığı ve veri erişilebilirliği tercihleri dikkatle incelenmelidir.",
+  "relatedGuides": [
+    "katman-2-aglari-karsilastirma",
+    "gas-ucreti-optimizasyonu",
+    "on-chain-analiz-nedir"
+  ]
+}

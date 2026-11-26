@@ -1,0 +1,140 @@
+{
+  "slug": "halving-nedir-bitcoin-yari-lanma",
+  "title": "Bitcoin Halving (yarılanma) nedir? Blok ödülü ve arz takvimi",
+  "description": "Bitcoin halving (yarılanma) mekanizması nasıl işler? 210.000 blokluk döngü, blok ödülü düşüşü, 21 milyon arz sınırı ve madencilik ekonomisi rehberi.",
+  "category": "Temeller",
+  "intro": "Bitcoin protokolünün en ayırt edici özelliklerinden biri, yeni BTC üretiminin önceden belirlenmiş ve dış müdahalelere kapalı bir matematiksel takvime bağlı olmasıdır. Bitcoin halving (yarılanma), her 210.000 blokta bir madencilere verilen yeni blok ödülünün yarıya indirilmesi sürecidir. Bu mekanizma, itibari paralardaki sınırsız emisyon riskine karşı öngörülebilir bir parasal arz eğrisi oluşturur.",
+  "sections": [
+    {
+      "heading": "Blok sübvansiyonu ve halving'in çözdüğü sorun",
+      "paragraphs": [
+        "Geleneksel merkez bankası sistemlerinde para arzı ekonomik veya politik kararlara göre artırılabilir ve bu durum zaman içinde satın alma gücünde aşınmaya yol açabilir. Bitcoin'in kurucusu Satoshi Nakamoto, yeni coin üretimini hem ağ güvenliğini finanse edecek hem de toplam arzı 21 milyon BTC ile sınırlayacak bir programa bağlamıştır.",
+        "Madenciler yeni bir geçerli blok ürettiklerinde iki kaynaktan gelir elde eder: işlem ücretleri ve protokol tarafından sıfırdan yaratılan blok sübvansiyonu (block subsidy). Halving, yalnızca yeni üretilen blok sübvansiyonunu yarıya düşürür; kullanıcıların ödediği işlem ücretleri bu kuraldan etkilenmez. Böylece piyasaya giren yeni BTC miktarı yaklaşık dört yılda bir kademeli olarak azalır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "btc-faq",
+        "btc-controlled-supply"
+      ]
+    },
+    {
+      "heading": "210.000 blokluk döngü ve arz matematiği",
+      "paragraphs": [
+        "Bitcoin ağı ortalama her 10 dakikada bir yeni blok üretecek şekilde zorluk derecesini (difficulty) her 2.016 blokta bir otomatik olarak ayarlar. Bu tempo üzerinden 210.000 bloğun tamamlanması yaklaşık 4 yıl sürer. 2009 yılında 50 BTC olarak başlayan blok ödülü; 2012'de 25 BTC'ye, 2016'da 12,5 BTC'ye, 2020'de 6,25 BTC'ye ve Nisan 2024'teki dördüncü yarılanmada 3,125 BTC'ye inmiştir.",
+        "Varsayımsal bir madencilik ekonomisi örneği kuralım: Günde ortalama 144 blok üretildiğini kabul edersek, 6,25 BTC blok ödülü döneminde günlük yeni ihraç 144 x 6,25 = 900 BTC idi. Ödül 3,125 BTC'ye düştüğünde günlük yeni arz yarılanarak 144 x 3,125 = 450 BTC seviyesine geriler. Bu geometrik azalma devam ederek yaklaşık 2140 yılı civarında yeni blok sübvansiyonu sıfıra ulaşacak ve toplam arz 21 milyon sınırında sabitlenecektir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "btc-controlled-supply",
+        "investopedia-halving"
+      ]
+    },
+    {
+      "heading": "Yarılanma döngülerinde hangi veriler takip edilir?",
+      "paragraphs": [
+        "Halving yaklaşırken veya gerçekleştikten sonra ağın sağlığını ve madenci davranışlarını anlamak için tek bir fiyat grafiğine odaklanmak yerine zincir üstü temel göstergeleri izlemek gerekir. Blok ödülünün yarıya inmesi, gelirlerinin büyük kısmını yeni BTC satışıyla karşılayan madencilerin maliyet yapısını doğrudan değiştirir.",
+        "Analizlerde öne çıkan temel metrikler şunlardır:"
+      ],
+      "bullets": [
+        "Hash Rate (İşlem Gücü): Ağın güvenliğini sağlayan toplam hesaplama gücüdür; yarılanma sonrası verimsiz cihazların kapanmasıyla geçici düşüşler görülebilir.",
+        "Zorluk Derecesi (Difficulty): Madenci sayısındaki değişime göre blok süresini 10 dakikada tutan otomatik dengeleme mekanizmasıdır.",
+        "İşlem Ücretlerinin Payı: Blok sübvansiyonu azaldıkça işlem ücretlerinin toplam madenci geliri içindeki yüzdesinin uzun vadede artması beklenir.",
+        "Yıllık Enflasyon Oranı: Yeni üretilen BTC miktarının mevcut dolaşımdaki arza oranıdır; her halving sonrası yarıya yakın oranda düşer."
+      ],
+      "sourceIds": [
+        "btc-faq",
+        "binance-halving"
+      ]
+    },
+    {
+      "heading": "Riskler, piyasa yanılgıları ve güvenlik dengesi",
+      "paragraphs": [
+        "Halving hakkında en sık yapılan hata, bu olayın otomatik ve garantili bir fiyat artışı tetikleyeceğini varsaymaktır. Tarihsel döngülerde arz artış hızının yavaşlaması önemli bir anlatı oluşturmuş olsa da, fiyatı belirleyen tek unsur yeni arz değildir; küresel likidite, makroekonomik koşullar, kurumsal talep ve halihazırda dolaşımda olan milyonlarca BTC'nin satış baskısı belirleyici rol oynar.",
+        "Uzun vadeli bir başka tartışma ise güvenlik bütçesi (security budget) konusudur. Blok sübvansiyonu gelecekte sıfıra yaklaştığında, madencilerin ağı korumaya devam edebilmesi için işlem ücretlerinden elde edilen gelirin yeterli seviyede kalması gerekecektir. Bu rehber yalnızca protokolün arz mekanizmasını açıklar; geleceğe yönelik fiyat tahmini veya yatırım tavsiyesi sunmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-halving",
+        "binance-halving"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "21 milyon BTC'nin tamamı ne zaman çıkarılmış olacak?",
+      "answer": "Mevcut blok üretim hızı ve yarılanma takvimi dikkate alındığında, son satoshi'nin yaklaşık 2140 yılı civarında üretileceği ve ardından yalnızca işlem ücretlerinin madenci geliri olacağı öngörülmektedir."
+    },
+    {
+      "question": "Halving işlemi belirli bir takvim gününde mi gerçekleşir?",
+      "answer": "Hayır. Yarılanma takvim tarihine göre değil, blok yüksekliğine (her 210.000 blokta bir) göre tetiklenir. Ağdaki hash rate hızlandığında veya yavaşladığında tahmini tarih birkaç gün kayabilir."
+    },
+    {
+      "question": "Halving gerçekleştiğinde cüzdanımdaki Bitcoin miktarı yarıya düşer mi?",
+      "answer": "Hayır. Yarılanma yalnızca madencilerin yeni ürettiği blok ödülünü azaltır; mevcut kullanıcıların cüzdanlarındaki BTC bakiyeleri değişmez."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/halving-nedir-bitcoin-yari-lanma-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/halving-nedir-bitcoin-yari-lanma-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/halving-nedir-bitcoin-yari-lanma-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Bitcoin Halving (yarılanma) nedir? Blok ödülü ve arz takvimi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "bitcoin",
+  "sources": [
+    {
+      "id": "btc-faq",
+      "title": "Bitcoin.org — How are bitcoins created?",
+      "url": "https://bitcoin.org/en/faq#how-are-bitcoins-created",
+      "organization": "Bitcoin.org",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "btc-controlled-supply",
+      "title": "Bitcoin Wiki — Controlled supply",
+      "url": "https://en.bitcoin.it/wiki/Controlled_supply",
+      "organization": "Bitcoin Wiki",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-halving",
+      "title": "Investopedia — What Is Bitcoin Halving?",
+      "url": "https://www.investopedia.com/bitcoin-halving-4843769",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-halving",
+      "title": "Binance Academy — What Is a Bitcoin Halving?",
+      "url": "https://academy.binance.com/en/articles/what-is-a-bitcoin-halving",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/kripto/bitcoin/",
+    "label": "Bitcoin canlı verileri"
+  },
+  "readMinutes": 4,
+  "keywords": [
+    "bitcoin halving nedir",
+    "bitcoin yarılanma",
+    "blok ödülü",
+    "21 milyon arz sınırı",
+    "btc enflasyon oranı",
+    "210000 blok",
+    "bitcoin madenciliği",
+    "arz takvimi"
+  ],
+  "summary": "Bitcoin halving, her 210.000 blokta bir madencilere verilen yeni blok sübvansiyonunun yarıya düşürülmesini sağlayan programatik arz kuralıdır. Bu mekanizma yeni BTC üretim hızını azaltarak 21 milyonluk toplam arz sınırını korur ancak tek başına gelecekteki fiyat yönünü garanti etmez.",
+  "relatedGuides": [
+    "bitcoin-nedir-nasil-calisir",
+    "token-burn-yakma-nedir",
+    "on-chain-analiz-nedir"
+  ]
+}

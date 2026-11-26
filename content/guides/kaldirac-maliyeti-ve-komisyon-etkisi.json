@@ -1,0 +1,133 @@
+{
+  "slug": "kaldirac-maliyeti-ve-komisyon-etkisi",
+  "title": "Kaldıraçlı işlemlerde maker/taker komisyonu ve fonlama maliyeti",
+  "description": "Kaldıraçlı işlemlerde komisyon ve fonlama oranı nasıl hesaplanır? Nominal büyüklük üzerinden kesilen maliyetler ve başabaş noktası etkisini öğrenin.",
+  "category": "Türev Piyasası",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Borsa komisyon hesaplayıcı"
+  },
+  "intro": "Kaldıraçlı işlemlerde sıkça göz ardı edilen ancak uzun vadede hesap bakiyesini en çok yıpratan unsur işlem maliyetleridir. Borsalar komisyonları ve fonlama ödemelerini hesabınızdaki teminat üzerinden değil, kaldıraçla büyütülmüş toplam pozisyon büyüklüğü (nominal değer) üzerinden hesaplar. Bu rehberde maker/taker ücretlerinin ve fonlama maliyetinin gerçek etkisini inceliyoruz.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Kaldıraç Maliyeti Hangi Sorunu Çözer?",
+      "paragraphs": [
+        "Yeni başlayan birçok yatırımcı, 100 dolar teminatla 20x kaldıraçlı bir pozisyon açtığında ödeyeceği komisyonun 100 dolar üzerinden hesaplanacağını düşünür. Oysa borsanın işlem eşleştirme motoru için pozisyon büyüklüğü 100 × 20 = 2.000 dolardır ve tüm ücretler bu 2.000 dolarlık hacim üzerinden tahsil edilir.",
+        "Bu mekanizmayı anlamak, özellikle kısa vadeli (scalping) ve yüksek kaldıraçlı işlemlerde 'işlem kârda görünse bile net bakiyenin neden azaldığını' açıklar. Başabaş noktanız (breakeven), yalnızca giriş fiyatınız değil; giriş komisyonu, çıkış komisyonu ve pozisyon açık kaldığı sürece işleyen fonlama ödemelerinin toplamını karşılayan seviyedir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-fees",
+        "bybit-fees"
+      ]
+    },
+    {
+      "heading": "Maker/Taker Komisyonu ve Fonlama Hesaplama Örneği",
+      "paragraphs": [
+        "Varsayımsal bir örnek üzerinden toplam maliyeti adım adım hesaplayalım: Cüzdanınızdan 500 dolar teminat ayırarak 10x kaldıraçla 5.000 dolarlık bir pozisyon açtığınızı düşünelim. Borsanın standart vadeli işlem komisyon oranları Maker için yüzde 0,02 (0,0002) ve Taker için yüzde 0,05 (0,0005) olsun.",
+        "Pozisyonu piyasa emriyle (Taker) açıp yine piyasa emriyle kapatırsanız: Girişte 5.000 × 0,0005 = 2,50 dolar, çıkışta 5.000 × 0,0005 = 2,50 dolar olmak üzere toplam 5 dolar komisyon ödersiniz. Bu tutar 500 dolarlık teminatınızın şimdiden yüzde 1'ine denk gelir. Pozisyonu 3 gün boyunca açık tuttuğunuzu ve ortalama fonlama oranının yüzde 0,02 (günde 3 kez) olduğunu varsayarsak, 9 periyotta 5.000 × 0,0002 × 9 = 9 dolar ek fonlama maliyeti oluşur. Toplam 14 dolarlık maliyet, teminatınızın yüzde 2,8'ini yalnızca masraflara harcadığınız anlamına gelir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-fees",
+        "cme-fees"
+      ]
+    },
+    {
+      "heading": "Pratikte İşlem Maliyetlerini Optimize Etme Yolları",
+      "paragraphs": [
+        "Aynı pozisyonu piyasa emri yerine limit emirle (Maker) açıp limit emirle kapatsaydınız, toplam komisyon 5 dolardan 2 dolara (5.000 × 0,0002 × 2) düşerdi. Yüksek hacimli işlemlerde bu yüzde 60'lık maliyet farkı stratejinin kârlı ya da zararlı olmasını doğrudan belirler.",
+        "Maliyet yönetiminde uygulanan temel prensipler şunlardır:"
+      ],
+      "bullets": [
+        "Post-Only Limit Kullanımı: Mümkün olan her senaryoda emir defterine likidite ekleyerek Maker komisyon diliminden yararlanmak.",
+        "Kaldıraç-Maliyet Oranı: Kaldıraç arttıkça sabit yüzde komisyonun teminata oranı da aynı oranda büyür; 50x kaldıraçta %0,10'luk gidiş-dönüş taker komisyonu teminatın %5'ini anında eritir.",
+        "Fonlama Saati Takibi: Pozisyonun yönüne göre fonlama ödemesi yapacağınız dönemlerde, ödeme saatinden hemen önce pozisyon açmaktan kaçınmak veya maliyeti plana dahil etmek.",
+        "Net PnL (Realized PnL) Kontrolü: Borsaların geçmiş sekmesinde yalnızca fiyat farkı kârını değil, komisyon ve fonlama düşüldükten sonraki net sonucu incelemek."
+      ],
+      "sourceIds": [
+        "bybit-fees",
+        "binance-fees"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "En yaygın hata, çok düşük fiyat hedefleri için aşırı yüksek kaldıraç kullanmaktır. Örneğin yüzde 0,15 fiyat hareketi hedefleyen bir işlemde 25x kaldıraçla hem girişte hem çıkışta taker komisyonu öderseniz, elde edeceğiniz brüt kazancın büyük bölümü komisyona gider; üstelik olası bir stop-loss durumunda komisyon yükü zararı daha da büyütür.",
+        "Bir diğer gizli maliyet ise likidasyon cezasıdır. Pozisyon stop-loss yerine likidasyon motoru tarafından kapatılırsa, borsa standart komisyonun üzerinde ek bir tasfiye/sigorta fonu ücreti uygular ve teminatın kalan son kırıntılarını da tahsil eder."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-fees",
+        "bybit-fees"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Kaldıracı 5x yerine 20x yaparsam komisyon artar mı?",
+      "answer": "Pozisyonun toplam dolar büyüklüğü (nominal değer) aynı kaldığı sürece komisyon değişmez. Ancak aynı teminatla 20x açarak pozisyon büyüklüğünü 4 katına çıkarırsanız, ödeyeceğiniz komisyon da 4 kat artar."
+    },
+    {
+      "question": "Fonlama ödemesi her zaman maliyet midir?",
+      "answer": "Hayır. Fonlama oranı pozitifken short pozisyonda, negatifken long pozisyonda iseniz ödeme yapmak yerine karşı taraftan fonlama geliri tahsil edersiniz."
+    },
+    {
+      "question": "Kârda kapattığım işlem neden cüzdana eksi bakiye olarak yansıdı?",
+      "answer": "Fiyat farkından elde ettiğiniz brüt kâr, pozisyonu açıp kapatırken ödediğiniz taker komisyonları ve pozisyonu tuttuğunuz sürede ödediğiniz fonlama maliyetlerinin toplamından küçük kalmışsa net sonuç eksi olur."
+    }
+  ],
+  "hero": "/rehber-gorseller/kaldirac-maliyeti-ve-komisyon-etkisi-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/kaldirac-maliyeti-ve-komisyon-etkisi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kaldirac-maliyeti-ve-komisyon-etkisi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Kaldıraçlı işlemlerde maker/taker komisyonu ve fonlama maliyeti — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "kaldıraçlı işlem komisyonu",
+    "maker taker komisyon farkı",
+    "fonlama maliyeti hesaplama",
+    "vadeli işlem ücretleri",
+    "nominal büyüklük komisyon",
+    "başabaş noktası hesaplama",
+    "post only limit emir",
+    "kripto komisyon hesaplayıcı",
+    "likidasyon ücreti"
+  ],
+  "summary": "Kaldıraçlı işlemlerde maker/taker komisyonları ve fonlama ödemeleri teminat üzerinden değil, toplam pozisyon büyüklüğü üzerinden hesaplanır. Yüksek kaldıraç ve sık piyasa emri kullanımı, teminatın önemli bir kısmını işlem maliyetine dönüştürebilir.",
+  "sources": [
+    {
+      "id": "binance-fees",
+      "title": "Binance Academy — Maker and Taker Fees Explained",
+      "url": "https://academy.binance.com/en/articles/what-are-makers-and-takers",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bybit-fees",
+      "title": "Bybit Learn — Perpetual Contract Trading Fees",
+      "url": "https://learn.bybit.com/trading/crypto-trading-fees-explained/",
+      "organization": "Bybit Learn",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "cme-fees",
+      "title": "CME Group — Futures Transaction Costs and Fee Structure",
+      "url": "https://www.cmegroup.com/company/clearing-fees.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "fonlama-orani-nedir",
+    "kaldirac-pozisyon-boyutu",
+    "kaldirac-ve-likidasyon-fiyati"
+  ]
+}

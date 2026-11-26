@@ -1,0 +1,134 @@
+{
+  "slug": "dao-nedir-merkeziyetsiz-yonetim",
+  "title": "DAO (Merkeziyetsiz Otonom Organizasyon) nedir ve oylama nasıl işler?",
+  "description": "DAO (Merkeziyetsiz Otonom Organizasyon) nedir? Yönetişim tokenları, zincir üstü ve zincir dışı oylama süreçleri, hazine yönetimi ve riskler.",
+  "category": "DeFi & Web3",
+  "intro": "Geleneksel şirketlerde kararlar yönetim kurulları ve genel müdürler tarafından alınırken, açık kaynaklı Web3 protokollerinin önemli bir bölümü DAO (Decentralized Autonomous Organization - Merkeziyetsiz Otonom Organizasyon) yapısıyla yönetilir. DAO'lar, kuralları akıllı sözleşmelere yazılmış ve karar alma gücü topluluk üyelerine dağıtılmış internet tabanlı organizasyonlardır. Protokol ücretlerinin değiştirilmesinden hazine fonlarının dağıtımına kadar pek çok kritik adım oylama mekanizmalarıyla belirlenir.",
+  "sections": [
+    {
+      "heading": "DAO nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Bir DeFi protokolü veya Web3 altyapısı geliştirildikten sonra, bu yazılımın parametrelerini (örneğin teminat oranları, işlem komisyonları veya yazılım güncellemeleri) kimin kontrol edeceği sorusu ortaya çıkar. Eğer kontrol tek bir kurucu ekipte kalırsa, sistem teknik olarak merkezi bir yapıdan farksız olur ve tekil baskı ya da suistimale açık hale gelir.",
+        "DAO modeli bu yönetim gücünü dağıtık bir topluluğa devrederek şeffaf ve denetlenebilir bir karar mekanizması kurar. Üyeler genellikle yönetişim tokenları (governance tokens) aracılığıyla protokol hazinesinin nasıl harcanacağına ve kod güncellemelerinin nasıl yapılacağına dair teklif sunar ve oy kullanır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ethereum-dao",
+        "binance-dao"
+      ]
+    },
+    {
+      "heading": "Oylama modelleri ve teklif yürütme süreci nasıl işler?",
+      "paragraphs": [
+        "DAO'larda oylama başlıca iki teknik yöntemle yürütülür: zincir dışı (off-chain) oylama ve zincir üstü (on-chain) oylama. Snapshot gibi zincir dışı platformlarda kullanıcılar cüzdanlarıyla kriptografik imza atarak gas ücreti ödemeden oy verir; bu sonuçlar genellikle topluluk eğilimini ölçmek veya çoklu imzalı (multisig) bir konseye talimat vermek için kullanılır. Zincir üstü oylamada ise her oy doğrudan blokzincir işlemidir ve oylama başarıyla geçerse akıllı sözleşme değişikliği otomatik olarak uygular.",
+        "Varsayımsal bir örnek inceleyelim: Bir DeFi protokolünün DAO'sunda toplam 100 milyon yönetişim tokenı bulunduğunu, teklif açma eşiğinin 1 milyon token ve geçerli oylama için yeter sayının (quorum) 4 milyon token olduğunu varsayalım. Bir topluluk üyesi protokol ücretini %0,30'dan %0,25'e düşüren bir teklif sunar. 7 günlük oylama sonunda toplam 5 milyon oy kullanılır ve %70 'Evet' oyu çıkar. Yeter sayı aşıldığı için teklif kabul edilir ve güvenlik amacıyla konulan örneğin 48 saatlik zaman kilidi (timelock) süresinin ardından akıllı sözleşme parametresi otomatik olarak güncellenir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ethereum-dao",
+        "investopedia-dao"
+      ]
+    },
+    {
+      "heading": "Pratikte bir DAO yapısı nasıl okunur?",
+      "paragraphs": [
+        "Bir projenin adında 'DAO' ibaresinin geçmesi, yönetimin gerçekten merkeziyetsiz olduğu anlamına gelmez. Pek çok projede token dağılımı kurucu ekip ve erken yatırımcılar lehine yoğunlaşmış olabilir ya da kritik yetkiler hâlâ küçük bir çoklu imza cüzdanının elinde tutulabilir.",
+        "Bir DAO'nun yönetişim kalitesini değerlendirirken şu kriterlere bakılır:"
+      ],
+      "bullets": [
+        "Token dağılımı ve oy yoğunlaşması: İlk birkaç cüzdanın veya delegenin tek başına yeter sayıyı sağlayıp oylamayı geçirebilme gücü incelenmelidir.",
+        "Yürütme yetkisi (Timelock ve Multisig): Oylama sonucunun doğrudan akıllı sözleşmeyle mi yoksa merkezi bir multisig grubunun onayıyla mı uygulandığına bakılmalıdır.",
+        "Oy devri (Delegation): Küçük token sahiplerinin gas ücreti ödemeden veya sürekli takip etmeden oylarını güvendikleri aktif delegelere devredip devredemediği önemlidir.",
+        "Katılım oranı: Son tekliflerdeki gerçek oy kullanım yüzdesi, topluluğun yönetişime ne kadar aktif katıldığını gösterir."
+      ],
+      "sourceIds": [
+        "ethereum-dao",
+        "binance-dao",
+        "investopedia-dao"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "DAO yönetişiminin en bilinen teknik risklerinden biri yönetişim saldırılarıdır. Eğer bir protokolde oy gücü oylama anındaki token bakiyesine göre hesaplanıyor ve geçmiş blok anlık görüntüsü (snapshot) alınmıyorsa, bir saldırgan flash loan ile devasa miktarda yönetişim tokenı ödünç alıp teklifi kendi lehine geçirebilir ve hazineyi boşaltabilir. Bu nedenle modern DAO sözleşmeleri oy gücünü teklif öncesindeki geçmiş bloktan hesaplar ve zaman kilidi (timelock) uygular.",
+        "Operasyonel açıdan ise 'seçmen ilgisizliği' (voter apathy) sık görülen bir sınırdır; küçük yatırımcılar yüksek gas ücretleri veya teknik karmaşıklık nedeniyle oy kullanmadığında, kararlar az sayıdaki büyük balina veya delege tarafından şekillendirilir. Ayrıca DAO'ların pek çok ülkede net bir tüzel kişiliğe sahip olmaması, üyeler açısından hukuki sorumluluk belirsizlikleri doğurabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ethereum-dao",
+        "investopedia-dao"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "DAO'da oy kullanmak için tokenlarımı kilitlemem gerekir mi?",
+      "answer": "Protokolün tasarımına bağlıdır. Standart ERC-20Votes veya Snapshot tabanlı sistemlerde tokenlar cüzdandayken oy verilebilir. Ancak veToken (Vote-Escrowed) modelini kullanan bazı DAO'larda oy gücü kazanmak için tokenları belirli süre kilitlemek gerekir."
+    },
+    {
+      "question": "1 token = 1 oy modeli her DAO'da geçerli midir?",
+      "answer": "En yaygın model budur ancak tek model değildir. Büyük sermaye sahiplerinin mutlak hakimiyetini azaltmak için karesel oylama (quadratic voting) veya itibar/katkı bazlı oylama kullanan DAO'lar da vardır."
+    },
+    {
+      "question": "DAO hazinesindeki fonları kim kontrol eder?",
+      "answer": "Hazine fonları akıllı sözleşmelerde veya topluluk tarafından seçilmiş imzacıların bulunduğu çoklu imzalı (multisig) cüzdanlarda tutulur; harcamalar yalnızca geçerli bir yönetişim oylaması onaylandığında serbest bırakılır."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/dao-nedir-merkeziyetsiz-yonetim-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/dao-nedir-merkeziyetsiz-yonetim-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/dao-nedir-merkeziyetsiz-yonetim-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "DAO (Merkeziyetsiz Otonom Organizasyon) nedir ve oylama nasıl işler? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "dao-governance",
+  "readMinutes": 5,
+  "keywords": [
+    "DAO nedir",
+    "merkeziyetsiz otonom organizasyon",
+    "yönetişim tokenı",
+    "DAO oylama nasıl işler",
+    "Snapshot oylama",
+    "on-chain governance",
+    "Web3 topluluk yönetimi",
+    "timelock nedir"
+  ],
+  "summary": "DAO (Merkeziyetsiz Otonom Organizasyon), kuralları akıllı sözleşmelerle belirlenen ve kararların yönetişim tokenı sahipleri tarafından oylandığı topluluk yapısıdır. Zincir üstü ve zincir dışı oylama modelleri şeffaflık sunsa da oy yoğunlaşması ve güvenlik riskleri dikkatle izlenmelidir.",
+  "sources": [
+    {
+      "id": "ethereum-dao",
+      "title": "Ethereum.org — Decentralized autonomous organizations (DAOs)",
+      "url": "https://ethereum.org/en/dao/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-dao",
+      "title": "Binance Academy — What Is a DAO?",
+      "url": "https://academy.binance.com/en/articles/decentralized-autonomous-organizations-daos-explained",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-dao",
+      "title": "Investopedia — Decentralized Autonomous Organization (DAO): Definition and Purpose",
+      "url": "https://www.investopedia.com/tech/what-dao/",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "staking-likit-staking-restaking",
+    "token-approve-revoke-izinleri",
+    "coklu-zincir-cuzdan-yonetimi"
+  ],
+  "relatedTool": {
+    "href": "/token-kilit-acilimlari/",
+    "label": "Token kilit açılımları"
+  }
+}

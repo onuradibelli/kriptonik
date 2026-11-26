@@ -1,0 +1,141 @@
+{
+  "slug": "mvrv-z-score-ve-nupl-nedir",
+  "title": "MVRV ve NUPL nedir? Zincir üstü gerçekleşmiş değer metrikleri",
+  "description": "MVRV, MVRV Z-Score ve NUPL metrikleri nasıl hesaplanır? Zincir üstü gerçekleşmiş değer (Realized Cap) ile piyasa döngülerini ve risk sınırlarını öğrenin.",
+  "category": "Piyasa Verileri",
+  "hero": "/rehber-gorseller/mvrv-z-score-ve-nupl-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/mvrv-z-score-ve-nupl-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/mvrv-z-score-ve-nupl-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "MVRV ve NUPL nedir? Zincir üstü gerçekleşmiş değer metrikleri — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/balina-takibi/",
+    "label": "On-chain balina radarı"
+  },
+  "keywords": [
+    "mvrv nedir",
+    "mvrv z-score",
+    "nupl nedir",
+    "realized cap nedir",
+    "gerçekleşmiş değer",
+    "zincir üstü metrikler",
+    "on-chain analiz",
+    "kripto değerleme metrikleri",
+    "bitcoin mvrv oranı"
+  ],
+  "summary": "MVRV ve NUPL, bir kripto varlığın güncel piyasa değerini blokzincir üzerindeki son hareket maliyetleriyle (Realized Cap) kıyaslayan zincir üstü değerleme metrikleridir. Ağ genelindeki gerçekleşmemiş kâr veya zarar yoğunluğunu ölçerek piyasa döngülerinin soğuma ve aşırı ısınma bölgelerini anlamaya yardımcı olurlar.",
+  "intro": "Geleneksel piyasa değeri (Market Cap) yalnızca dolaşımdaki arzı son işlem fiyatıyla çarpar; ancak kaybolmuş veya yıllardır hareket etmeyen coin’lerin gerçek maliyet tabanını göstermez. Zincir üstü (on-chain) analizde geliştirilen Gerçekleşmiş Değer (Realized Cap) kavramı, her bir UTXO’nun blokzincirde en son taşındığı andaki fiyatını esas alarak bu eksikliği giderir. MVRV ve NUPL metrikleri de tam olarak bu maliyet tabanı üzerinden ağ katılımcılarının toplam kâr/zarar psikolojisini ölçmek için kullanılır.",
+  "sections": [
+    {
+      "heading": "Temel Kavram ve Çözdüğü Sorun: Realized Cap Nedir?",
+      "paragraphs": [
+        "Kripto varlıklarda piyasa değeri, tüm dolaşımdaki coin’lerin son fiyattan el değiştirdiği varsayımına dayanır. Oysa erken dönem madencilik ödülleri veya erişimi kaybedilmiş cüzdanlardaki varlıklar yıllarca hareketsiz kalabilir. Realized Cap (Gerçekleşmiş Değer), her bir coin’i veya UTXO’yu güncel fiyatla değil, blokzincir üzerinde en son taşındığı bloktaki piyasa fiyatıyla değerler. Böylece ağa gerçekte ne kadar sermaye girişi yapıldığına dair çok daha dengeli bir maliyet tabanı ortaya çıkar.",
+        "MVRV (Market Value to Realized Value) ve NUPL (Net Unrealized Profit/Loss), piyasa değeri ile bu gerçekleşmiş maliyet tabanı arasındaki farkı ölçerek yatırımcıların ortalama olarak ne kadar kârda veya zararda olduğunu gösterir. Bu sayede fiyat tek başına yüksek veya düşük görünse bile, ağın ortalama maliyetine kıyasla tarihsel bir bağlam kurulabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "glassnode-mvrv",
+        "glassnode-nupl"
+      ]
+    },
+    {
+      "heading": "Teknik Çalışma Mantığı ve Varsayımsal Sayısal Örnek",
+      "paragraphs": [
+        "Matematiksel olarak MVRV oranı, Piyasa Değerinin (MV) Gerçekleşmiş Değere (RV) bölünmesiyle elde edilir: MVRV = Market Cap / Realized Cap. Oranın 1’in üzerinde olması ağ genelinde ortalama bir gerçekleşmemiş kâr bulunduğunu, 1’in altına inmesi ise ortalama maliyetin altında kalındığını ifade eder. MVRV Z-Score ise bu farkı tarihsel standart sapmaya bölerek [ (Market Cap - Realized Cap) / StdDev(Market Cap) ] piyasa büyüklüğündeki uzun vadeli artışı normalize eder.",
+        "NUPL ise gerçekleşmemiş net kâr veya zararın piyasa değerine oranını verir: NUPL = (Market Cap - Realized Cap) / Market Cap. Varsayımsal bir örnek üzerinden inceleyelim: Bir ağın toplam piyasa değerinin 600 milyar dolar, tüm UTXO’ların son hareket fiyatlarına göre hesaplanan gerçekleşmiş değerinin ise 300 milyar dolar olduğunu varsayalım. Bu durumda MVRV oranı 600 / 300 = 2,0 olur; yani piyasa ortalama maliyetin iki katı seviyesindedir. Aynı varsayımsal örnekte NUPL değeri (600 - 300) / 600 = 0,50 (%50) olarak hesaplanır ve ağdaki toplam piyasa değerinin yarısının henüz realize edilmemiş kârdan oluştuğunu gösterir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "glassnode-mvrv",
+        "glassnode-nupl",
+        "coingecko-onchain"
+      ]
+    },
+    {
+      "heading": "Pratikte Nasıl Okunur ve Değerlendirilir?",
+      "paragraphs": [
+        "MVRV, MVRV Z-Score ve NUPL metrikleri tek başına bir alım veya satım sinyali olarak değil, piyasa döngüsünün hangi evrede bulunduğunu anlamak için bağlamsal göstergeler olarak okunur. Tarihsel olarak NUPL değerinin sıfırın altına düştüğü dönemler ağ genelinde kapitülasyon (zararına satış veya derin bekleme) evreleriyle, 0,75’in üzerine çıktığı dönemler ise yüksek coşku ve kâr realizasyonu eğiliminin arttığı evrelerle ilişkilendirilir.",
+        "Uygulamada bu metrikleri doğru yorumlamak için şu temel kurallara dikkat edilmelidir:"
+      ],
+      "bullets": [
+        "MVRV = 1,0 eşiği kritik bir referanstır; fiyatın ağın ortalama gerçekleşmiş maliyetine yaklaştığını gösterir.",
+        "MVRV Z-Score, varlığın piyasa değeri yıllar içinde büyüdüğü için ham MVRV’ye kıyasla dönemler arası daha sağlıklı istatistiksel karşılaştırma sunar.",
+        "NUPL sıfırın altındayken ağ genelinde gerçekleşmemiş zarar hakimdir; bu durum kısa vadeli satış baskısının tükenip tükenmediğini izlemek için diğer likidite verileriyle birlikte okunur.",
+        "Kısa vadeli yatırımcı (STH) ve uzun vadeli yatırımcı (LTH) MVRV kırılımları, kârın hangi yatırımcı grubunda toplandığını ayırt etmek açısından daha net bilgi verir."
+      ],
+      "sourceIds": [
+        "glassnode-nupl",
+        "binance-onchain"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Gerçekleşmiş değer tabanlı metriklerin en önemli sınırı, zincir üstündeki her transferi ekonomik bir el değiştirme olarak kabul etmesidir. Oysa bir borsanın soğuk cüzdanından sıcak cüzdanına yaptığı büyük bir iç transfer veya kullanıcının kendi yeni cüzdanına varlık taşıması, herhangi bir alım-satım gerçekleşmese bile Realized Cap değerini güncel fiyattan yeniden yazar. Bu durum MVRV ve NUPL oranlarında yapay sapmalara yol açabilir.",
+        "Bir diğer sık yapılan hata, MVRV Z-Score veya NUPL gibi yavaş hareket eden makro metrikleri kısa vadeli fiyat tahmin aracı olarak kullanmaktır. Kurumsal ETF saklama yapıları, merkezi borsa içi (off-chain) hacimler ve türev piyasalardaki kaldıraç dinamikleri blokzincire doğrudan yansımaz. Bu nedenle zincir üstü gerçekleşmiş değer metrikleri kesin dönüm noktası garantisi sunmaz; mutlaka borsa akışları ve likidite koşullarıyla birlikte değerlendirilmelidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "coingecko-onchain",
+        "binance-onchain"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "MVRV ile MVRV Z-Score arasındaki temel fark nedir?",
+      "answer": "Ham MVRV oranı yalnızca Piyasa Değerinin Gerçekleşmiş Değere bölünmesiyle bulunur. MVRV Z-Score ise aradaki farkı piyasa değerinin tüm geçmiş standart sapmasına bölerek aşırı uç noktaları tarihsel ölçekte normalize eder."
+    },
+    {
+      "question": "NUPL negatif değer alabilir mi?",
+      "answer": "Evet. Piyasa Değeri, Gerçekleşmiş Değerin altına düştüğünde (yani MVRV < 1 olduğunda) NUPL değeri negatif bölgeye geçer. Bu durum ağ genelindeki katılımcıların ortalama maliyetinin altında, gerçekleşmemiş zarar pozisyonunda olduğunu gösterir."
+    },
+    {
+      "question": "Bu metrikler tüm kripto varlıklarda aynı doğrulukla çalışır mı?",
+      "answer": "Hayır. UTXO tabanlı Bitcoin gibi ağlarda maliyet takibi daha nettir. Hesap tabanlı ağlarda, yeni çıkan token’larda veya işlemlerin büyük çoğunluğunun merkezi borsalarda (off-chain) döndüğü varlıklarda Realized Cap hesaplaması daha az temsil edici olabilir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "glassnode-mvrv",
+      "title": "Glassnode Academy — MVRV Ratio and MVRV Z-Score",
+      "url": "https://academy.glassnode.com/market/mvrv",
+      "organization": "Glassnode Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "glassnode-nupl",
+      "title": "Glassnode Academy — Net Unrealized Profit/Loss (NUPL)",
+      "url": "https://academy.glassnode.com/indicators/profit-loss-unrealized/net-unrealized-profit-loss-nupl",
+      "organization": "Glassnode Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-onchain",
+      "title": "Binance Academy — What Is On-Chain Analysis?",
+      "url": "https://academy.binance.com/en/articles/what-is-on-chain-analysis",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "coingecko-onchain",
+      "title": "CoinGecko — Guide to On-Chain Metrics",
+      "url": "https://www.coingecko.com/learn/on-chain-metrics-crypto",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "on-chain-analiz-nedir",
+    "emisyon-ve-enflasyon-kripto",
+    "usdt-try-primi-nedir"
+  ]
+}

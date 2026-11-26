@@ -1,0 +1,133 @@
+{
+  "slug": "mev-nedir-sandvic-saldirisi",
+  "title": "MEV nedir? Front-running ve sandviç işlemleri nasıl çalışır?",
+  "description": "MEV (Azami Çıkarılabilir Değer) nedir? Mempool yapısı, front-running, arbitraj ve sandviç saldırılarının teknik mantığını ve korunma yollarını anlatan rehber.",
+  "category": "Teknoloji",
+  "intro": "Herkese açık bir blokzincirde gönderdiğiniz bir takas işlemi, bloğa yazılmadan önce 'mempool' adı verilen açık bekleme havuzunda herkes tarafından görülebilir. Bu şeffaflık, blok üreticilerinin ve otomatik botların işlemleri yeniden sıralayarak ek kâr elde etmesine zemin hazırlar. Kripto literatüründe MEV (Maximal Extractable Value) olarak adlandırılan bu mekanizma, merkeziyetsiz finansın en kritik görünmez dinamiklerinden biridir.",
+  "sections": [
+    {
+      "heading": "MEV kavramı ve açık mempool yapısı",
+      "paragraphs": [
+        "MEV (Azami Çıkarılabilir Değer), bir blok üreticisinin (madenci veya doğrulayıcı) standart blok ödülü ve işlem ücretleri dışında, üreteceği bloğun içine işlemleri ekleyerek, çıkararak veya sıralamasını değiştirerek elde edebileceği ek değeri ifade eder. Kavram ilk olarak Proof of Work döneminde 'Miner Extractable Value' olarak ortaya çıkmış, Proof of Stake geçişiyle birlikte 'Maximal Extractable Value' adını almıştır.",
+        "Bu mekanizmanın temelinde açık mempool yapısı yer alır. Bir kullanıcı merkeziyetsiz bir borsada (DEX) işlem imzaladığında, işlem doğrudan zincire yazılmaz; önce ağ düğümlerinin paylaştığı genel bekleme alanına düşer. 'Searcher' (arayıcı) adı verilen özel algoritmalar bu havuzu milisaniyeler içinde tarayarak kârlı arbitraj, tasfiye (liquidation) veya sıralama fırsatlarını tespit eder."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-mev",
+        "flashbots-docs"
+      ]
+    },
+    {
+      "heading": "Front-running ve sandviç işlemi nasıl çalışır?",
+      "paragraphs": [
+        "MEV stratejilerinin tamamı zararlı değildir; örneğin DEX havuzları arasındaki fiyat farkını eşitleyen arbitraj işlemleri veya teminatı düşen kredileri kapatan likidasyonlar piyasa verimliliğine katkı sağlar. Ancak 'front-running' ve 'sandviç saldırısı' (sandwich attack) doğrudan son kullanıcının işlem maliyetini artıran yöntemlerdir. Sandviç işleminde bir bot, büyük bir alım emri gördüğünde daha yüksek gas ücreti ödeyerek kendi alımını kurbanın önüne (front-run), hemen ardından da satışını kurbanın arkasına (back-run) yerleştirir.",
+        "Varsayımsal bir örnek üzerinden inceleyelim: Bir kullanıcı likidite havuzunda 50.000 USDC ile Token X almak istiyor ve %2 kayma (slippage) toleransı belirliyor. Mempool'da bu işlemi gören bot, bloğun en önüne geçerek 100 birim fiyatından Token X satın alır ve havuzdaki fiyatı 101,8 birime çeker. Kullanıcının işlemi hemen ardından 101,8 seviyesinden gerçekleşir (tolerans sınırına yakın en kötü fiyattan). Bot, hemen bir sonraki işlem sırasına kendi satış emrini koyarak elindeki varlığı 101,8'den satar ve risksiz aradaki farkı kâr olarak alır; kullanıcı ise aynı miktar için daha az token elde etmiş olur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-mev",
+        "binance-mev"
+      ]
+    },
+    {
+      "heading": "MEV etkileri nasıl izlenir ve kullanıcılar nasıl korunur?",
+      "paragraphs": [
+        "Zincir üstü analiz araçları ve blok gezginleri, bir bloğun içindeki işlemlerin hangi sırayla yürütüldüğünü inceleyerek sandviç işlemlerini görünür kılar. Aynı likidite havuzunda, aynı blok içinde ve hemen ardışık indekslerde (örneğin indeks 4, 5 ve 6) gerçekleşen al-kurban-sat dizilimi tipik bir sandviç izidir.",
+        "Kullanıcıların DEX işlemleri sırasında MEV kaynaklı kayma maliyetlerini azaltmak için uyguladığı başlıca teknik önlemler şunlardır:"
+      ],
+      "bullets": [
+        "Düşük Slippage Toleransı: Takas işlemlerinde kabul edilebilir fiyat kayması oranını gereğinden yüksek tutmamak, botların çıkarabileceği kâr marjını daraltır.",
+        "Özel RPC (Private Mempool) Kullanımı: İşlemleri açık mempool'a yayınlamak yerine doğrudan blok oluşturuculara (builder) ileten MEV korumalı RPC uç noktaları tercih etmek.",
+        "Niyet Tabanlı (Intent-based) Protokoller: İşlemleri toplu açık artırma (batch auction) modeliyle eşleştiren ve tek bir blok içi sıralama avantajını ortadan kaldıran arayüzler kullanmak.",
+        "Büyük İşlemleri Bölmek: Tek seferde yüksek fiyat etkisi yaratacak büyük takasları zamana yayarak daha küçük parçalara bölmek."
+      ],
+      "sourceIds": [
+        "flashbots-docs",
+        "binance-mev"
+      ]
+    },
+    {
+      "heading": "Ağ düzeyindeki riskler ve sınırlar",
+      "paragraphs": [
+        "MEV rekabeti yalnızca bireysel kullanıcıların takas maliyetlerini etkilemekle kalmaz, aynı zamanda protokol düzeyinde merkezileşme riskleri de doğurur. Çok kârlı bir blok inşa edebilen gelişmiş 'block builder' yapıları, doğrulayıcılara daha yüksek pay ödeyerek blok üretiminin belirli aktörlerde yoğunlaşmasına neden olabilir. Ayrıca ağ geçmişindeki çok büyük bir MEV fırsatı, teorik olarak doğrulayıcıların bloğu yeniden düzenleme (reorg) girişimlerini teşvik edebilir.",
+        "Proposer-Builder Separation (PBS) gibi mimari iyileştirmeler bu gücü dengelemeye çalışsa da, açık mempool ve sıralama ekonomisi tamamen ortadan kalkmış değildir. Bu rehber zincir üstü işlem mekaniğini açıklamak için hazırlanmıştır ve herhangi bir işlem stratejisi ya da yatırım tavsiyesi sunmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-mev",
+        "flashbots-docs"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Sandviç saldırısı ağ kurallarına aykırı yasadışı bir hack midir?",
+      "answer": "Teknik olarak protokol kurallarını bozan bir yazılım istismarı değildir; mevcut blok sıralama ve açık mempool tasarımının izin verdiği bir piyasa arbitrajı biçimidir. Ancak kullanıcı deneyimi açısından istenmeyen bir maliyet yaratır."
+    },
+    {
+      "question": "Slippage toleransını %0 yaparsam sandviç işleminden tamamen korunur muyum?",
+      "answer": "Çok düşük veya sıfır slippage ayarı botların araya girmesini engeller, ancak piyasadaki normal fiyat dalgalanmaları nedeniyle işleminizin başarısız olmasına ve gas ücretinin boşa yanmasına yol açabilir."
+    },
+    {
+      "question": "Özel (Private) RPC kullanmak işlemi yavaşlatır mı?",
+      "answer": "İşlem açık mempool yerine doğrudan anlaşmalı blok oluşturuculara gittiği için bazen bir sonraki bloğu beklemek birkaç saniye daha uzun sürebilir; ancak açık mempool'da botlar tarafından görülme riskini ortadan kaldırır."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/mev-nedir-sandvic-saldirisi-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/mev-nedir-sandvic-saldirisi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/mev-nedir-sandvic-saldirisi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "MEV nedir? Front-running ve sandviç işlemleri nasıl çalışır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "mev",
+  "sources": [
+    {
+      "id": "eth-mev",
+      "title": "Ethereum.org — Maximal extractable value (MEV)",
+      "url": "https://ethereum.org/en/developers/docs/mev/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "flashbots-docs",
+      "title": "Flashbots Docs — Understanding MEV",
+      "url": "https://docs.flashbots.net/",
+      "organization": "Flashbots",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-mev",
+      "title": "Binance Academy — What Is Maximal Extractable Value (MEV)?",
+      "url": "https://academy.binance.com/en/articles/what-is-maximal-extractable-value-mev",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/balina-takibi/",
+    "label": "Zincir üstü balina takibi"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "mev nedir",
+    "sandviç saldırısı",
+    "front-running nedir",
+    "mempool nedir",
+    "slippage ayarı",
+    "flashbots",
+    "dex işlem güvenliği",
+    "blok sıralama"
+  ],
+  "summary": "MEV, blok üreticilerinin ve arama botlarının mempool'daki işlemleri yeniden sıralayarak elde ettiği ek değeri tanımlar. Sandviç işlemleri ve front-running kullanıcıların DEX takaslarında ek kayma maliyetine katlanmasına yol açabilir; özel RPC ve düşük slippage ayarları bu riski azaltmada kullanılır.",
+  "relatedGuides": [
+    "on-chain-analiz-nedir",
+    "gas-ucreti-optimizasyonu",
+    "kripto-cuzdan-guvenligi"
+  ]
+}

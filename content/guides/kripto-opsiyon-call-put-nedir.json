@@ -1,0 +1,133 @@
+{
+  "slug": "kripto-opsiyon-call-put-nedir",
+  "title": "Kripto opsiyon işlemleri nedir? Call, Put, vade ve teminat mantığı",
+  "description": "Kripto opsiyon sözleşmeleri nasıl çalışır? Call (alım) ve Put (satım) opsiyonları, kullanım fiyatı, prim maliyeti ve vade yapısını öğrenin.",
+  "category": "Türev Piyasası",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/acik-pozisyon/",
+    "label": "Türev açık pozisyon radarı"
+  },
+  "intro": "Vadeli işlem sözleşmeleri taraflara belirli bir tarihte veya fiyatta alım-satım yükümlülüğü getirirken, opsiyon sözleşmeleri alıcıya bir zorunluluk değil, bir hak tanır. Kripto opsiyon piyasaları yalnızca fiyat yönüne değil, aynı zamanda piyasadaki oynaklığa (volatiliteye) ve zamana karşı da pozisyon kurma imkanı sunar. Bu rehberde Call ve Put kavramlarını, prim fiyatlamasını ve teminat yapısını inceliyoruz.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Opsiyon Sözleşmesi Hangi Sorunu Çözer?",
+      "paragraphs": [
+        "Bir opsiyon sözleşmesi, alıcısına belirli bir dayanak varlığı (örneğin BTC veya ETH) önceden kararlaştırılmış bir kullanım fiyatından (strike price), belirli bir vade tarihine kadar veya vade tarihinde alma ya da satma hakkı verir. Bu hakkı elde etmek için alıcı, sözleşme satıcısına (yazıcısına) 'prim' (premium) adı verilen bir bedel öder.",
+        "Call (Alım) opsiyonu, varlığı belirlenen fiyattan satın alma hakkı verir ve genellikle yükseliş beklentisinde veya yukarı yönlü riskten korunmada kullanılır. Put (Satım) opsiyonu ise varlığı belirlenen fiyattan satma hakkı tanır; düşüş beklentisinde veya eldeki spot varlıkları değer kaybına karşı sigortalamak için tercih edilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-options",
+        "investopedia-options"
+      ]
+    },
+    {
+      "heading": "Prim, İçsel Değer ve Vade Matematiği",
+      "paragraphs": [
+        "Opsiyonun fiyatı olan prim, iki ana bileşenden oluşur: İçsel Değer (Intrinsic Value) ve Zaman Değeri (Time Value). İçsel değer, opsiyonun o anki spot fiyat ile kullanım fiyatı arasındaki kârlı farkıdır. Zaman değeri ise vadeye kalan süreye ve beklenen oynaklığa (Implied Volatility - IV) bağlıdır; vade yaklaştıkça zaman değeri sıfıra doğru erir (Theta erimesi).",
+        "Varsayımsal bir örnek inceleyelim: BTC spot fiyatı 60.000 dolar iken, 1 ay vadeli ve 62.000 dolar kullanım fiyatlı bir Call opsiyonunu 1.500 dolar prim ödeyerek satın aldığınızı düşünelim. Vade sonunda BTC 66.000 dolara çıkarsa, 62.000 dolardan alma hakkınız 4.000 dolar brüt değer üretir; 1.500 dolar prim düşüldüğünde net kâr 2.500 dolar olur. BTC vade sonunda 58.000 dolara düşerse hakkınızı kullanmazsınız; kaybınız yalnızca ödediğiniz 1.500 dolarlık primle sınırlı kalır (likidasyon riski yoktur)."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-options",
+        "deribit-options"
+      ]
+    },
+    {
+      "heading": "Pratikte Alıcı ve Satıcı (Yazıcı) Rolleri",
+      "paragraphs": [
+        "Kripto opsiyon borsalarının büyük çoğunluğu 'Avrupa Tipi' (European-style) opsiyonlar sunar; yani sözleşme yalnızca vade tarihinde (expiry) kullanılabilir ve genellikle nakit uzlaşılı (cash-settled) olarak kapanır. Vade öncesinde pozisyondan çıkmak isteyen yatırımcı, sözleşmeyi ikincil piyasada ters işlemle satabilir.",
+        "Opsiyon piyasasında alıcı ve satıcı arasındaki risk-teminat dengesi şu şekilde ayrılır:"
+      ],
+      "bullets": [
+        "Opsiyon Alıcısı (Long Call / Long Put): Maksimum zararı ödediği prim ile sınırlıdır; ek teminat tamamlama (marjin çağrısı) veya tasfiye riski taşımaz.",
+        "Opsiyon Satıcısı (Short Call / Short Put): Primi peşin tahsil eder ancak karşı tarafın hakkını kullanma yükümlülüğünü üstlendiği için hesabında bakım teminatı tutmak zorundadır.",
+        "Para Durumu (Moneyness): Kullanım fiyatı mevcut fiyata göre kârlıysa ITM (In-the-Money), eşitse ATM (At-the-Money), kârsızsa OTM (Out-of-the-Money) olarak adlandırılır.",
+        "Açık Pozisyon (OI) ve Max Pain: Büyük vade tarihleri yaklaşırken belirli kullanım fiyatlarında biriken açık opsiyon pozisyonları piyasa yapıcıların hedge akışlarını etkileyebilir."
+      ],
+      "sourceIds": [
+        "deribit-options",
+        "cme-options"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Opsiyon alıcılarının en sık düştüğü tuzak, yüksek oynaklık (IV) dönemlerinde pahalı primlerle kısa vadeli OTM opsiyonlar almaktır. Fiyat beklenen yöne gitse bile oynaklık düştüğünde veya zaman hızla eridiğinde (Theta), opsiyon primi değer kaybedebilir.",
+        "Opsiyon satıcıları (yazıcıları) açısından ise temel risk, sınırlı prim geliri karşılığında teorik olarak çok büyük (veya Short Call'da sınırsız) zarar riskini üstlenmektir. Yeterli teminat ve delta-hedge mekanizması olmadan çıplak opsiyon satışı yapmak, ani piyasa sıçramalarında hesabın tasfiye olmasına yol açabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-options",
+        "cme-options"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Opsiyon alımında likidasyon riski var mıdır?",
+      "answer": "Hayır. Bir Call veya Put opsiyonu satın aldığınızda (Long), ödediğiniz prim dışında ek bir yükümlülüğünüz yoktur; fiyat ne kadar ters giderse gitsin tasfiye edilmezsiniz."
+    },
+    {
+      "question": "Vade tarihini beklemeden opsiyon pozisyonunu kapatabilir miyim?",
+      "answer": "Evet. Vade gelmeden önce elinizdeki opsiyon sözleşmesini emir defterinde mevcut piyasa priminden satarak kârınızı realize edebilir veya zararınızı kesebilirsiniz."
+    },
+    {
+      "question": "Avrupa tipi ile Amerikan tipi opsiyon farkı nedir?",
+      "answer": "Amerikan tipi opsiyonlar vade tarihine kadar herhangi bir anda kullanılabilirken, kripto borsalarında yaygın olan Avrupa tipi opsiyonlar yalnızca vade bitiminde uzlaşır."
+    }
+  ],
+  "hero": "/rehber-gorseller/kripto-opsiyon-call-put-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/kripto-opsiyon-call-put-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kripto-opsiyon-call-put-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Kripto opsiyon işlemleri nedir? Call, Put, vade ve teminat mantığı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "kripto opsiyon nedir",
+    "call ve put opsiyon",
+    "opsiyon primi nasıl hesaplanır",
+    "strike price nedir",
+    "implied volatility nedir",
+    "theta zaman erimesi",
+    "opsiyon vade tarihi",
+    "avrupa tipi opsiyon",
+    "kripto türev araçları"
+  ],
+  "summary": "Kripto opsiyonları, alıcısına belirli bir fiyattan alma (Call) veya satma (Put) hakkı tanırken riski ödenen primle sınırlar. Opsiyon satıcıları ise prim geliri karşılığında teminat bulundurmak ve vade yükümlülüğünü karşılamak zorundadır.",
+  "sources": [
+    {
+      "id": "cme-options",
+      "title": "CME Group — Introduction to Options",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-options.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "deribit-options",
+      "title": "Deribit Learn — Crypto Options Basics",
+      "url": "https://insights.deribit.com/education/options-basics/",
+      "organization": "Deribit",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-options",
+      "title": "Investopedia — Options Basics Tutorial",
+      "url": "https://www.investopedia.com/options-basics-tutorial-4583012",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "acik-pozisyon-oi-nedir",
+    "spot-ve-vadeli-farklari",
+    "marjin-cagrisi-ve-likidasyon-farki"
+  ]
+}

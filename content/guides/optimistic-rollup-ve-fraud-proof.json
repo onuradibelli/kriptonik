@@ -1,0 +1,133 @@
+{
+  "slug": "optimistic-rollup-ve-fraud-proof",
+  "title": "Optimistic Rollup nedir? İtiraz süresi ve çalışma mantığı",
+  "description": "Optimistic Rollup teknolojisi nasıl çalışır? Sahtekarlık kanıtı (fraud proof), 7 günlük itiraz penceresi, sequencer rolü ve çekim dinamikleri rehberi.",
+  "category": "Teknoloji",
+  "intro": "Ethereum ekosisteminde yüksek işlem ücretlerini düşürmek için geliştirilen Katman-2 ağlarının önemli bir bölümü Optimistic Rollup mimarisini kullanır. Adını 'iyimser' (optimistic) varsayımından alan bu model, zincir dışında işlenen verilerin varsayılan olarak doğru olduğunu kabul eder ve yalnızca bir hata iddia edildiğinde doğrulama sürecini çalıştırır. İtiraz süresinin ve sahtekarlık kanıtlarının nasıl işlediğini bilmek, Katman-2 köprü kullanımlarında kritik önem taşır.",
+  "sections": [
+    {
+      "heading": "İyimser yaklaşım ve çözdüğü ölçekleme sorunu",
+      "paragraphs": [
+        "Katman-1 ağında her bloğun doğrulanması için tüm hesaplamaların tekrarlanması pahalıdır; öte yandan ZK kanıtı üretmek de her akıllı sözleşme için karmaşık ve yüksek hesaplama maliyetli olabilir. Optimistic Rollup'lar bu iki uç arasında pratik bir çözüm sunar: Mevcut EVM uyumlu uygulamaları neredeyse hiç değiştirmeden çalıştırır ve normal şartlarda ana ağa ağır kriptografik kanıtlar göndermekle uğraşmaz.",
+        "Bu sistemde işlemler Katman-2 üzerinde yürütülür, sıkıştırılır ve ham işlem verileri (blob veya calldata olarak) Ethereum ana ağına kaydedilir. Sistem, gönderilen yeni durum kökünün (state root) doğru olduğunu 'iyimser' biçimde varsayar. Eğer kimse itiraz etmezse, ana ağ hiçbir hesaplamayı tekrarlamadan sonucu kabul etmiş olur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-optimistic",
+        "l2beat-framework"
+      ]
+    },
+    {
+      "heading": "Sahtekarlık kanıtı (Fraud Proof) ve 7 günlük itiraz penceresi",
+      "paragraphs": [
+        "İyimser varsayımın kötüye kullanılmasını önleyen mekanizma 'sahtekarlık kanıtı' (fraud proof veya fault proof) sistemidir. Bir sıralayıcı (sequencer) ana ağa hatalı veya sahte bir durum güncellemesi gönderirse, ağdaki bağımsız gözcü düğümler (verifiers/challengers) veriyi inceleyerek itiraz başlatır. İtiraz süreci ana ağ üzerinde ilgili hatalı adımın yeniden hesaplanmasıyla sonuçlanır; hile kanıtlanırsa geçersiz durum geri alınır ve kötü niyetli tarafın teminatı kesilir.",
+        "Bu itirazların yapılabilmesi için protokolde genellikle 7 günlük bir bekleme penceresi (challenge period) tanımlanır. Varsayımsal bir örnek verelim: Bir kullanıcı Optimistic Rollup ağındaki 1 ETH bakiyesini resmi (canonical) köprü üzerinden Ethereum ana ağına çekmek istiyor. Çekim işlemi Katman-2'de anında başlasa da, fonun Katman-1'de serbest bırakılması için 7 günlük itiraz süresinin dolması gerekir. Eğer kullanıcı 7 gün beklemek istemezse, likidite sağlayan üçüncü taraf hızlı köprüleri kullanabilir ve küçük bir likidite komisyonu karşılığında varlığını dakikalar içinde ana ağda teslim alabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-optimistic",
+        "arbitrum-docs"
+      ]
+    },
+    {
+      "heading": "Optimistic Rollup mimarisinin pratik bileşenleri",
+      "paragraphs": [
+        "Kullanıcılar bir Optimistic Rollup ağına bağlandıklarında işlemlerin neredeyse anında onaylandığını görürler. Ancak bu hızın arkasındaki mimari katmanların nasıl işlediğini bilmek, olası gecikme ve merkezileşme durumlarını doğru yorumlamayı sağlar.",
+        "Optimistic Rollup yapısında öne çıkan dört temel bileşen şunlardır:"
+      ],
+      "bullets": [
+        "Sequencer (Sıralayıcı): Kullanıcı işlemlerini toplayan, sıralayan ve anlık ön-onay (soft confirmation) vererek Ethereum'a toplu paketler gönderen düğümdür.",
+        "EIP-4844 (Blobs): Rollup'ların işlem verilerini Ethereum'a kalıcı depolama yerine geçici 'blob' alanında çok daha düşük maliyetle yazmasını sağlayan veri yapısıdır.",
+        "Resmi Köprü (Canonical Bridge): Güvenliği doğrudan L1 sözleşmesine dayanan ancak L2'den L1'e çekimlerde 7 günlük itiraz penceresine tabi olan ana geçittir.",
+        "Hızlı Köprüler (Fast Bridges): 7 günlük süreyi beklemek istemeyen kullanıcılara kendi sermayelerinden anında L1 likiditesi sunan harici köprü protokolleridir."
+      ],
+      "sourceIds": [
+        "eth-optimistic",
+        "l2beat-framework"
+      ]
+    },
+    {
+      "heading": "Riskler, sıralayıcı merkezileşmesi ve dikkat edilecek noktalar",
+      "paragraphs": [
+        "Optimistic Rollup ekosistemindeki en önemli tartışmalardan biri merkezi sıralayıcı (sequencer) bağımlılığıdır. Günümüzde pek çok ağda tek bir merkezi sıralayıcı çalışır; bu düğüm geçici olarak durursa ağda yeni işlem onayı gecikebilir (kullanıcılar yine de L1 üzerinden zorunlu işlem çıkarma hakkına sahip olsa da bu teknik olarak daha zahmetlidir). Ayrıca bazı ağlarda sahtekarlık kanıtı mekanizmasının tamamen izinsiz (permissionless) çalışıp çalışmadığı veya yalnızca beyaz listedeki aktörlerle sınırlı olup olmadığı L2BEAT gibi platformlardan kontrol edilmelidir.",
+        "Kullanıcıların sık yaptığı bir diğer hata, resmi köprü üzerinden L1'e çekim başlattıktan sonra paranın kaybolduğunu sanmaktır; oysa işlem 7 günlük itiraz süresini beklemektedir. Bu rehber teknik mimariyi açıklamak için hazırlanmıştır ve herhangi bir yatırım tavsiyesi içermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "l2beat-framework",
+        "arbitrum-docs"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Optimistic Rollup ağında L1'den L2'ye para yatırırken de 7 gün beklenir mi?",
+      "answer": "Hayır. Ethereum ana ağından Katman-2'ye varlık yatırma (deposit) işlemleri genellikle yalnızca birkaç dakika içinde tamamlanır. 7 günlük itiraz süresi sadece resmi köprüyle L2'den L1'e çekim yaparken uygulanır."
+    },
+    {
+      "question": "Sıralayıcı (Sequencer) çökerse L2'deki param güvende kalır mı?",
+      "answer": "Evet, işlem verileri Ethereum ana ağına yazıldığı sürece varlıklar kaybolmaz. Kullanıcılar L1 akıllı sözleşmesi üzerinden doğrudan zorunlu çekim (force inclusion) işlemi tetikleyebilir."
+    },
+    {
+      "question": "Optimistic Rollup ile ZK-Rollup arasındaki en temel fark nedir?",
+      "answer": "Optimistic Rollup işlemleri varsayılan olarak doğru kabul edip itiraz penceresi (fraud proof) kullanırken, ZK-Rollup her paket için önceden matematiksel geçerlilik kanıtı (validity proof) üretir."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/optimistic-rollup-ve-fraud-proof-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/optimistic-rollup-ve-fraud-proof-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/optimistic-rollup-ve-fraud-proof-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Optimistic Rollup nedir? İtiraz süresi ve çalışma mantığı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "rollup",
+  "sources": [
+    {
+      "id": "eth-optimistic",
+      "title": "Ethereum.org — Optimistic rollups",
+      "url": "https://ethereum.org/en/developers/docs/scaling/optimistic-rollups/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "l2beat-framework",
+      "title": "L2BEAT — Stages and Rollup Risk Framework",
+      "url": "https://l2beat.com/scaling/summary",
+      "organization": "L2BEAT",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "arbitrum-docs",
+      "title": "Arbitrum Docs — How Arbitrum Rollup Works",
+      "url": "https://docs.arbitrum.io/how-arbitrum-works/inside-arbitrum-nitro",
+      "organization": "Offchain Labs",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/sozluk/layer-2/",
+    "label": "Layer-2 sözlük maddesi"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "optimistic rollup nedir",
+    "fraud proof nedir",
+    "sahtekarlık kanıtı",
+    "7 gün itiraz süresi",
+    "sequencer nedir",
+    "katman 2 köprü",
+    "eip-4844 blob",
+    "ethereum rollup"
+  ],
+  "summary": "Optimistic Rollup'lar, Katman-2 işlemlerini varsayılan olarak geçerli kabul edip yalnızca itiraz durumunda sahtekarlık kanıtı (fraud proof) çalıştıran ölçekleme ağlarıdır. Yüksek EVM uyumluluğu sunarken resmi köprü çekimlerinde 7 günlük itiraz süresi ve sıralayıcı merkezileşmesi gibi dinamikler barındırır.",
+  "relatedGuides": [
+    "katman-2-aglari-karsilastirma",
+    "gas-ucreti-optimizasyonu",
+    "on-chain-analiz-nedir"
+  ]
+}

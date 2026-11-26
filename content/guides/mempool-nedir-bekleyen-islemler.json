@@ -1,0 +1,133 @@
+{
+  "slug": "mempool-nedir-bekleyen-islemler",
+  "title": "Mempool nedir? Bekleyen işlemler ve RBF (ücret artırma) mantığı",
+  "description": "Bitcoin ve blokzincir mempool nedir? Bekleyen işlemlerin bloklara seçilme sırası, sat/vB ücret piyasası ve RBF (Replace-by-Fee) mekanizmasını öğrenin.",
+  "category": "Temeller",
+  "hero": "/rehber-gorseller/mempool-nedir-bekleyen-islemler-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/mempool-nedir-bekleyen-islemler-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/mempool-nedir-bekleyen-islemler-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Mempool nedir? Bekleyen işlemler ve RBF (ücret artırma) mantığı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/balina-takibi/",
+    "label": "Bitcoin mempool takibi"
+  },
+  "keywords": [
+    "mempool nedir",
+    "bekleyen işlemler",
+    "rbf nedir",
+    "replace by fee",
+    "sat/vb nedir",
+    "bitcoin işlem ücreti",
+    "ağ tıkanıklığı",
+    "cpfp nedir",
+    "onaylanmamış işlem"
+  ],
+  "summary": "Mempool (Memory Pool), blokzincir ağında yayınlanmış ancak henüz bir bloğa dahil edilerek onaylanmamış işlemlerin beklediği geçici bellek havuzudur. İşleminiz düşük ücret nedeniyle mempool’da takılı kaldığında RBF (Replace-by-Fee) veya CPFP yöntemleriyle onay önceliği artırılabilir.",
+  "intro": "Bir kripto para transferi başlattığınızda işlem anında blokzincire yazılmaz; önce ağdaki düğümler (node) tarafından doğrulanır ve onaylanmayı bekleyen işlemler havuzuna alınır. Ağ yoğunluğunun arttığı dönemlerde bu bekleme alanında binlerce işlem birikir ve kullanıcılar sınırlı blok alanı için rekabet eder. Mempool yapısını ve RBF (Replace-by-Fee) mekanizmasını anlamak, takılı kalan işlemlerin neden beklediğini ve nasıl yönetileceğini kavramanın temelidir.",
+  "sections": [
+    {
+      "heading": "Temel Kavram ve Çözdüğü Sorun",
+      "paragraphs": [
+        "Blokzincir ağlarında her bloğun taşıyabileceği veri kapasitesi sınırlıdır (örneğin Bitcoin’de blok ağırlığı sınırı 4 milyon weight unit, yani yaklaşık 1-4 MB arası veri kapasitesidir). Ağdaki tüm kullanıcıların işlemlerini aynı anda tek bir bloğa sığdırmak mümkün olmadığı için, geçerli ama henüz bloklanmamış işlemler düğümlerin geçici belleğinde, yani Mempool’da (Memory Pool) tutulur.",
+        "Mempool, merkezi tek bir sunucu değildir; ağdaki her tam düğüm (full node) kendi RAM kapasitesi ve ayarları doğrultusunda kendi mempool kopyasını tutar. Madenciler veya doğrulayıcılar yeni bir blok üretirken mempool’dan işlem seçer ve ağ kapasitesini en verimli şekilde dağıtmak için genellikle birim veri başına en yüksek işlem ücretini ödeyen işlemleri önceliklendirir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin-dev-transactions",
+        "binance-mempool"
+      ]
+    },
+    {
+      "heading": "Ücret Piyasası ve RBF Mantığı (Varsayımsal Örnek)",
+      "paragraphs": [
+        "Bitcoin ağında işlem ücreti transfer edilen BTC tutarına göre değil, işlemin kapladığı sanal bayt (vByte - vB) boyutuna göre hesaplanır ve 'sat/vB' (sanal bayt başına satoshi) birimiyle ölçülür. Çok sayıda girdi (UTXO) içeren küçük tutarlı bir işlem, tek girdili büyük tutarlı bir işlemden daha fazla veri kapladığı için daha yüksek toplam ücret gerektirebilir.",
+        "Varsayımsal bir örnek verelim: 200 vB boyutunda bir Bitcoin transferi başlattığınızı ve ücreti 10 sat/vB olarak belirlediğinizi varsayalım (toplam ücret: 2.000 satoshi). Ancak siz işlemi yayınladıktan hemen sonra ağ yoğunluğu artar ve bir sonraki bloğa giren en düşük işlem ücreti 35 sat/vB’ye çıkar. İşleminiz mempool’da beklemeye başlar. Eğer cüzdanınız RBF (Replace-by-Fee / Ücretle Değiştirme) özelliğini destekliyorsa, aynı girdileri harcayan ancak ücreti örneğin 40 sat/vB’ye (toplam 8.000 satoshi) çıkaran yeni bir işlem yayınlayarak eski işlemin üzerine yazabilirsiniz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin-opt-rbf",
+        "bitcoin-dev-transactions"
+      ]
+    },
+    {
+      "heading": "Pratikte Mempool Takibi ve Takılı İşlem Çözümleri",
+      "paragraphs": [
+        "Bir transferin ne kadar sürede onaylanacağını öngörmek için mevcut mempool derinliğine ve bloklara girmesi beklenen minimum sat/vB eşiğine bakılır. İşlem onaylanmadığı sürece fonlarınız kaybolmuş sayılmaz; yalnızca blokta yer bulmayı beklemektedir.",
+        "Mempool yoğunluğu dönemlerinde şu pratik adımlar uygulanır:"
+      ],
+      "bullets": [
+        "Gönderim öncesi tahmini ücret kademelerini (düşük, orta, yüksek öncelik) mempool izleme araçlarından kontrol etmek gerekir.",
+        "Cüzdan ayarlarında RBF (Replace-by-Fee) seçeneğinin aktif olması, sonradan ücret artırma esnekliği sağlar.",
+        "Eğer işlemi gönderen siz değilseniz ve alıcıysanız, RBF yerine CPFP (Child-Pays-for-Parent) yöntemiyle bekleyen çıktıyı yüksek ücretli yeni bir işlemde harcayarak madencilerin her iki işlemi birlikte onaylamasını teşvik edebilirsiniz.",
+        "Ağ yoğunluğu azalmazsa ve düğümün varsayılan mempool süresi (genellikle 14 gün / 336 saat) dolarsa, onaylanmayan işlem mempool’dan düşer ve bakiye gönderen cüzdanda harcanabilir kalmaya devam eder."
+      ],
+      "sourceIds": [
+        "bitcoin-opt-rbf",
+        "binance-mempool"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Mempool’da görünen onaylanmamış (0-confirmation) bir işlem henüz kesinleşmiş değildir. RBF mekanizması iyi niyetli kullanıcıların işlem hızlandırmasını sağlasa da, aynı zamanda alıcıya gönderilmiş onaylanmamış bir işlemin ücret artırılarak gönderenin kendi adresine geri yönlendirilmesine (çifte harcama girişimi) teknik olarak zemin hazırlar. Bu nedenle yüksek tutarlı transferlerde mutlaka en az 1 ila 6 blok onayı beklenmelidir.",
+        "Sık yapılan bir diğer hata, mempool ekranındaki büyük bir işlemi kesinleşmiş ekonomik transfer sanmaktır. Onaylanmamış bir işlem mempool’dan düşebilir, RBF ile değiştirilebilir veya yalnızca bir cüzdanın kendi iç UTXO birleştirme (consolidation) işlemi olabilir. Bu yüzden mempool verisi kesinleşmiş ağ mutabakatı olarak yorumlanmamalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin-dev-transactions",
+        "binance-mempool"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "İşlemim mempool’da uzun süre beklerse coin’lerim kaybolur mu?",
+      "answer": "Hayır. İşlem onaylanmadığı sürece blokzincire işlenmemiştir. Ya sonradan bloklanır ya da düğümlerin bekleme süresi dolduğunda mempool’dan düşer; her iki durumda da varlıklarınız kaybolmaz."
+    },
+    {
+      "question": "RBF ile ücret artırırken alıcı adresini değiştirebilir miyim?",
+      "answer": "Teknik olarak tam RBF (Full RBF) destekleyen düğümlerde işlem yeniden oluşturulabilir; ancak standart cüzdan arayüzlerindeki 'Ücreti Artır' (Bump Fee) işlevi yalnızca işlem ücretini yükselterek aynı alıcıya gönderimi hızlandırır."
+    },
+    {
+      "question": "Mempool boyutu her düğümde birebir aynı mıdır?",
+      "answer": "Hayır. Her tam düğüm kendi bellek limitine (varsayılan 300 MB) ve minimum ücret politikasına göre işlemleri tutar veya eler; bu nedenle düğümler arasında küçük farklılıklar olabilir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "bitcoin-dev-transactions",
+      "title": "Bitcoin Developer Guide — Transactions & Memory Pool",
+      "url": "https://developer.bitcoin.org/devguide/transactions.html",
+      "organization": "Bitcoin Developer",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bitcoin-opt-rbf",
+      "title": "Bitcoin Optech — Replace-by-Fee (RBF) & CPFP",
+      "url": "https://bitcoinops.org/en/topics/replace-by-fee/",
+      "organization": "Bitcoin Optech",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-mempool",
+      "title": "Binance Academy — What Is a Mempool?",
+      "url": "https://academy.binance.com/en/articles/what-is-a-mempool",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "on-chain-analiz-nedir",
+    "kripto-cuzdan-guvenligi",
+    "seed-yedekleme-yontemleri"
+  ]
+}

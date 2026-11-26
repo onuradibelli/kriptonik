@@ -1,0 +1,133 @@
+{
+  "slug": "account-abstraction-erc-4337-nedir",
+  "title": "Account Abstraction (ERC-4337) nedir? Akıllı cüzdanların mimarisi",
+  "description": "Account Abstraction ve ERC-4337 standardı nedir? UserOperation, Bundler, Paymaster mekanizmaları ve akıllı sözleşme cüzdanlarının çalışma mantığı rehberi.",
+  "category": "Teknoloji",
+  "intro": "Geleneksel kripto cüzdanlarında tek bir özel anahtarı veya 12 kelimelik kurtarma ifadesini kaybetmek tüm varlıklara erişimin kalıcı olarak yitirilmesi anlamına gelir. Account Abstraction (Hesap Soyutlama) ve özellikle Ethereum'daki ERC-4337 standardı, cüzdanları katı kriptografik anahtar çiftlerinden kurtarıp programlanabilir akıllı sözleşmelere dönüştürür. Bu mimari, Web3 kullanıcı deneyimini modern bankacılık ve uygulama güvenliği seviyesine taşımayı hedefler.",
+  "sections": [
+    {
+      "heading": "EOA sınırları ve Account Abstraction'ın çözdüğü sorun",
+      "paragraphs": [
+        "Ethereum ağında iki tür hesap bulunur: Dışarıdan Sahip Olunan Hesaplar (EOA - MetaMask gibi standart cüzdanlar) ve Akıllı Sözleşme Hesapları. Standart bir EOA yalnızca tek bir özel anahtarla işlem imzalayabilir, gas ücretini mutlaka ETH ile ödemek zorundadır ve her işlem için ayrı ayrı onay ister. Özel anahtar çalınırsa hesabı dondurmanın veya anahtarı değiştirmenin yerel bir yolu yoktur.",
+        "Account Abstraction (Hesap Soyutlama), imzalama yetkisi ile hesap sahipliğini birbirinden ayırarak her kullanıcının cüzdanının doğrudan bir akıllı sözleşme gibi çalışmasını sağlar. ERC-4337 standardı ise Ethereum çekirdek protokolünde köklü bir değişiklik (hard fork) yapmaya gerek kalmadan, bu akıllı cüzdan altyapısını uygulama katmanında standart hale getirir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-aa",
+        "erc4337-docs"
+      ]
+    },
+    {
+      "heading": "ERC-4337 mimarisi: UserOperation, Bundler ve Paymaster",
+      "paragraphs": [
+        "Akıllı sözleşme hesapları kendi başlarına doğrudan Ethereum işlemi başlatamadığı için ERC-4337 ayrı bir işlem akışı tanımlar. Kullanıcı standart bir işlem yerine 'UserOperation' (UserOp) adı verilen bir niyet nesnesi imzalar ve bunu özel bir alternatif mempool'a gönderir. 'Bundler' adı verilen düğümler, birden fazla kullanıcının UserOperation paketini tek bir standart Ethereum işleminde birleştirir ve EntryPoint adlı küresel akıllı sözleşmeye iletir.",
+        "Varsayımsal bir kullanım senaryosu düşünelim: Yeni bir kullanıcı cüzdanında sadece 100 USDC bulunduruyor ve hiç ETH'si yok. ERC-4337 destekli bir akıllı cüzdan kullandığında, işlemi 'Paymaster' adı verilen bir aracı sözleşme tarafından desteklenir. Paymaster, ağdaki gas ücretini kendi ETH bakiyesinden öder ve karşılığında kullanıcının cüzdanından örneğin 1 USDC keser (veya bir uygulama bu ücreti kullanıcı adına tamamen sponsor olur). Böylece kullanıcı hiç ETH satın almadan zincir üstü işlem yapabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-aa",
+        "erc4337-docs"
+      ]
+    },
+    {
+      "heading": "Akıllı cüzdanların sunduğu pratik özellikler",
+      "paragraphs": [
+        "Hesap soyutlama, yalnızca yeni başlayanların gas sorununu çözmekle kalmaz; aynı zamanda gelişmiş kullanıcılar için güvenlik ve otomasyon kurallarının doğrudan cüzdan koduna yazılmasını mümkün kılar.",
+        "ERC-4337 tabanlı akıllı cüzdanların öne çıkan pratik yetenekleri şunlardır:"
+      ],
+      "bullets": [
+        "Sosyal Kurtarma (Social Recovery): Özel anahtar kaybolduğunda, önceden belirlenmiş güvenilir cihazların veya kişilerin (guardian) onayıyla cüzdana yeni bir anahtar atanabilir.",
+        "Toplu İşlemler (Batching): Token harcama onayı (approve) ve takas (swap) gibi adımlar tek bir imza ve tek bir işlemde birleştirilebilir.",
+        "Oturum Anahtarları (Session Keys): Oyun veya DeFi uygulamaları için yalnızca belirli bir süre ve belirli bir harcama limiti dahilinde geçerli geçici yetkiler tanımlanabilir.",
+        "Donanım ve Passkey Desteği: Telefonlardaki FaceID veya parmak izi (Passkey / WebAuthn) doğrulamaları doğrudan zincir üstü imza yetkilendirmesi için kullanılabilir."
+      ],
+      "sourceIds": [
+        "eth-aa",
+        "alchemy-aa"
+      ]
+    },
+    {
+      "heading": "Riskler, maliyetler ve dikkat edilmesi gereken sınırlar",
+      "paragraphs": [
+        "Akıllı sözleşme cüzdanları daha fazla esneklik sunsa da, standart EOA transferlerine kıyasla doğrulama adımlarında biraz daha yüksek gas tüketebilirler; bu nedenle yüksek ücretli Katman-1 yerine genellikle Katman-2 ağlarında çok daha verimli çalışırlar. Ayrıca cüzdanın kendisi bir akıllı sözleşme olduğu için, cüzdan kodunda veya kullanılan Paymaster sözleşmesinde güvenlik açığı bulunmaması kritik önem taşır.",
+        "Kullanıcıların farklı ağlarda aynı cüzdan adresini kullanırken akıllı cüzdanların her zincire ayrı ayrı dağıtılması (deploy) gerektiğini unutmaması gerekir. Bir ağdaki akıllı cüzdan adresi, başka bir ağda otomatik olarak aktif olmayabilir. Bu rehber yalnızca teknik standartları açıklamayı amaçlar ve herhangi bir cüzdan ürünü ya da yatırım tavsiyesi önermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "erc4337-docs",
+        "alchemy-aa"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "ERC-4337 kullanmak için mevcut MetaMask adresimi değiştirmem gerekir mi?",
+      "answer": "Evet, standart bir EOA adresi doğrudan ERC-4337 akıllı sözleşme cüzdanı değildir. Ancak EIP-7702 gibi yeni standartlar mevcut EOA hesaplarının da geçici olarak akıllı cüzdan özellikleri kazanabilmesini hedeflemektedir."
+    },
+    {
+      "question": "Paymaster benim adıma işlem ücretini öderse cüzdanımdaki varlıklara erişebilir mi?",
+      "answer": "Hayır. Paymaster yalnızca EntryPoint sözleşmesi kuralları çerçevesinde gas ücretini sponsor eder veya önceden belirlenen token miktarını tahsil eder; cüzdanınızdaki diğer varlıkları transfer etme yetkisine sahip değildir."
+    },
+    {
+      "question": "Sosyal kurtarma (Social Recovery) gizliliği bozar mı?",
+      "answer": "Kurtarma koruyucusu olarak kendi farklı donanım cüzdanlarınızı veya e-posta/bulut tabanlı şifreli doğrulayıcıları seçebilirsiniz; bu sayede kimliğinizi başkalarıyla paylaşmak zorunda kalmazsınız."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/account-abstraction-erc-4337-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/account-abstraction-erc-4337-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/account-abstraction-erc-4337-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Account Abstraction (ERC-4337) nedir? Akıllı cüzdanların mimarisi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "wallet",
+  "sources": [
+    {
+      "id": "eth-aa",
+      "title": "Ethereum.org — Account abstraction",
+      "url": "https://ethereum.org/en/roadmap/account-abstraction/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "erc4337-docs",
+      "title": "ERC-4337 Official Documentation — Architecture Overview",
+      "url": "https://docs.erc4337.io/",
+      "organization": "ERC-4337 Team",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "alchemy-aa",
+      "title": "Alchemy Docs — Account Abstraction Overview",
+      "url": "https://www.alchemy.com/overviews/what-is-account-abstraction",
+      "organization": "Alchemy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/sozluk/kripto-cuzdani/",
+    "label": "Kripto cüzdanı rehberi"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "account abstraction nedir",
+    "erc-4337 nedir",
+    "akıllı cüzdan",
+    "hesap soyutlama",
+    "paymaster nedir",
+    "bundler nedir",
+    "sosyal kurtarma",
+    "kripto cüzdan güvenliği"
+  ],
+  "summary": "Account Abstraction ve ERC-4337 standardı, kripto cüzdanlarını tek bir özel anahtara bağlı EOA yapısından çıkarıp programlanabilir akıllı sözleşmelere dönüştürür. Gas sponsorluğu, sosyal kurtarma ve toplu işlem gibi özellikler sunarken akıllı sözleşme güvenliği ve ağlar arası dağıtım kurallarına dikkat edilmelidir.",
+  "relatedGuides": [
+    "kripto-cuzdan-guvenligi",
+    "gas-ucreti-optimizasyonu",
+    "katman-2-aglari-karsilastirma"
+  ]
+}

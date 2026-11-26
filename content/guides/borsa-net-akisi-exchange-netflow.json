@@ -1,0 +1,140 @@
+{
+  "slug": "borsa-net-akisi-exchange-netflow",
+  "title": "Borsa net giriş/çıkış (Exchange Netflow) verisi nasıl yorumlanır?",
+  "description": "Borsa net giriş/çıkış (Exchange Netflow) verisi nasıl hesaplanır ve yorumlanır? Inflow, outflow farkını ve cüzdan etiketleme sınırlarını keşfedin.",
+  "category": "Piyasa Verileri",
+  "hero": "/rehber-gorseller/borsa-net-akisi-exchange-netflow-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/borsa-net-akisi-exchange-netflow-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/borsa-net-akisi-exchange-netflow-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Borsa net giriş/çıkış (Exchange Netflow) verisi nasıl yorumlanır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/balina-takibi/",
+    "label": "Canlı borsa ve cüzdan akışları"
+  },
+  "keywords": [
+    "exchange netflow nedir",
+    "borsa net giriş çıkış",
+    "borsa rezervi",
+    "kripto borsa akışları",
+    "inflow outflow analizi",
+    "on-chain borsa verisi",
+    "cüzdan etiketleme",
+    "spot satış baskısı",
+    "zincir üstü akış analizi"
+  ],
+  "summary": "Exchange Netflow, belirli bir zaman diliminde merkezi kripto borsalarının cüzdanlarına giren varlık miktarı ile çıkan varlık miktarı arasındaki net farkı ölçer. Spot piyasada likit arzın artıp azaldığını anlamaya yardımcı olsa da her giriş satış, her çıkış ise birikim anlamına gelmez.",
+  "intro": "Kripto piyasalarında varlıkların merkezi borsalara mı taşındığı yoksa kişisel soğuk cüzdanlara mı çekildiği, arz dinamiklerini anlamanın temel yollarından biridir. Ancak yalnızca tek yönlü büyük bir transferi görmek çoğu zaman yanıltıcı sonuçlar doğurur. Borsa Net Akışı (Exchange Netflow) metriği, hem girişleri (Inflow) hem de çıkışları (Outflow) aynı denklemde birleştirerek borsalardaki net rezerv değişimini ortaya koyar.",
+  "sections": [
+    {
+      "heading": "Temel Kavram ve Çözdüğü Sorun",
+      "paragraphs": [
+        "Blokzincir üzerinde her gün binlerce yüksek tutarlı transfer gerçekleşir. Yalnızca borsaya giren varlıklara (Exchange Inflow) odaklanmak, aynı saat içinde borsadan çıkan daha büyük hacimli çekimleri gözden kaçırmaya neden olur. Exchange Netflow, borsalara giren toplam varlık ile borsalardan çekilen toplam varlık arasındaki dengeyi hesaplayarak gürültüyü azaltır.",
+        "Bu metrik, merkezi borsalardaki anlık satılabilir likit arzın yönünü izlemek için kullanılır. Genel kabul gören temel mantığa göre, borsalardaki net rezervin artması potansiyel spot likiditenin yükseldiğine, net rezervin azalması ise varlıkların saklama amaçlı olarak borsa dışına taşındığına işaret eder."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "glassnode-netflow",
+        "cryptoquant-flows"
+      ]
+    },
+    {
+      "heading": "Hesaplama Mantığı ve Varsayımsal Sayısal Örnek",
+      "paragraphs": [
+        "Exchange Netflow formülü son derece nettir: Netflow = Exchange Inflow - Exchange Outflow. Sonucun pozitif (+) çıkması ilgili dönemde borsalara giren varlık miktarının çıkandan fazla olduğunu (net giriş), negatif (-) çıkması ise borsalardan çekilen miktarın daha yüksek olduğunu (net çıkış) gösterir.",
+        "Varsayımsal bir örnek verelim: 24 saatlik bir zaman diliminde, etiketlenmiş tüm merkezi borsaların cüzdanlarına toplam 14.500 BTC giriş (Inflow) ve aynı süre içinde 19.200 BTC çıkış (Outflow) gerçekleştiğini varsayalım. Bu durumda Exchange Netflow = 14.500 - 19.200 = -4.700 BTC olur. Yani borsaların toplam BTC rezervinde bir gün içinde 4.700 BTC’lik net bir azalma meydana gelmiştir. Buna karşılık aynı dönemde borsalara net 300 milyon USDT girişi yaşansaydı, stablecoin tarafında pozitif net akış (+300M) gözlemlenmiş olurdu."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "glassnode-netflow",
+        "cryptoquant-flows"
+      ]
+    },
+    {
+      "heading": "Pratikte Nasıl Okunur ve Yorumlanır?",
+      "paragraphs": [
+        "Borsa net akış verilerini analiz ederken varlığın türüne göre ayrım yapmak gerekir. Bitcoin veya altcoin’lerdeki net giriş/çıkış ile USDT veya USDC gibi stablecoin’lerdeki net giriş/çıkış tamamen farklı ekonomik anlamlara sahiptir. Ayrıca spot borsalar ile türev (vadeli işlem) borsalarının cüzdan akışları da birbirinden ayrıştırılmalıdır.",
+        "Pratik okumalarda aşağıdaki noktalar birlikte değerlendirilmelidir:"
+      ],
+      "bullets": [
+        "Spot borsalara yüksek pozitif kripto net akışı, olası satış likiditesinin borsalara taşındığı şüphesini doğurur; ancak satış emri verilip verilmediği emir defteri verisiyle teyit edilmelidir.",
+        "Türev borsalara yapılan pozitif kripto net akışı, spot satıştan ziyade vadeli işlemlerde teminat (margin) artırma amacıyla yapılmış olabilir.",
+        "Stablecoin net girişlerinin (pozitif Netflow) artması, borsalarda alım gücünün veya türev teminatının biriktiğine işaret edebilir.",
+        "Tek günlük ani sıçramalar yerine 7 günlük veya 30 günlük hareketli ortalamalar, sürdürülebilir eğilimleri ayırt etmede daha sağlıklıdır."
+      ],
+      "sourceIds": [
+        "cryptoquant-flows",
+        "binance-onchain"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Exchange Netflow verilerinin tamamı, analiz şirketlerinin blokzincir adreslerini hangi borsaya ait olduğunu tahmin ettiği 'cüzdan etiketleme' (wallet labeling) kümesine dayanır. Bir borsa yeni bir soğuk cüzdan adresi oluşturduğunda ve bu adres henüz veri sağlayıcıları tarafından etiketlenmediğinde, borsanın kendi iç transferi hatalı bir şekilde 'borsa dışı çıkış' (Outflow) olarak kaydedilebilir. Bu nedenle farklı analiz platformlarının açıkladığı net akış rakamları arasında zaman zaman ciddi farklar oluşabilir.",
+        "Sık yapılan bir diğer hata, borsa net girişini kesin ve anlık bir fiyat düşüşü garantisi olarak görmektir. Borsa içinde gerçekleşen alım-satımların büyük kısmı merkezi veri tabanında (off-chain) işlenir; zincir üstü akış yalnızca borsaya giriş ve çıkış anını yakalar. Ek olarak kurumsal piyasa yapıcıların arbitraj, borç verme veya saklama kuruluşu değişimi amacıyla yaptığı yüksek tutarlı transferler, yönlü bir piyasa beklentisi olmadan da Netflow verisini sert biçimde dalgalandırabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "glassnode-netflow",
+        "coingecko-onchain"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Negatif Exchange Netflow ne anlama gelir?",
+      "answer": "Negatif Netflow, belirli bir dönemde borsalardan çekilen varlık miktarının borsalara yatırılan miktardan daha fazla olduğunu ve borsalardaki toplam rezervin azaldığını ifade eder."
+    },
+    {
+      "question": "Borsaya giren her kripto varlık hemen satılır mı?",
+      "answer": "Hayır. Kullanıcılar varlıklarını türev işlemlerde teminat olarak kullanmak, stake etmek, borsa içi dönüştürme yapmak veya yalnızca emanet cüzdanında tutmak amacıyla da borsaya gönderebilir."
+    },
+    {
+      "question": "Neden farklı veri platformlarında borsa net akışı rakamları farklı çıkar?",
+      "answer": "Çünkü her platformun borsalara ait sıcak ve soğuk cüzdanları tespit etme ve etiketleme algoritması farklıdır. Güncellenmemiş veya eksik etiketlenmiş bir cüzdan adresi net akış toplamını değiştirebilir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "glassnode-netflow",
+      "title": "Glassnode Academy — Exchange Net Position Change & Flows",
+      "url": "https://academy.glassnode.com/exchanges/exchange-net-position-change",
+      "organization": "Glassnode Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "cryptoquant-flows",
+      "title": "CryptoQuant Guide — Exchange Flows (Inflow, Outflow, Netflow)",
+      "url": "https://cryptoquant.com/docs/onchain-metrics/exchange-flows",
+      "organization": "CryptoQuant",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-onchain",
+      "title": "Binance Academy — What Is On-Chain Analysis?",
+      "url": "https://academy.binance.com/en/articles/what-is-on-chain-analysis",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "coingecko-onchain",
+      "title": "CoinGecko — Guide to On-Chain Metrics",
+      "url": "https://www.coingecko.com/learn/on-chain-metrics-crypto",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "on-chain-analiz-nedir",
+    "emisyon-ve-enflasyon-kripto",
+    "usdt-try-primi-nedir"
+  ]
+}

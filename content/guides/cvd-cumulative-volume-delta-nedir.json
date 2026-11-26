@@ -1,0 +1,133 @@
+{
+  "slug": "cvd-cumulative-volume-delta-nedir",
+  "title": "CVD (Kümülatif Hacim Deltası) nedir? Alıcı-satıcı baskısı analizi",
+  "description": "CVD (Kümülatif Hacim Deltası) nedir? Piyasa alıcıları ile satıcıları arasındaki agresif emir akışını ölçme, CVD uyumsuzlukları ve absorpsiyon analizi.",
+  "category": "Piyasa Verileri",
+  "hero": "/rehber-gorseller/cvd-cumulative-volume-delta-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/cvd-cumulative-volume-delta-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/cvd-cumulative-volume-delta-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "CVD (Kümülatif Hacim Deltası) nedir? Alıcı-satıcı baskısı analizi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "market",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/acik-pozisyon/",
+    "label": "Açık pozisyon ve türev verileri"
+  },
+  "keywords": [
+    "CVD nedir",
+    "kümülatif hacim deltası",
+    "cumulative volume delta",
+    "hacim deltası analizi",
+    "agresif alıcı satıcı",
+    "emir akışı order flow",
+    "absorpsiyon nedir",
+    "spot CVD vadeli CVD"
+  ],
+  "summary": "CVD (Kümülatif Hacim Deltası), belirli bir zaman aralığında piyasa emriyle gerçekleşen agresif alış hacmi ile agresif satış hacmi arasındaki net farkın kümülatif toplamını gösteren bir emir akışı metriğidir. Fiyat hareketinin arkasındaki gerçek alıcı-satıcı baskısını ve pasif emir emilimini (absorpsiyon) tespit etmek için kullanılır.",
+  "intro": "Standart hacim çubukları belirli bir mumda toplam ne kadar varlık el değiştirdiğini gösterir, ancak bu hacmin alıcıların mı yoksa satıcıların mı agresifliğiyle oluştuğunu söylemez. CVD (Cumulative Volume Delta), her işlemin piyasa alış emriyle mi yoksa piyasa satış emriyle mi tetiklendiğini ayrıştırarak emir akışının net yönünü ortaya koyar. Yine de pasif limit emirlerin gücünü hesaba katmadan yalnızca CVD eğrisine bakmak eksik yorumlara yol açabilir.",
+  "sections": [
+    {
+      "heading": "CVD nedir ve standart hacimden farkı nedir?",
+      "paragraphs": [
+        "Finansal piyasalarda her işlemde bir alıcı ve bir satıcı vardır; ancak fiyatı hareket ettiren taraf, beklemeye sabrı olmayan ve emir defterindeki mevcut fiyattan anında işlem yapan 'agresif' (taker) taraftır. Standart hacim göstergesi bu ayrımı yapmaz; oysa CVD, yalnızca agresif piyasa alımları ile agresif piyasa satışları arasındaki net farkı takip eder.",
+        "Bu sayede fiyat yükselirken yükselişin gerçek bir agresif alım dalgasıyla mı desteklendiği, yoksa düşük hacimli pasif kademelerin boşluğundan mı kaynaklandığı daha net görülebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "tradingview-cvd",
+        "investopedia-orderflow"
+      ]
+    },
+    {
+      "heading": "Hacim deltası hesabı ve varsayımsal sayısal örnek",
+      "paragraphs": [
+        "Bir mum içindeki Hacim Deltası (Volume Delta), satış kademesinden (Ask) gerçekleşen piyasa alış hacminden, alış kademesine (Bid) vurularak gerçekleşen piyasa satış hacminin çıkarılmasıyla bulunur. CVD ise bu tekil mum deltalarının ardışık olarak birbirine eklenmesiyle oluşan kümülatif bir çizgidir.",
+        "Varsayımsal bir örnek üzerinden izleyelim: Birinci saatte 1.200 BTC'lik agresif piyasa alışı ve 800 BTC'lik agresif piyasa satışı gerçekleşsin. Bu mumun deltası +400 BTC olur ve CVD +400 seviyesine çıkar. İkinci saatte 500 BTC agresif alışa karşılık 1.100 BTC agresif satış gelirse, ikinci mumun deltası -600 BTC olur. Bu değer önceki toplama eklendiğinde CVD, +400 + (-600) = -200 BTC seviyesine geriler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "tradingview-cvd",
+        "cme-orderflow"
+      ]
+    },
+    {
+      "heading": "CVD uyumsuzluğu, absorpsiyon ve spot-vadeli ayrımı",
+      "paragraphs": [
+        "CVD'nin en güçlü kullanım alanı, fiyat hareketi ile agresif emir akışını karşılaştırmaktır. Bazen agresif alıcılar yoğun biçimde piyasa alımı yapmasına rağmen fiyat yükselemez; bunun nedeni karşı tarafta çok güçlü pasif limit satış emirlerinin (absorpsiyon) tüm alımları emmesidir.",
+        "Kripto piyasalarında CVD okunurken spot piyasalar ile vadeli (perpetual) piyasalar arasındaki ayrım da kritik bir rol oynar:"
+      ],
+      "bullets": [
+        "Fiyat düşerken CVD yükseliyorsa: Agresif alıcılar piyasaya giriyor ancak pasif satıcılar tüm bu alımları emerek fiyatı baskılıyor olabilir.",
+        "Fiyat yükselirken CVD düşüyorsa: Agresif satışlara rağmen pasif alıcılar (limit alış emirleri) satışları emip fiyatı yukarı taşıyor olabilir (gizli birikim/absorpsiyon).",
+        "Spot CVD vs. Vadeli CVD: Spot CVD'nin yükseldiği, vadeli CVD'nin yatay kaldığı yükselişler genellikle kaldıraçsız gerçek talep olarak okunur.",
+        "Tükenme (Exhaustion): Uzun süreli agresif hareketin ardından CVD eğrisinin yataylaşması, mevcut taraftaki piyasa emri iştahının azaldığını gösterebilir."
+      ],
+      "sourceIds": [
+        "tradingview-cvd",
+        "cme-orderflow"
+      ]
+    },
+    {
+      "heading": "Veri kaynakları, sınırlar ve hatalı yorumlar",
+      "paragraphs": [
+        "CVD metriğinin doğruluğu doğrudan kullanılan veri akışına (tick verisi vs. mum verisi) bağlıdır. Gerçek tick-by-tick emir defteri verisi yerine yalnızca 1 dakikalık mumların yukarı/aşağı kapanışına göre tahmin edilen CVD hesaplamaları, özellikle yüksek volatilite anlarında ciddi sapmalar üretebilir.",
+        "Ayrıca tek bir borsanın CVD verisine bakarak tüm küresel piyasa hakkında kesin hüküm vermek yanıltıcıdır; bir borsada agresif satış görülürken başka bir büyük borsada arbitraj botları veya kurumsal alıcılar tam tersi yönde işlem yapıyor olabilir. Bu nedenle CVD, açık pozisyon (Open Interest) ve fiyat yapısı ile birlikte bütüncül olarak değerlendirilmelidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-orderflow",
+        "cme-orderflow"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "CVD neden sıfırın altında olabilir?",
+      "answer": "CVD kümülatif bir toplamdır ve başlangıç noktasından itibaren agresif satış hacminin agresif alış hacmini aşması durumunda negatif değerler alır. Önemli olan mutlak sayısal değerden ziyade çizginin eğimi ve fiyatla olan uyumudur."
+    },
+    {
+      "question": "Spot CVD ile Vadeli (Futures) CVD arasındaki fark neden önemlidir?",
+      "answer": "Vadeli piyasalardaki CVD kaldıraçlı spekülasyonu ve likidasyon akışlarını yansıtırken, spot CVD doğrudan varlığın kendisini alıp satanların net agresif talebini gösterir. İkisinin ayrışması piyasa sağlığı hakkında ipucu verir."
+    },
+    {
+      "question": "Absorpsiyon (Emilim) CVD grafiğinde nasıl görünür?",
+      "answer": "CVD çizgisi sert biçimde yukarı veya aşağı hareket ederken fiyatın yatay kalması veya ters yönde tepki vermesi, agresif piyasa emirlerinin büyük pasif limit emirler tarafından emildiğini gösterir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "tradingview-cvd",
+      "title": "TradingView — Cumulative Volume Delta (CVD) Indicator Guide",
+      "url": "https://www.tradingview.com/support/solutions/43000720060-cumulative-volume-delta-cvd/",
+      "organization": "TradingView",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-orderflow",
+      "title": "Investopedia — Order Flow Analysis and Market Microstructure",
+      "url": "https://www.investopedia.com/terms/o/order-flow.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "cme-orderflow",
+      "title": "CME Group — Volume Delta and Order Flow Concepts",
+      "url": "https://www.cmegroup.com/education/courses/market-profile-and-order-flow.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "hacim-analizi-kripto",
+    "acik-pozisyon-oi-nedir",
+    "likidasyon-haritasi-nasil-okunur"
+  ]
+}

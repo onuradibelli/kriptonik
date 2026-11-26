@@ -1,0 +1,147 @@
+{
+  "slug": "ethereum-nedir-akilli-sozlesme-gas",
+  "title": "Ethereum nedir? Akıllı sözleşmeler, EVM ve gas mantığı",
+  "description": "Ethereum ağı nasıl çalışır? Akıllı sözleşmeler, EVM sanal makinesi, ETH birimi ve EIP-1559 gas ücreti hesaplama mantığını anlatan kapsamlı rehber.",
+  "category": "Temeller",
+  "intro": "Ethereum, yalnızca değer transferi yapmak yerine üzerinde programlanabilir uygulamaların çalışabildiği merkeziyetsiz bir blokzincir platformudur. Ağın yerel varlığı olan Ether (ETH), hem işlem ücretlerinin ödenmesinde hem de ağ güvenliğinin sağlanmasında temel rol oynar. Akıllı sözleşmelerin, Ethereum Sanal Makinesi'nin (EVM) ve gas mekanizmasının mantığını kavramak, Web3 ekosistemini doğru okumanın ilk adımıdır.",
+  "sections": [
+    {
+      "heading": "Temel kavram ve Ethereum'un çözdüğü sorun",
+      "paragraphs": [
+        "İlk nesil blokzincirler esas olarak kullanıcılar arasında eşler arası bakiye transferini kayıt altına almak için tasarlanmıştı. Bu ağlarda karmaşık koşullar içeren finansal kuralları veya çok aşamalı uygulamaları doğrudan protokol üzerinde çalıştırmak sınırlıydı. Ethereum, genel amaçlı bir programlama ortamı sunarak geliştiricilerin merkezi bir sunucuya ihtiyaç duymadan çalışan uygulamalar (dApp) inşa etmesini mümkün kıldı.",
+        "Bu yapının kalbinde akıllı sözleşmeler (smart contracts) yer alır. Akıllı sözleşme, belirli koşullar sağlandığında önceden yazılmış kuralları otomatik ve deterministik biçimde yürüten koddur. Örneğin iki taraf arasında bir teminat kilitleme veya token takası kuralı zincir üzerine dağıtıldığında, hiçbir aracı kurumun onayına gerek kalmadan ağ düğümleri tarafından aynı şekilde çalıştırılır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-intro",
+        "eth-smart-contracts"
+      ]
+    },
+    {
+      "heading": "EVM mimarisi ve EIP-1559 gas hesaplama mantığı",
+      "paragraphs": [
+        "Ethereum Sanal Makinesi (EVM), ağdaki tüm düğümlerin üzerinde mutabık kaldığı küresel ve tek bir durum makinesi (state machine) gibi çalışır. Her işlem veya akıllı sözleşme çağrısı EVM tarafından adım adım işlenir ve yapılan her hesaplama işlemi belirli bir 'gas' birimine karşılık gelir. Gas, sonsuz döngülerin ağı kilitlemesini önleyen ve hesaplama kaynaklarını ölçen soyut bir maliyet birimidir.",
+        "EIP-1559 güncellemesinden sonra işlem ücreti; ağ yoğunluğuna göre otomatik ayarlanan ve yakılan 'taban ücret' (base fee) ile doğrulayıcılara verilen 'öncelik bahşişi' (priority fee) toplamından oluşur. Varsayımsal bir örnekte, basit bir ETH transferi 21.000 gas birimi tüketir. Ağdaki taban ücret 15 gwei ve kullanıcının eklediği öncelik ücreti 2 gwei ise, toplam gas fiyatı 17 gwei olur. Bu varsayımsal senaryoda toplam işlem bedeli 21.000 x 17 gwei = 357.000 gwei, yani 0,000357 ETH olarak hesaplanır; bunun 315.000 gwei'lik taban kısmı dolaşımdan yakılır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-evm",
+        "eth-gas"
+      ]
+    },
+    {
+      "heading": "Pratikte Ethereum işlemleri ve ağ verileri nasıl okunur?",
+      "paragraphs": [
+        "Bir Ethereum işlemini veya akıllı sözleşme etkileşimini blok gezginlerinde incelerken yalnızca gönderilen ETH miktarına bakmak yeterli değildir. İşlemin başarılı olup olmadığını, ne kadar gas limiti ayrıldığını ve bunun ne kadarının gerçekten tüketildiğini (gas used) ayırt etmek gerekir. Karmaşık DeFi veya NFT işlemleri, basit transferlere kıyasla çok daha fazla depolama ve hesaplama adımı içerdiği için daha yüksek gas tüketir.",
+        "Kullanıcıların cüzdan ekranlarında ve blok gezginlerinde kontrol etmesi gereken temel parametreler şunlardır:"
+      ],
+      "bullets": [
+        "Gas Limit: İşlemin tüketmesine izin verilen azami gas miktarıdır; yetersiz kalırsa işlem başarısız olur ancak harcanan gas iade edilmez.",
+        "Base Fee (Taban Ücret): Blok doluluk oranına göre protokol tarafından dinamik belirlenen ve yakılan zorunlu ücrettir.",
+        "Priority Fee (Öncelik Ücreti): İşlemin bir sonraki bloğa daha hızlı dahil edilmesi için doğrulayıcıya sunulan ek teşviktir.",
+        "Nonce: Bir adresten gönderilen işlemlerin sırasını tutan sayaçtır; bekleyen bir işlemi hızlandırmak veya iptal etmek için aynı nonce değeri kullanılır."
+      ],
+      "sourceIds": [
+        "eth-gas",
+        "binance-eth"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "Ethereum ağında sık yapılan hatalardan biri, ETH varlığı ile ERC-20 token standartlarını birbirine karıştırmaktır. Cüzdanda yeterli miktarda stabilcoin bulunsa bile, transfer veya takas işleminin gas ücretini ödeyebilmek için adreste mutlaka yerel varlık olan ETH bulunması gerekir. Ayrıca yüksek ağ yoğunluğu dönemlerinde taban ücret hızla yükselebilir ve düşük öncelik ücretiyle gönderilen işlemler uzun süre beklemede kalabilir.",
+        "Güvenlik açısından ise akıllı sözleşmelerin değiştirilemez (immutable) doğası iki yönlü bir etki yaratır. Kodda yer alan bir mantık hatası veya kötü niyetli bir yetki fonksiyonu, sözleşmeye verilen sınırsız token harcama onayları (approval) üzerinden varlık kaybına yol açabilir. Bu nedenle teknolojik okuryazarlık, yalnızca ağın nasıl çalıştığını değil, imzalanan işlem izinlerinin kapsamını da anlamayı gerektirir; bu rehber herhangi bir yatırım veya alım-satım tavsiyesi sunmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "eth-smart-contracts",
+        "binance-eth"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Ethereum ile Ether (ETH) aynı şey midir?",
+      "answer": "Hayır. Ethereum, üzerinde akıllı sözleşmelerin çalıştığı blokzincir ağının adıdır. Ether (ETH) ise bu ağda işlem ücretlerini ödemek ve staking yoluyla güvenliği sağlamak için kullanılan yerel kripto varlıktır."
+    },
+    {
+      "question": "İşlem başarısız olduğunda gas ücreti neden yanar?",
+      "answer": "Bir işlem başarısız olsa bile ağdaki doğrulayıcılar o ana kadarki kod adımlarını EVM üzerinde çalıştırmak için hesaplama kaynağı harcar. Gas ücreti başarılı sonucun değil, harcanan hesaplama emeğinin bedelidir."
+    },
+    {
+      "question": "Gwei nedir ve ETH ile ilişkisi nasıldır?",
+      "answer": "Gwei, ETH'nin milyarda birine (10^-9 ETH) karşılık gelen küçük bir birimidir. Gas ücretleri çok küçük ETH kesirlerinden oluştuğu için fiyatlandırma pratikte gwei cinsinden ifade edilir."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/ethereum-nedir-akilli-sozlesme-gas-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/ethereum-nedir-akilli-sozlesme-gas-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/ethereum-nedir-akilli-sozlesme-gas-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Ethereum nedir? Akıllı sözleşmeler, EVM ve gas mantığı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "ethereum",
+  "sources": [
+    {
+      "id": "eth-intro",
+      "title": "Ethereum.org — What is Ethereum?",
+      "url": "https://ethereum.org/en/what-is-ethereum/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "eth-smart-contracts",
+      "title": "Ethereum.org — Introduction to smart contracts",
+      "url": "https://ethereum.org/en/developers/docs/smart-contracts/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "eth-evm",
+      "title": "Ethereum.org — Ethereum Virtual Machine (EVM)",
+      "url": "https://ethereum.org/en/developers/docs/evm/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "eth-gas",
+      "title": "Ethereum.org — Gas and fees",
+      "url": "https://ethereum.org/en/developers/docs/gas/",
+      "organization": "Ethereum Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-eth",
+      "title": "Binance Academy — What Is Ethereum?",
+      "url": "https://academy.binance.com/en/articles/what-is-ethereum",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/kripto/ethereum/",
+    "label": "Ethereum canlı verileri"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "ethereum nedir",
+    "akıllı sözleşme nedir",
+    "evm nedir",
+    "ethereum gas ücreti",
+    "gwei hesaplama",
+    "eip-1559",
+    "eth transfer ücreti",
+    "merkeziyetsiz uygulamalar"
+  ],
+  "summary": "Ethereum, akıllı sözleşmeler ve EVM altyapısı sayesinde programlanabilir merkeziyetsiz uygulamaların çalışmasını sağlayan lider blokzincir ağıdır. Gas mekanizması ve EIP-1559 ücret modeli, ağ kaynaklarının adil paylaşımını ve spam işlemlerin engellenmesini düzenler.",
+  "relatedGuides": [
+    "gas-ucreti-optimizasyonu",
+    "katman-2-aglari-karsilastirma",
+    "bitcoin-nedir-nasil-calisir"
+  ]
+}

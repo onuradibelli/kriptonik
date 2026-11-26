@@ -1,0 +1,134 @@
+{
+  "slug": "passphrase-25-kelime-nedir",
+  "title": "Seed phrase’e eklenen 25. kelime (Passphrase) nedir ve nasıl korur?",
+  "description": "BIP39 Passphrase (25. kelime) nedir, nasıl çalışır? Fiziksel seed hırsızlığına karşı gizli cüzdan koruması ve unutma riskine karşı kritik kuralları öğrenin.",
+  "category": "Cüzdan & Güvenlik",
+  "hero": "/rehber-gorseller/passphrase-25-kelime-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/passphrase-25-kelime-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/passphrase-25-kelime-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Seed phrase’e eklenen 25. kelime (Passphrase) nedir ve nasıl korur? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/seed-phrase-kurtarma-ifadesi/",
+    "label": "Seed phrase rehberi"
+  },
+  "keywords": [
+    "passphrase nedir",
+    "25. kelime nedir",
+    "bip39 passphrase",
+    "seed phrase güvenliği",
+    "gizli cüzdan",
+    "donanım cüzdan passphrase",
+    "yem cüzdan",
+    "kurtarma ifadesi koruma",
+    "kripto cüzdan şifreleme"
+  ],
+  "summary": "BIP39 Passphrase (halk arasında 25. kelime), mevcut 12 veya 24 kelimelik kurtarma ifadenize eklediğiniz özel bir karakter dizisidir ve tamamen farklı, bağımsız bir gizli cüzdan türetir. Fiziksel seed yedeğiniz ele geçirilse bile passphrase bilinmeden gizli cüzdandaki varlıklara erişilemez.",
+  "intro": "Kripto varlıklarınızı bir donanım cüzdanında saklasanız bile, kurulum sırasında kağıda veya metal plakaya yazdığınız 24 kelimelik kurtarma ifadesi (seed phrase) fiziksel olarak birinin eline geçerse tüm bakiyeniz risk altına girer. BIP39 standardının sunduğu Passphrase özelliği, bu fiziksel zafiyete karşı ekstra bir kriptografik katman ekleyerek aynı seed üzerinden sınırsız sayıda gizli cüzdan oluşturmanıza imkan tanır.",
+  "sections": [
+    {
+      "heading": "Temel Kavram ve Çözdüğü Sorun",
+      "paragraphs": [
+        "Birçok kullanıcı donanım cüzdanının PIN kodunu güvenli sanır; oysa PIN yalnızca o fiziksel cihazın ekranını kilitler. Saldırgan cihaz yerine kağıda yazdığınız 24 kelimeyi bulursa, herhangi bir başka cüzdan uygulamasında bu kelimeleri girerek varlıklarınıza doğrudan ulaşabilir.",
+        "Passphrase (sıkça '25. kelime' olarak anılsa da aslında harf, rakam ve sembollerden oluşabilen bir parola cümlesidir), BIP39 standardında kurtarma ifadesine eklenen isteğe bağlı bir tuz (salt) görevi görür. Böylece fiziksel seed yedeğiniz çalınsa dahi passphrase olmadan asıl varlıklarınıza erişilemez; ayrıca ana 24 kelimelik standart cüzdanda küçük bir bakiye bırakılarak olası fiziksel baskı durumlarına karşı 'yem cüzdan' (decoy wallet) stratejisi uygulanabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "trezor-passphrase",
+        "ledger-passphrase"
+      ]
+    },
+    {
+      "heading": "Kriptografik Çalışma Mantığı (BIP39)",
+      "paragraphs": [
+        "BIP39 standardına göre cüzdanınızın kök anahtarı (seed), 12 veya 24 kelimenin PBKDF2-HMAC-SHA512 algoritmasından 2048 tur geçirilmesiyle üretilir. Passphrase kullanılmadığında bu fonksiyonun 'salt' parametresi yalnızca 'mnemonic' kelimesinden oluşur. Bir passphrase eklediğinizde ise fonksiyonun salt değeri 'mnemonic + passphrase' haline gelir.",
+        "Bu matematiksel yapı çok kritik bir sonuca yol açar: Passphrase yalnızca eski cüzdanınıza eklenen bir kilit değildir; girdiğiniz her farklı passphrase (hatta tek bir büyük/küçük harf veya boşluk farkı bile) kriptografik olarak sıfırdan tamamen farklı, yepyeni bir cüzdan ve farklı adresler üretir. Örneğin 'Kriptonik2026' ile 'kriptonik2026' tamamen farklı iki cüzdan açar ve yanlış passphrase girdiğinizde sistem 'hatalı parola' uyarısı vermek yerine sıfır bakiyeli boş bir cüzdan gösterir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "trezor-passphrase",
+        "ledger-passphrase"
+      ]
+    },
+    {
+      "heading": "Pratikte Güvenli Kullanım Kuralları",
+      "paragraphs": [
+        "Passphrase güçlü bir güvenlik katmanı sunsa da, yanlış yönetildiğinde kendi kendinizi sistem dışına kilitleme riski taşır. Bu nedenle kullanım ve yedekleme disiplini en az 24 kelimenin kendisi kadar önemlidir.",
+        "Passphrase kullanırken şu pratik kurallar uygulanmalıdır:"
+      ],
+      "bullets": [
+        "Yeterli Entropi: Tek bir sözlük kelimesi yerine en az 4-5 rastgele kelimeden veya uzun alfanümerik karakterlerden oluşan tahmin edilmesi zor bir ifade seçilmelidir.",
+        "Ayrı Fiziksel Saklama: Passphrase asla 24 kelimelik seed phrase ile aynı kağıda veya aynı fiziksel kasaya konulmamalıdır; aksi halde tek bir hırsızlıkta iki katman birden aşılır.",
+        "Zihne Güvenmeme: İnsan hafızası kaza, hastalık veya zamanla unutma riski taşır; passphrase mutlaka 24 kelimeden ayrı, güvenli bir fiziksel ortamda yazılı olarak yedeklenmelidir.",
+        "Yazım Hassasiyeti Testi: Büyük/küçük harf, Türkçe karakter kullanmama (ASCII uyumu) ve başta/sonda boşluk bırakmama kurallarına dikkat edilmeli; büyük bakiye göndermeden önce cihaz sıfırlanarak veya küçük tutarla geri yükleme testi yapılmalıdır."
+      ],
+      "sourceIds": [
+        "ledger-passphrase",
+        "trezor-passphrase",
+        "bitcoin-opt-seed"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Passphrase ile ilgili en yıkıcı hata, kullanıcının passphrase’i unutması veya tek bir karakterini yanlış hatırlamasıdır. Blokzincirde 'parolamı unuttum' seçeneği yoktur; 24 kelimeniz elinizde olsa bile passphrase’i kaybettiğinizde gizli cüzdandaki varlıkları kurtarmak kriptografik olarak imkansız hale gelir. Aynı şekilde, tek bir harf hatasıyla açılan boş cüzdanı görünce varlıkların çalındığını sanmak da çok sık yaşanan bir panik kaynağıdır.",
+        "Bir diğer hata ise passphrase’i donanım cüzdanın kalıcı belleğine (PIN ile bağlama) kaydedip 24 kelimelik ana cüzdanla aynı seviyede tutmak veya farklı cüzdan yazılımları arasındaki uzunluk/karakter sınırlarını göz ardı etmektir. Örneğin bazı eski cüzdan yazılımları 50 karakterden uzun veya özel Unicode karakterler içeren passphrase’leri desteklemeyebilir; bu yüzden standart İngilizce ASCII karakterler kullanmak uzun vadeli uyumluluk açısından en güvenli yaklaşımdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "trezor-passphrase",
+        "bitcoin-opt-seed"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Passphrase (25. kelime) BIP39 kelime listesinde olmak zorunda mıdır?",
+      "answer": "Hayır. İlk 12 veya 24 kelime BIP39’un 2048 kelimelik sabit sözlüğünden gelmek zorundadır; ancak Passphrase dilediğiniz harf, rakam ve sembollerden oluşabilir."
+    },
+    {
+      "question": "Yanlış passphrase girersem cüzdan hata verir mi?",
+      "answer": "Hayır. BIP39 tasarımı gereği her karakter dizisi geçerli bir cüzdan türetir; yanlış passphrase girdiğinizde sistem hata vermez, yalnızca sıfır bakiyeli farklı bir cüzdan açar."
+    },
+    {
+      "question": "Mevcut 24 kelimemi değiştirmeden passphrase ekleyebilir miyim?",
+      "answer": "Evet. Mevcut 24 kelimenize passphrase eklediğinizde eski cüzdanınız olduğu yerde kalır, yeni passphrase ise size yepyeni bir gizli cüzdan açar; varlıklarınızı korumak için fonları yeni açılan bu adreslere transfer etmeniz gerekir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "trezor-passphrase",
+      "title": "Trezor Learn — Passphrases and Hidden Wallets",
+      "url": "https://trezor.io/learn/a/passphrases-and-hidden-wallets",
+      "organization": "Trezor",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "ledger-passphrase",
+      "title": "Ledger Academy — What Is a Passphrase (25th Word)?",
+      "url": "https://www.ledger.com/academy/passphrase-an-advanced-security-feature",
+      "organization": "Ledger Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bitcoin-opt-seed",
+      "title": "Bitcoin Optech — BIP39 Mnemonic & Passphrase Considerations",
+      "url": "https://bitcoinops.org/en/topics/bip39/",
+      "organization": "Bitcoin Optech",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "seed-yedekleme-yontemleri",
+    "kripto-cuzdan-guvenligi",
+    "kripto-dolandiriciliklari"
+  ]
+}

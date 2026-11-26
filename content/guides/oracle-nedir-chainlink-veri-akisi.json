@@ -1,0 +1,134 @@
+{
+  "slug": "oracle-nedir-chainlink-veri-akisi",
+  "title": "Blockchain Oracle nedir? Zincir dışı fiyat verisi nasıl doğrulanır?",
+  "description": "Blockchain oracle (veri kahini) nedir, Chainlink gibi merkeziyetsiz oracle ağları zincir dışı fiyat verisini blokzincire nasıl güvenli biçimde taşır?",
+  "category": "Teknoloji",
+  "intro": "Blokzincirler doğası gereği dış dünyaya kapalı, belirlenimci (deterministic) ağlardır; yani bir akıllı sözleşme tek başına internetteki bir API'ye bağlanıp güncel döviz kurunu, hisse senedi fiyatını veya hava durumu bilgisini okuyamaz. Blockchain oracle (veri kahini), zincir dışı (off-chain) gerçek dünya verilerini toplayıp doğrulayarak zincir üstündeki (on-chain) akıllı sözleşmelere ileten ara katmandır. DeFi protokollerindeki likidasyonların, sentetik varlıkların ve türev işlemlerin güvenliği doğrudan kullanılan oracle altyapısının sağlamlığına bağlıdır.",
+  "sections": [
+    {
+      "heading": "Blockchain Oracle nedir ve oracle problemi nasıl çözülür?",
+      "paragraphs": [
+        "Bir blokzincir ağındaki tüm düğümlerin (node) aynı işlem sonucunda aynı çıktıya ulaşması gerekir. Eğer her düğüm kendi başına harici bir web sitesinden anlık fiyat çekmeye çalışsaydı, ağ gecikmeleri ve veri kaynaklarındaki ufak farklar nedeniyle düğümler mutabakata varamazdı. Bu nedenle blokzincirler dış verilere doğrudan erişemez.",
+        "Ancak zincir dışı veriyi yalnızca tek bir merkezi sunucudan (tekil oracle) almak da blokzincirin merkeziyetsizlik amacını bozar; çünkü o sunucu hacklenirse veya yanlış veri gönderirse akıllı sözleşme hatalı çalışır. Buna 'oracle problemi' denir. Chainlink gibi merkeziyetsiz oracle ağları (DON), veriyi tek bir kaynaktan almak yerine birden fazla bağımsız düğüm operatörü ve çoklu veri sağlayıcı üzerinden toplayıp uzlaşıya vararak bu tekil hata noktasını ortadan kaldırmayı amaçlar."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "chainlink-oracle",
+        "ethereum-oracles"
+      ]
+    },
+    {
+      "heading": "Fiyat verisi zincir üstüne nasıl taşınır ve doğrulanır?",
+      "paragraphs": [
+        "Merkeziyetsiz fiyat beslemelerinde (Price Feeds) veri akışı katmanlı bir eleme sürecinden geçer. Önce profesyonel veri toplayıcılar, merkezi ve merkeziyetsiz borsalardan işlem hacmi ağırlıklı ortalama fiyatları hesaplar. Ardından birden fazla bağımsız oracle düğümü bu verileri çeker, aykırı değerler (outlier) filtrelenir ve düğümlerin imzaladığı yanıtların medyanı (ortanca değeri) alınarak zincir üstü referans sözleşmesine yazılır.",
+        "Varsayımsal bir örnek üzerinden düşünelim: Bir borç verme protokolünde ETH/USD fiyatının güncellenmesi için 15 bağımsız oracle düğümünün veri sunduğunu varsayalım. Düğümlerden 14'ü 2.500 ile 2.504 dolar arasında değer bildirirken, tek bir düğümün hatalı veya manipüle edilmiş bir API nedeniyle 1.200 dolar bildirdiğini düşünelim. Ağ, basit ortalama yerine medyan alma yöntemi kullandığı için uçtaki 1.200 dolarlık hatalı veri sonucu etkilemez ve zincir üstüne medyan değer olan 2.502 dolar işlenir. Güncellemeler genellikle iki tetikleyiciden biriyle yapılır: Fiyat belirli bir yüzde (örneğin %0,5 sapma eşiği) kadar değiştiğinde veya belirli bir süre (heartbeat) dolduğunda."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "chainlink-oracle",
+        "binance-oracle"
+      ]
+    },
+    {
+      "heading": "Pratikte oracle mimarisi nasıl değerlendirilir?",
+      "paragraphs": [
+        "Farklı DeFi uygulamaları farklı hız ve güvenlik gereksinimlerine sahiptir. Borç verme protokolleri genellikle belirli sapma eşiklerinde güncellenen push (itme) tabanlı fiyat beslemelerini kullanırken, yüksek frekanslı sürekli vadeli işlem borsaları kullanıcının işlem anında imzalı veriyi zincire taşıdığı pull (çekme) tabanlı düşük gecikmeli oracle modellerini tercih edebilir.",
+        "Bir protokolün kullandığı oracle altyapısını incelerken şu teknik özelliklere dikkat edilmelidir:"
+      ],
+      "bullets": [
+        "Kaynak çeşitliliği: Fiyatın tek bir DEX havuzundan mı yoksa hem merkezi hem merkeziyetsiz çok sayıda borsadan hacim ağırlıklı olarak mı alındığı kontrol edilmelidir.",
+        "Güncelleme eşiği ve gecikme (Heartbeat & Deviation): Sert piyasa hareketlerinde fiyatın zincire ne kadar sık yansıdığı ve bayat veri (stale price) kontrolü olup olmadığı önemlidir.",
+        "Medyanlaştırma ve düğüm sayısı: Veriyi imzalayan bağımsız operatör sayısının yeterliliği ve tekil operatörün fiyatı saptırıp saptıramayacağı incelenmelidir.",
+        "Yedekleme (Fallback) mekanizması: Ana oracle akışı durduğunda veya zincir tıkandığında protokolün güvenli moda geçip geçmediği kontrol edilmelidir."
+      ],
+      "sourceIds": [
+        "chainlink-oracle",
+        "ethereum-oracles",
+        "binance-oracle"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "Oracle kaynaklı en büyük risklerden biri, düşük likiditeli bir spot havuzunun fiyatının doğrudan oracle olarak kullanılmasıdır. Bu durumda saldırganlar flash loan ile tek blok içinde havuz fiyatını manipüle ederek borç verme protokolünden karşılıksız teminat çekebilir. Ayrıca ağ yoğunluğu nedeniyle gas ücretleri fırladığında, push tabanlı oracle güncellemelerinin gecikmesi (stale data) yanlış likidasyonlara veya arbitraj açıklarına yol açabilir.",
+        "Sık yapılan kavram hatalarından biri, oracle'ların yalnızca fiyat verisi taşıdığını düşünmektir. Oysa oracle ağları doğrulanabilir rastgele sayı üretimi (VRF), zincirler arası mesajlaşma, hava durumu verisi veya zincir dışı rezerv kanıtı (Proof of Reserve) gibi her türlü dış veriyi akıllı sözleşmelere aktarabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ethereum-oracles",
+        "binance-oracle"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Bir akıllı sözleşme neden doğrudan CoinGecko veya borsa API'sini çağıramaz?",
+      "answer": "Blokzincir düğümlerinin tümü aynı işlemi birebir tekrarlayarak aynı sonuca ulaşmak zorundadır. Harici bir API zamanla değişen veya farklı düğümlere farklı yanıt dönebilen bir yapı olduğu için doğrudan çağrılması ağ mutabakatını bozar."
+    },
+    {
+      "question": "TWAP oracle nedir ve spot oracle'dan farkı nedir?",
+      "answer": "TWAP (Zaman Ağırlıklı Ortalama Fiyat), bir varlığın belirli bir zaman aralığındaki ortalama fiyatını hesaplar. Tek blokluk anlık fiyat manipülasyonlarına karşı çok daha dayanıklıdır, ancak ani piyasa hareketlerine daha geç tepki verir."
+    },
+    {
+      "question": "Oracle arızalanırsa DeFi protokolünde ne olur?",
+      "answer": "Eğer protokolde bayat veri (stale price) kontrolü yoksa eski fiyattan hatalı takas veya likidasyon gerçekleşebilir. İyi tasarlanmış protokoller, oracle verisi belirli bir süreden eskiyse kritik işlemleri geçici olarak durdurur."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/oracle-nedir-chainlink-veri-akisi-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/oracle-nedir-chainlink-veri-akisi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/oracle-nedir-chainlink-veri-akisi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Blockchain Oracle nedir? Zincir dışı fiyat verisi nasıl doğrulanır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "blockchain-oracle",
+  "readMinutes": 5,
+  "keywords": [
+    "blockchain oracle nedir",
+    "Chainlink nasıl çalışır",
+    "zincir dışı veri",
+    "fiyat beslemesi price feed",
+    "oracle problemi",
+    "DeFi oracle riski",
+    "TWAP oracle",
+    "akıllı sözleşme veri akışı"
+  ],
+  "summary": "Blockchain oracle, blokzincir dışındaki fiyat ve gerçek dünya verilerini doğrulayarak akıllı sözleşmelere aktaran ara katmandır. Merkeziyetsiz oracle ağları çoklu veri kaynağı ve bağımsız düğüm medyanlaştırması kullanarak tekil hata ve manipülasyon riskini azaltır.",
+  "sources": [
+    {
+      "id": "chainlink-oracle",
+      "title": "Chainlink Docs — Architecture Overview and Data Feeds",
+      "url": "https://docs.chain.link/architecture-overview/architecture-decentralized-model",
+      "organization": "Chainlink",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "ethereum-oracles",
+      "title": "Ethereum.org — Oracles",
+      "url": "https://ethereum.org/en/developers/docs/oracles/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-oracle",
+      "title": "Binance Academy — Blockchain Oracles Explained",
+      "url": "https://academy.binance.com/en/articles/blockchain-oracles-explained",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "gas-ucreti-optimizasyonu",
+    "katman-2-aglari-karsilastirma",
+    "staking-likit-staking-restaking"
+  ],
+  "relatedTool": {
+    "href": "/durum/",
+    "label": "Kriptonik veri kaynakları"
+  }
+}

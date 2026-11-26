@@ -1,0 +1,134 @@
+{
+  "slug": "wrapped-token-wbtc-weth-nedir",
+  "title": "Wrapped Token (WBTC, WETH) nedir? Neden kullanılır ve riskleri nelerdir?",
+  "description": "Wrapped token (WBTC, WETH) nedir, neden kullanılır? Saklama teminatlı ve akıllı sözleşme tabanlı sarılmış tokenların çalışma mantığı ve riskleri.",
+  "category": "DeFi & Web3",
+  "intro": "Kripto ekosisteminde her blokzincirin yerel (native) varlığı kendi ağ kurallarına göre çalışır ve farklı bir ağın veya akıllı sözleşme standardının kurallarına doğrudan uymaz. Wrapped token (sarılmış token), başka bir blokzincire veya token standardına uyumlu hale getirilmiş ve dayanak varlık tarafından bire bir desteklenen kripto temsilidir. WBTC ve WETH gibi örnekler DeFi likiditesinin temel taşları olsa da arkalarındaki güven modelleri birbirinden tamamen farklıdır.",
+  "sections": [
+    {
+      "heading": "Wrapped Token nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Bitcoin ağı akıllı sözleşme ekosistemi açısından Ethereum kadar esnek değildir; bu nedenle yerel BTC doğrudan Ethereum tabanlı bir DEX veya borçlanma protokolünde kullanılamaz. Benzer şekilde Ethereum'un kendi yerel varlığı olan ETH, Ethereum ağındaki ERC-20 token standardı oluşturulmadan önce tasarlandığı için ERC-20 arayüzünü bekleyen akıllı sözleşmelerle doğrudan uyumlu değildir.",
+        "Wrapped tokenlar bu uyumsuzluk sorununu çözer. WETH (Wrapped Ether), ETH'yi ERC-20 standardına dönüştürerek DEX'lerin tek bir standart kodla tüm tokenları takas edebilmesini sağlar. WBTC (Wrapped Bitcoin) ise Bitcoin likiditesini Ethereum ve diğer EVM ağlarındaki DeFi uygulamalarına taşımak için 1:1 oranında BTC ile desteklenen bir temsil sunar."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-wrapped",
+        "ethereum-erc20"
+      ]
+    },
+    {
+      "heading": "WETH ve WBTC mekanizmaları nasıl farklılaşır?",
+      "paragraphs": [
+        "İkisi de 'wrapped' adını taşısa da çalışma ve güven mimarileri kökten farklıdır. WETH tamamen Ethereum ağı içinde çalışan, sahibi veya merkezi saklama kurumu olmayan basit bir akıllı sözleşmeye dayanır. Kullanıcı bu sözleşmeye 1 ETH gönderdiğinde sözleşme otomatik olarak 1 WETH basar; 1 WETH iade edildiğinde ise sözleşme WETH'i yakar ve 1 ETH'yi geri gönderir.",
+        "WBTC gibi zincirler arası sarılmış tokenlarda ise iki farklı blokzincir söz konusu olduğu için merkezi bir saklama kuruluşu (custodian) veya çoklu imzalı bir köprü mekanizması devreye girer. Varsayımsal bir örnek verelim: Bir kurumsal piyasa yapıcı, yetkili saklama kuruluşuna 10 gerçek BTC teslim ettiğinde saklama kurumu bu BTC'leri Bitcoin ağında soğuk cüzdanda kilitler ve Ethereum ağındaki WBTC sözleşmesi üzerinden 10 WBTC basar. Dolaşımdaki WBTC arzı ile saklama adresindeki BTC rezervi her zaman 1:1 eşit tutulmaya çalışılır; itfa sürecinde ise WBTC yakılır ve karşılık gelen BTC serbest bırakılır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-wrapped",
+        "investopedia-wrapped"
+      ]
+    },
+    {
+      "heading": "Pratikte wrapped token kullanırken nelere dikkat edilir?",
+      "paragraphs": [
+        "Çoğu modern DEX arayüzü, kullanıcı ETH ile işlem yapmak istediğinde arka planda sarma (wrap) ve çözme (unwrap) adımını otomatik olarak tek işlemde halleder. Ancak likidite sağlama, borç verme veya farklı ağlara transfer gibi işlemlerde cüzdandaki varlığın yerel coin mi yoksa sarılmış token mı olduğu önem kazanır.",
+        "Pratikte kontrol edilmesi gereken başlıca noktalar şunlardır:"
+      ],
+      "bullets": [
+        "Gas ücreti ayrımı: Ethereum ağında işlem ücretleri (gas) WETH ile değil, yalnızca yerel ETH ile ödenir; cüzdanda sadece WETH bulunması işlemi başlatmaya yetmez.",
+        "Saklama modeli farkı: WETH yalnızca Ethereum akıllı sözleşme riski taşırken, WBTC gibi varlıklar ek olarak saklama kurumunun operasyonel ve hukuki riskini barındırır.",
+        "Köprü kaynaklı wrapped versiyonlar: Aynı varlığın farklı köprülerden geçmiş birden fazla sarılmış versiyonu olabilir; likidite derinliği en yüksek kanonik sözleşme adresi doğrulanmalıdır.",
+        "1:1 fiyat çıpası: İkincil piyasada yüksek oynaklık veya likidite sıkışması anlarında wrapped token fiyatı dayanak varlıktan geçici olarak hafifçe sapabilir."
+      ],
+      "sourceIds": [
+        "binance-wrapped",
+        "ethereum-erc20",
+        "investopedia-wrapped"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "Merkezi saklama kuruluşuna dayanan wrapped tokenlarda en temel risk karşı taraf (saklama) riskidir. Saklama kurumunun rezervleri eksik tutması, iflas etmesi, siber saldırıya uğraması veya düzenleyici kurumlarca varlıkların dondurulması durumunda sarılmış tokenın 1:1 değeri bozulabilir. Köprü üzerinden basılan sarılmış tokenlarda ise köprünün hacklenmesi, teminatın erimesine ve tokenın değer kaybetmesine yol açabilir.",
+        "Kullanıcıların sık yaptığı hatalardan biri, merkezi borsadan çekim yaparken yerel BTC adresi yerine yanlışlıkla WBTC (ERC-20) ağını seçmek ya da tam tersini yapmaktır. Ayrıca WETH'i normal ETH sanıp cüzdanındaki tüm ETH'yi WETH'e çeviren kullanıcılar, ağ üzerinde yeni bir işlem başlatmak istediklerinde gas ücreti ödeyecek yerel ETH bulamadıkları için sıkışabilmektedir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-wrapped",
+        "investopedia-wrapped"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "WETH fiyatı neden zaman zaman ETH ile kuruş farkı gösterebilir?",
+      "answer": "Akıllı sözleşme üzerinden 1 ETH her zaman 1 WETH'e dönüştürülebilir. Ancak ikincil piyasa DEX havuzlarında işlem ücretleri ve anlık arz-talep dengesizliği nedeniyle çok küçük fiyat farkları görülebilir; arbitrajcılar bu farkı hızla kapatır."
+    },
+    {
+      "question": "WETH'i tekrar ETH'ye çevirmek için borsa kullanmak gerekir mi?",
+      "answer": "Hayır. DEX arayüzlerinde 'Unwrap' işlemi yaparak veya doğrudan WETH akıllı sözleşmesiyle etkileşime girerek yalnızca ağ gas ücreti karşılığında 1:1 oranında yerel ETH'ye dönüşüm yapılabilir."
+    },
+    {
+      "question": "Wrapped tokenlar her zaman merkezi bir şirket tarafından mı yönetilir?",
+      "answer": "Hayır. WETH gibi aynı ağ içi standart dönüştürücüler tamamen merkeziyetsiz ve sahipsiz akıllı sözleşmelerdir. Ancak Bitcoin gibi farklı bir ağın varlığını Ethereum'a taşıyan WBTC gibi yapılarda genellikle saklama kurumu veya merkeziyetsiz köprü doğrulayıcıları bulunur."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/wrapped-token-wbtc-weth-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/wrapped-token-wbtc-weth-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/wrapped-token-wbtc-weth-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Wrapped Token (WBTC, WETH) nedir? Neden kullanılır ve riskleri nelerdir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "wrapped-token",
+  "readMinutes": 5,
+  "keywords": [
+    "wrapped token nedir",
+    "WBTC nedir",
+    "WETH nedir",
+    "sarılmış token",
+    "ETH WETH farkı",
+    "BTC WBTC farkı",
+    "ERC-20 standardı",
+    "DeFi teminat varlıkları"
+  ],
+  "summary": "Wrapped token (sarılmış token), bir blokzincir varlığının başka bir ağda veya token standardında (örneğin ERC-20) kullanılabilmesini sağlayan 1:1 destekli temsilidir. WETH akıllı sözleşme tabanlı çalışırken, WBTC gibi zincirler arası varlıklar saklama veya köprü riskleri taşır.",
+  "sources": [
+    {
+      "id": "binance-wrapped",
+      "title": "Binance Academy — What Are Wrapped Tokens?",
+      "url": "https://academy.binance.com/en/articles/what-are-wrapped-tokens",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "ethereum-erc20",
+      "title": "Ethereum.org — ERC-20 Token Standard",
+      "url": "https://ethereum.org/en/developers/docs/standards/tokens/erc-20/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-wrapped",
+      "title": "Investopedia — Wrapped Tokens: Definition, How They Work, and Examples",
+      "url": "https://www.investopedia.com/wrapped-tokens-5209567",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "yanlis-ag-kripto-transferi",
+    "coklu-zincir-cuzdan-yonetimi",
+    "token-approve-revoke-izinleri"
+  ],
+  "relatedTool": {
+    "href": "/sozluk/coin-ve-token-farki/",
+    "label": "Coin ve token farkı"
+  }
+}

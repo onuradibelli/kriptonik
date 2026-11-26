@@ -1,0 +1,134 @@
+{
+  "slug": "rwa-real-world-assets-tokenizasyon",
+  "title": "RWA (Gerçek Dünya Varlıkları) tokenizasyonu nedir?",
+  "description": "RWA (Gerçek Dünya Varlıkları) tokenizasyonu nedir? Devlet tahvilleri, emtia ve gayrimenkullerin blokzincire aktarılma süreci ve temel riskleri.",
+  "category": "DeFi & Web3",
+  "intro": "Blokzincir ekosisteminin ilk yıllarında zincir üstünde işlem gören varlıkların neredeyse tamamı kripto yerel tokenlardan oluşuyordu. RWA (Real-World Assets - Gerçek Dünya Varlıkları) tokenizasyonu ise devlet tahvilleri, emtialar, özel kredi portföyleri veya gayrimenkul gibi geleneksel finans ve fiziksel dünya varlıklarının mülkiyet haklarını blokzincir tokenlarına dönüştürmeyi ifade eder. Bu yaklaşım, geleneksel finans ile merkeziyetsiz altyapıyı buluşturan temel köprülerden biri olarak görülmektedir.",
+  "sections": [
+    {
+      "heading": "RWA tokenizasyonu nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Geleneksel finans piyasalarında tahvil, fon payı veya gayrimenkul gibi varlıkların takası birden fazla aracı kurum, saklama bankası ve sınırlı mesai saatleri nedeniyle günler sürebilir. Ayrıca yüksek minimum yatırım tutarları ve coğrafi engeller, pek çok finansal araca erişimi kurumsal oyuncularla sınırlandırır.",
+        "RWA tokenizasyonu, bu varlıkların hukuki temsilini standartlaştırılmış akıllı sözleşme tokenlarına (örneğin ERC-20 veya izinli ERC-3643) dönüştürerek 7/24 transfer edilebilirlik, şeffaf zincir üstü kayıt ve daha küçük parçalara bölünebilirlik (fractionalization) sağlamayı hedefler. Böylece DeFi protokolleri de yalnızca kripto teminatlarına bağımlı kalmadan geleneksel getiri kaynaklarına veya daha düşük oynaklıklı varlıklara erişebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "chainlink-rwa",
+        "binance-rwa"
+      ]
+    },
+    {
+      "heading": "Zincir dışı varlıktan zincir üstü tokena dönüşüm süreci",
+      "paragraphs": [
+        "Bir gerçek dünya varlığının tokena dönüştürülmesi yalnızca teknik bir kodlama süreci değildir; aynı zamanda yasal bir saklama ve denetim mimarisi gerektirir. Süreç genellikle varlığın değerlemesi, özel amaçlı bir hukuki yapının (SPV veya vakıf gibi) kurulması ve dayanak varlığın düzenlenmiş bir saklama kuruluşunda (custodian) güvence altına alınmasıyla başlar.",
+        "Varsayımsal bir örnek üzerinden inceleyelim: Bir ihraççı kurumun düzenlenmiş bir saklama bankasında 10 milyon dolarlık kısa vadeli devlet tahvili tuttuğunu varsayalım. Bu tahvil portföyü karşılığında blokzincir üzerinde 10 milyon adet RWA tokenı basılır ve her token 1 dolarlık payı temsil eder. Tahvilden elde edilen kupon getirisi, protokol tasarımına bağlı olarak token sahiplerinin cüzdanına yeni token dağıtılarak (rebasing) veya tokenın geri alım değerini artırarak yansıtılır; zincir üstündeki rezerv kanıtı (Proof of Reserve) mekanizmaları ise bankadaki varlık ile dolaşımdaki token arzının uyumunu denetler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "chainlink-rwa",
+        "investopedia-rwa"
+      ]
+    },
+    {
+      "heading": "Pratikte bir RWA projesi nasıl incelenir?",
+      "paragraphs": [
+        "RWA kategorisindeki her token aynı hukuki hakları ve teminat kalitesini sunmaz. Bazı tokenlar dayanak varlık üzerinde doğrudan mülkiyet veya itfa (redemption) hakkı tanırken, bazıları yalnızca bir şirketin ödeme vaadine dayalı borçlanma senedi niteliğindedir.",
+        "Bir RWA tokenını analiz ederken kontrol edilmesi gereken temel unsurlar şunlardır:"
+      ],
+      "bullets": [
+        "Hukuki yapı ve yargı yetkisi: Token sahibinin dayanak varlık üzerinde gerçekten yasal hak iddia edip edemediği ve hangi ülke mevzuatına tabi olduğu incelenmelidir.",
+        "Saklama ve bağımsız denetim: Dayanak varlığı tutan saklama kurumunun kimliği ve periyodik bağımsız rezerv denetim raporları (attestation) kontrol edilmelidir.",
+        "İtfa (redemption) koşulları: Tokenın ne zaman, kimler tarafından (KYC gerekliliği) ve hangi komisyonlarla itibari paraya çevrilebildiği net olmalıdır.",
+        "Likidite ve ikincil piyasa: Tokenın merkeziyetsiz borsalarda işlem görüp görmediği veya yalnızca izinli (whitelist) cüzdanlar arasında transfer edilip edilemediği bilinmelidir."
+      ],
+      "sourceIds": [
+        "chainlink-rwa",
+        "binance-rwa",
+        "investopedia-rwa"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "Saf kripto varlıkların aksine RWA tokenları zincir üstü şeffaflığa sahip olsa da tamamen merkeziyetsiz değildir; mutlaka zincir dışı bir ihraççıya, saklama bankasına ve hukuk sistemine güvenir. Saklama kurumunun iflası, varlıkların dondurulması veya düzenleyici yaptırımlar, akıllı sözleşme kusursuz çalışsa bile tokenın değerini veya itfa edilebilirliğini doğrudan etkileyebilir.",
+        "Sık yapılan hatalardan biri, RWA tokenlarının kripto piyasası oynaklığından tamamen bağımsız ve risksiz sabit getiri araçları olduğunu varsaymaktır. Oysa tahvil faiz oranlarındaki değişimler, özel kredi havuzlarındaki temerrüt riskleri ve ikincil piyasadaki düşük likidite ciddi değer sapmalarına yol açabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-rwa",
+        "investopedia-rwa"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Tokenize edilmiş devlet tahvilleri ile stablecoinler arasındaki fark nedir?",
+      "answer": "İkisi de RWA kapsamında değerlendirilebilir; ancak standart stablecoinler genellikle fiyatı 1 dolarda sabit tutmayı hedefler ve çoğu zaman getiri dağıtmaz. Tokenize tahviller ise dayanak tahvilin faiz getirisini token sahiplerine yansıtan menkul kıymet benzeri yapılardır ve genellikle KYC gerektirir."
+    },
+    {
+      "question": "Her RWA tokenı herkes tarafından serbestçe alınıp satılabilir mi?",
+      "answer": "Hayır. Özellikle menkul kıymet niteliğindeki tokenize fonlar ve tahviller, düzenleyici uyum nedeniyle yalnızca kimlik doğrulaması (KYC/AML) tamamlanmış onaylı cüzdanlar (whitelist) arasında transfer edilebilir."
+    },
+    {
+      "question": "RWA varlıklarında rezervlerin gerçekliği nasıl doğrulanır?",
+      "answer": "Bağımsız muhasebe firmalarının yayınladığı periyodik denetim raporları ve Chainlink Proof of Reserve gibi zincir dışı saklama verilerini zincir üstüne aktaran doğrulama sistemleri kullanılır."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/rwa-real-world-assets-tokenizasyon-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/rwa-real-world-assets-tokenizasyon-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/rwa-real-world-assets-tokenizasyon-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "RWA (Gerçek Dünya Varlıkları) tokenizasyonu nedir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "rwa-tokenization",
+  "readMinutes": 5,
+  "keywords": [
+    "RWA nedir",
+    "gerçek dünya varlıkları tokenizasyonu",
+    "real world assets kripto",
+    "tokenize tahvil",
+    "varlık tokenizasyonu",
+    "kurumsal DeFi",
+    "Proof of Reserve",
+    "RWA riskleri"
+  ],
+  "summary": "RWA (Gerçek Dünya Varlıkları) tokenizasyonu, tahvil, emtia ve gayrimenkul gibi geleneksel varlıkların haklarını blokzincir tokenlarına dönüştürerek 7/24 transfer ve parçalı sahiplik imkânı sunar. Teknik avantajlarına karşın saklama, denetim ve regülasyon bağımlılıkları taşır.",
+  "sources": [
+    {
+      "id": "chainlink-rwa",
+      "title": "Chainlink Education — What Are Real-World Assets (RWAs)?",
+      "url": "https://chain.link/education-hub/real-world-assets-rwas-explained",
+      "organization": "Chainlink",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-rwa",
+      "title": "Binance Academy — What Are Real World Assets (RWA) in DeFi and Crypto?",
+      "url": "https://academy.binance.com/en/articles/what-are-real-world-assets-rwa-in-defi-and-crypto",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-rwa",
+      "title": "Investopedia — Tokenization: Definition, Uses, and Examples",
+      "url": "https://www.investopedia.com/terms/t/tokenization.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "staking-likit-staking-restaking",
+    "coklu-zincir-cuzdan-yonetimi",
+    "token-approve-revoke-izinleri"
+  ],
+  "relatedTool": {
+    "href": "/etf/",
+    "label": "Kurumsal ETF ve sermaye akışları"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "slug": "likidite-havuzu-stop-avi-sweeps",
+  "title": "Likidite alımı (Liquidity Sweep) ve stop avı mekanizması nedir?",
+  "description": "Likidite alımı (Liquidity Sweep) ve stop avı nedir? Kripto piyasalarında destek-direnç kırılımlarında fitil hareketleri ve piyasa mikro yapısı analizi.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/likidite-havuzu-stop-avi-sweeps-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/likidite-havuzu-stop-avi-sweeps-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/likidite-havuzu-stop-avi-sweeps-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Likidite alımı (Liquidity Sweep) ve stop avı mekanizması nedir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "liquidity",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/likidasyon/",
+    "label": "Likidasyon havuzlarını izle"
+  },
+  "keywords": [
+    "likidite alımı nedir",
+    "liquidity sweep",
+    "stop avı nedir",
+    "stop hunt kripto",
+    "likidite havuzu",
+    "sahte kırılım fakeout",
+    "piyasa mikro yapısı",
+    "kripto likidasyon fitili"
+  ],
+  "summary": "Likidite alımı (Liquidity Sweep), fiyatın belirgin destek veya direnç seviyelerinin hemen ötesinde biriken stop-loss ve likidasyon emirlerini tetikleyip ardından hızla eski aralığa geri dönmesi mekanizmasıdır. Piyasa mikro yapısında büyük emirlerin karşılanabilmesi için yoğun likidite bölgelerine ihtiyaç duyulmasından kaynaklanır.",
+  "intro": "Kripto grafiklerinde belirgin bir desteğin hemen altına inip saniyeler içinde geri dönen uzun mum fitilleri sıkça görülür. Dışarıdan bakıldığında kaotik veya kasıtlı bir tuzak gibi algılanan bu hareketler, aslında emir defterindeki likidite dağılımının ve kaldıraçlı pozisyonların doğal bir sonucudur. Bu mekanizmayı anlamak, sahte kırılımlarla gerçek trend başlangıçlarını ayırt etmeye yardımcı olur.",
+  "sections": [
+    {
+      "heading": "Likidite havuzu nedir ve fiyat neden bu bölgelere yönelir?",
+      "paragraphs": [
+        "Teknik analizde herkesin açıkça gördüğü yatay tepeler ve dipler, yalnızca fiyat çizgileri değil, aynı zamanda yoğun emir kümelenme alanlarıdır. Bir desteğin hemen altında uzun (long) pozisyonların zarar durdur (stop-loss) emirleri ve likidasyon seviyeleri birikir; benzer şekilde bir direncin hemen üstünde kısa (short) pozisyonların stopları yoğunlaşır.",
+        "Büyük hacimli bir alıcı veya satıcı, fiyatı çok fazla kaydırmadan (slippage olmadan) yüksek miktarlı pozisyon açmak istediğinde, karşısında hazır bekleyen karşı emirlere ihtiyaç duyar. Uzun pozisyonların stop-loss emirleri tetiklendiğinde piyasaya otomatik satış emri olarak düşer; bu da büyük alıcılar için tek seferde yüksek hacimli alış yapabilecekleri hazır bir 'likidite havuzu' yaratır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-stophunt",
+        "tradingview-liquidity"
+      ]
+    },
+    {
+      "heading": "Stop avı mekanizması ve varsayımsal sayısal örnek",
+      "paragraphs": [
+        "Stop-loss emirleri tetiklendiğinde genellikle piyasa emrine (market order) dönüşür. Bu durum zincirleme bir etki yaratabilir: İlk stopların çalışması fiyatı birkaç kademe daha aşağı iter, bu da bir sonraki kademedeki kaldıraçlı pozisyonların likidasyonunu tetikler. Karşı taraftaki büyük limit emirler bu ani satış dalgasını emdiğinde, satış baskısı aniden tükenir ve fiyat hızla eski aralığın içine geri döner.",
+        "Varsayımsal bir örnek verelim: Bir kripto varlık 50.000 dolar desteğini üç kez test etmiş olsun. Piyasa katılımcılarının büyük kısmı stop-loss emirlerini 49.800 ile 49.500 dolar arasına yerleştirmiştir. Fiyat 49.900 dolardan sert bir düşüşle 49.450 dolara iğne attığında, bu aralıktaki milyonlarca dolarlık stop ve likidasyon emri piyasa satışı olarak tetiklenir. Eğer 49.450 dolar civarında yüksek hacimli pasif alım emirleri bekliyorsa, satış dalgası karşılanır ve mum kapanışı yeniden 50.100 doların üzerinde gerçekleşerek uzun bir alt fitil bırakır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-stophunt",
+        "cme-liquidity"
+      ]
+    },
+    {
+      "heading": "Grafikte likidite alımı (Sweep) nasıl ayırt edilir?",
+      "paragraphs": [
+        "Gerçek bir destek/direnç kırılımı ile likidite alımı arasındaki fark, fiyatın seviye dışındaki kalıcılığı ve hacim davranışıyla incelenir. Likidite süpürmelerinde hareket genellikle hızlıdır ve mum gövdesi seviyenin dışında kapanmakta zorlanır.",
+        "Analistlerin likidite alımı gözlemlerken dikkat ettiği başlıca işaretler şunlardır:"
+      ],
+      "bullets": [
+        "Eşit dipler veya tepeler (Equal Highs/Lows): Birden fazla kez test edilen yatay seviyelerin arkasında yüksek miktarda stop emri biriktiği varsayılır.",
+        "Uzun fitil ve hızlı geri dönüş: Fiyatın seviye ötesine geçtikten hemen sonra eski fiyat aralığının içinde mum kapanışı yapmasıdır.",
+        "Hacim ve açık pozisyon düşüşü: Fitil anında işlem hacminin sıçraması, ancak hareketin ardından açık pozisyon (Open Interest) miktarının düşmesi kaldıraçlı pozisyonların temizlendiğini gösterir.",
+        "Zaman dilimi uyumu: Yüksek zaman dilimlerindeki (günlük/4 saatlik) likidite bölgeleri, 5 dakikalık grafikteki küçük seviyelere göre çok daha geniş katılımcı kitlesini etkiler."
+      ],
+      "sourceIds": [
+        "tradingview-liquidity",
+        "cme-liquidity"
+      ]
+    },
+    {
+      "heading": "Her fitili manipülasyon sanma hatası ve riskler",
+      "paragraphs": [
+        "Piyasadaki her destek kırılımının ardından fiyatın geri döneceğini varsaymak tehlikeli bir yanılgıdır. Bazen fiyat gerçekten yeni bir düşüş veya yükseliş trendi başlatmak için seviyeyi kırar ve bir daha geri dönmez. Likidite alımı beklentisiyle kırılım yönünün tersine erken pozisyon almak, güçlü trendlerde ciddi kayıplara yol açabilir.",
+        "Ayrıca her stop tetiklenmesi tek bir aktörün kasıtlı 'stop avı' operasyonu değildir; çoğu zaman makro bir haber, yüksek kaldıraçlı pozisyonların aşırı kalabalıklaşması veya piyasa yapıcıların riskten korunma (hedging) akışları da aynı fitil görüntüsünü üretir. Bu nedenle fiyatın seviye içine net dönüşü ve yapısal teyit görülmeden kesin yargıya varılmamalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-stophunt",
+        "cme-liquidity"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Stop avı (Stop Hunting) yasal ve kasıtlı bir manipülasyon mudur?",
+      "answer": "Geleneksel düzenlenmiş piyasalarda yapay fiyat hareketi yaratmak yasaktır. Kripto piyasalarında ise yüksek kaldıraç kullanımı nedeniyle stop ve likidasyon kümelerine doğru yaşanan hızlı fiyat hareketleri, hem büyük emirlerin likidite arayışının hem de zincirleme likidasyon mekanizmasının doğal bir parçası olarak sıkça görülür."
+    },
+    {
+      "question": "Likidite alımı ile gerçek kırılım arasındaki en temel fark nedir?",
+      "answer": "Likidite alımında fiyat seviyenin ötesine kısa süreli bir fitil atıp mum kapanışını tekrar eski aralığın içinde yapar. Gerçek kırılımda ise fiyat seviye dışında kalıcı mum kapanışları üretir ve o bölgeyi yeni destek veya direnç olarak kullanır."
+    },
+    {
+      "question": "Likidite haritaları stop bölgelerini kesin olarak gösterir mi?",
+      "answer": "Hayır. Likidasyon ve likidite haritaları, açık pozisyon verileri ve kaldıraç oranları üzerinden tahmini yoğunlaşma bölgelerini modeller; bireysel kullanıcıların gizli stop-loss emirlerini doğrudan görmez."
+    }
+  ],
+  "sources": [
+    {
+      "id": "investopedia-stophunt",
+      "title": "Investopedia — Stop Hunting Definition and Market Mechanics",
+      "url": "https://www.investopedia.com/terms/s/stophunting.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "tradingview-liquidity",
+      "title": "TradingView — Understanding Liquidity Sweeps and Market Structure",
+      "url": "https://www.tradingview.com/support/solutions/43000695461-liquidity-sweeps/",
+      "organization": "TradingView",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "cme-liquidity",
+      "title": "CME Group — Market Liquidity and Order Execution Dynamics",
+      "url": "https://www.cmegroup.com/education/articles-and-reports/understanding-market-liquidity.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "likidasyon-haritasi-nasil-okunur",
+    "acik-pozisyon-oi-nedir",
+    "destek-ve-direnc-nedir"
+  ]
+}

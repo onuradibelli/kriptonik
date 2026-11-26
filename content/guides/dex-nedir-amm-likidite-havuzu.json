@@ -1,0 +1,135 @@
+{
+  "slug": "dex-nedir-amm-likidite-havuzu",
+  "title": "Merkeziyetsiz borsa (DEX) ve AMM likidite havuzları nasıl çalışır?",
+  "description": "Merkeziyetsiz borsalar (DEX) ve otomatik piyasa yapıcı (AMM) likidite havuzları nasıl çalışır? Sabit çarpım formülü, fiyatlama ve riskler rehberi.",
+  "category": "DeFi & Web3",
+  "intro": "Merkeziyetsiz borsalar (DEX), kullanıcıların varlıklarını merkezi bir aracı kuruma devretmeden doğrudan cüzdanları üzerinden takas yapabilmesini sağlar. Geleneksel emir defteri yerine otomatik piyasa yapıcı (AMM) modelini kullanan bu protokoller, likiditeyi akıllı sözleşme havuzlarında toplar. Bu mimarinin nasıl fiyat ürettiğini bilmek, zincir üstü işlemlerde maliyet ve riskleri doğru okumanın temelidir.",
+  "sections": [
+    {
+      "heading": "Merkeziyetsiz borsa nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Merkezi kripto borsalarında kullanıcılar fonlarını platformun saklama cüzdanlarına yatırır ve alım-satım emirleri merkezi bir eşleştirme motorunda karşılanır. Bu yapı hız ve derinlik sunsa da platformun operasyonel kesintisi, saklama riski veya çekim kısıtlamaları gibi karşı taraf risklerini beraberinde getirir. Merkeziyetsiz borsalar ise varlık saklama sorumluluğunu kullanıcının kendi cüzdanında tutarak takası doğrudan blokzincir üzerinde çalışan akıllı sözleşmeler aracılığıyla yürütür.",
+        "İlk nesil zincir üstü emir defteri denemeleri, her emir verme ve iptal etme adımının ağ ücreti gerektirmesi nedeniyle yüksek maliyetli ve yavaş kalmıştır. Otomatik piyasa yapıcı (AMM) modeli bu tıkanıklığı aşmak için geliştirilmiştir: alıcı ile satıcıyı tek tek eşleştirmek yerine, herkesin likidite sağlayabildiği ortak havuzlar üzerinden algoritmik fiyatlama yapılır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "uniswap-amm",
+        "ethereum-defi"
+      ]
+    },
+    {
+      "heading": "AMM ve sabit çarpım formülü nasıl işler?",
+      "paragraphs": [
+        "Klasik bir AMM havuzunda iki farklı token (örneğin ETH ve USDC) belirli bir oranda tutulur ve fiyat, havuzdaki rezervlerin birbirine oranıyla belirlenir. Uniswap v2 gibi temel tasarımlarda kullanılan sabit çarpım formülü x * y = k şeklindedir; burada x ve y havuzdaki iki varlığın miktarını, k ise işlem ücreti hariç sabit tutulan çarpım değerini ifade eder. Bir kullanıcı havuzdan bir varlığı satın aldığında o varlığın havuzdaki miktarı azalır, diğer varlığın miktarı artar ve marjinal fiyat algoritmik olarak yükselir.",
+        "Varsayımsal bir örnek üzerinden düşünelim: Bir havuzda 100 adet A tokenı ve 10.000 adet B tokenı bulunduğunu varsayalım; bu durumda k = 1.000.000 olur ve başlangıç oranı 1 A = 100 B seviyesindedir. Bir kullanıcı havuza 1.111 B ekleyip A almak istediğinde yeni B rezervi yaklaşık 11.111 olur ve çarpımın korunması için havuzda 90 adet A kalır; yani kullanıcı yaklaşık 10 A elde eder. İşlem büyüklüğü havuz derinliğine göre arttıkça, ödenen ortalama fiyat başlangıç oranından daha fazla uzaklaşır; buna fiyat etkisi denir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "uniswap-amm",
+        "binance-amm"
+      ]
+    },
+    {
+      "heading": "Pratikte likidite havuzu nasıl okunur?",
+      "paragraphs": [
+        "Bir DEX arayüzünde işlem yapmadan veya likidite sağlamadan önce havuzun yalnızca başlangıç fiyatına değil, toplam kilitli değerine (TVL), işlem hacmine ve ücret kademesine bakmak gerekir. Konsantre likidite kullanan yeni nesil AMM'lerde (örneğin Uniswap v3) likidite sağlayıcılar sermayelerini tüm fiyat aralığına yaymak yerine belirli bir fiyat bandına yoğunlaştırabilir; bu da aynı sermayeyle daha düşük fiyat etkisi sunabilir.",
+        "İşlem yapacak kullanıcıların ve likidite sağlayıcıların pratikte kontrol etmesi gereken temel göstergeler şunlardır:"
+      ],
+      "bullets": [
+        "Havuz derinliği (TVL): İşlem büyüklüğüne kıyasla havuzda ne kadar rezerv bulunduğunu ve fiyat etkisinin ne ölçüde büyüyeceğini gösterir.",
+        "Ücret kademesi (Fee Tier): %0,01 ile %1 arasında değişebilen işlem komisyonlarının hangi oranda kesildiğini ve likidite sağlayıcılara dağıtıldığını belirtir.",
+        "Fiyat etkisi ve kayma toleransı: Emir onaylanana kadar fiyatta oluşabilecek sapmaya karşı cüzdanda belirlenen üst sınırı ifade eder.",
+        "Token sözleşme adresi: Aynı sembolü taşıyan sahte tokenlardan kaçınmak için doğrulanmış akıllı sözleşme adresinin kontrol edilmesi gerekir."
+      ],
+      "sourceIds": [
+        "uniswap-amm",
+        "ethereum-defi",
+        "binance-amm"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "DEX kullanımı aracı kurum riskini ortadan kaldırsa da yeni teknik riskler doğurur. Akıllı sözleşme kodundaki bir hata veya yetki istismarı havuzdaki tüm fonların kaybedilmesine yol açabilir. Ayrıca kullanıcıların işlem öncesinde token harcama izni (approve) verirken sınırsız yetki tanımlaması, ileride sözleşmede güvenlik açığı çıkması halinde cüzdan bakiyesini riske atabilir.",
+        "Likidite sağlayıcılar açısından en sık yapılan hata, yalnızca reklamı yapılan yıllık ücret getirisine odaklanıp geçici kayıp (impermanent loss) etkisini göz ardı etmektir. Ek olarak, düşük likiditeli havuzlarda yüksek kayma toleransı bırakmak, MEV botlarının işlemi öne çekerek kullanıcıya daha kötü bir fiyattan dolum yaptırmasına (sandviç saldırısı) zemin hazırlayabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ethereum-defi",
+        "binance-amm"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "DEX üzerinde işlem yapmak için KYC (kimlik doğrulama) gerekir mi?",
+      "answer": "İzinsiz (permissionless) çalışan standart DEX protokolleri yalnızca blokzincir cüzdanı üzerinden akıllı sözleşmeyle etkileşime girer ve kimlik doğrulaması istemez. Ancak bazı bölgesel arayüzler veya kurumsal havuzlar yasal uyum gerekçesiyle erişim kısıtlaması uygulayabilir."
+    },
+    {
+      "question": "AMM havuzundaki fiyat piyasa fiyatıyla nasıl eşitlenir?",
+      "answer": "AMM havuzu dış dünyadaki fiyatları doğrudan bilmez. Havuz fiyatı diğer borsalardan saptığında arbitrajcılar ucuz taraftan alıp pahalı tarafa satarak kâr elde eder ve bu işlemler havuz oranını tekrar genel piyasa dengesine yaklaştırır."
+    },
+    {
+      "question": "Likidite sağlayıcı (LP) olmak her zaman kârlı mıdır?",
+      "answer": "Hayır. Havuzdaki varlıkların göreli fiyatı ciddi biçimde değiştiğinde oluşan geçici kayıp, kazanılan işlem ücretlerini aşabilir ve toplam portföy değeri varlıkları sadece cüzdanda tutmaya göre daha düşük kalabilir."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/dex-nedir-amm-likidite-havuzu-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/dex-nedir-amm-likidite-havuzu-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/dex-nedir-amm-likidite-havuzu-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Merkeziyetsiz borsa (DEX) ve AMM likidite havuzları nasıl çalışır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "dex-amm",
+  "readMinutes": 5,
+  "keywords": [
+    "merkeziyetsiz borsa nedir",
+    "DEX nasıl çalışır",
+    "AMM nedir",
+    "otomatik piyasa yapıcı",
+    "likidite havuzu",
+    "sabit çarpım formülü",
+    "Uniswap likidite",
+    "DeFi takas",
+    "fiyat etkisi"
+  ],
+  "summary": "Merkeziyetsiz borsalar (DEX), varlık saklamasını kullanıcı cüzdanında tutarak takası akıllı sözleşmelerle gerçekleştirir. Otomatik piyasa yapıcı (AMM) havuzları ise emir defteri yerine matematiksel rezerv oranlarıyla kesintisiz likidite ve fiyatlama üretir.",
+  "sources": [
+    {
+      "id": "uniswap-amm",
+      "title": "Uniswap Docs — How Uniswap works (AMM and Liquidity Pools)",
+      "url": "https://docs.uniswap.org/concepts/overview",
+      "organization": "Uniswap Labs",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "ethereum-defi",
+      "title": "Ethereum.org — Decentralized exchanges (DEXs)",
+      "url": "https://ethereum.org/en/defi/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-amm",
+      "title": "Binance Academy — What Is an Automated Market Maker (AMM)?",
+      "url": "https://academy.binance.com/en/articles/what-is-an-automated-market-maker-amm",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "slipaj-spread-fiyat-etkisi",
+    "token-approve-revoke-izinleri",
+    "gas-ucreti-optimizasyonu"
+  ],
+  "relatedTool": {
+    "href": "/sozluk/spot-islem/",
+    "label": "Spot işlem kavramları"
+  }
+}

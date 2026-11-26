@@ -1,0 +1,134 @@
+{
+  "slug": "yield-farming-ve-apr-apy-farki",
+  "title": "Yield Farming nedir? APR ve APY arasındaki bileşik getiri farkı",
+  "description": "Yield farming nedir, DeFi protokollerinde getiri nereden gelir? APR ve APY arasındaki bileşik getiri farkı, varsayımsal hesaplama ve riskler.",
+  "category": "DeFi & Web3",
+  "intro": "DeFi ekosisteminde varlıklarını boşta bekletmek yerine likidite havuzlarına veya borç verme protokollerine yatırarak getiri elde etme pratiğine yield farming (verim çiftçiliği) denir. Ancak protokol arayüzlerinde karşılaşılan yüksek yüzde oranlarını doğru yorumlamak için APR ve APY arasındaki matematiksel farkı bilmek şarttır. Aksi halde bileşik getiri varsayımları ve değişken token emisyonları gerçekçi olmayan beklentilere yol açabilir.",
+  "sections": [
+    {
+      "heading": "Yield Farming nedir ve getiri nereden kaynaklanır?",
+      "paragraphs": [
+        "Geleneksel bankacılıkta mevduat faizi bankanın kredi verme faaliyetinden doğarken, DeFi protokollerinde yield farming getirisi başlıca üç kaynaktan beslenir: borç alanların ödediği faizler, DEX takaslarından kesilen işlem ücretleri ve protokollerin likidite çekmek amacıyla dağıttığı ek teşvik tokenları (liquidity mining).",
+        "Yield farming stratejileri, kullanıcıların sermayelerini en yüksek risk-ayarlı getiriyi sunan havuzlara yönlendirmesine dayanır. Ancak bu getiriler sabit değildir; havuzdaki toplam likidite arttıkça kişi başına düşen pay azalır, işlem hacmi düştüğünde ise ücret getirisi geriler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-yield",
+        "investopedia-apr-apy"
+      ]
+    },
+    {
+      "heading": "APR ve APY arasındaki fark ve varsayımsal hesaplama",
+      "paragraphs": [
+        "APR (Annual Percentage Rate - Yıllık Yüzde Oranı), kazanılan getirinin yeniden yatırılmadığı (bileşikleştirilmediği) basit yıllık oranı ifade eder. APY (Annual Percentage Yield - Yıllık Yüzde Getiri) ise belirli dönemlerde elde edilen getirinin tekrar anaparaya eklenerek (compounding) yeniden getiri üretmesi halinde ortaya çıkan bileşik yıllık oranı gösterir.",
+        "Varsayımsal bir örnek üzerinden karşılaştıralım: Bir havuza 1.000 USDC yatırdığınızı ve protokolün yıllık %12 APR sunduğunu varsayalım. Eğer kazancınızı hiç yeniden yatırmazsanız yıl sonunda basit faizle 120 USDC getiri elde edersiniz (toplam 1.120 USDC). Ancak kazancınız aylık olarak otomatik bileşikleştirilirse (n = 12), APY formülü [(1 + 0,12 / 12)^12 - 1] üzerinden yaklaşık %12,68 seviyesine çıkar ve yıl sonu bakiyesi yaklaşık 1.126,83 USDC olur. Günlük veya saatlik bileşikleştirmede bu fark oran yükseldikçe büyür; fakat her manuel bileşikleştirme işleminin ağ gas ücreti doğurduğu unutulmamalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-yield",
+        "investopedia-apr-apy"
+      ]
+    },
+    {
+      "heading": "Pratikte yield farming oranları nasıl okunur?",
+      "paragraphs": [
+        "Bir DeFi arayüzünde üç veya dört haneli APY oranları görüldüğünde, bu oranın hangi varsayımlarla hesaplandığını sorgulamak gerekir. Otomatik bileşikleştirme (auto-compounding) yapmayan bir havuzda gösterilen yüksek APY, kullanıcının kazancını düzenli olarak toplayıp yeniden havuza eklemesi şartına bağlıdır.",
+        "DeFi getiri ekranlarını incelerken kontrol edilmesi gereken temel unsurlar şunlardır:"
+      ],
+      "bullets": [
+        "Gerçek getiri vs. emisyon ayrımı: Getirinin ne kadarının gerçek protokol ücretlerinden (real yield), ne kadarının enflasyonist teşvik tokenından geldiği ayrıştırılmalıdır.",
+        "Bileşikleştirme sıklığı ve gas maliyeti: Küçük bakiyelerde günlük manuel bileşikleştirme, kazanılan getiriden daha yüksek ağ işlem ücreti çıkarabilir.",
+        "Token fiyat değişkenliği: %50 APY veren bir teşvik tokenının fiyatı yıl içinde %70 düşerse, itibari para bazında net kayıp yaşanabilir.",
+        "Kilitlenme süresi ve çekim koşulları: Bazı kasalarda (vault) erken çıkış komisyonu veya çekim bekleme süresi bulunabilir."
+      ],
+      "sourceIds": [
+        "binance-yield",
+        "defillama-yields"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "Yield farming yalnızca tek bir protokolün riskini değil, çoğu zaman birbiri üzerine inşa edilmiş birden fazla akıllı sözleşmenin bileşik riskini taşır. Örneğin bir DEX'e likidite sağlayıp alınan LP tokenını ikinci bir getiri toplayıcı (yield aggregator) sözleşmesine yatırmak, her iki protokoldeki kod hatalarına ve olası yönetişim saldırılarına maruz kalmak demektir.",
+        "En sık yapılan hatalardan biri, geçmiş 24 saatlik veya 7 günlük yüksek hacme göre hesaplanmış anlık APY verisinin tüm yıl boyunca sabit kalacağını varsaymaktır. Ek olarak, iki değişken varlıktan oluşan havuzlarda geçici kayıp (impermanent loss) hesaba katılmadan yalnızca APY yüzdesine bakmak yanıltıcı sonuçlar doğurur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-yield",
+        "defillama-yields",
+        "investopedia-apr-apy"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "APY neden her zaman aynı dönemdeki APR'den büyük veya eşittir?",
+      "answer": "APY, kazanılan getirinin yeniden yatırılarak getiri üzerinden getiri (bileşik faiz) elde edilmesi varsayımına dayanır. Yılda birden fazla bileşikleştirme yapıldığında APY, APR'den yüksek çıkar; yılda bir kez hesaplandığında ise ikisi eşitlenir."
+    },
+    {
+      "question": "Auto-compounder (otomatik bileşikleştirici) nedir?",
+      "answer": "Kullanıcıların biriktirdiği ödülleri tek tek manuel olarak toplayıp gas ödemesi yerine, havuzdaki tüm kullanıcıların ödüllerini toplu halde satıp ana pozisyona otomatik olarak ekleyen akıllı sözleşme kasalarıdır."
+    },
+    {
+      "question": "DeFi'da gösterilen APY oranları garanti midir?",
+      "answer": "Hayır. Protokollerdeki APY ve APR değerleri mevcut likiditeye, borçlanma talebine, işlem hacmine ve ödül tokenının güncel piyasa fiyatına göre her blokta değişebilir."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/yield-farming-ve-apr-apy-farki-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/yield-farming-ve-apr-apy-farki-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/yield-farming-ve-apr-apy-farki-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Yield Farming nedir? APR ve APY arasındaki bileşik getiri farkı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "yield-farming",
+  "readMinutes": 5,
+  "keywords": [
+    "yield farming nedir",
+    "APR ve APY farkı",
+    "bileşik getiri kripto",
+    "DeFi verim çiftçiliği",
+    "likidite madenciliği",
+    "auto compounding",
+    "gerçek getiri real yield",
+    "APY hesaplama"
+  ],
+  "summary": "Yield farming, varlıkları DeFi havuzlarına veya borç verme protokollerine yatırarak işlem ücreti ve teşvik tokenı kazanma sürecidir. APR basit yıllık oranı, APY ise bileşik getiriyi ifade eder; her iki oran da değişken piyasa koşullarına ve akıllı sözleşme risklerine tabidir.",
+  "sources": [
+    {
+      "id": "binance-yield",
+      "title": "Binance Academy — What Is Yield Farming in Decentralized Finance (DeFi)?",
+      "url": "https://academy.binance.com/en/articles/what-is-yield-farming-in-decentralized-finance-defi",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-apr-apy",
+      "title": "Investopedia — APR vs. APY: What's the Difference?",
+      "url": "https://www.investopedia.com/personal-finance/apr-apy-bank-hopes-cant-tell-difference/",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "defillama-yields",
+      "title": "DefiLlama — Yields Dashboard and Methodology",
+      "url": "https://defillama.com/yields",
+      "organization": "DefiLlama",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "staking-likit-staking-restaking",
+    "gas-ucreti-optimizasyonu",
+    "token-approve-revoke-izinleri"
+  ],
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Getiri ve finans hesaplayıcı"
+  }
+}

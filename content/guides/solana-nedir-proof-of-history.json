@@ -1,0 +1,140 @@
+{
+  "slug": "solana-nedir-proof-of-history",
+  "title": "Solana nedir? Proof of History ve yüksek hızlı ağ mimarisi",
+  "description": "Solana ağının Proof of History (PoH) saat mekanizması, Sealevel paralel işlem motoru, işlem ücretleri ve yüksek hızlı mimarisi hakkında teknik rehber.",
+  "category": "Teknoloji",
+  "intro": "Blokzincir ağları büyüdükçe işlem hızını artırmak ve maliyetleri düşük tutmak en zorlu mühendislik problemlerinden biri haline gelir. Solana, katman-2 çözümlerine başvurmadan doğrudan ana katman (Layer-1) üzerinde yüksek işlem hacmi sunmayı hedefleyen monolitik bir ağdır. Bu performansın arkasında yatan Proof of History (PoH) zamanlama yaklaşımı, dağıtık sistemlerdeki mutabakat gecikmelerini azaltmak için geliştirilmiştir.",
+  "sections": [
+    {
+      "heading": "Dağıtık ağlarda zaman sorunu ve Proof of History'nin çözümü",
+      "paragraphs": [
+        "Geleneksel blokzincirlerde düğümlerin bir bloğun ne zaman üretildiğini ve işlemlerin hangi sırayla gerçekleştiğini doğrulamak için sürekli kendi aralarında mesajlaşması gerekir. Küresel ölçekte dağılmış binlerce sunucunun ortak bir saat üzerinde anlaşması ağ gecikmelerine yol açar ve blok üretim hızını sınırlar.",
+        "Solana, bu iletişimi azaltmak için Proof of History (PoH) adı verilen kriptografik bir saat mekanizması kullanır. PoH tek başına bir mutabakat algoritması değildir; doğrulayıcıların Proof of Stake (Tower BFT) mutabakatına geçmeden önce olayların sırasını bağımsız şekilde doğrulamasını sağlayan doğrulanabilir gecikme fonksiyonu (VDF) tabanlı bir zaman damgasıdır. Her işlem, kendisinden önceki işlemin SHA-256 özetine (hash) bağlandığı için arada geçen süre ve sıralama matematiksel olarak kanıtlanmış olur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "sol-poh",
+        "sol-docs"
+      ]
+    },
+    {
+      "heading": "Sealevel paralel işlem motoru ve teknik akış",
+      "paragraphs": [
+        "Ethereum'daki EVM tek bir iş parçacığı üzerinde işlemleri sırayla (sequential) yürütürken, Solana'nın Sealevel çalışma zamanı ortamı binlerce akıllı sözleşmeyi aynı anda paralel olarak işleyebilir. Bunun nedeni, Solana işlemlerinin çalışmaya başlamadan önce hangi hesap verilerini okuyacağını ve hangi hesapları değiştireceğini önceden beyan etmesidir. Birbiriyle çakışmayan hesaplara dokunan işlemler farklı işlemci çekirdeklerine dağıtılır.",
+        "Varsayımsal bir örnek üzerinden düşünelim: Aynı anda 4.000 işlem ağa ulaştığında, bu işlemlerin 3.500'ü birbirinden bağımsız cüzdan transferleri veya farklı likidite havuzlarındaki takaslarsa, Sealevel bu işlemleri paralel çekirdeklere bölerek saniyenin altında bir sürede işleyebilir. Ağın yerel birimi SOL ile ödenen temel imza ücreti işlem başına 5.000 lamport (0,000005 SOL) seviyesindedir; yoğunluk anlarında kullanıcılar işlemleri öne almak için isteğe bağlı öncelik ücreti ekleyebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "sol-docs",
+        "binance-sol"
+      ]
+    },
+    {
+      "heading": "Solana ekosisteminde ağ metrikleri nasıl okunur?",
+      "paragraphs": [
+        "Solana ağının performansını değerlendirirken yalnızca teorik saniyede işlem sayısı (TPS) rakamlarına bakmak yanıltıcı olabilir. Çünkü ağ üzerindeki doğrulayıcı oylamaları (vote transactions) da zincir içi işlem olarak kaydedilir ve toplam TPS istatistiğinin önemli bir bölümünü oluşturur. Gerçek kullanıcı etkileşimini anlamak için oylama dışı (non-vote) işlem oranını ve onay kesinleşme (finality) süresini incelemek daha sağlıklıdır.",
+        "Ağ verilerini okurken dikkat edilmesi gereken başlıca teknik göstergeler şunlardır:"
+      ],
+      "bullets": [
+        "Slot ve Epoch: Solana'da zaman yaklaşık 400 milisaniyelik slotlara bölünür; 432.000 slottan oluşan her epoch yaklaşık 2 gün sürer ve staking ödülleri epoch sonunda dağıtılır.",
+        "Compute Units (CU): İşlemin harcadığı hesaplama kaynağını ölçer; yüksek hesaplama gerektiren DeFi işlemleri için ek öncelik ücreti gerekebilir.",
+        "Non-Vote TPS: Doğrulayıcıların mutabakat oylamaları hariç tutularak yalnızca kullanıcı ve uygulama işlemlerini gösteren gerçek ağ aktivitesi ölçütüdür.",
+        "Lamport: 1 SOL'un milyarda birine (10^-9 SOL) eşit olan en küçük hesap birimidir."
+      ],
+      "sourceIds": [
+        "sol-docs",
+        "helius-sol"
+      ]
+    },
+    {
+      "heading": "Riskler, donanım gereksinimleri ve ağ sınırları",
+      "paragraphs": [
+        "Yüksek işlem kapasitesi ve düşük gecikme hedefi, doğrulayıcı düğümler için ciddi donanım ve bant genişliği gereksinimlerini beraberinde getirir. Çok yüksek RAM kapasitesi, NVMe depolama ve yüksek hızlı ağ bağlantısı ihtiyacı, bireysel kullanıcıların ev ortamında tam doğrulayıcı düğüm çalıştırmasını zorlaştırabilir. Bu durum, merkeziyetsizlik ile performans arasındaki denge tartışmalarının temelini oluşturur.",
+        "Geçmiş dönemlerde aşırı bot trafiği veya istemci yazılımı hataları nedeniyle Solana ağında geçici kesintiler ve blok üretiminin durduğu anlar yaşanmıştır. Firedancer gibi alternatif doğrulayıcı istemcileriyle tek yazılım bağımlılığının azaltılması hedeflense de, ağın yoğun talep altında nasıl davrandığını takip etmek önemlidir. Bu içerik yalnızca teknik mimariyi açıklamayı amaçlar ve herhangi bir yatırım tavsiyesi içermez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-sol",
+        "helius-sol"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Proof of History (PoH) bir mutabakat mekanizması mıdır?",
+      "answer": "Hayır. PoH, işlemlerin sırasını ve zamanlamasını kriptografik olarak kanıtlayan bir saat mekanizmasıdır. Solana güvenliği ve blok onayı için Proof of Stake (Tower BFT) mutabakatını PoH ile birlikte kullanır."
+    },
+    {
+      "question": "Solana neden paralel işlem yapabiliyor?",
+      "answer": "Her Solana işlemi, çalıştırılmadan önce hangi hesap verilerine erişeceğini açıkça belirtir. Bu sayede birbiriyle çakışmayan işlemler Sealevel motoru tarafından aynı anda işlenebilir."
+    },
+    {
+      "question": "Solana işlem ücretleri her zaman sabit mi kalır?",
+      "answer": "Temel imza ücreti sabittir ancak aynı hesaba veya popüler bir likidite havuzuna yoğun talep geldiğinde yerel ücret piyasası devreye girer ve kullanıcılar daha hızlı onay için öncelik ücreti ödeyebilir."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/solana-nedir-proof-of-history-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/solana-nedir-proof-of-history-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/solana-nedir-proof-of-history-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Solana nedir? Proof of History ve yüksek hızlı ağ mimarisi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "solana",
+  "sources": [
+    {
+      "id": "sol-docs",
+      "title": "Solana Documentation — Core Concepts",
+      "url": "https://solana.com/docs/core/transactions",
+      "organization": "Solana Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "sol-poh",
+      "title": "Solana Whitepaper — Proof of History",
+      "url": "https://solana.com/solana-whitepaper.pdf",
+      "organization": "Solana Foundation",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-sol",
+      "title": "Binance Academy — What Is Solana (SOL)?",
+      "url": "https://academy.binance.com/en/articles/what-is-solana-sol",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "helius-sol",
+      "title": "Helius — Solana Proof of History and Architecture",
+      "url": "https://www.helius.dev/blog/solana-executive-overview",
+      "organization": "Helius",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/kripto/solana/",
+    "label": "Solana canlı verileri"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "solana nedir",
+    "proof of history",
+    "solana mimarisi",
+    "sealevel nedir",
+    "solana tps",
+    "lamport nedir",
+    "tower bft",
+    "yüksek hızlı blokzincir"
+  ],
+  "summary": "Solana, Proof of History kriptografik zaman damgası ve Sealevel paralel işlem motoru sayesinde yüksek işlem kapasitesi sunan bir katman-1 blokzinciridir. Düşük gecikme ve paralel yürütme avantajlarına karşın yüksek doğrulayıcı donanım gereksinimleri ve ağ yoğunluğu dinamikleri yakından izlenmelidir.",
+  "relatedGuides": [
+    "katman-2-aglari-karsilastirma",
+    "staking-likit-staking-restaking",
+    "on-chain-analiz-nedir"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "slug": "korku-ve-acgozluluk-endeksi-nedir",
+  "title": "Kripto Korku ve Açgözlülük Endeksi nasıl hesaplanır?",
+  "description": "Kripto Korku ve Açgözlülük Endeksi (Fear and Greed Index) nedir? 0-100 skalası, hesaplama bileşenleri, piyasa duyarlılığı ve sınırları rehberi.",
+  "category": "Piyasa Döngüsü",
+  "hero": "/rehber-gorseller/korku-ve-acgozluluk-endeksi-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/korku-ve-acgozluluk-endeksi-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/korku-ve-acgozluluk-endeksi-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Kripto Korku ve Açgözlülük Endeksi nasıl hesaplanır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "cycle",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/bulten/",
+    "label": "Günlük piyasa özeti"
+  },
+  "keywords": [
+    "korku ve açgözlülük endeksi",
+    "crypto fear and greed index",
+    "kripto piyasa duyarlılığı",
+    "aşırı korku aşırı açgözlülük",
+    "sentiment analizi kripto",
+    "alternative.me endeksi",
+    "kripto döngü psikolojisi",
+    "Bitcoin duygu endeksi"
+  ],
+  "summary": "Kripto Korku ve Açgözlülük Endeksi, piyasa katılımcılarının Bitcoin ve genel kripto piyasasına yönelik duygusal eğilimini 0 (Aşırı Korku) ile 100 (Aşırı Açgözlülük) arasında puanlayan bir duyarlılık göstergesidir. Volatilite, momentum, sosyal medya ve arama trendleri gibi çoklu veri kaynaklarının ağırlıklı birleşimiyle hesaplanır.",
+  "intro": "Kripto para piyasaları yalnızca teknik grafiklerle veya zincir üstü verilerle değil, aynı zamanda yatırımcıların toplu psikolojisiyle hareket eder. Fiyatlar hızla yükseldiğinde kaçırma korkusu (FOMO), sert düştüğünde ise panik satışları hakim olur. Kripto Korku ve Açgözlülük Endeksi, bu soyut piyasa ruh halini her gün güncellenen tek bir sayısal skora dönüştürerek duyarlılık analizini somutlaştırır.",
+  "sections": [
+    {
+      "heading": "Duyarlılık endeksi nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Sosyal medya akışlarına veya haber başlıklarına bakarak piyasanın genel psikolojisini objektif biçimde ölçmek zordur; bireysel gözlemler genellikle kullanıcının takip ettiği çevreyle sınırlı kalır. Korku ve Açgözlülük Endeksi, farklı veri kanallarından gelen nicel sinyalleri tek bir ölçekte toplayarak bu öznel algıyı standartlaştırır.",
+        "Bu endeks özellikle piyasanın aşırı iyimserlik veya aşırı karamsarlık evrelerine girip girmediğini anlamak için bir 'duyarlılık termometresi' işlevi görür. Böylece fiyat hareketlerinin arkasındaki duygusal yoğunluk, geçmiş döngülerle kıyaslanabilir hale gelir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "alternative-fng",
+        "investopedia-fng"
+      ]
+    },
+    {
+      "heading": "Hesaplama bileşenleri, ağırlıklar ve varsayımsal örnek",
+      "paragraphs": [
+        "En yaygın referans kabul edilen Alternative.me metodolojisine göre Kripto Korku ve Açgözlülük Endeksi, başta Bitcoin verileri olmak üzere birden fazla faktörün ağırlıklı ortalamasıyla hesaplanır. Volatilite (%25), piyasa momentumu ve hacim (%25), sosyal medya etkileşimi (%15), Bitcoin piyasa hakimiyeti/dominansı (%10) ve Google arama trendleri (%10) ile anketler (%15, aktif olduğu dönemlerde) skoru oluşturur.",
+        "Varsayımsal bir örnek düşünelim: Bitcoin fiyatının son 30 günlük ortalamaya kıyasla volatilitesi düşük ve hacimli yükselişi güçlüyse volatilite ile momentum bileşenleri 80 puan civarında katkı verebilir. Aynı hafta sosyal medya etkileşim hızı ve arama hacmi de artmışsa, ağırlıklı toplam endeksi 78 puan yani 'Aşırı Açgözlülük' bölgesine taşır. Tersine, sert bir düşüş sonrası volatilitenin sıçraması skoru hızla 20 puanın altına çekebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "alternative-fng",
+        "binance-fng"
+      ]
+    },
+    {
+      "heading": "0-100 skalası ve pratik yorumlama çerçevesi",
+      "paragraphs": [
+        "Endeks günlük olarak 0 ile 100 arasında bir değer üretir ve bu aralık dört ana duygu bölgesine ayrılır. Yatırımcılar bu bölgeleri genellikle karşıt (contrarian) bir bakış açısıyla, yani kalabalığın aşırı uçlara gittiği anları gözlemlemek için izler.",
+        "Skalanın bölümleri ve piyasa psikolojisindeki karşılıkları şu şekildedir:"
+      ],
+      "bullets": [
+        "0 - 24 (Aşırı Korku): Piyasada panik ve belirsizliğin zirve yaptığı, katılımcıların riskten hızla kaçtığı dönemleri yansıtır.",
+        "25 - 49 (Korku): Temkinli ve çekimser bir piyasa atmosferinin hakim olduğunu gösterir.",
+        "50 - 74 (Açgözlülük): İyimserliğin arttığı, risk iştahının yükseldiği ve alıcı ilgisinin belirginleştiği evreyi ifade eder.",
+        "75 - 100 (Aşırı Açgözlülük): Piyasada coşku ve FOMO'nun (fırsatı kaçırma korkusu) yoğunlaştığı, aşırı iyimserlik dönemlerini işaret eder."
+      ],
+      "sourceIds": [
+        "alternative-fng",
+        "binance-fng"
+      ]
+    },
+    {
+      "heading": "Endeksin sınırları ve tek başına kullanılma riski",
+      "paragraphs": [
+        "Korku ve Açgözlülük Endeksi ile ilgili en sık yapılan hata, 'Aşırı Korku' görüldüğünde fiyatın hemen yükseleceğini veya 'Aşırı Açgözlülük' görüldüğünde hemen düşeceğini varsaymaktır. Güçlü boğa piyasalarında endeks haftalarca 75-90 bandında kalabilir; benzer şekilde ayı piyasalarında haftalarca 10-25 aralığında seyredebilir.",
+        "Ayrıca endeksin hesaplanmasında ağırlıklı olarak Bitcoin verileri esas alındığından, altcoin piyasalarındaki yerel aşırı hareketleri veya türev piyasalardaki fonlama dengesizliklerini her zaman tam olarak yansıtmaz. Bu nedenle endeks bir zamanlama aracı değil, makro piyasa döngüsünü okumaya yardımcı ikincil bir duyarlılık göstergesi olarak değerlendirilmelidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-fng",
+        "binance-fng"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Endeksin 100'e veya 0'a ulaşması trendin bittiği anlamına mı gelir?",
+      "answer": "Hayır. Uç değerler yalnızca piyasadaki duygusal yoğunluğun tarihsel ortalamalara göre aşırı seviyeye çıktığını gösterir. Fiyat, endeks aşırı bölgedeyken de aynı yönde hareket etmeyi sürdürebilir."
+    },
+    {
+      "question": "Kripto Korku ve Açgözlülük Endeksi neden çoğunlukla Bitcoin verilerine dayanır?",
+      "answer": "Bitcoin piyasa değeri ve likidite açısından kripto ekosisteminin ana referansı olduğu için genel piyasa duyarlılığının en güvenilir ve manipülasyona en kapalı ölçümünü sunar."
+    },
+    {
+      "question": "Endeks günde kaç kez güncellenir?",
+      "answer": "Standart Kripto Korku ve Açgözlülük Endeksi günde bir kez güncellenir; bu nedenle dakika veya saat bazlı ani haber şoklarını anlık olarak değil, bir sonraki günlük döngüde yansıtır."
+    }
+  ],
+  "sources": [
+    {
+      "id": "alternative-fng",
+      "title": "Alternative.me — Crypto Fear & Greed Index Methodology",
+      "url": "https://alternative.me/crypto/fear-and-greed-index/",
+      "organization": "Alternative.me",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-fng",
+      "title": "Investopedia — Fear and Greed Index Definition",
+      "url": "https://www.investopedia.com/terms/f/fear-and-greed-index.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-fng",
+      "title": "Binance Academy — What Is the Crypto Fear and Greed Index?",
+      "url": "https://academy.binance.com/en/articles/what-is-the-crypto-fear-and-greed-index",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "kripto-dongu-psikolojisi",
+    "btc-dominansi-nedir",
+    "temel-vs-teknik-analiz"
+  ]
+}

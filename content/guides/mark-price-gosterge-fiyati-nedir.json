@@ -1,0 +1,133 @@
+{
+  "slug": "mark-price-gosterge-fiyati-nedir",
+  "title": "Gösterge fiyatı (Mark Price) nedir? Neden son fiyattan farklıdır?",
+  "description": "Gösterge fiyatı (Mark Price) nasıl hesaplanır? Son işlem fiyatından (Last Price) farkı, haksız likidasyon önleme mekanizması ve PnL etkisi.",
+  "category": "Türev Piyasası",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/fonlama-oranlari/",
+    "label": "Canlı fonlama oranları"
+  },
+  "intro": "Vadeli işlem ekranlarına baktığınızda genellikle iki farklı fiyat görürsünüz: Son İşlem Fiyatı (Last Price) ve Gösterge Fiyatı (Mark Price). Kaldıraçlı pozisyonunuzun anlık gerçekleşmemiş kâr/zararını (PnL) ve tasfiye (likidasyon) tetiklemesini belirleyen asıl referans son fiyat değil, Gösterge Fiyatı'dır. Bu ayrımın nedeni, tek bir borsadaki ani fiyat manipülasyonlarının haksız likidasyonlara yol açmasını önlemektir.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Gösterge Fiyatı Hangi Sorunu Çözer?",
+      "paragraphs": [
+        "Son İşlem Fiyatı (Last Price), ilgili vadeli işlem sözleşmesinde en son gerçekleşen alım veya satımın fiyatıdır. Likiditenin geçici olarak azaldığı anlarda, tek bir büyük piyasa emri o borsadaki son işlem fiyatını birkaç saniyeliğine gerçek piyasa değerinden çok uzağa fırlatabilir veya düşürebilir.",
+        "Eğer likidasyonlar doğrudan son işlem fiyatına bağlansaydı, büyük sermayeli oyuncular sığ anlarda fiyatı yapay olarak aşağı çekip binlerce yatırımcının pozisyonunu tasfiye edebilirdi. Gösterge Fiyatı (Mark Price), birden fazla büyük spot borsadan alınan Endeks Fiyatı'nı (Index Price) ve fonlama oranı bazını birleştirerek manipülasyona dirençli, adil bir referans değeri üretir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-mark",
+        "bybit-mark"
+      ]
+    },
+    {
+      "heading": "Gösterge Fiyatı Nasıl Hesaplanır?",
+      "paragraphs": [
+        "Gösterge Fiyatı hesaplaması temel olarak iki bileşene dayanır: Spot Endeks Fiyatı ve Fonlama Bazı (Funding Basis) veya vadeli piyasa medyan sapması. Endeks Fiyatı, önde gelen spot borsaların (örneğin Coinbase, Kraken, Binance, Bitstamp gibi) ağırlıklı ortalamasından oluşur; bir borsadaki veri kesilirse veya aşırı saparsa sistem o borsayı geçici olarak dışarıda bırakır.",
+        "Varsayımsal bir örnek verelim: Bitcoin'in spot endeks fiyatı 60.000 dolar olsun. Sonraki fonlama ödemesine 4 saat kalmışken (8 saatlik periyodun yarısı) fonlama oranı yüzde 0,02 ise, baz bileşeni 60.000 × 0,0002 × (4 / 8) = 6 dolar olarak hesaplanır ve Gösterge Fiyatı 60.006 dolar civarında oluşur. Bu sırada vadeli tahtada ani bir satışla Son Fiyat 59.400 dolara düşse bile, spot endeks 60.000 dolarda kaldığı sürece Gösterge Fiyatı bu düşüşü birebir yansıtmaz ve pozisyonunuz hemen likide olmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bybit-mark",
+        "binance-mark"
+      ]
+    },
+    {
+      "heading": "Pratikte Last Price ve Mark Price Nasıl Okunur?",
+      "paragraphs": [
+        "İşlem yaparken emir giriş-çıkışları ve stop-loss tetiklemeleri için hangi fiyat türünün seçili olduğunu bilmek gerekir. Çoğu borsa, koşullu emirlerde (Stop-Loss / Take-Profit) tetikleme kaynağı olarak Mark Price veya Last Price arasında seçim yapmanıza izin verir.",
+        "Pratikte bu iki fiyatın kullanım alanları şu şekilde ayrılır:"
+      ],
+      "bullets": [
+        "Likidasyon Tetiklemesi: Borsalar tasfiye hesaplamasında istisnasız olarak Mark Price'ı esas alır.",
+        "Gerçekleşmemiş Kâr/Zarar (Unrealized PnL): Ekranda görünen anlık PnL değeri Mark Price'a göre hesaplanır; ancak pozisyonu piyasa emriyle kapattığınızda Last Price'tan eşleşirsiniz.",
+        "Stop-Loss Seçimi: İğne hareketlerinden korunmak için Mark Price tetiklemesi tercih edilebilir; ancak çok hızlı çıkış gereken durumlarda Last Price daha erken tepki verir.",
+        "Prim/İskonto Takibi: Last Price ile Mark Price arasındaki makas açıldığında, vadeli piyasada aşırı alım veya satım baskısı olduğu anlaşılır."
+      ],
+      "sourceIds": [
+        "binance-mark",
+        "investopedia-mark"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "En sık karşılaşılan kafa karışıklıklarından biri, gerçekleşmemiş kârda görünen bir pozisyonu piyasa emriyle kapattıktan sonra cüzdana daha az (veya daha çok) kâr geçmesidir. Bunun nedeni PnL'in Mark Price üzerinden gösterilmesi, gerçekleşen işlemin ise emir defterindeki Last Price üzerinden yapılmasıdır.",
+        "Ayrıca Mark Price manipülasyona karşı koruma sağlasa da, küresel spot piyasalarda eş zamanlı gerçekleşen gerçek bir düşüşte Endeks Fiyatı da hızla aşağı iner. Dolayısıyla Mark Price sizi yalnızca tekil borsa anomalilerinden korur; genel piyasa düşüşlerine karşı bir kalkan değildir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bybit-mark",
+        "investopedia-mark"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Son fiyat likidasyon fiyatıma dokundu ama pozisyonum kapanmadı, neden?",
+      "answer": "Likidasyonlar Son İşlem Fiyatı (Last Price) üzerinden değil, Gösterge Fiyatı (Mark Price) üzerinden tetiklenir. Mark Price likidasyon seviyenize ulaşmadığı sürece pozisyonunuz açık kalır."
+    },
+    {
+      "question": "Stop-Loss emrimi Mark Price'a mı yoksa Last Price'a mı bağlamalıyım?",
+      "answer": "Tek bir borsa içi ani iğnelerden (wick) kaçınmak için Mark Price tercih edilebilir. Ancak piyasa fiyatının hızlı hareket ettiği anlarda Last Price daha hızlı tetiklenir; fakat bu sırada gerçek kapanış fiyatı kayma gösterebilir."
+    },
+    {
+      "question": "Mark Price ile Index Price aynı şey midir?",
+      "answer": "Hayır. Index Price yalnızca referans spot borsaların ağırlıklı ortalamasıdır. Mark Price ise Index Price üzerine vadeli piyasa bazının (fonlama veya medyan sapma) eklenmesiyle elde edilen türev referans fiyatıdır."
+    }
+  ],
+  "hero": "/rehber-gorseller/mark-price-gosterge-fiyati-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/mark-price-gosterge-fiyati-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/mark-price-gosterge-fiyati-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Gösterge fiyatı (Mark Price) nedir? Neden son fiyattan farklıdır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "mark price nedir",
+    "gösterge fiyatı nedir",
+    "last price mark price farkı",
+    "endeks fiyatı nedir",
+    "haksız likidasyon",
+    "vadeli işlem mark price",
+    "unrealized pnl hesaplama",
+    "kripto türev fiyatlama",
+    "fonlama bazı"
+  ],
+  "summary": "Gösterge Fiyatı (Mark Price), spot endeks fiyatı ve fonlama bazından türetilerek tekil borsa manipülasyonlarını engeller. Vadeli işlemlerde likidasyon tetiklemesi ve anlık kâr/zarar hesabı son fiyat yerine Mark Price üzerinden yapılır.",
+  "sources": [
+    {
+      "id": "binance-mark",
+      "title": "Binance Academy — What Is Mark Price in Crypto Futures?",
+      "url": "https://academy.binance.com/en/articles/what-is-mark-price-in-crypto-futures",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bybit-mark",
+      "title": "Bybit Learn — Mark Price vs. Last Traded Price",
+      "url": "https://learn.bybit.com/trading/mark-price-vs-last-traded-price/",
+      "organization": "Bybit Learn",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-mark",
+      "title": "Investopedia — Mark-to-Market Accounting and Derivatives Pricing",
+      "url": "https://www.investopedia.com/terms/m/marktomarket.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "marjin-cagrisi-ve-likidasyon-farki",
+    "fonlama-orani-nedir",
+    "kaldirac-ve-likidasyon-fiyati"
+  ]
+}

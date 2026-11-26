@@ -1,0 +1,133 @@
+{
+  "slug": "fdv-ve-piyasa-degeri-mcap-farki",
+  "title": "Market Cap (piyasa değeri) ve FDV (tam seyreltilmiş değer) farkı",
+  "description": "Market Cap ve FDV (Tam Seyreltilmiş Değer) arasındaki fark nedir? Düşük dolaşım, yüksek FDV tuzaklarını ve kilit açılım risklerini sayısal örnekle öğrenin.",
+  "category": "Tokenomics",
+  "hero": "/rehber-gorseller/fdv-ve-piyasa-degeri-mcap-farki-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/fdv-ve-piyasa-degeri-mcap-farki-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/fdv-ve-piyasa-degeri-mcap-farki-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Market Cap (piyasa değeri) ve FDV (tam seyreltilmiş değer) farkı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/token-kilit-acilimlari/",
+    "label": "Token kilit açılım takvimi"
+  },
+  "keywords": [
+    "fdv nedir",
+    "market cap nedir",
+    "tam seyreltilmiş değer",
+    "piyasa değeri farkı",
+    "dolaşımdaki arz",
+    "toplam arz",
+    "maksimum arz",
+    "düşük dolaşım yüksek fdv",
+    "kripto değerleme"
+  ],
+  "summary": "Market Cap yalnızca halihazırda dolaşımda bulunan token arzını esas alırken, FDV (Tam Seyreltilmiş Değer) henüz kilidi açılmamış veya üretilmemiş tüm maksimum arzın bugünkü fiyattan toplam değerini gösterir. İki metrik arasındaki makasın büyüklüğü, gelecekteki arz seyrelmesi ve kilit açılım baskısı hakkında kritik ipuçları verir.",
+  "intro": "Yeni listelenen bir kripto projesinin piyasa değeri kâğıt üzerinde küçük görünse bile, birkaç yıl içinde dolaşıma girecek milyarlarca kilitli token nedeniyle gerçek değerlemesi dev rakipleriyle yarışıyor olabilir. Kripto varlıkları yalnızca birim fiyatına veya anlık piyasa değerine bakarak değerlendirmek, en sık yapılan temel analiz hatalarından biridir. Market Cap ile FDV (Fully Diluted Valuation) arasındaki ilişkiyi kavramak, gelecekteki arz genişlemesinin yaratabileceği seyrelmeyi önceden görmeyi sağlar.",
+  "sections": [
+    {
+      "heading": "Temel Kavram ve Çözdüğü Sorun",
+      "paragraphs": [
+        "Geleneksel borsalarda şirketlerin halka açık hisse sayısı ile toplam hisse sayısı genellikle birbirine yakındır. Kripto ekosisteminde ise projeler çoğu zaman toplam token arzının yalnızca %5 ile %15 arasındaki küçük bir kısmını ilk aşamada dolaşıma sürer; kalan kısım ekip, erken dönem yatırımcılar, hazine veya ekosistem ödülleri için kilitli tutulur.",
+        "Market Cap (Piyasa Değeri) sadece o an serbestçe alınıp satılabilen dolaşımdaki arzı ölçerken, FDV (Tam Seyreltilmiş Değer) tüm kilitler açıldığında ve maksimum arza ulaşıldığında projenin bugünkü birim fiyat üzerinden ulaşacağı teorik değeri hesaplar. Bu ayrım, 'ucuz' görünen ancak aslında gelecekteki arz yükü çok ağır olan projeleri tespit etme sorununu çözer."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "coingecko-methodology",
+        "coinmarketcap-fdv"
+      ]
+    },
+    {
+      "heading": "Matematiksel Formül ve Varsayımsal Sayısal Örnek",
+      "paragraphs": [
+        "İki metriğin hesaplama formülleri şöyledir: Market Cap = Güncel Token Fiyatı × Dolaşımdaki Arz (Circulating Supply). FDV = Güncel Token Fiyatı × Maksimum Arz (Max Supply) veya maksimum arz tanımlı değilse Toplam Arz (Total Supply). Ayrıca analistler piyasadaki arz sıkışıklığını ölçmek için sıklıkla Market Cap / FDV oranını (Float Ratio) kullanır.",
+        "Varsayımsal bir örnek inceleyelim: X Token’ın güncel işlem fiyatının 2,00 dolar, dolaşımdaki arzının 50 milyon adet ve maksimum arzının 1 milyar adet olduğunu varsayalım. Bu projede Market Cap = 2,00 × 50.000.000 = 100 milyon dolar olarak görünür. Ancak FDV = 2,00 × 1.000.000.000 = 2 milyar dolardır. Market Cap / FDV oranı 0,05 (%5) seviyesindedir. Yani fiyat hiç değişmeden 2,00 dolarda kalsa bile, kalan %95’lik arz dolaşıma girdiğinde piyasanın ekstra 1,9 milyar dolarlık yeni alım talebiyle bu arzı soğurması gerekecektir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "coingecko-methodology",
+        "binance-fdv"
+      ]
+    },
+    {
+      "heading": "Pratikte Nasıl Okunur ve Karşılaştırılır?",
+      "paragraphs": [
+        "FDV ile Market Cap arasındaki farkı değerlendirirken mutlak rakamdan ziyade oransal ilişki ve kilit açılım hızı incelenmelidir. Aynı sektördeki iki rakip protokolü kıyaslarken yalnızca Market Cap verisine bakmak yanıltıcı olabilir; benzer gelir ve kullanıcı metriklerine sahip iki projeden birinin FDV’si diğerinin beş katıysa, değerleme makası açıkça görülebilir.",
+        "Pratik bir inceleme sürecinde şu kriterler öne çıkar:"
+      ],
+      "bullets": [
+        "MCap / FDV oranının %20’nin altında olması, dolaşıma henüz girmemiş büyük bir arz potansiyeline işaret eder.",
+        "Yüksek FDV tek başına olumsuz değildir; ancak kilitli token’ların önümüzdeki 6-12 ay içinde ne kadar hızlı açılacağı (emisyon takvimi) mutlaka kontrol edilmelidir.",
+        "Eğer kilitli arzın büyük kısmı uzun vadeli staking veya protokol gelirine bağlı dağıtımlara ayrılmışsa, doğrudan yatırımcı kilit açılımlarına kıyasla satış dinamikleri farklılaşabilir.",
+        "Sektör içi karşılaştırmalarda (örneğin Katman-1 veya DeFi protokolleri) FDV / Yıllık Protokol Geliri gibi çarpanlar daha tutarlı bir perspektif sunar."
+      ],
+      "sourceIds": [
+        "binance-fdv",
+        "coinmarketcap-fdv"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "FDV metriğinin en büyük sınırı, tüm arzın hiçbir fiyat değişimi olmadan bugünkü fiyattan piyasaya sürülebileceğini varsaymasıdır. Gerçekte milyarlarca dolarlık bir arz artışı likidite koşullarını zorlayabilir veya tam tersi, yakım (burn) mekanizmaları sayesinde maksimum arza hiçbir zaman ulaşılmayabilir. Örneğin maksimum arz sınırı olmayan (enflasyonist) varlıklarda FDV, toplam arz üzerinden hesaplandığı için zaman içinde sürekli değişir.",
+        "Sık yapılan bir diğer hata, 'dolaşımdaki arz' verisinin her veri toplayıcıda aynı şekilde raporlandığını sanmaktır. Vakıf cüzdanları, kilitli likidite havuzları veya yakılan token’lar farklı platformlarda dolaşımdaki arza dahil edilip edilmeme konusunda farklılık gösterebilir. Bu nedenle yalnızca tek bir özet ekrana bakmak yerine projenin resmi tokenomics dokümanından aktif kilit takvimini doğrulamak gerekir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "coingecko-methodology",
+        "binance-fdv"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Market Cap ile FDV ne zaman birbirine eşit olur?",
+      "answer": "Bir projenin maksimum arzındaki tüm token’lar kilitsiz şekilde dolaşıma girdiğinde (Circulating Supply = Max Supply) Market Cap ve FDV değerleri birbirine eşitlenir."
+    },
+    {
+      "question": "Maksimum arzı olmayan (sınırsız arzlı) coin’lerde FDV nasıl hesaplanır?",
+      "answer": "Ethereum gibi kesin bir maksimum arz üst sınırı bulunmayan varlıklarda FDV genellikle güncel toplam arz (Total Supply) ile piyasa fiyatının çarpılmasıyla hesaplanır; yakım mekanizmaları varsa net emisyon hızı ayrıca izlenir."
+    },
+    {
+      "question": "Düşük Market Cap / Yüksek FDV yapısı neden riskli kabul edilir?",
+      "answer": "Dolaşımdaki arz çok küçükken fiyat görece kolay yukarı taşınabilir; ancak kilit açılımları başladığında dolaşıma giren yeni arz miktarı mevcut alım talebini aşarsa ciddi bir arz seyrelmesi (dilution) oluşabilir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "coingecko-methodology",
+      "title": "CoinGecko — Methodology: Circulating Supply, Market Cap & FDV",
+      "url": "https://www.coingecko.com/en/methodology",
+      "organization": "CoinGecko",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "coinmarketcap-fdv",
+      "title": "CoinMarketCap Academy — What Is Fully Diluted Valuation (FDV)?",
+      "url": "https://coinmarketcap.com/academy/glossary/fully-diluted-valuation-fdv",
+      "organization": "CoinMarketCap",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-fdv",
+      "title": "Binance Academy — What Is Fully Diluted Valuation (FDV) in Crypto?",
+      "url": "https://academy.binance.com/en/articles/what-is-fully-diluted-valuation-fdv-in-crypto",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "token-unlock-vesting-nedir",
+    "emisyon-ve-enflasyon-kripto",
+    "on-chain-analiz-nedir"
+  ]
+}

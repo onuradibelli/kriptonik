@@ -1,0 +1,133 @@
+{
+  "slug": "multisig-coklu-imza-cuzdani-nedir",
+  "title": "Multisig (çoklu imzalı) cüzdan nedir? Kurumsal ve bireysel koruma",
+  "description": "Multisig (çoklu imzalı) cüzdan nedir, M-of-N yapısı nasıl çalışır? Tek hata noktasını ortadan kaldıran kurumsal ve bireysel cüzdan güvenliği rehberi.",
+  "category": "Cüzdan & Güvenlik",
+  "hero": "/rehber-gorseller/multisig-coklu-imza-cuzdani-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/multisig-coklu-imza-cuzdani-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/multisig-coklu-imza-cuzdani-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Multisig (çoklu imzalı) cüzdan nedir? Kurumsal ve bireysel koruma — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/soguk-cuzdan/",
+    "label": "Soğuk cüzdan rehberi"
+  },
+  "keywords": [
+    "multisig cüzdan nedir",
+    "çoklu imza cüzdan",
+    "2 of 3 multisig",
+    "kurumsal kripto saklama",
+    "tek hata noktası",
+    "cüzdan güvenliği",
+    "donanım cüzdan multisig",
+    "safe gnosis multisig",
+    "bitcoin multisig"
+  ],
+  "summary": "Multisig (çoklu imzalı) cüzdan, bir işlemin onaylanabilmesi için tek bir özel anahtar yerine önceden tanımlanmış birden fazla bağımsız anahtarın imzasını zorunlu kılan güvenlik mimarisidir. Tek hata noktasını (Single Point of Failure) ortadan kaldırarak hem bireysel kayıp riskini hem de kurumsal suistimal riskini azaltır.",
+  "intro": "Standart bir kripto cüzdanında (single-sig), tüm varlıkların kontrolü tek bir kurtarma ifadesine (seed phrase) veya tek bir özel anahtara bağlıdır. Bu tek anahtarın çalınması varlıkların anında kaybedilmesine, kaybolması ise fonlara bir daha erişilememesine yol açar. Multisig (Multi-Signature / Çoklu İmza) cüzdan yapısı, yetkiyi birden fazla anahtara dağıtarak bu kritik tek hata noktasını ortadan kaldırır.",
+  "sections": [
+    {
+      "heading": "Temel Kavram ve Çözdüğü Sorun",
+      "paragraphs": [
+        "Geleneksel bankacılıkta şirket hesaplarında yüksek tutarlı transferler için birden fazla yöneticinin onayına ihtiyaç duyulması gibi, blokzincir üzerinde de yetki paylaşımı sağlayan yapıya Multisig denir. Tek imzalı (single-sig) cüzdanlarda hem hırsızlık hem de fiziksel kayıp/hasar riski tek bir yedek üzerinde yoğunlaşır.",
+        "Multisig mimarisi iki temel sorunu çözer: Bireysel kullanımda farklı coğrafi konumlarda veya farklı marka donanım cüzdanlarda tutulan anahtarlar sayesinde bir cihaz bozulsa veya bir yedek çalınsa bile varlıklar güvende kalır. Kurumsal yapılarda ve DAO hazinelerinde ise tek bir çalışanın veya yöneticinin yetkisiyle hazinenin boşaltılmasını engeller."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "bitcoin-dev-multisig",
+        "ledger-multisig"
+      ]
+    },
+    {
+      "heading": "M-of-N Çalışma Mantığı ve Varsayımsal Örnek",
+      "paragraphs": [
+        "Multisig kurulumları 'M-of-N' (N adet toplam anahtardan M adet imza) kuralıyla tanımlanır. Burada N, cüzdanı oluşturan toplam bağımsız özel anahtar sayısını; M ise bir transfer işlemini geçerli kılmak için gereken minimum imza sayısını ifade eder. Yaygın kullanılan şemalar arasında 2-of-3, 3-of-5 veya daha büyük hazineler için 4-of-7 bulunur.",
+        "Varsayımsal bir 2-of-3 bireysel kurulum örneği düşünelim: A, B ve C olmak üzere üç farklı donanım cüzdanı (mümkünse farklı üreticilerden) kullanarak bir 2-of-3 multisig kasası oluşturduğunuzu varsayalım. A cihazını evinizde, B cihazını banka kasasında, C cihazını ise güvendiğiniz başka bir şehirdeki güvenli noktada tutarsınız. Bir harcama yapmak istediğinizde A ve B cihazlarıyla imza atmanız yeterlidir. Eğer B cihazı yanar veya kaybolursa, A ve C cihazlarını kullanarak tüm varlıkları yeni bir cüzdana taşıyabilirsiniz. Aynı şekilde bir saldırgan yalnızca A cihazını ele geçirse bile tek imza yetersiz kalacağı için fonları hareket ettiremez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ledger-multisig",
+        "binance-multisig"
+      ]
+    },
+    {
+      "heading": "Pratikte Nasıl Kurulur ve Yönetilir?",
+      "paragraphs": [
+        "Multisig yapısı ağa göre farklı teknik temellere dayanır. Bitcoin ağında yerel Script/P2WSH veya Taproot tabanlı multisig (örneğin Sparrow Wallet veya Electrum ile donanım cüzdan eşleştirmesi) kullanılırken, Ethereum ve EVM uyumlu ağlarda genellikle akıllı sözleşme tabanlı multisig cüzdanları (örneğin Safe) tercih edilir.",
+        "Güvenli bir multisig kurulumunda dikkat edilmesi gereken kritik adımlar şunlardır:"
+      ],
+      "bullets": [
+        "Anahtar Çeşitliliği: Mümkünse farklı üreticilerin donanım cüzdanlarını birleştirerek tek bir yazılım veya çip hatasına karşı koruma sağlanmalıdır.",
+        "Coğrafi Dağıtım: M eşiğine ulaşacak sayıda anahtar (örneğin 2-of-3 yapıda 2 anahtar) asla aynı fiziksel adreste saklanmamalıdır.",
+        "Genişletilmiş Açık Anahtar (xpub / Descriptor) Yedeği: Multisig cüzdanını kurtarmak için yalnızca kendi 12/24 kelimelik seed’iniz yetmez; tüm katılımcıların açık anahtarlarını (xpub) ve cüzdan yapılandırma dosyasını (output descriptor) da saklamanız gerekir.",
+        "Küçük Tutarlı Test: Büyük bakiye aktarmadan önce cüzdan kurtarma ve imzalama süreci düşük bir tutarla mutlaka test edilmelidir."
+      ],
+      "sourceIds": [
+        "ledger-multisig",
+        "bitcoin-dev-multisig"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Multisig cüzdanların en büyük operasyonel riski, yedekleme karmaşıklığının artmasıdır. Tek imzalı cüzdanda sadece 24 kelimeyi bilmek yeterliyken, bir 2-of-3 Bitcoin multisig cüzdanında 2 adet seed ifadesine ek olarak cüzdanın M-of-N yapısını ve tüm xpub bilgilerini içeren yapılandırma dosyasının (wallet descriptor) da elinizde olması gerekir. Bu yapılandırma bilgisi olmadan yalnızca 2 seed ile bakiyeyi görmek ve harcamak son derece zorlaşabilir.",
+        "Bir diğer hata, eşik değerini çok sıkı tutmaktır. Örneğin 3-of-3 (üç anahtarın üçünün de zorunlu olduğu) bir kurulumda anahtarlardan yalnızca birinin kaybolması tüm varlıkların kalıcı olarak kilitlenmesine yol açar. Ayrıca EVM ağlarında akıllı sözleşme tabanlı multisig kullanırken, her işlemin onaylanması normal tek imzalı transferlere kıyasla daha yüksek gas ücreti gerektirir ve imzalama aşamasında donanım cüzdan ekranından akıllı sözleşme verisinin (blind signing riskine karşı) dikkatle doğrulanması şarttır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-multisig",
+        "ledger-multisig"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Multisig cüzdanım için neden xpub / yapılandırma dosyasını da saklamalıyım?",
+      "answer": "Çünkü bir multisig adresini yeniden türetmek ve harcama işlemi oluşturmak için cüzdan yazılımının sistemdeki tüm ortakların açık anahtarlarını (xpub) ve M-of-N kuralını bilmesi gerekir; tek başına sizin seed ifadeniz diğer ortakların açık anahtarını içermez."
+    },
+    {
+      "question": "2-of-3 multisig mi yoksa 24 kelime + passphrase mi daha iyidir?",
+      "answer": "İkisi farklı tehdit modellerine hizmet eder. Passphrase tek bir seed’i güçlendirir ancak fiziksel tek hata noktasını tamamen kaldırmaz; 2-of-3 multisig ise anahtarlardan birinin tamamen kaybolmasına veya çalınmasına karşı yüksek tolerans sunar ancak kurulumu daha karmaşıktır."
+    },
+    {
+      "question": "EVM ağlarındaki multisig ile Bitcoin multisig arasındaki fark nedir?",
+      "answer": "Bitcoin multisig doğrudan protokol düzeyinde (UTXO script) çalışırken, Ethereum ve EVM ağlarındaki multisig cüzdanları genellikle ağ üzerinde dağıtılmış bir akıllı sözleşme (smart contract) üzerinden yönetilir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ledger-multisig",
+      "title": "Ledger Academy — What Is a Multi-Sig Wallet?",
+      "url": "https://www.ledger.com/academy/security/what-is-a-multi-sig-wallet",
+      "organization": "Ledger Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bitcoin-dev-multisig",
+      "title": "Bitcoin Developer Guide — P2SH & Multisig Transactions",
+      "url": "https://developer.bitcoin.org/devguide/transactions.html#multisig",
+      "organization": "Bitcoin Developer",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-multisig",
+      "title": "Binance Academy — What Is a Multisig Wallet?",
+      "url": "https://academy.binance.com/en/articles/what-is-a-multisig-wallet",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "kripto-cuzdan-guvenligi",
+    "seed-yedekleme-yontemleri",
+    "kripto-dolandiriciliklari"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "slug": "dusting-attack-toz-saldirisi-nedir",
+  "title": "Dusting Attack (toz saldırısı) ve adres zehirleme nedir?",
+  "description": "Dusting Attack (toz saldırısı) ve adres zehirleme dolandırıcılıkları nasıl çalışır? İşlem geçmişinden kopyala-yapıştır tuzaklarından korunun.",
+  "category": "Güvenlik",
+  "hero": "/rehber-gorseller/dusting-attack-toz-saldirisi-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/dusting-attack-toz-saldirisi-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/dusting-attack-toz-saldirisi-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Dusting Attack (toz saldırısı) ve adres zehirleme nedir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/sozluk/phishing-dolandiricilik/",
+    "label": "Phishing ve güvenlik sözlüğü"
+  },
+  "keywords": [
+    "dusting attack nedir",
+    "toz saldırısı",
+    "adres zehirleme",
+    "address poisoning",
+    "kripto güvenlik",
+    "sahte transfer",
+    "utxo gizliliği",
+    "vanity address",
+    "kripto dolandırıcılık"
+  ],
+  "summary": "Dusting Attack (toz saldırısı), cüzdanlara ihmal edilebilir küçüklükte kripto para göndererek adresleri birbirine bağlamayı ve gizliliği kırmayı amaçlayan bir takip yöntemidir. Adres zehirleme (address poisoning) ise benzer görünümlü sahte adreslerle işlem geçmişini kirleterek kullanıcıyı yanlış adrese para göndermeye yönlendiren aktif bir dolandırıcılık tekniğidir.",
+  "intro": "Cüzdan geçmişinizi açtığınızda bilmediğiniz bir adresten hesabınıza 0,00001 değerinde bir transfer veya 0 USDT’lik garip bir işlem geldiğini fark edebilirsiniz. İlk bakışta zararsız hatta 'ücretsiz bakiye' gibi görünen bu mikro işlemler, blokzincir üzerindeki en yaygın iki tehdidin —Dusting Attack ve Address Poisoning— temel mekanizmasını oluşturur. Aralarındaki farkı bilmek hem gizliliğinizi hem de bakiyenizi korumanın ilk adımıdır.",
+  "sections": [
+    {
+      "heading": "Temel Kavramlar: Dusting Attack ve Adres Zehirleme",
+      "paragraphs": [
+        "Dusting Attack (Toz Saldırısı), genellikle UTXO tabanlı ağlarda (Bitcoin, Litecoin vb.) binlerce cüzdana çok küçük miktarda ('toz' denilen) coin gönderilmesiyle başlar. Saldırgan veya analiz şirketi, kullanıcının bir sonraki harcamasında bu toz UTXO’yu diğer büyük UTXO’larıyla birleştirmesini bekler. Birleştirme gerçekleştiğinde, birden fazla adresin aynı kişi veya kuruma ait olduğu zincir üstü kümeleme (clustering) yoluyla tespit edilir.",
+        "Adres Zehirleme (Address Poisoning) ise özellikle Ethereum, TRON ve BNB Smart Chain gibi hesap tabanlı ağlarda yaygınlaşan doğrudan bir hırsızlık tuzağıdır. Saldırgan, kurbanın sıkça transfer yaptığı gerçek bir adresin ilk 4-6 ve son 4-6 karakteriyle birebir aynı olan sahte bir 'vanity' (özel üretim) adres oluşturur. Ardından bu sahte adresten kurbanın cüzdanına 0 değerinde veya çok küçük tutarlı sahte bir transfer göndererek sahte adresi kurbanın son işlemler listesine yerleştirir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-dusting",
+        "ledger-poisoning"
+      ]
+    },
+    {
+      "heading": "Saldırının Teknik İşleyişi",
+      "paragraphs": [
+        "Bir dusting saldırısında cüzdanınıza toz gönderilmesi tek başına özel anahtarınızı ele geçirmez; tehlike yalnızca bu tozu harcarken diğer adreslerinizle birleştirmenizden doğar. Gelişmiş UTXO cüzdanları bu nedenle 'Coin Control' (Coin Kontrolü) özelliği sunarak şüpheli toz UTXO’ları dondurmanıza ve harcamalara dahil etmemenize olanak tanır.",
+        "Adres zehirleme saldırısında ise insan alışkanlıkları hedef alınır. Kullanıcılar bir sonraki transferde adresi tekrar sormak yerine cüzdanın 'Son İşlemler' geçmişine girer, en üstteki adresi kopyalar ve yalnızca ilk birkaç ile son birkaç karakterine göz ucuyla bakar. Örneğin gerçek adres `0x7a3B...91F4` iken saldırganın zehirlediği adres `0x7a3B...91F4` şeklinde aynı başlangıç ve bitişe sahip olsa da ortadaki 32 karakter tamamen farklıdır. Kullanıcı transferi onayladığında fonlar geri döndürülemez biçimde saldırganın cüzdanına gider."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ledger-poisoning",
+        "metamask-poisoning"
+      ]
+    },
+    {
+      "heading": "Pratikte Nasıl Korunulur?",
+      "paragraphs": [
+        "Cüzdanınıza istenmeyen bir toz veya sıfır tutarlı işlem geldiğinde panik yapmanıza gerek yoktur; çünkü blokzincirler açık sistemlerdir ve herkes herkese işlem gönderebilir. Önemli olan bu sahte veya izleyici işlemlerle etkileşime girmemektir.",
+        "Hem toz saldırılarından hem de adres zehirleme tuzaklarından korunmak için şu alışkanlıkları edinmelisiniz:"
+      ],
+      "bullets": [
+        "İşlem Geçmişinden Adres Kopyalamayın: Transfer yaparken alıcı adresini asla geçmiş işlemler listesinden kopyalamayın; her zaman cüzdanın kendi 'Adres Defteri'ni (Address Book) veya kaynağından yeni alınmış adresi kullanın.",
+        "Tüm Karakterleri Kontrol Edin: Adresin yalnızca ilk ve son 4 hanesine değil, ortasındaki karakter dizilerine de mutlaka göz atın.",
+        "Toz UTXO’ları Dondurun: Bitcoin gibi ağlarda şüpheli mikro girdileri 'Coin Control' üzerinden işaretleyip harcama dışı bırakın.",
+        "Ekli Notlara ve Sahte NFT/Token’lara Tıklamayın: Bazı toz işlemleri işlem notunda (memo) veya sahte airdrop token açıklamasında oltalama (phishing) bağlantısı taşır; bu bağlantılara gitmeyin ve sözleşme onayı vermeyin."
+      ],
+      "sourceIds": [
+        "ledger-poisoning",
+        "metamask-poisoning",
+        "binance-dusting"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "En yaygın yanlış anlama, cüzdana toz veya sahte token gelmesinin 'cüzdanın hacklendiği' anlamına geldiğini sanmaktır. Bir adresin herkese açık olması nedeniyle dışarıdan cüzdana veri veya mikro bakiye gönderilmesi engellenemez; bu durum özel anahtarınızın sızdığını göstermez. Asıl risk, kullanıcının bu tuzağa düşerek sahte adrese kendi eliyle transfer yapması veya sahte bir airdrop sitesine cüzdan bağlayıp imzalı onay (approve) vermesidir.",
+        "Bir diğer hata ise yalnızca '0 tutarlı' işlemlerin tehlikeli olduğunu düşünmektir. Bazı gelişmiş adres zehirleme botları kurbanın dikkatini çekmek ve gerçekçi görünmek için 0,01 USDT veya 0,001 ETH gibi küçük ama sıfırdan büyük tutarlar gönderir. Bu nedenle tutardan bağımsız olarak işlem geçmişinden adres kopyalama alışkanlığı tamamen terk edilmelidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "metamask-poisoning",
+        "binance-dusting"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Cüzdanıma toz (dust) gönderilmesi cüzdanımın hacklendiği anlamına mı gelir?",
+      "answer": "Hayır. Blokzincir adresleri herkese açıktır ve herkes herhangi bir adrese küçük bir işlem gönderebilir; bu durum özel anahtarınızın ele geçirildiğini göstermez."
+    },
+    {
+      "question": "Cüzdanımda 0 USDT gönderilmiş görünüyor, bunu nasıl yaptılar?",
+      "answer": "EVM tabanlı ağlarda akıllı sözleşmelerdeki `transferFrom` fonksiyonu aracılığıyla 0 tutarlı transfer olayları tetiklenebilir. Bu işlem cüzdanınızdan hiçbir bakiye çıkarmaz, yalnızca işlem geçmişinizi sahte adresle kirletmeyi amaçlar."
+    },
+    {
+      "question": "Adres zehirlemeden korunmanın en kesin yolu nedir?",
+      "answer": "Alıcı adreslerini asla son işlemler geçmişinden kopyalamamak, güvenilir adresleri cüzdan içi adres defterine kaydetmek ve her transfer öncesi adresin orta kısımlarını da doğrulamaktır."
+    }
+  ],
+  "sources": [
+    {
+      "id": "binance-dusting",
+      "title": "Binance Academy — What Is a Dusting Attack?",
+      "url": "https://academy.binance.com/en/articles/what-is-a-dusting-attack",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "ledger-poisoning",
+      "title": "Ledger Academy — What Is Address Poisoning and How to Avoid It?",
+      "url": "https://www.ledger.com/academy/what-is-address-poisoning",
+      "organization": "Ledger Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "metamask-poisoning",
+      "title": "MetaMask Support — Address Poisoning Scams",
+      "url": "https://support.metamask.io/stay-safe/safety-tips/address-poisoning-scams/",
+      "organization": "MetaMask",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "kripto-dolandiriciliklari",
+    "kripto-cuzdan-guvenligi",
+    "on-chain-analiz-nedir"
+  ]
+}

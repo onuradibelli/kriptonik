@@ -1,0 +1,140 @@
+{
+  "slug": "turkiye-kripto-duzenlemeleri-spk-masak",
+  "title": "Türkiye’de kripto varlık düzenlemeleri: SPK lisanslama ve MASAK kuralları",
+  "description": "Türkiye’de kripto varlık düzenlemeleri nasıl işliyor? 7518 sayılı Kanun, SPK KVHS lisanslama şartları, MASAK Kimlik Doğrulama ve Travel Rule kuralları.",
+  "category": "Mevzuat & Kur",
+  "hero": "/rehber-gorseller/turkiye-kripto-duzenlemeleri-spk-masak-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/turkiye-kripto-duzenlemeleri-spk-masak-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/turkiye-kripto-duzenlemeleri-spk-masak-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Türkiye’de kripto varlık düzenlemeleri: SPK lisanslama ve MASAK kuralları — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 6,
+  "relatedTool": {
+    "href": "/kac-tl/",
+    "label": "Canlı USD/TRY ve USDT makası"
+  },
+  "keywords": [
+    "türkiye kripto düzenlemeleri",
+    "spk kripto lisans",
+    "masak kripto kuralları",
+    "7518 sayılı kanun",
+    "kvhs nedir",
+    "travel rule türkiye",
+    "kripto kimlik doğrulama",
+    "spk kripto varlık hizmet sağlayıcı",
+    "kripto mevzuatı"
+  ],
+  "summary": "Türkiye’de kripto varlık ekosistemi, Sermaye Piyasası Kanunu’nda yapılan 7518 sayılı değişiklikle SPK denetimi altına alınmış; kara para aklamanın önlenmesi yükümlülükleri ise MASAK düzenlemeleriyle netleştirilmiştir. Platformların faaliyet izni, sermaye yeterliliği, saklama kuralları ve Travel Rule (Seyahat Kuralı) uyumu bu çerçevenin temelini oluşturur.",
+  "intro": "Uzun süre gri alanda faaliyet gösteren yerel kripto varlık ekosistemi, 2024 yılında yürürlüğe giren 7518 sayılı Sermaye Piyasası Kanununda Değişiklik Yapılmasına Dair Kanun ve ardından yayımlanan ikincil düzenlemelerle resmi bir hukuki çerçeveye kavuştu. Sermaye Piyasası Kurulu (SPK) platformların kuruluş ve faaliyet şartlarını belirlerken, Mali Suçları Araştırma Kurulu (MASAK) ise transfer şeffaflığı ve müşteri tanıma (KYC) yükümlülüklerini denetliyor. Bu iki kurumun kurallarını bilmek, Türkiye’deki platformların işleyişini anlamak açısından kritik önem taşıyor.",
+  "sections": [
+    {
+      "heading": "Yasal Çerçeve ve Çözdüğü Sorunlar",
+      "paragraphs": [
+        "7518 sayılı Kanun öncesinde kripto varlık alım satım platformları Türkiye’de sermaye piyasası mevzuatı kapsamında doğrudan bir lisans ve sermaye yeterliliği denetimine tabi değildi. Bu durum platform iflasları, müşteri varlıklarının platform varlıklarıyla karışması ve şeffaflık eksiklikleri gibi yapısal riskler doğurabiliyordu.",
+        "Yeni düzenlemeyle 'Kripto Varlık Hizmet Sağlayıcıları' (KVHS) yasal olarak tanımlandı ve bu kuruluşların SPK’dan faaliyet izni alması zorunlu kılındı. Düzenlemenin temel amacı; yatırımcı varlıklarının ayrı hesaplarda güvence altına alınması, bilgi sistemleri güvenliğinin (TÜBİTAK kriterleri dahil) sağlanması ve izinsiz hizmet sunan yapılara karşı yaptırım uygulanmasıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "spk-kanun",
+        "spk-ilke"
+      ]
+    },
+    {
+      "heading": "SPK Lisanslama ve Saklama Standartları",
+      "paragraphs": [
+        "SPK düzenlemeleri çerçevesinde Türkiye’de kripto varlık alım satım platformları ile saklama kuruluşlarının anonim ortaklık şeklinde kurulması, belirli asgari ödenmiş sermaye şartlarını karşılaması ve ortaklık yapısının şeffaf olması gerekir. Ayrıca platformların müşteri nakitlerini bankalarda, kripto varlıklarını ise düzenlemeye uygun saklama yapılarında kendi varlıklarından ayrı şekilde tutması esas alınır.",
+        "Yurt dışı merkezli platformların Türkiye’de yerleşik kişilere yönelik Türkçe arayüz, Türkiye’ye yönelik reklam/pazarlama veya yerel temsilcilik yoluyla izinsiz faaliyet göstermesi de SPK denetimi kapsamına alınmıştır. Kurul, izinsiz kripto varlık hizmet sağlayıcılığı yaptığı tespit edilen adreslere karşı erişim engeli ve hukuki süreç başlatma yetkisine sahiptir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "spk-kanun",
+        "spk-ilke"
+      ]
+    },
+    {
+      "heading": "MASAK Yükümlülükleri ve Seyahat Kuralı (Travel Rule)",
+      "paragraphs": [
+        "MASAK düzenlemeleri kapsamında kripto varlık hizmet sağlayıcıları 'yükümlü' statüsündedir ve Mali Eylem Görev Gücü’nün (FATF) uluslararası standartlarıyla uyumlu kurallara tabidir. Bu kurallar, finansal sistemin suç gelirlerinin aklanması ve terörizmin finansmanı amacıyla kullanılmasını önlemeyi hedefler.",
+        "Kullanıcıların günlük işlemlerde doğrudan karşılaştığı başlıca MASAK uygulamaları şunlardır:"
+      ],
+      "bullets": [
+        "Kimlik Doğrulama (KYC) ve Uzaktan Tespit: Belirli tutar sınırlarının üzerindeki işlemlerde ve hesap açılışlarında kimlik belgesi ve canlılık doğrulaması zorunludur.",
+        "Seyahat Kuralı (Travel Rule): Borsalardan başka bir borsaya veya kişisel cüzdana yapılan kripto transferlerinde gönderici ve alıcı bilgilerinin (ad-soyad, cüzdan adresi veya referans bilgisi) iletilmesi ve doğrulanması talep edilir.",
+        "Kişisel (Un-hosted) Cüzdan Beyanı: Kendi soğuk veya sıcak cüzdanınıza çekim yaparken veya oradan borsaya yatırım yaparken adresin kime ait olduğuna dair beyan veya ek doğrulama adımları uygulanabilir.",
+        "Yalnızca Banka Kanalıyla İtibari Para: Platformlara TL yatırma ve çekme işlemleri yalnızca kullanıcının kendi adına açılmış banka hesapları üzerinden gerçekleştirilir; üçüncü kişi hesapları kabul edilmez."
+      ],
+      "sourceIds": [
+        "masak-rehber",
+        "fatf-travel-rule"
+      ]
+    },
+    {
+      "heading": "Sınırlar, İstisnalar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Türkiye’deki düzenlemeler, bireylerin kendi özel anahtarlarını tuttuğu kişisel (non-custodial / soğuk) cüzdanlara sahip olmasını veya merkeziyetsiz protokolleri teknik olarak kullanmasını yasaklamaz; düzenleme temel olarak aracılık, alım-satım ve saklama hizmeti sunan merkezi kuruluşları (KVHS) kapsar. Bununla birlikte, merkezi bir platformla kişisel cüzdan arasındaki her temas noktasında MASAK kuralları gereği ek bilgi ve belge talepleri doğabilir.",
+        "Sık yapılan bir hata, kripto varlık düzenlemelerinin tüm vergisel veya bireysel yükümlülükleri aynı anda belirlediğini sanmaktır. SPK ve MASAK kuralları lisanslama, saklama güvenliği ve kara para aklamanın önlenmesi odak noktalarına sahiptir; olası vergi düzenlemeleri veya bireysel beyan kuralları ise ayrı mali mevzuat süreçlerine tabidir. Güncel gelişmeler için her zaman SPK ve MASAK’ın resmi duyuruları esas alınmalıdır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "spk-kanun",
+        "masak-rehber"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Türkiye’de kişisel soğuk cüzdan kullanmak yasak mı?",
+      "answer": "Hayır. 7518 sayılı Kanun ve SPK düzenlemeleri bireylerin kendi özel anahtarlarını sakladığı cüzdanları yasaklamaz; düzenleme hizmet sağlayıcı platformları denetler. Ancak borsalarla yapılan transferlerde MASAK kapsamında adres doğrulama beyanı istenebilir."
+    },
+    {
+      "question": "Travel Rule (Seyahat Kuralı) günlük kullanıcıyı nasıl etkiler?",
+      "answer": "Borsalar arası veya kişisel cüzdana yapılan kripto transferlerinde alıcının ve göndericinin kimlik bilgilerinin sisteme girilmesi gerekebilir; eksik bilgi durumunda transfer beklemeye alınabilir."
+    },
+    {
+      "question": "SPK tarafından yetkilendirilmiş veya başvurusu kabul edilen platformları nereden görebilirim?",
+      "answer": "Sermaye Piyasası Kurulu’nun (SPK) resmi internet sitesinde yayımlanan 'Kripto Varlık Hizmet Sağlayıcıları' listeleri üzerinden aktif olarak faaliyette bulunan ve listeye alınan kuruluşlar doğrulanabilir."
+    }
+  ],
+  "sources": [
+    {
+      "id": "spk-kanun",
+      "title": "Resmî Gazete — 7518 Sayılı Sermaye Piyasası Kanununda Değişiklik Yapılmasına Dair Kanun",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm",
+      "organization": "T.C. Resmî Gazete",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "spk-ilke",
+      "title": "Sermaye Piyasası Kurulu (SPK) — Kripto Varlık Hizmet Sağlayıcıları Duyuruları",
+      "url": "https://spk.gov.tr/duyurular",
+      "organization": "Sermaye Piyasası Kurulu (SPK)",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "masak-rehber",
+      "title": "MASAK — Kripto Varlık Hizmet Sağlayıcıları Rehber ve Yükümlülükleri",
+      "url": "https://masak.hmb.gov.tr/kripto-varlik-hizmet-saglayicilari",
+      "organization": "MASAK",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "fatf-travel-rule",
+      "title": "FATF — Updated Guidance for a Risk-Based Approach to Virtual Assets and VASPs",
+      "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-rba-virtual-assets-2021.html",
+      "organization": "FATF",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "usdt-try-primi-nedir",
+    "kripto-cuzdan-guvenligi",
+    "kripto-dolandiriciliklari"
+  ]
+}

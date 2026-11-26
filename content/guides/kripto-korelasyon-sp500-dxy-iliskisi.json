@@ -1,0 +1,133 @@
+{
+  "slug": "kripto-korelasyon-sp500-dxy-iliskisi",
+  "title": "Bitcoin ile DXY, altın ve S&P 500 korelasyonu nasıl okunur?",
+  "description": "Bitcoin ile DXY (Dolar Endeksi), S&P 500 ve altın arasındaki korelasyon katsayısı nasıl yorumlanır? Makroekonomik likidite ve rejim değişimlerini öğrenin.",
+  "category": "Piyasa Verileri",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/takvim/",
+    "label": "Makroekonomik takvim"
+  },
+  "intro": "Kripto varlıklar artık yalnızca kendi iç dinamikleriyle değil, küresel likidite koşulları ve kurumsal portföy akışlarıyla da fiyatlanıyor. Bitcoin'in ABD hisse senedi endeksleri (S&P 500, Nasdaq), ABD Dolar Endeksi (DXY) ve altın ile kurduğu istatistiksel ilişki zaman içinde sabit kalmaz; makroekonomik rejimlere göre yön değiştirir. Bu rehberde korelasyon katsayısının nasıl okunduğunu ve sınırlarını inceliyoruz.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Korelasyon Hangi Sorunu Çözer?",
+      "paragraphs": [
+        "Korelasyon analizi, iki farklı varlığın veya endeksin belirli bir zaman diliminde ne ölçüde birlikte veya zıt yönde hareket ettiğini ölçer. Bu ölçüm, genellikle -1 ile +1 arasında değer alan Pearson korelasyon katsayısı ile ifade edilir.",
+        "+1'e yakın değerler iki varlığın aynı yönde hareket ettiğini (pozitif korelasyon), -1'e yakın değerler tam zıt yönde hareket ettiğini (negatif korelasyon), 0 civarı ise aralarında doğrusal bir ilişki olmadığını gösterir. Kripto piyasası katılımcıları bu veriyi, makroekonomik şokların (örneğin merkez bankası faiz kararları veya enflasyon verileri) Bitcoin üzerindeki olası yansımalarını anlamak için takip eder."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-correlation",
+        "investopedia-correlation"
+      ]
+    },
+    {
+      "heading": "DXY, S&P 500 ve Altın İlişkisinin Çalışma Mantığı",
+      "paragraphs": [
+        "Küresel finansal sistemde ABD Dolar Endeksi (DXY), doların başlıca majör para birimlerine karşı gücünü ölçer. DXY yükseldiğinde küresel dolar likiditesi sıkılaşır ve riskli varlıklar üzerinde baskı oluşabilir; bu dönemlerde Bitcoin ile DXY arasında negatif korelasyon (-0,4 ile -0,8 arası) gözlemlenebilir. Tersine, risk iştahının yüksek olduğu likidite genişlemesi dönemlerinde Bitcoin, teknoloji ağırlıklı S&P 500 ve Nasdaq endeksleriyle pozitif korelasyon (+0,5 ve üzeri) sergileyebilir.",
+        "Varsayımsal bir 30 günlük pencere düşünelim: ABD enflasyon verisinin beklentilerin üzerinde gelmesiyle tahvil faizleri ve DXY yükselirken, aynı 30 günlük pencerede Bitcoin ile S&P 500 arasındaki korelasyon +0,72, DXY ile korelasyon ise -0,65 çıkabilir. Ancak sonraki çeyrekte kripto sektörüne özgü bir olay (örneğin ETF akışları veya yarılanma döngüsü) baskın hale gelirse, S&P 500 yükselirken Bitcoin yatay kalabilir ve korelasyon 0,10 seviyelerine gerileyebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-correlation",
+        "binance-macro"
+      ]
+    },
+    {
+      "heading": "Pratikte Korelasyon Verisi Nasıl Okunmalıdır?",
+      "paragraphs": [
+        "Korelasyon verilerini yorumlarken tek bir günün veya haftanın fiyat hareketine bakmak yanıltıcıdır; genellikle 30, 60 veya 90 günlük kayan (rolling) korelasyon pencereleri izlenir. Ayrıca altının güvenli liman kimliği ile Bitcoin'in yüksek beta riskli varlık kimliği arasındaki geçişler dönemseldir.",
+        "Makro korelasyon okumasında dikkate alınan başlıca noktalar şunlardır:"
+      ],
+      "bullets": [
+        "Kayan Pencere Süresi: 7 günlük korelasyon gürültüye çok duyarlıdır; yapısal eğilimleri görmek için 30 veya 90 günlük pencereler karşılaştırılır.",
+        "Kriz Anlarında Korelasyon Yakınsaması: Sistemik likidite şoklarında yatırımcılar nakde dönmek için tüm varlıkları sattığından, normalde ilişkisiz varlıkların korelasyonu bile aniden +1'e yaklaşabilir.",
+        "Neden-Sonuç Ayrımı: İki varlığın aynı yönde hareket etmesi birinin diğerini doğrudan yönlendirdiği anlamına gelmez; her ikisi de ortak bir faktörden (örneğin Fed faiz beklentisinden) etkileniyor olabilir.",
+        "Altın vs S&P 500 Rejimi: Bitcoin'in altınla mı yoksa teknoloji hisseleriyle mi daha yüksek korelasyonda olduğu, piyasanın o dönem Bitcoin'i nasıl fiyatladığını gösterir."
+      ],
+      "sourceIds": [
+        "investopedia-correlation",
+        "binance-macro"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "En büyük hata, tarihsel korelasyonu kalıcı bir fizik yasası sanmaktır. Geçmiş 6 ayda S&P 500 ile +0,80 korelasyonla hareket eden Bitcoin, ertesi ay tamamen ayrışabilir (decoupling). Bu nedenle yalnızca DXY veya S&P 500 grafiğine bakarak kripto pozisyonu kurmak rejim değişimi anlarında ciddi yanılgıya yol açar.",
+        "Ayrıca korelasyon yönü ölçer, hareketin büyüklüğünü (beta/volatilite) ölçmez. S&P 500 yüzde 1 hareket ederken Bitcoin yüzde 4 hareket edebilir; dolayısıyla aynı yönde korelasyon, eşit risk veya eşit getiri anlamına gelmez."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "cme-correlation",
+        "investopedia-correlation"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "DXY düşerse Bitcoin kesinlikle yükselir mi?",
+      "answer": "Hayır. DXY ile Bitcoin arasında tarihsel olarak sıkça negatif korelasyon görülse de bu ilişki her zaman geçerli değildir; kripto piyasasına özgü likidite veya regülasyon gelişmeleri bu ilişkiyi geçici olarak bozabilir."
+    },
+    {
+      "question": "Korelasyon katsayısının 0 olması ne anlama gelir?",
+      "answer": "Sıfıra yakın bir katsayı, incelenen zaman aralığında iki varlığın fiyat hareketleri arasında tutarlı bir doğrusal ilişki bulunmadığını gösterir."
+    },
+    {
+      "question": "Bitcoin neden bazen altınla bazen borsayla korele olur?",
+      "answer": "Küresel likidite bolken ve risk iştahı yüksekken Bitcoin teknoloji hisseleriyle birlikte hareket etme eğilimi gösterir. Bankacılık stresi veya para birimi endişelerinin öne çıktığı dönemlerde ise altınla paralel fiyatlama görülebilir."
+    }
+  ],
+  "hero": "/rehber-gorseller/kripto-korelasyon-sp500-dxy-iliskisi-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/kripto-korelasyon-sp500-dxy-iliskisi-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/kripto-korelasyon-sp500-dxy-iliskisi-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Bitcoin ile DXY, altın ve S&P 500 korelasyonu nasıl okunur? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "bitcoin dxy korelasyonu",
+    "kripto sp500 ilişkisi",
+    "bitcoin altın korelasyonu",
+    "korelasyon katsayısı nasıl okunur",
+    "makroekonomik veriler kripto",
+    "dolar endeksi kripto etkisi",
+    "rolling correlation nedir",
+    "küresel likidite bitcoin",
+    "piyasa rejim değişimi"
+  ],
+  "summary": "Bitcoin'in DXY, S&P 500 ve altınla olan korelasyonu -1 ile +1 arasında değişir ve makroekonomik likidite koşullarına göre dönemsel olarak farklılaşır. Korelasyon verisi nedensellik kurmaz; yalnızca geçmiş penceredeki birlikte hareket eğilimini gösterir.",
+  "sources": [
+    {
+      "id": "cme-correlation",
+      "title": "CME Group — Bitcoin and Equity Market Correlations",
+      "url": "https://www.cmegroup.com/education/featured-reports/bitcoin-correlations.html",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-correlation",
+      "title": "Investopedia — Correlation Coefficient Explained",
+      "url": "https://www.investopedia.com/terms/c/correlationcoefficient.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-macro",
+      "title": "Binance Academy — Macroeconomics and Crypto Markets",
+      "url": "https://academy.binance.com/en/articles/how-do-macroeconomic-factors-affect-crypto",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "acik-pozisyon-oi-nedir",
+    "spot-ve-vadeli-farklari",
+    "fonlama-orani-nedir"
+  ]
+}

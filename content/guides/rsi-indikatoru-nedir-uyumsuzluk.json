@@ -1,0 +1,135 @@
+{
+  "slug": "rsi-indikatoru-nedir-uyumsuzluk",
+  "title": "RSI indikatörü nedir? Aşırı alım, satım ve uyumsuzluk okuma",
+  "description": "RSI indikatörü nedir, nasıl hesaplanır? Kripto grafiklerinde aşırı alım-satım bölgeleri, 50 orta çizgisi ve pozitif/negatif uyumsuzluk okuma rehberi.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/rsi-indikatoru-nedir-uyumsuzluk-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/rsi-indikatoru-nedir-uyumsuzluk-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/rsi-indikatoru-nedir-uyumsuzluk-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "RSI indikatörü nedir? Aşırı alım, satım ve uyumsuzluk okuma — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "analysis",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/performans/",
+    "label": "Piyasa performans radarı"
+  },
+  "keywords": [
+    "RSI indikatörü nedir",
+    "RSI nasıl okunur",
+    "RSI uyumsuzluk",
+    "aşırı alım aşırı satım",
+    "kripto teknik analiz",
+    "pozitif uyumsuzluk nedir",
+    "negatif uyumsuzluk",
+    "göreceli güç endeksi",
+    "RSI 14 periyot"
+  ],
+  "summary": "RSI (Göreceli Güç Endeksi), bir varlığın belirli bir periyottaki fiyat değişimlerinin hızını ve büyüklüğünü 0 ile 100 arasında ölçen bir momentum osilatörüdür. Aşırı alım-satım bölgelerinin yanı sıra fiyat ile indikatör arasındaki uyumsuzlukları tespit etmek için kullanılır.",
+  "intro": "Kripto para piyasalarında fiyatların çok hızlı yükseldiği veya sert düştüğü anlarda, mevcut hareketin gücünü koruyup korumadığını anlamak zordur. J. Welles Wilder tarafından 1978 yılında geliştirilen RSI (Relative Strength Index), fiyat hareketlerinin ardındaki momentumu tek bir ölçek üzerinde özetleyerek bu karmaşayı sadeleştirir. Ancak bu göstergenin tek başına bir dönüş garantisi sunmadığını, yalnızca geçmiş fiyat ivmesini ölçtüğünü bilmek gerekir.",
+  "sections": [
+    {
+      "heading": "RSI nedir ve hangi analiz sorununu çözer?",
+      "paragraphs": [
+        "Yalnızca mum grafiklerine bakarak bir yükselişin ivme kazanıp kazanmadığını veya yorulmaya başlayıp başlamadığını nesnel biçimde ölçmek kolay değildir. RSI, son dönemdeki yukarı yönlü kapanışlarla aşağı yönlü kapanışları oranlayarak fiyat değişimlerinin hızını 0 ile 100 aralığına sıkıştırır.",
+        "Bu standartlaştırılmış ölçek sayesinde farklı fiyat seviyelerindeki varlıkların veya aynı varlığın farklı zaman dilimlerindeki momentum yoğunluğu birbiriyle kıyaslanabilir hale gelir. Böylece analistler, fiyat yeni bir tepe yaparken alıcı iştahının zayıflayıp zayıflamadığını daha net gözlemleyebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-rsi",
+        "tradingview-rsi"
+      ]
+    },
+    {
+      "heading": "Matematiksel çalışma mantığı ve varsayımsal örnek",
+      "paragraphs": [
+        "Klasik RSI hesaplaması varsayılan olarak 14 periyotluk (örneğin son 14 gün veya 14 saatlik mum) kapanış verisini kullanır. İlk adımda bu dönemdeki pozitif kapanış değişimlerinin ortalaması (Ortalama Kazanç), negatif kapanış değişimlerinin mutlak değer ortalamasına (Ortalama Kayıp) bölünerek Göreceli Güç (RS) elde edilir. Ardından RSI = 100 - [100 / (1 + RS)] formülüyle değer 0-100 bandına yerleştirilir.",
+        "Varsayımsal bir örnek üzerinden inceleyelim: Bir kripto varlığın son 14 mumluk periyodunda ortalama pozitif kapanış değişimi %1,8, ortalama negatif kapanış değişimi ise %0,6 olsun. Bu durumda RS = 1,8 / 0,6 = 3 olarak hesaplanır. Formüle yerleştirildiğinde RSI = 100 - [100 / (1 + 3)] = 75 değerine ulaşılır. Pozitif mumların ağırlığı arttıkça gösterge 100'e, negatif mumların ağırlığı arttıkça 0'a yaklaşır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-rsi",
+        "binance-rsi"
+      ]
+    },
+    {
+      "heading": "Pratikte RSI nasıl okunur? Bölgeler ve uyumsuzluklar",
+      "paragraphs": [
+        "Geleneksel yorumlamada 70 seviyesi üzeri 'aşırı alım', 30 seviyesi altı ise 'aşırı satım' bölgesi olarak adlandırılır. Ancak bu terimler fiyatın kesinlikle döneceği anlamına gelmez; güçlü boğa trendlerinde RSI haftalarca 70'in üzerinde kalabilir. Bu nedenle birçok analist, 50 orta çizgisini trend yönü için bir denge eşiği olarak izler.",
+        "RSI okumasında en sık başvurulan yöntemlerden biri de uyumsuzluk (divergence) analizidir. Fiyat ile indikatörün farklı yönlere işaret etmesi, mevcut momentumda bir zayıflama olabileceğine dair erken bir gözlem sunar:"
+      ],
+      "bullets": [
+        "70 üzeri (Aşırı alım): Fiyatın son 14 periyotta ortalamanın çok üzerinde pozitif ivme kazandığını gösterir; güçlü trendlerde yüksek kalmaya devam edebilir.",
+        "30 altı (Aşırı satım): Satış baskısının yoğunlaştığını ifade eder; düşüş trendlerinde göstergenin uzun süre 30 altında seyretmesi olağandır.",
+        "50 orta çizgisi: Momentumun pozitif (50 üstü) veya negatif (50 altı) bölgede yoğunlaştığını ayırt etmekte kullanılır.",
+        "Pozitif uyumsuzluk: Fiyat daha düşük dipler yaparken RSI'ın daha yüksek dipler oluşturmasıdır; düşüş ivmesinin azaldığına işaret edebilir.",
+        "Negatif uyumsuzluk: Fiyat daha yüksek tepeler yaparken RSI'ın daha düşük tepeler üretmesidir; yükseliş momentumunun zayıfladığını gösterebilir."
+      ],
+      "sourceIds": [
+        "tradingview-rsi",
+        "binance-rsi"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "RSI ile ilgili en yaygın hata, 70 seviyesini otomatik satış veya 30 seviyesini otomatik alım sinyali olarak kabul etmektir. Kripto gibi yüksek volatiliteli piyasalarda güçlü bir trend başladığında RSI uzun süre aşırı bölgelerde kilitlenebilir ve erken karşıt pozisyon açanlar ciddi ters hareketlerle karşılaşabilir.",
+        "Bir diğer sınırlılık ise indikatörün işlem hacmini ve piyasa likiditesini hesaba katmamasıdır. Düşük hacimli bir saatlik mumda oluşan uyumsuzluk, makro haber akışının veya yüksek hacimli bir kırılımın etkisiyle hızla geçersiz kalabilir. Bu yüzden RSI verileri destek-direnç bölgeleri ve hacim analiziyle birlikte bağlamsal olarak değerlendirilmelidir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-rsi",
+        "tradingview-rsi"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "RSI için en ideal periyot ayarı hangisidir?",
+      "answer": "Standart ayar 14 periyottur ve hem günlük hem de saatlik grafiklerde en yaygın referans kabul edilir. Daha kısa periyotlar (örneğin 7) göstergenin daha sık aşırı bölgelere girmesine ve daha fazla gürültü üretmesine neden olurken, 21 gibi daha uzun periyotlar eğriyi yumuşatır."
+    },
+    {
+      "question": "Pozitif veya negatif uyumsuzluk kesin trend dönüşü müdür?",
+      "answer": "Hayır. Uyumsuzluk yalnızca mevcut fiyat hareketinin ardındaki momentumun zayıfladığını gösteren bir gözlemdir. Fiyat, uyumsuzluk görülmesine rağmen aynı yönde ilerlemeye devam edebilir veya yatay bir konsolidasyon sürecine girebilir."
+    },
+    {
+      "question": "RSI 70'in üzerine çıktığında varlık mutlaka düşer mi?",
+      "answer": "Hayır. Güçlü yükseliş trendlerinde alıcı baskısı sürdüğü için RSI uzun süre 70-85 bandında hareket edebilir. Aşırı alım bölgesi, yükselişin bittiğini değil, son dönemdeki alım ivmesinin yüksek olduğunu ifade eder."
+    }
+  ],
+  "sources": [
+    {
+      "id": "investopedia-rsi",
+      "title": "Investopedia — Relative Strength Index (RSI) Indicator Explained",
+      "url": "https://www.investopedia.com/terms/r/rsi.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "tradingview-rsi",
+      "title": "TradingView — Relative Strength Index (RSI) Documentation",
+      "url": "https://www.tradingview.com/support/solutions/43000502338-relative-strength-index-rsi/",
+      "organization": "TradingView",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-rsi",
+      "title": "Binance Academy — What Is the RSI Indicator?",
+      "url": "https://academy.binance.com/en/articles/what-is-the-rsi-indicator",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "destek-ve-direnc-nedir",
+    "hacim-analizi-kripto",
+    "temel-vs-teknik-analiz"
+  ]
+}

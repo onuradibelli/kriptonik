@@ -1,0 +1,134 @@
+{
+  "slug": "cross-chain-bridge-kopru-riskleri",
+  "title": "Cross-Chain Bridge (zincirler arası köprü) nedir ve riskleri nelerdir?",
+  "description": "Cross-chain bridge (zincirler arası köprü) nedir, farklı blokzincirler arasında varlık nasıl taşınır? Köprü mekanizmaları ve güvenlik riskleri.",
+  "category": "DeFi & Web3",
+  "intro": "Çoklu zincir ekosisteminde Ethereum, Arbitrum, Solana veya BNB Chain gibi ağlar birbirinden bağımsız defterler olarak çalışır ve doğrudan iletişim kuramaz. Cross-chain bridge (zincirler arası köprü), kullanıcıların bir ağdaki varlıklarını veya verilerini başka bir blokzincire taşımasını sağlayan altyapı protokolüdür. Ancak bu protokoller, tarihsel olarak DeFi dünyasının en büyük güvenlik ihlallerine sahne olan bileşenlerinden biridir.",
+  "sections": [
+    {
+      "heading": "Zincirler arası köprü nedir ve hangi sorunu çözer?",
+      "paragraphs": [
+        "Her blokzincir kendi mutabakat kurallarına ve durum makinesine sahip izole bir ortamdır; bu nedenle Ethereum ana ağındaki yerel bir varlık doğrudan başka bir ağdaki akıllı sözleşme tarafından harcanamaz. Çoklu zincir ve Katman-2 (Layer-2) çözümlerinin yaygınlaşmasıyla birlikte kullanıcıların likiditeyi düşük ücretli ağlara taşıma veya farklı ekosistemlerdeki uygulamalara erişme ihtiyacı doğmuştur.",
+        "Zincirler arası köprüler, kaynak ağdaki durumu doğrulayıp hedef ağda karşılık gelen bir aksiyon tetikleyerek bu kopukluğu giderir. Böylece kullanıcılar merkezi bir borsaya varlık yatırıp başka bir ağdan çekmek zorunda kalmadan zincirler arasında değer ve mesaj transferi yapabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ethereum-bridges",
+        "chainlink-bridges"
+      ]
+    },
+    {
+      "heading": "Kilitle-bas ve likidite havuzu modelleri nasıl çalışır?",
+      "paragraphs": [
+        "Köprü protokolleri mimarilerine göre başlıca iki yöntemle değer aktarır. İlk yöntem olan 'Kilitle ve Bas' (Lock-and-Mint) modelinde, kullanıcı kaynak ağdaki akıllı sözleşmeye örneğin 10 yerel token kilitler; köprü doğrulayıcıları bu kilidi onayladığında hedef ağda aynı değeri temsil eden sarılmış (wrapped) 10 token basılır. Kullanıcı geri dönmek istediğinde hedef ağdaki temsil tokenı yakar ve kaynak ağdaki kilitli varlık serbest bırakılır.",
+        "İkinci yöntem olan 'Likidite Havuzu' (Liquidity Network) modelinde ise her iki ağda da önceden fonlanmış havuzlar bulunur. Varsayımsal bir örnek verelim: Bir kullanıcı A ağındaki havuza 1.000 USDC yatırdığında, köprü mesajı B ağına iletilir ve B ağındaki havuzdan kullanıcıya 999 USDC (1 USDC köprü ve likidite ücreti düşülerek) ödenir. Bu yöntemde yeni sarılmış token basılmaz, yerel varlık havuzları arasında takas yapılır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ethereum-bridges",
+        "binance-bridges"
+      ]
+    },
+    {
+      "heading": "Köprü kullanırken güvenlik ve maliyet nasıl değerlendirilir?",
+      "paragraphs": [
+        "Her köprü aynı güven modeline sahip değildir. Yerel Katman-2 kanonik köprüleri güvenliğini doğrudan ana ağdan (Ethereum gibi) alırken, üçüncü taraf hızlı köprüler harici doğrulayıcı setlerine, çoklu imzalı (multisig) cüzdanlara veya likidite sağlayıcı ağlarına dayanır. Transfer öncesi hız ve ücret kadar güven varsayımlarının da kontrol edilmesi gerekir.",
+        "Kullanıcıların köprü seçimi ve transfer sırasında incelemesi gereken temel kriterler şunlardır:"
+      ],
+      "bullets": [
+        "Güven modeli: Transferin ana ağ kanıtlarıyla mı yoksa harici bir çoklu imza/doğrulayıcı komitesiyle mi onaylandığı kontrol edilmelidir.",
+        "Hedef ağdaki token standardı: Köprüden çıkan varlığın hedef ağdaki yerel (native) token mı yoksa sadece o köprüye özel sarılmış bir versiyon mu olduğu doğrulanmalıdır.",
+        "Hedef ağda gas bakiyesi: Varlık hedef ağa ulaştığında işlem yapabilmek için o ağın yerel gas tokenından yeterli bakiye bulunup bulunmadığına bakılmalıdır.",
+        "Denetim ve zaman kilidi: Sözleşmelerin bağımsız güvenlik denetiminden geçip geçmediği ve olağan dışı çıkışlar için zaman kilidi (rate limit) olup olmadığı incelenmelidir."
+      ],
+      "sourceIds": [
+        "ethereum-bridges",
+        "chainlink-bridges",
+        "binance-bridges"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "Kilitle-bas modelini kullanan köprüler, kaynak ağdaki tek bir sözleşmede milyarlarca dolarlık varlık biriktirdiği için saldırganlar adına yüksek değerli hedefler oluşturur. Köprünün doğrulama anahtarları ele geçirilirse veya akıllı sözleşmedeki kanıt kontrolünde bir hata bulunursa, karşılığı olmadan hedef ağda sınırsız token basılabilir ya da kaynak ağdaki kilitli rezervler boşaltılabilir.",
+        "Kullanıcı tarafında sık yapılan hatalardan biri, köprü arayüzlerinin sahte kopyalarına bağlanarak cüzdan onayı vermektir. Bir diğer hata ise Katman-2 ağlarından ana ağa kanonik köprüyle çekim yaparken (özellikle Optimistic Rollup ağlarında) 7 güne varabilen itiraz süresini hesaba katmamaktır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "ethereum-bridges",
+        "chainlink-bridges"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Köprü (bridge) kullanmak neden merkezi borsadan ağ değiştirmeye göre daha riskli olabilir?",
+      "answer": "Köprü işlemleri iki farklı ağdaki akıllı sözleşmelere ve aradaki mesaj doğrulama katmanına aynı anda güvenir. Bu katmanlardan birindeki yazılım hatası veya doğrulayıcı ele geçirilmesi fon kaybına yol açabilir."
+    },
+    {
+      "question": "Optimistic Rollup köprülerinde çekim neden günlerce sürebilir?",
+      "answer": "Optimistic Rollup ağları işlemleri varsayılan olarak geçerli kabul eder ve olası sahtekârlık kanıtlarının (fraud proof) sunulabilmesi için genellikle 7 günlük bir itiraz penceresi uygular. Bu süreyi beklemek istemeyenler üçüncü taraf likidite köprülerini tercih edebilir."
+    },
+    {
+      "question": "Köprü işlemi yarıda kalırsa varlıklar kaybolur mu?",
+      "answer": "Çoğu modern köprüde kaynak ağda kilitlenen varlık, hedef ağdaki aktarım tamamlanana kadar işlem kimliğiyle izlenir ve gecikme yaşansa da sonradan talep edilebilir. Ancak hedef ağda likidite yetersizliği varsa iade veya bekleme prosedürü gerekebilir."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/cross-chain-bridge-kopru-riskleri-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/cross-chain-bridge-kopru-riskleri-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/cross-chain-bridge-kopru-riskleri-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Cross-Chain Bridge (zincirler arası köprü) nedir ve riskleri nelerdir? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "cross-chain-bridge",
+  "readMinutes": 5,
+  "keywords": [
+    "cross-chain bridge nedir",
+    "zincirler arası köprü",
+    "kripto köprü riskleri",
+    "blokzincir köprüleme",
+    "lock and mint nedir",
+    "Layer-2 köprü",
+    "çoklu zincir transfer",
+    "köprü güvenliği"
+  ],
+  "summary": "Cross-chain bridge (zincirler arası köprü), bağımsız blokzincirler arasında varlık ve veri aktarımını sağlayan altyapıdır. Kilitle-bas veya likidite havuzu modelleriyle çalışan köprüler, doğrulama ve akıllı sözleşme riskleri nedeniyle dikkatli kullanım gerektirir.",
+  "sources": [
+    {
+      "id": "ethereum-bridges",
+      "title": "Ethereum.org — Introduction to blockchain bridges",
+      "url": "https://ethereum.org/en/bridges/",
+      "organization": "ethereum.org",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "chainlink-bridges",
+      "title": "Chainlink Education — What Is a Blockchain Bridge?",
+      "url": "https://chain.link/education-hub/cross-chain-bridge",
+      "organization": "Chainlink",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-bridges",
+      "title": "Binance Academy — What Is a Blockchain Bridge?",
+      "url": "https://academy.binance.com/en/articles/what-s-a-blockchain-bridge",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "katman-2-aglari-karsilastirma",
+    "coklu-zincir-cuzdan-yonetimi",
+    "yanlis-ag-kripto-transferi"
+  ],
+  "relatedTool": {
+    "href": "/sozluk/layer-2/",
+    "label": "Katman-2 ağları"
+  }
+}

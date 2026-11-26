@@ -1,0 +1,133 @@
+{
+  "slug": "vwap-indikatoru-nedir-kurumsal-fiyat",
+  "title": "VWAP (Hacim Ağırlıklı Ortalama Fiyat) nedir ve nasıl yorumlanır?",
+  "description": "VWAP (Hacim Ağırlıklı Ortalama Fiyat) nedir, nasıl hesaplanır? Kurumsal alım algoritmaları, Anchored VWAP ve standart sapma bantları rehberi.",
+  "category": "Analiz",
+  "hero": "/rehber-gorseller/vwap-indikatoru-nedir-kurumsal-fiyat-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/vwap-indikatoru-nedir-kurumsal-fiyat-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/vwap-indikatoru-nedir-kurumsal-fiyat-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "VWAP (Hacim Ağırlıklı Ortalama Fiyat) nedir ve nasıl yorumlanır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "analysis",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/performans/",
+    "label": "Canlı performans analizi"
+  },
+  "keywords": [
+    "VWAP nedir",
+    "hacim ağırlıklı ortalama fiyat",
+    "Anchored VWAP",
+    "kurumsal ortalama fiyat",
+    "VWAP nasıl okunur",
+    "kripto VWAP analizi",
+    "VWAP standart sapma",
+    "gün içi denge fiyatı"
+  ],
+  "summary": "VWAP (Hacim Ağırlıklı Ortalama Fiyat), bir varlığın belirli bir zaman dilimi içinde gerçekleşen tüm işlemlerinin hacme göre ağırlıklandırılmış ortalama fiyatıdır. Kurumsal yatırımcılar ve algoritmalar tarafından işlemin adil piyasa değerine göre ne kadar verimli gerçekleştiğini ölçmek için referans alınır.",
+  "intro": "Standart hareketli ortalamalar yalnızca kapanış fiyatlarını dikkate alır; oysa gün içinde 100 dolarlık bir işlemle 10 milyon dolarlık bir işlemin fiyat üzerindeki ağırlığı aynı değildir. VWAP (Volume Weighted Average Price), fiyatın içine işlem hacmini de dahil ederek belirli bir periyodun gerçek 'ağırlık merkezini' hesaplar. Bu özelliği sayesinde hem gün içi analizlerde hem de kurumsal yürütme algoritmalarında temel bir ölçüt olarak kullanılır.",
+  "sections": [
+    {
+      "heading": "VWAP nedir ve standart ortalamalardan farkı nedir?",
+      "paragraphs": [
+        "Basit veya üssel hareketli ortalamalar, düşük hacimli gece saatlerindeki bir mum ile yüksek hacimli piyasa açılışı mumuna eşit veya zamana bağlı ağırlık verir. Bu durum, gerçek likiditenin hangi fiyat bölgesinde el değiştirdiğini maskeleyebilir.",
+        "VWAP ise yüksek hacmin gerçekleştiği fiyat seviyelerine daha fazla ağırlık tanır. Böylece katılımcılar, güncel piyasa fiyatının o dönemdeki toplam hacim ağırlıklı ortalamanın üzerinde mi (primli/güçlü) yoksa altında mı (iskontolu/zayıf) işlem gördüğünü nesnel olarak ölçebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-vwap",
+        "tradingview-vwap"
+      ]
+    },
+    {
+      "heading": "VWAP hesaplama mantığı ve varsayımsal sayısal örnek",
+      "paragraphs": [
+        "VWAP, her mumun Tipik Fiyatının [(Yüksek + Düşük + Kapanış) / 3] o mumun işlem hacmiyle çarpılması, ardından bu değerlerin dönem başından itibaren kümülatif olarak toplanıp toplam hacme bölünmesiyle elde edilir. Klasik VWAP genellikle günlük, haftalık veya aylık periyotların başında sıfırlanarak yeniden hesaplanır.",
+        "Varsayımsal bir örnek üzerinden hesaplayalım: Gün açılışından sonraki ilk saatte bir varlığın tipik fiyatı 100 dolar ve işlem hacmi 1.000 adet olsun (Hacim × Fiyat = 100.000 dolar). İkinci saatte tipik fiyat 104 dolara çıksın ve işlem hacmi 3.000 adede ulaşsın (Hacim × Fiyat = 312.000 dolar). İki saatin sonunda kümülatif değer 412.000 dolar, toplam hacim ise 4.000 adettir. Bu durumda VWAP = 412.000 / 4.000 = 103 dolar olur. Yüksek hacim 104 dolarda gerçekleştiği için VWAP, basit ortalama olan 102 doların üzerinde, 103 dolarda oluşur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-vwap",
+        "binance-vwap"
+      ]
+    },
+    {
+      "heading": "Klasik VWAP, Anchored VWAP ve pratik okuma",
+      "paragraphs": [
+        "Klasik günlük VWAP özellikle gün içi işlemlerde dinamik bir denge çizgisi olarak izlenir. Ancak 7/24 açık olan kripto piyasalarında günlük sıfırlama saati (genellikle UTC 00:00) dışında, önemli olaylara sabitlenen 'Anchored VWAP' (Çapalı VWAP) yöntemi de yaygınlaşmıştır.",
+        "Pratikte VWAP grafiği yorumlanırken şu dört temel yaklaşım öne çıkar:"
+      ],
+      "bullets": [
+        "Dinamik denge bölgesi: Fiyatın VWAP üzerinde kalması alıcıların ortalama maliyetinin üzerinde kontrol sağladığını, altında kalması ise satıcı baskısını gösterir.",
+        "Anchored VWAP (Çapalı VWAP): Önemli bir dip, tepe, halving veya büyük haber mumu başlangıç noktası seçilerek o olaydan sonraki ortalama maliyet izlenir.",
+        "Standart sapma bantları: VWAP etrafına çizilen ±1 ve ±2 standart sapma bantları, fiyatın hacim ağırlıklı ortalamadan ne kadar uzaklaştığını ölçer.",
+        "Kurumsal yürütme kıstası: Büyük fonlar, alım emirlerini VWAP'ın altında veya yakınında tamamlamaya çalışarak piyasa etkisini en aza indirmeyi hedefler."
+      ],
+      "sourceIds": [
+        "tradingview-vwap",
+        "binance-vwap"
+      ]
+    },
+    {
+      "heading": "VWAP kullanımında sınırlar ve dikkat edilmesi gerekenler",
+      "paragraphs": [
+        "VWAP kümülatif bir gösterge olduğu için günün veya seçilen dönemin sonuna doğru hacim arttıkça çizginin tepki hızı yavaşlar. Dönem sonuna doğru gerçekleşen ani fiyat hareketleri, önceki saatlerin birikmiş yüksek hacmi nedeniyle VWAP çizgisini hemen yerinden oynatamaz.",
+        "Ayrıca 7/24 kesintisiz işlem gören kripto para piyasalarında geleneksel borsalardaki gibi net bir 'açılış ve kapanış zili' yoktur. Bu nedenle günlük VWAP'ın hangi saat dilimine (UTC 00:00 veya farklı bir seans açılışına) göre sıfırlandığı grafiği okuyan kişiler arasında farklılık yaratabilir. Güçlü trend günlerinde ise fiyat hiç VWAP'a geri dönmeden tek yönde ilerleyebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "investopedia-vwap",
+        "tradingview-vwap"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "VWAP ile Hareketli Ortalama (SMA) arasındaki temel fark nedir?",
+      "answer": "SMA yalnızca fiyatların aritmetik ortalamasını alırken, VWAP her fiyat seviyesini o seviyede gerçekleşen işlem hacmiyle ağırlıklandırır ve belirli bir periyot başında sıfırlanarak kümülatif ilerler."
+    },
+    {
+      "question": "Anchored VWAP (Çapalı VWAP) ne işe yarar?",
+      "answer": "Sabit bir takvim günü yerine analistin seçtiği kritik bir olaydan (örneğin büyük bir dip, tepe veya ETF onay günü) başlatılan VWAP'tır. O günden itibaren piyasaya giren katılımcıların ortalama maliyetini gösterir."
+    },
+    {
+      "question": "VWAP yüksek zaman dilimlerinde (haftalık/aylık) kullanılır mı?",
+      "answer": "Evet. Günlük VWAP kısa vadeli dengeyi ölçerken, haftalık ve aylık VWAP veya belirli bir trend dibine sabitlenen Anchored VWAP orta ve uzun vadeli maliyet bölgelerini izlemek için kullanılır."
+    }
+  ],
+  "sources": [
+    {
+      "id": "investopedia-vwap",
+      "title": "Investopedia — Volume-Weighted Average Price (VWAP) Explained",
+      "url": "https://www.investopedia.com/terms/v/vwap.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "tradingview-vwap",
+      "title": "TradingView — Volume Weighted Average Price (VWAP) Documentation",
+      "url": "https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/",
+      "organization": "TradingView",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-vwap",
+      "title": "Binance Academy — What Is Volume-Weighted Average Price (VWAP)?",
+      "url": "https://academy.binance.com/en/articles/volume-weighted-average-price-vwap-explained",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "hacim-analizi-kripto",
+    "destek-ve-direnc-nedir",
+    "temel-vs-teknik-analiz"
+  ]
+}

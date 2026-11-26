@@ -1,0 +1,140 @@
+{
+  "slug": "modular-blockchain-nedir-celestia-da",
+  "title": "Modüler blockchain nedir? Veri erişilebilirliği (DA) katmanı",
+  "description": "Modüler blockchain mimarisi nedir? Yürütme, mutabakat, uzlaşma ve Celestia gibi veri erişilebilirliği (DA) katmanlarının rolünü açıklayan teknik rehber.",
+  "category": "Teknoloji",
+  "intro": "Geleneksel blokzincirler, işlemleri çalıştırmaktan veriyi saklamaya ve güvenliği sağlamaya kadar tüm görevleri tek bir ağ üzerinde yürütür. Ancak bu 'monolitik' yapı, ağ büyüdükçe düğümlerin üzerindeki yükü artırarak ölçeklenebilirliği zorlaştırır. Modüler blockchain yaklaşımı ise bu görevleri uzmanlaşmış ayrı katmanlara bölerek hem daha yüksek kapasite hem de geliştiriciler için esnek bir mimari sunar.",
+  "sections": [
+    {
+      "heading": "Monolitik yapıdan modüler mimariye geçiş",
+      "paragraphs": [
+        "Bir blokzincirin temel olarak yerine getirmesi gereken dört ana işlev vardır: Yürütme (Execution - işlemlerin işlenmesi), Uzlaşma (Settlement - uyuşmazlıkların çözümü ve köprüleme), Mutabakat (Consensus - işlem sırası üzerinde anlaşma) ve Veri Erişilebilirliği (Data Availability - blok verisinin herkes tarafından erişilebilir ve indirilebilir olmasının kanıtlanması).",
+        "Bitcoin veya erken dönem Ethereum gibi monolitik ağlar bu dört görevin tamamını tek bir katmanda yapar. Modüler blokzincir mimarisinde ise bu katmanlar birbirinden ayrılır. Örneğin bir Rollup ağı yalnızca işlemleri hızlı şekilde yürütmeye odaklanırken, verinin yayınlanması ve saklanması işini Celestia veya Ethereum Blob alanı gibi uzmanlaşmış bir Veri Erişilebilirliği (DA) katmanına devredebilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "celestia-learn",
+        "binance-modular"
+      ]
+    },
+    {
+      "heading": "Veri Erişilebilirliği (DA) ve DAS çalışma mantığı",
+      "paragraphs": [
+        "Veri Erişilebilirliği (Data Availability), bir blok üreticisinin ürettiği yeni bloğun tüm işlem verisini ağa gerçekten yayınladığını ve gizlemediğini garanti etme problemidir. Eğer bir üretici veriyi saklarsa, diğer düğümler durumun geçerli olup olmadığını doğrulayamaz. Klasik ağlarda bunu kontrol etmek için her tam düğümün bloğun tamamını indirmesi gerekir; bu da blok boyutu büyüdüğünde kapasiteyi tıkar.",
+        "Celestia gibi modern DA katmanları bu sınırı 'Veri Erişilebilirliği Örneklemesi' (DAS - Data Availability Sampling) yöntemiyle aşar. Varsayımsal bir örnek üzerinden bakalım: 8 MB boyutunda büyük bir veri bloğu 2 boyutlu şifreli parçalara (erasure coding) bölünür. Hafif bir düğüm (light node), tüm 8 MB veriyi indirmek yerine bloktan rastgele yalnızca birkaç kilobaytlık küçük örnekler indirir. Eğer ağdaki binlerce hafif düğüm bu rastgele parçaların erişilebilir olduğunu doğrularsa, bloğun tamamının ağda mevcut olduğu matematiksel olarak çok yüksek olasılıkla kanıtlanmış olur."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "celestia-learn",
+        "celestia-das"
+      ]
+    },
+    {
+      "heading": "Modüler ekosistemde katmanlar nasıl okunur?",
+      "paragraphs": [
+        "Modüler bir projeyi veya Rollup ağını incelerken artık tek bir ağın adına bakmak yerine, o ağın hangi katmanları nereden kullandığını (stack yapısını) analiz etmek gerekir. Çünkü bir uygulamanın güvenliği ve maliyeti kullandığı en zayıf halkaya bağlıdır.",
+        "Modüler bir mimariyi değerlendirirken sorulması gereken temel teknik sorular şunlardır:"
+      ],
+      "bullets": [
+        "Yürütme Katmanı (Execution): İşlemler hangi sanal makinede (EVM, SVM, MoveVM vb.) çalışıyor ve işlem ücretleri nasıl hesaplanıyor?",
+        "Veri Erişilebilirliği (DA): İşlem verileri Ethereum ana ağına mı, Celestia / EigenDA gibi harici bir DA katmanına mı yoksa özel bir komiteye mi yazılıyor?",
+        "Uzlaşma Katmanı (Settlement): Varlıkların nihai sahipliği ve köprü güvenliği hangi ana zincirdeki akıllı sözleşmeye dayanıyor?",
+        "Hafif Düğüm Desteği: Ağdaki veri erişilebilirliği sıradan cihazlarda çalışan hafif düğümler tarafından bağımsız olarak doğrulanabiliyor mu?"
+      ],
+      "sourceIds": [
+        "celestia-learn",
+        "l2beat-da"
+      ]
+    },
+    {
+      "heading": "Riskler, köprü karmaşıklığı ve sınırlar",
+      "paragraphs": [
+        "Modüler tasarım işlem maliyetlerini ciddi oranda düşürse de yeni karmaşıklıklar ve güven varsayımları getirir. Bir Rollup ağı, uzlaşma için Ethereum'u kullanıp veri erişilebilirliği için harici bir DA katmanına geçtiğinde, Ethereum'un kendi yerel veri güvenliğinden kısmen ayrılmış olur ve harici DA ağının doğrulayıcı setine de güvenmek zorunda kalır. Bu yapılar L2BEAT sınıflandırmasında klasik Rollup'lardan ayrılarak 'Optimium' veya 'Validium' olarak tanımlanır.",
+        "Ayrıca farklı katmanlar ve uygulamaya özel zincirler (appchains) çoğaldıkça likidite parçalanması (fragmentation) ve zincirler arası köprü riskleri artabilir. Kullanıcıların hangi katmanın ne tür bir güvenlik sunduğunu ayırt edebilmesi önemlidir. Bu rehber yalnızca mimari kavramları açıklar ve herhangi bir yatırım tavsiyesi sunmaz."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "l2beat-da",
+        "binance-modular"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Veri Erişilebilirliği (DA) ile kalıcı veri depolama (Data Storage) aynı şey midir?",
+      "answer": "Hayır. Veri erişilebilirliği, son bloklardaki işlem verisinin doğrulama amacıyla ağa açıkça yayınlandığından emin olmakla ilgilidir ve genellikle belirli bir süre tutulur. Arweave veya Filecoin gibi sistemler ise veriyi yıllarca kalıcı olarak saklamaya odaklanır."
+    },
+    {
+      "question": "Modüler ağlar monolitik ağları tamamen ortadan kaldırır mı?",
+      "answer": "Her iki yaklaşımın da kendine özgü avantajları vardır. Monolitik ağlar tek katmanda birleşik likidite ve düşük gecikmeli bileşen etkileşimi (composability) sunarken, modüler ağlar özelleştirme ve yatay ölçeklenme esnekliği sağlar."
+    },
+    {
+      "question": "Optimium veya Validium nedir?",
+      "answer": "İşlem yürütme ve kanıt mekanizmasını Rollup gibi kullanan ancak işlem verilerini Ethereum ana zinciri yerine Celestia gibi harici bir veri erişilebilirliği katmanında tutan Katman-2 tasarımlarıdır."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "updatedAt": "2026-11-26",
+  "publishedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/modular-blockchain-nedir-celestia-da-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/modular-blockchain-nedir-celestia-da-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/modular-blockchain-nedir-celestia-da-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Modüler blockchain nedir? Veri erişilebilirliği (DA) katmanı — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "modular",
+  "sources": [
+    {
+      "id": "celestia-learn",
+      "title": "Celestia Docs — Learn Modular Blockchains",
+      "url": "https://celestia.org/learn/basics-of-modular-blockchains/modular-and-monolithic-blockchains/",
+      "organization": "Celestia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "celestia-das",
+      "title": "Celestia Docs — Data Availability Sampling (DAS)",
+      "url": "https://docs.celestia.org/learn/how-celestia-works/data-availability-layer",
+      "organization": "Celestia",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "l2beat-da",
+      "title": "L2BEAT — Data Availability Summary",
+      "url": "https://l2beat.com/data-availability/summary",
+      "organization": "L2BEAT",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "binance-modular",
+      "title": "Binance Academy — What Are Modular Blockchains?",
+      "url": "https://academy.binance.com/en/articles/what-are-modular-blockchains",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "status": "published",
+  "relatedTool": {
+    "href": "/rehber/",
+    "label": "Diğer teknoloji rehberleri"
+  },
+  "readMinutes": 5,
+  "keywords": [
+    "modüler blockchain nedir",
+    "veri erişilebilirliği",
+    "data availability nedir",
+    "celestia da",
+    "das örnekleme",
+    "monolitik vs modüler",
+    "validium nedir",
+    "katman 2 mimarisi"
+  ],
+  "summary": "Modüler blockchain mimarisi, yürütme, uzlaşma, mutabakat ve veri erişilebilirliği (DA) görevlerini uzmanlaşmış ayrı katmanlara bölerek ölçeklenebilirlik sağlar. Celestia ve DAS gibi teknolojiler veri maliyetlerini düşürürken, harici DA kullanımı ek güven varsayımları ve likidite parçalanması riskleri doğurabilir.",
+  "relatedGuides": [
+    "katman-2-aglari-karsilastirma",
+    "gas-ucreti-optimizasyonu",
+    "on-chain-analiz-nedir"
+  ]
+}

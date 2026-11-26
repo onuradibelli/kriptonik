@@ -1,0 +1,133 @@
+{
+  "slug": "izole-ve-capraz-marjin-farki",
+  "title": "İzole (Isolated) ve Çapraz (Cross) marjin arasındaki farklar",
+  "description": "İzole marjin ile çapraz marjin arasındaki farklar nelerdir? Teminat paylaşımı, likidasyon riski ve hesap bakiyesi koruma mantığını keşfedin.",
+  "category": "Türev Piyasası",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/likidasyon/",
+    "label": "Canlı likidasyon verileri"
+  },
+  "intro": "Kaldıraçlı ve vadeli işlemlerde pozisyon açmadan önce seçilen marjin modu, olası bir ters fiyat hareketinde yalnızca o işleme ayrılan teminatın mı yoksa tüm cüzdan bakiyesinin mi risk altında olacağını belirler. İzole (Isolated) ve Çapraz (Cross) marjin modları, sermaye verimliliği ile risk izolasyonu arasında iki farklı yaklaşım sunar.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: Teminat Sınırlandırması Neden Önemlidir?",
+      "paragraphs": [
+        "Türev borsalarında kaldıraçlı bir pozisyon açabilmek için başlangıç teminatı (initial margin) yatırılır. Piyasa beklentinizin tersine hareket ettiğinde, zararı karşılamak üzere sistemin talep ettiği asgari seviyeye bakım teminatı (maintenance margin) denir. Marjin modu, bu teminatın hangi havuzdan çekileceğini tanımlar.",
+        "İzole marjin modunda her pozisyon için ayrılan teminat o pozisyona kilitlenir. Pozisyon tasfiye (likidasyon) olursa yalnızca o işleme tahsis edilen bakiye kaybedilir; vadeli cüzdanınızdaki diğer fonlar etkilenmez. Çapraz marjin modunda ise vadeli işlem cüzdanındaki tüm kullanılabilir bakiye, açık pozisyonların tamamı için ortak teminat havuzu görevi görür."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-margin",
+        "cme-margin"
+      ]
+    },
+    {
+      "heading": "Likidasyon Mesafesi ve Sermaye Hesaplaması",
+      "paragraphs": [
+        "Varsayımsal bir senaryo üzerinden iki modun farkını inceleyelim: Vadeli cüzdanınızda toplam 2.000 dolar bulunduğunu ve 10x kaldıraçla 500 dolar teminat ayırarak 5.000 dolar büyüklüğünde bir pozisyon açtığınızı varsayalım. İzole marjin seçiliyse, pozisyon yaklaşık yüzde 10 civarı ters fiyat hareketinde (bakım teminatı payı düşüldükten sonra) tasfiye olur ve maksimum kaybınız 500 dolar ile sınırlı kalır; cüzdandaki 1.500 dolar korunur.",
+        "Aynı işlem Çapraz marjin modunda açıldığında, cüzdandaki kalan 1.500 dolar da pozisyonun arkasındaki teminat desteğine dahil olur. Bu durum likidasyon fiyatını çok daha uzağa taşır (toplam 2.000 dolarlık teminatla etkin kaldıraç 2,5x seviyesine iner). Ancak fiyat çok sert düşer ve likidasyon gerçekleşirse, yalnızca 500 dolar değil cüzdandaki 2.000 doların tamamı sıfırlanabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-margin",
+        "bybit-margin"
+      ]
+    },
+    {
+      "heading": "Pratikte Hangi Mod Ne Zaman Tercih Edilir?",
+      "paragraphs": [
+        "İzole ve çapraz marjin seçimi, işlem stratejisinin süresine, aynı anda açık tutulan pozisyon sayısına ve hedge (korunma) kullanımına göre değişir. Birbirini dengeleyen zıt yönlü pozisyonlar taşınırken çapraz marjin, bir pozisyondaki gerçekleşmemiş kârın diğer pozisyonun teminatını desteklemesine imkan tanır.",
+        "İki modun pratik kullanım kriterleri şu şekilde özetlenebilir:"
+      ],
+      "bullets": [
+        "İzole Marjin: Yüksek oynaklıklı varlıklarda, kısa vadeli spekülatif işlemlerde ve maksimum kaybı baştan kesin olarak sınırlamak istendiğinde tercih edilir.",
+        "Çapraz Marjin: Düşük kaldıraçlı uzun vadeli pozisyonlarda veya birbiriyle ilişkili hedge (örneğin bir varlıkta long, diğerinde short) stratejilerinde kullanılır.",
+        "Otomatik Marjin Ekleme: İzole modda bazı borsaların sunduğu 'otomatik teminat ekleme' özelliği açık bırakılırsa, izole pozisyon fiilen çapraz gibi davranarak cüzdanı tüketebilir.",
+        "Çoklu Varlık Modu: Çapraz marjin, farklı teminat varlıklarının (örneğin USDT ve USDC) tek havuzda birleştirilmesine olanak tanıyabilir."
+      ],
+      "sourceIds": [
+        "bybit-margin",
+        "cme-margin"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Çapraz marjin modunda yapılan en büyük hata, 'likidasyon fiyatım çok uzakta, güvendeyim' düşüncesiyle stop-loss emri kullanmamaktır. Beklenmedik bir piyasa çöküşünde veya yüksek korelasyonlu varlıkların aynı anda düşmesiyle birden fazla pozisyon ortak teminat havuzunu hızla eritir ve tüm hesabın tasfiyesine yol açar.",
+        "İzole marjin modunda ise aşırı yüksek kaldıraç seçimiyle teminatın çok dar tutulması, piyasadaki kısa süreli iğne (wick) hareketlerinde pozisyonun gereksiz yere likide olmasına neden olur. Her iki modda da kaldıraç oranı değil, toplam hesap bakiyesine göre belirlenen pozisyon büyüklüğü gerçek riski belirler."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-margin",
+        "bybit-margin"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Açık bir pozisyonda izole ve çapraz marjin modu sonradan değiştirilebilir mi?",
+      "answer": "Çoğu borsada pozisyon açıkken ve açık emir bulunmuyorken marjin modu değiştirilebilir; ancak çaprazdan izoleye geçerken pozisyonun yeni izole teminatını karşılayacak serbest bakiye bulunması gerekir."
+    },
+    {
+      "question": "Çapraz marjinde bir pozisyonun kârı diğerinin teminatını kurtarır mı?",
+      "answer": "Evet. Çapraz marjin modunda gerçekleşmemiş kârlar (Unrealized PnL) genellikle ortak teminat havuzuna katkı sağlar ve diğer açık pozisyonların likidasyon riskini azaltabilir."
+    },
+    {
+      "question": "Yeni başlayanlar için hangi marjin modu daha güvenlidir?",
+      "answer": "Risk izolasyonu açısından izole marjin, kaybı yalnızca o pozisyona ayrılan tutarla sınırladığı için hesap genelini koruma konusunda daha öngörülebilir bir yapı sunar."
+    }
+  ],
+  "hero": "/rehber-gorseller/izole-ve-capraz-marjin-farki-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/izole-ve-capraz-marjin-farki-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/izole-ve-capraz-marjin-farki-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "İzole (Isolated) ve Çapraz (Cross) marjin arasındaki farklar — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "izole marjin nedir",
+    "çapraz marjin nedir",
+    "isolated vs cross margin",
+    "vadeli işlem teminat modu",
+    "likidasyon riski",
+    "bakım teminatı",
+    "kaldıraçlı işlem marjin",
+    "hesap bakiyesi koruma",
+    "türev piyasası teminat"
+  ],
+  "summary": "İzole marjin her pozisyonun riskini kendi teminatıyla sınırlandırırken, çapraz marjin tüm cüzdan bakiyesini ortak teminat havuzu olarak kullanır. Seçim, sermaye verimliliği ile hesap koruma önceliğine göre yapılır.",
+  "sources": [
+    {
+      "id": "binance-margin",
+      "title": "Binance Academy — Isolated Margin vs. Cross Margin",
+      "url": "https://academy.binance.com/en/articles/what-is-the-difference-between-isolated-margin-and-cross-margin",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bybit-margin",
+      "title": "Bybit Learn — Cross Margin vs. Isolated Margin",
+      "url": "https://learn.bybit.com/trading/cross-margin-vs-isolated-margin/",
+      "organization": "Bybit Learn",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "cme-margin",
+      "title": "CME Group — Understanding Margin Mechanics",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed",
+      "organization": "CME Group",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "kaldirac-ve-likidasyon-fiyati",
+    "marjin-cagrisi-ve-likidasyon-farki",
+    "kaldirac-pozisyon-boyutu"
+  ]
+}

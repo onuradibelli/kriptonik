@@ -1,0 +1,134 @@
+{
+  "slug": "impermanent-loss-gecici-kayip-nedir",
+  "title": "Impermanent Loss (geçici kayıp) nedir? Örnek hesaplama rehberi",
+  "description": "Impermanent loss (geçici kayıp) nedir, AMM likidite havuzlarında nasıl hesaplanır? Varsayımsal sayısal örnekler ve temel risk yönetimi rehberi.",
+  "category": "DeFi & Web3",
+  "intro": "Merkeziyetsiz borsa havuzlarına likidite sağlayan kullanıcıların en sık karşılaştığı kavramlardan biri impermanent loss, yani geçici kayıptır. Bu olgu, havuzdaki iki varlığın birbirine göre fiyatının değişmesi sonucunda likidite sağlayıcının elindeki toplam değerin, varlıkları hiç havuza koymadan cüzdanda tutma senaryosunun altında kalmasını ifade eder. Matematiksel mekanizmayı anlamak, havuz getirilerini değerlendirirken yanılsamaya düşmemek için kritik önem taşır.",
+  "sections": [
+    {
+      "heading": "Impermanent Loss nedir ve neden oluşur?",
+      "paragraphs": [
+        "Otomatik piyasa yapıcı (AMM) havuzları dış piyasalardaki fiyatları doğrudan takip etmez; fiyatlar yalnızca havuz içi rezerv oranından türetilir. Dış piyasada havuzdaki tokenlardan birinin fiyatı yükseldiğinde veya düştüğünde, arbitrajcılar aradaki fiyat farkından yararlanmak için havuzla işlem yapar. Bu süreçte havuz, değeri artan varlıktan bir kısmını dışarı verirken değeri görece düşen varlıktan daha fazla biriktirir.",
+        "Sonuç olarak likidite sağlayıcının havuzdaki payı otomatik olarak yeniden dengelenir. Fiyat eski giriş oranına birebir dönerse bu değer farkı ortadan kalktığı için kayıp 'geçici' (impermanent) olarak adlandırılır; ancak likidite sağlayıcı fiyat ayrışmışken havuzdan çıkış yaparsa söz konusu fark kalıcı hale gelir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-il",
+        "chainlink-il"
+      ]
+    },
+    {
+      "heading": "Matematiksel mantık ve varsayımsal hesaplama örneği",
+      "paragraphs": [
+        "Standart sabit çarpım (x * y = k) formülüne sahip %50/%50 ağırlıklı bir havuzda geçici kayıp oranı, varlıklar arasındaki göreli fiyat değişim çarpanı r üzerinden hesaplanır: Kayıp Oranı = [2 * karekök(r) / (1 + r)] - 1. Fiyat değişimi her iki yönde (yükseliş veya düşüş) gerçekleştiğinde formül negatif sonuç verir; yani havuzda tutmak, varlıkları sadece cüzdanda bekletmeye kıyasla matematiksel olarak daha düşük bir portföy değeri üretir.",
+        "Varsayımsal bir örnek ele alalım: Bir kullanıcının 1 ETH fiyatının 2.000 USDC olduğu anda havuza 1 ETH ve 2.000 USDC (toplam 4.000 USDC değerinde) eklediğini varsayalım. Dış piyasada ETH fiyatı iki katına çıkarak 4.000 USDC'ye ulaştığında (r = 2), arbitraj işlemleri sonrası havuzdaki kullanıcı payı yaklaşık 0,7071 ETH ve 2.828,4 USDC olarak dengelenir; toplam havuz değeri 5.656,8 USDC olur. Oysa kullanıcı varlıkları havuza hiç koymayıp cüzdanında tutsaydı 1 ETH + 2.000 USDC = 6.000 USDC değerine sahip olacaktı; aradaki yaklaşık 343,2 USDC (%5,72) fark işlem ücretleri hariç geçici kaybı gösterir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-il",
+        "uniswap-v3-il"
+      ]
+    },
+    {
+      "heading": "Pratikte geçici kayıp riski nasıl okunur?",
+      "paragraphs": [
+        "Geçici kayıp tek başına mutlak bir zarar anlamına gelmez; çünkü likidite sağlayıcılar havuzda gerçekleşen her takas işleminden komisyon payı kazanır. Bir havuzun net performansını değerlendirmek için işlem ücretlerinden gelen getirinin, göreli fiyat ayrışmasının yarattığı geçici kaybı karşılayıp karşılamadığına bakılmalıdır. Ayrıca farklı varlık çiftleri aynı oranda geçici kayıp üretmez.",
+        "Pratikte havuz seçimi ve izleme aşamasında şu noktalar dikkate alınır:"
+      ],
+      "bullets": [
+        "Fiyat korelasyonu: Aynı varlığa çıpalı stablecoin çiftleri (örneğin USDC/DAI) çok düşük fiyat ayrışması gösterdiğinden geçici kayıp riski sınırlıdır.",
+        "Volatilite ve fiyat çarpanı: Fiyat oranının 2 kat değişmesi %5,7, 5 kat değişmesi ise işlem ücretleri hariç yaklaşık %25,5 geçici kayba yol açar.",
+        "Konsantre likidite aralığı: Dar fiyat aralığında likidite sunmak ücret payını artırabilir ancak fiyat aralık dışına çıktığında geçici kayıp etkisi hızlanır.",
+        "Net getiri hesabı: Gösterilen APR yalnızca ücreti yansıtır; gerçek karşılaştırma her zaman 'havuzda tutma' ile 'cüzdanında bekletme (HODL)' arasında yapılır."
+      ],
+      "sourceIds": [
+        "binance-il",
+        "chainlink-il",
+        "uniswap-v3-il"
+      ]
+    },
+    {
+      "heading": "Riskler, sınırlar ve sık yapılan hatalar",
+      "paragraphs": [
+        "En yaygın hata, geçici kaybın yalnızca tokenlardan birinin fiyatı düştüğünde oluştuğunu sanmaktır. Oysa yukarıdaki varsayımsal örnekte görüldüğü gibi, varlıklardan birinin fiyatı sert yükseldiğinde de geçici kayıp doğar; çünkü havuz yükselen varlığı satıp sabit veya daha yavaş hareket eden varlığı biriktirir. Tek yönlü güçlü trend dönemlerinde likidite sağlayıcılar, yükseliş potansiyelinin bir kısmını erken devretmiş olur.",
+        "Bir diğer hata, teşvik amaçlı dağıtılan ek protokol tokenlarının (liquidity mining) geçici kaybı her zaman telafi edeceğini varsaymaktır. Teşvik tokenlarının piyasa değeri düştüğünde veya emisyonlar azaldığında, yüksek görünen yıllık getiri oranları hızla eriyebilir ve likidite sağlayıcı net bazda daha düşük bir değerle çıkış yapmak zorunda kalabilir."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "chainlink-il",
+        "uniswap-v3-il"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Impermanent loss yaşandığında anapara dolar bazında mutlaka erir mi?",
+      "answer": "Hayır. Havuzdaki iki varlığın fiyatı birlikte yükselirse toplam dolar değeri artabilir. Geçici kayıp, dolar bazında zarar etmekten ziyade, varlıkları havuza koymayıp cüzdanda tutmaya göre oluşan fırsat maliyeti farkını ölçer."
+    },
+    {
+      "question": "Tek taraflı (single-sided) likidite sağlama geçici kaybı tamamen bitirir mi?",
+      "answer": "Hayır. Kullanıcı tek varlık yatırsa bile protokol arka planda varlığın yarısını diğer tokena dönüştürür veya belirli fiyat aralığında takas mekanizması kurar. Dolayısıyla göreli fiyat hareketine bağlı yeniden dengeleme riski devam eder."
+    },
+    {
+      "question": "Geçici kayıp ne zaman kalıcı hale gelir?",
+      "answer": "Likidite sağlayıcı, havuzdaki varlıkların fiyat oranı giriş anındakinden farklıyken likiditesini havuzdan çektiğinde (LP pozisyonunu kapattığında) geçici kayıp gerçekleşmiş ve kalıcı hale gelmiş olur."
+    }
+  ],
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "hero": "/rehber-gorseller/impermanent-loss-gecici-kayip-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/impermanent-loss-gecici-kayip-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/impermanent-loss-gecici-kayip-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "Impermanent Loss (geçici kayıp) nedir? Örnek hesaplama rehberi — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "imageTopic": "impermanent-loss",
+  "readMinutes": 5,
+  "keywords": [
+    "impermanent loss nedir",
+    "geçici kayıp hesaplama",
+    "likidite havuzu riskleri",
+    "AMM geçici kayıp",
+    "DeFi likidite sağlama",
+    "HODL vs LP",
+    "konsantre likidite riski",
+    "geçici kayıp formülü"
+  ],
+  "summary": "Impermanent loss (geçici kayıp), AMM likidite havuzlarındaki varlıkların göreli fiyat değişimi nedeniyle havuz payının değerinin varlıkları cüzdanda tutma senaryosundan geri kalmasıdır. İşlem ücretleri bu farkı dengelemeye çalışsa da fiyat ayrışması büyüdüğünde risk belirginleşir.",
+  "sources": [
+    {
+      "id": "binance-il",
+      "title": "Binance Academy — Impermanent Loss Explained",
+      "url": "https://academy.binance.com/en/articles/impermanent-loss-explained",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "chainlink-il",
+      "title": "Chainlink Education — What Is Impermanent Loss?",
+      "url": "https://chain.link/education-hub/what-is-impermanent-loss",
+      "organization": "Chainlink",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "uniswap-v3-il",
+      "title": "Uniswap Docs — Concentrated Liquidity Concepts",
+      "url": "https://docs.uniswap.org/concepts/protocol/concentrated-liquidity",
+      "organization": "Uniswap Labs",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "slipaj-spread-fiyat-etkisi",
+    "staking-likit-staking-restaking",
+    "gas-ucreti-optimizasyonu"
+  ],
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Kripto hesaplama araçları"
+  }
+}

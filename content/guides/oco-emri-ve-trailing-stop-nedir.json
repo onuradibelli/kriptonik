@@ -1,0 +1,133 @@
+{
+  "slug": "oco-emri-ve-trailing-stop-nedir",
+  "title": "OCO emri ve Trailing Stop (takip eden zarar durdur) nasıl çalışır?",
+  "description": "OCO (biri diğerini iptal eden) emir ve Trailing Stop nasıl kullanılır? Otomatik kâr alma, zarar durdurma ve geri çekilme yüzdesi hesabını öğrenin.",
+  "category": "Risk Yönetimi",
+  "readMinutes": 5,
+  "relatedTool": {
+    "href": "/hesaplayici/",
+    "label": "Pozisyon risk hesaplayıcı"
+  },
+  "intro": "Ekran başında sürekli fiyat izlemeden pozisyon yönetmek, gelişmiş koşullu emir türlerinin temel amacıdır. OCO (One-Cancels-the-Other) ve Trailing Stop (takip eden zarar durdur) emirleri, hem olası zararları sınırlandırmak hem de trend yönündeki hareketlerde kârı korumak için tasarlanmıştır. Bu rehberde iki emir mekanizmasının işleyiş mantığını ve pratik sınırlarını ele alıyoruz.",
+  "sections": [
+    {
+      "heading": "Temel Kavram: OCO ve Trailing Stop Hangi Sorunu Çözer?",
+      "paragraphs": [
+        "Açık bir pozisyonda aynı anda hem kâr alma (take-profit) hem de zarar durdurma (stop-loss) hedefi belirlemek istediğinizde, standart spot piyasalarda iki ayrı satış emri girmek bakiyeyi ikiye bölmenizi gerektirir. OCO (Biri Diğerini İptal Eden) emri bu sorunu çözer: Tek bir bakiye üzerinden aynı anda bir limit emri ve bir stop-limit emri tanımlamanıza olanak tanır; biri tetiklendiğinde diğeri otomatik olarak iptal edilir.",
+        "Trailing Stop ise sabit bir stop seviyesinin aksine, fiyat sizin lehinize hareket ettikçe stop noktasını belirli bir mesafeden takip ederek yukarı (long pozisyonda) veya aşağı (short pozisyonda) taşır. Böylece trend devam ederken pozisyonda kalınır, ancak fiyat belirlenen geri çekilme oranını aştığında işlem otomatik olarak kapatılır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-oco",
+        "investopedia-trailing"
+      ]
+    },
+    {
+      "heading": "Matematiksel Çalışma Mantığı ve Varsayımsal Örnek",
+      "paragraphs": [
+        "OCO emrinde üç ana fiyat bulunur: Kâr alma limit fiyatı, stop tetikleme fiyatı ve stop-limit fiyatı. Varsayımsal bir örnekte, 100 dolardan alınan bir varlık için 120 dolara kâr alma limit emri, 92 dolara stop tetikleme ve 91,50 dolara stop-limit emri tanımlanabilir. Fiyat 120 dolara ulaşırsa satış gerçekleşir ve 92 dolarlık stop emri sistemden silinir.",
+        "Trailing Stop'ta ise temel parametre 'geri çekilme oranı' (callback rate) veya sabit fiyat mesafesidir. Varsayımsal olarak 100 dolardan açılan bir pozisyonda yüzde 5 geri çekilme ile Trailing Stop kurulduğunu düşünelim. Fiyat 120 dolara yükselirse stop seviyesi otomatik olarak 120 × 0,95 = 114 dolara taşınır. Fiyat 120 dolardan 114 dolara gerilediğinde emir tetiklenir; ancak fiyat hiç yükselmeden 95 dolara düşerse ilk belirlenen yüzde 5'lik sınırda pozisyon kapatılır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-oco",
+        "bybit-trailing"
+      ]
+    },
+    {
+      "heading": "Pratikte Kurulum ve Uygulama İlkeleri",
+      "paragraphs": [
+        "OCO ve Trailing Stop emirlerini kurarken varlığın olağan oynaklık (volatilite) aralığını hesaba katmak kritik önem taşır. Çok dar belirlenen bir geri çekilme yüzdesi, ana trend bozulmasa bile sıradan bir piyasa gürültüsünde pozisyonun erken kapanmasına neden olabilir.",
+        "Sağlıklı bir koşullu emir kurulumunda şu adımlar izlenir:"
+      ],
+      "bullets": [
+        "Aktivasyon Fiyatı Belirleme: Trailing Stop kullanırken takibin hemen değil, fiyat belirli bir kâr eşiğine ulaştıktan sonra başlaması için aktivasyon fiyatı tanımlanabilir.",
+        "Volatilite Uyumu: Geri çekilme oranı (örneğin %3 veya %8), varlığın ortalama mum fitil boylarına göre seçilmelidir.",
+        "OCO Limit Aralığı: OCO içindeki stop-limit ayağında tetikleme ve limit fiyatı arasında makul bir kayma payı bırakılmalıdır.",
+        "Bakiye Kontrolü: OCO emri iptal edilmeden manuel satış yapılmak istenirse önce açık OCO emrinin kapatılması gerekir."
+      ],
+      "sourceIds": [
+        "bybit-trailing",
+        "investopedia-trailing"
+      ]
+    },
+    {
+      "heading": "Riskler, Sınırlar ve Sık Yapılan Hatalar",
+      "paragraphs": [
+        "Trailing Stop emirleri genellikle tetiklendiğinde piyasa emri olarak çalışır. Ani likidite boşluklarının yaşandığı sert düşüşlerde, tetikleme fiyatının oldukça altında bir ortalama fiyatla eşleşme (slippage) riski mevcuttur.",
+        "OCO emirlerinde ise en sık yapılan hata, stop ayağındaki limit fiyatını tetikleme fiyatıyla birebir aynı girmektir. Piyasa sert düştüğünde fiyat limit kademesini hızla geçebilir ve stop emri gerçekleşmeden açık kalabilir; bu durumda üstteki kâr alma emri iptal olmuş olsa bile pozisyon korumasız kalır."
+      ],
+      "bullets": [],
+      "sourceIds": [
+        "binance-oco",
+        "investopedia-trailing"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "OCO emri vadeli işlemlerde (Futures) de kullanılabilir mi?",
+      "answer": "Vadeli işlemlerde pozisyon açarken aynı anda Take Profit ve Stop Loss tanımlamak teknik olarak OCO mantığıyla çalışır; biri tetiklendiğinde diğeri otomatik olarak iptal edilir."
+    },
+    {
+      "question": "Trailing Stop fiyatı ters yönde de takip eder mi?",
+      "answer": "Hayır. Trailing Stop yalnızca pozisyonun lehine olan hareketlerde stop seviyesini günceller. Fiyat tersine döndüğünde stop seviyesi en son ulaşılan zirve veya dip noktasına göre sabit kalır."
+    },
+    {
+      "question": "Geri çekilme yüzdesi (Callback Rate) ne kadar olmalıdır?",
+      "answer": "Evrensel bir oran yoktur. Kısa vadeli ve düşük oynaklıklı paritelerde %1-%2 aralığı kullanılırken, yüksek oynaklıklı altcoinlerde gürültüye yakalanmamak için daha geniş oranlar tercih edilir."
+    }
+  ],
+  "hero": "/rehber-gorseller/oco-emri-ve-trailing-stop-nedir-kapak-v2.webp",
+  "thumbnail": "/rehber-gorseller/oco-emri-ve-trailing-stop-nedir-kucuk-v2.webp",
+  "socialImage": "/rehber-gorseller/oco-emri-ve-trailing-stop-nedir-sosyal-v2.png",
+  "heroWidth": 1200,
+  "heroHeight": 630,
+  "imageVersion": "kriptonik-watermark-v2",
+  "heroAlt": "OCO emri ve Trailing Stop (takip eden zarar durdur) nasıl çalışır? — Kriptonik logolu, başlıklı ve filigranlı temsili editoryal kapak.",
+  "publishedAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "reviewedAt": "2026-11-26",
+  "author": "Kriptonik Araştırma",
+  "status": "published",
+  "keywords": [
+    "oco emri nedir",
+    "trailing stop nedir",
+    "takip eden zarar durdur",
+    "biri diğerini iptal eden emir",
+    "otomatik stop loss",
+    "callback rate nedir",
+    "kripto koşullu emirler",
+    "risk yönetimi emirleri",
+    "take profit stop loss"
+  ],
+  "summary": "OCO emri tek bakiye ile eş zamanlı kâr alma ve zarar durdurma emri kurmayı sağlar. Trailing Stop ise fiyat lehinize ilerledikçe stop seviyesini otomatik güncelleyerek trend takibini kolaylaştırır.",
+  "sources": [
+    {
+      "id": "binance-oco",
+      "title": "Binance Academy — What Is an OCO Order?",
+      "url": "https://academy.binance.com/en/articles/what-is-an-oco-order",
+      "organization": "Binance Academy",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "bybit-trailing",
+      "title": "Bybit Learn — What Is a Trailing Stop Order?",
+      "url": "https://learn.bybit.com/trading/what-is-a-trailing-stop-order/",
+      "organization": "Bybit Learn",
+      "accessedAt": "2026-11-26"
+    },
+    {
+      "id": "investopedia-trailing",
+      "title": "Investopedia — Trailing Stop Order Definition and Examples",
+      "url": "https://www.investopedia.com/terms/t/trailingstop.asp",
+      "organization": "Investopedia",
+      "accessedAt": "2026-11-26"
+    }
+  ],
+  "relatedGuides": [
+    "kaldirac-pozisyon-boyutu",
+    "marjin-cagrisi-ve-likidasyon-farki",
+    "kaldirac-ve-likidasyon-fiyati"
+  ]
+}
