@@ -2,6 +2,9 @@ import {
   handleTelegramWebhook,
   setupTelegramAdminBot,
   getActiveManualAnnouncements,
+  getNewsArticleBySlug,
+  getNewsList,
+  mainMenuKeyboard,
 } from './src/lib/telegram-admin.ts';
 import {loadWhaleEvm} from './src/lib/whale-evm.ts';
 import {
@@ -543,6 +546,7 @@ async function handleDeployDone(request, env, url) {
         text,
         parse_mode: 'HTML',
         disable_web_page_preview: true,
+        reply_markup: mainMenuKeyboard(),
       }),
     }).catch(() => {});
   }
@@ -1136,6 +1140,72 @@ async function handleCspReport(request, env) {
 
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({ ok: true, ts: Date.now() }), { headers: JSON_HEADERS });
+    }
+
+    if (url.pathname === '/api/news') {
+      const slug = url.searchParams.get('slug');
+      if (slug) {
+        const article = await getNewsArticleBySlug(env.LIQ_DB, slug);
+        if (!article) return Response.json({ ok: false, error: 'Not found' }, { status: 404, headers: JSON_HEADERS });
+        return Response.json({ ok: true, article }, { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+      }
+      const items = await getNewsList(env.LIQ_DB, 30);
+      return Response.json({ ok: true, items }, { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+    }
+
+    if (url.pathname === '/api/haber-gorsel') {
+      const fileId = url.searchParams.get('id') || '';
+      if (!fileId || !env.TELEGRAM_BOT_TOKEN) {
+        return new Response('Not found', { status: 404 });
+      }
+      try {
+        const metaRes = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/getFile?file_id=${encodeURIComponent(fileId)}`);
+        const meta: any = await metaRes.json();
+        const filePath = meta?.result?.file_path;
+        if (!filePath) return new Response('Not found', { status: 404 });
+        const imgRes = await fetch(`https://api.telegram.org/file/bot${env.TELEGRAM_BOT_TOKEN}/${filePath}`);
+        if (!imgRes.ok) return new Response('Upstream error', { status: 502 });
+        const headers = new Headers();
+        headers.set('Content-Type', imgRes.headers.get('Content-Type') || 'image/jpeg');
+        headers.set('Cache-Control', 'public, max-age=86400');
+        return new Response(imgRes.body, { status: 200, headers });
+      } catch {
+        return new Response('Error', { status: 500 });
+      }
+    }
+
+    // Dinamik haber sayfaları (/haber/<slug>/) — /haber/oku/ statik şablonunu D1 meta etiketleriyle sunar
+    if (url.pathname.startsWith('/haber/') && url.pathname !== '/haber/' && !url.pathname.startsWith('/haber/oku')) {
+      const slug = url.pathname.replace(/^\/haber\//, '').replace(/\/+$/, '');
+      if (slug && !slug.includes('.')) {
+        const shellUrl = new URL('/haber/oku/index.html', url.origin);
+        const shellRes = await env.ASSETS.fetch(new Request(shellUrl.toString()));
+        if (shellRes.ok) {
+          const article = await getNewsArticleBySlug(env.LIQ_DB, slug);
+          if (article) {
+            let html = await shellRes.text();
+            const esc = (v: string) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const title = esc(`${article.title} | Kriptonik`);
+            const desc = esc(article.summary);
+            const ogImg = article.image_url ? esc(`https://kriptonik.com${article.image_url}`) : 'https://kriptonik.com/og-image.png?v=2';
+            html = html
+              .replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`)
+              .replace(/<meta name="description" content="[^"]*"/i, `<meta name="description" content="${desc}"`)
+              .replace(/<meta property="og:title" content="[^"]*"/i, `<meta property="og:title" content="${title}"`)
+              .replace(/<meta property="og:description" content="[^"]*"/i, `<meta property="og:description" content="${desc}"`)
+              .replace(/<meta property="og:image" content="[^"]*"/i, `<meta property="og:image" content="${ogImg}"`)
+              .replace(/<meta name="twitter:image" content="[^"]*"/i, `<meta name="twitter:image" content="${ogImg}"`);
+            return new Response(html, {
+              status: 200,
+              headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+            });
+          }
+          return new Response(shellRes.body, {
+            status: 200,
+            headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+          });
+        }
+      }
     }
 
     // Statik asset'ler ve 404 sayfası ASSETS binding'e delege edilir
