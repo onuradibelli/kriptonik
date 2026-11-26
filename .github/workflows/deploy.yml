@@ -91,6 +91,8 @@ jobs:
         run: |
           curl -s -X POST "https://kriptonik.com/api/deploy-done?status=success&message=deploy-ok" \
             -H "Authorization: Bearer ${{ secrets.DEPLOY_WEBHOOK_SECRET }}" > /dev/null || true
+          curl -s -X POST "https://kriptonik.com/api/telegram/setup" \
+            -H "x-broadcast-secret: ${{ secrets.BROADCAST_SECRET }}" > /dev/null || true
       - name: Deploy durumunu D1'e yaz (hata)
         if: failure()
         run: |

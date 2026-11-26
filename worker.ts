@@ -1,3 +1,8 @@
+import {
+  handleTelegramWebhook,
+  setupTelegramAdminBot,
+  getActiveManualAnnouncements,
+} from './src/lib/telegram-admin.ts';
 import {loadWhaleEvm} from './src/lib/whale-evm.ts';
 import {
   buildDailyBriefPayload,
@@ -820,6 +825,16 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/telegram-webhook') {
+      return handleTelegramWebhook(request, env);
+    }
+    if (url.pathname === '/api/telegram/setup') {
+      const secret = url.searchParams.get('secret') || request.headers.get('x-broadcast-secret');
+      if (env.BROADCAST_SECRET && secret !== env.BROADCAST_SECRET) {
+        return Response.json({ ok: false, error: 'unauthorized' }, { status: 401, headers: JSON_HEADERS });
+      }
+      return setupTelegramAdminBot(env);
+    }
     if (url.pathname === '/api/broadcast/daily-brief') {
       try {
         const job = (url.searchParams.get('job') as BroadcastJobKey) || 'morning_cockpit';
@@ -927,8 +942,12 @@ export default {
 
 
     if (url.pathname === '/api/announcements-live') {
-      const result = await generateAutoNews(env);
-      return new Response(JSON.stringify({ items: result.items, debug: result.debug, source: 'auto-generated-live' }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
+      const [result, manualItems] = await Promise.all([
+        generateAutoNews(env),
+        getActiveManualAnnouncements(env.LIQ_DB, 5),
+      ]);
+      const items = [...manualItems, ...(result.items || [])];
+      return new Response(JSON.stringify({ items, debug: result.debug, source: 'auto-generated-live' }), { headers: { ...JSON_HEADERS, 'Cache-Control': 'no-store' } });
     }
 
     if (url.pathname === '/api/performance') return handlePerformance(env, url);
