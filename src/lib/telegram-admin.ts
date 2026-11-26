@@ -3,6 +3,8 @@ import {
   getBroadcastPayload,
   sendTelegramMessage,
   sendTelegramPhoto,
+  sendBufferPost,
+  sendTweet,
   type BroadcastJobKey,
 } from './broadcast.ts';
 
@@ -12,6 +14,14 @@ export interface TelegramAdminEnv {
   TELEGRAM_CHAT_ID?: string;
   ADMIN_TELEGRAM_CHAT_ID?: string;
   BROADCAST_SECRET?: string;
+  BUFFER_API_TOKEN?: string;
+  BUFFER_CHANNEL_ID?: string;
+  CF_API_TOKEN?: string;
+  CF_ZONE_ID?: string;
+  TWITTER_API_KEY?: string;
+  TWITTER_API_SECRET?: string;
+  TWITTER_ACCESS_TOKEN?: string;
+  TWITTER_ACCESS_SECRET?: string;
 }
 
 const DEFAULT_ADMIN_ID = '815835342';
@@ -55,10 +65,126 @@ export function getTodayEduSchedule(todayUtc: string): { active: boolean; utcHou
   return { active, utcHour, utcMin, tsiTime };
 }
 
+function escapeHtml(s: string): string {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function slugifyTr(text: string): string {
+  const map: Record<string, string> = {
+    ç: 'c', ğ: 'g', ı: 'i', İ: 'i', ö: 'o', ş: 's', ü: 'u',
+    Ç: 'c', Ğ: 'g', I: 'i', Ö: 'o', Ş: 's', Ü: 'u',
+  };
+  const base = text
+    .split('')
+    .map((c) => map[c] || c)
+    .join('')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+  const suffix = Date.now().toString(36).slice(-4);
+  return `${base || 'haber'}-${suffix}`;
+}
+
+async function tgCall(token: string, method: string, body: Record<string, unknown>) {
+  const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return res.json().catch(() => null);
+}
+
+async function sendOrEdit(
+  token: string,
+  chatId: string,
+  messageId: number | undefined,
+  text: string,
+  replyMarkup?: Record<string, unknown>
+) {
+  const payload: Record<string, unknown> = {
+    chat_id: chatId,
+    text,
+    parse_mode: 'HTML',
+    disable_web_page_preview: true,
+    ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+  };
+  if (messageId) {
+    const res = await tgCall(token, 'editMessageText', { ...payload, message_id: messageId });
+    if (res?.ok) return res;
+  }
+  return tgCall(token, 'sendMessage', payload);
+}
+
+// ---------- D1 Tables & KV Helpers ----------
+
 export async function ensureBroadcastSettingsTable(db: any) {
   await db
+    .prepare('CREATE TABLE IF NOT EXISTS broadcast_settings (job_key TEXT PRIMARY KEY, enabled INTEGER DEFAULT 1, updated_at INTEGER)')
+    .run();
+}
+
+export async function ensureBotKvTable(db: any) {
+  await db
+    .prepare('CREATE TABLE IF NOT EXISTS bot_kv (key TEXT PRIMARY KEY, value TEXT, updated_at INTEGER)')
+    .run();
+}
+
+async function kvGet(db: any, key: string): Promise<string | null> {
+  try {
+    await ensureBotKvTable(db);
+    const row = await db.prepare('SELECT value FROM bot_kv WHERE key = ?').bind(key).first();
+    return row ? String(row.value) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function kvSet(db: any, key: string, value: string) {
+  await ensureBotKvTable(db);
+  await db
+    .prepare('INSERT OR REPLACE INTO bot_kv (key, value, updated_at) VALUES (?, ?, ?)')
+    .bind(key, value, Date.now())
+    .run();
+}
+
+export async function ensureNewsTables(db: any) {
+  await db
     .prepare(
-      'CREATE TABLE IF NOT EXISTS broadcast_settings (job_key TEXT PRIMARY KEY, enabled INTEGER DEFAULT 1, updated_at INTEGER)'
+      `CREATE TABLE IF NOT EXISTS news_articles (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        slug TEXT UNIQUE NOT NULL,
+        title TEXT NOT NULL,
+        summary TEXT NOT NULL,
+        content TEXT NOT NULL,
+        category TEXT NOT NULL,
+        image_file_id TEXT,
+        image_url TEXT,
+        is_breaking INTEGER DEFAULT 1,
+        status TEXT DEFAULT 'published',
+        scheduled_at INTEGER,
+        created_at INTEGER NOT NULL
+      )`
+    )
+    .run();
+  // Safe migrations for pre-existing news_articles table
+  await db.prepare("ALTER TABLE news_articles ADD COLUMN status TEXT DEFAULT 'published'").run().catch(() => {});
+  await db.prepare('ALTER TABLE news_articles ADD COLUMN scheduled_at INTEGER').run().catch(() => {});
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS bot_drafts (
+        chat_id TEXT PRIMARY KEY,
+        step TEXT NOT NULL,
+        title TEXT,
+        content TEXT,
+        category TEXT,
+        image_file_id TEXT,
+        is_breaking INTEGER DEFAULT 1,
+        updated_at INTEGER NOT NULL
+      )`
     )
     .run();
 }
@@ -95,99 +221,13 @@ export async function isAutomationEnabled(db: any, jobKey: BroadcastJobKey): Pro
   }
 }
 
-function escapeHtml(s: string): string {
-  return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function slugifyTr(text: string): string {
-  const map: Record<string, string> = {
-    ç: 'c', ğ: 'g', ı: 'i', İ: 'i', ö: 'o', ş: 's', ü: 'u',
-    Ç: 'c', Ğ: 'g', I: 'i', Ö: 'o', Ş: 's', Ü: 'u',
-  };
-  const base = text
-    .split('')
-    .map((c) => map[c] || c)
-    .join('')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 60);
-  const suffix = Date.now().toString(36).slice(-4);
-  return `${base || 'haber'}-${suffix}`;
-}
-
-async function tgCall(token: string, method: string, body: Record<string, unknown>) {
-  const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  return res.json().catch(() => null);
-}
-
-/** Yeni mesaj spam'i yerine mevcut mesajı yerinde günceller; edit başarısızsa yeni mesaj atar. */
-async function sendOrEdit(
-  token: string,
-  chatId: string,
-  messageId: number | undefined,
-  text: string,
-  replyMarkup?: Record<string, unknown>
-) {
-  const payload: Record<string, unknown> = {
-    chat_id: chatId,
-    text,
-    parse_mode: 'HTML',
-    disable_web_page_preview: true,
-    ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
-  };
-  if (messageId) {
-    const res = await tgCall(token, 'editMessageText', { ...payload, message_id: messageId });
-    if (res?.ok) return res;
-  }
-  return tgCall(token, 'sendMessage', payload);
-}
-
-export async function ensureNewsTables(db: any) {
-  await db
-    .prepare(
-      `CREATE TABLE IF NOT EXISTS news_articles (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        slug TEXT UNIQUE NOT NULL,
-        title TEXT NOT NULL,
-        summary TEXT NOT NULL,
-        content TEXT NOT NULL,
-        category TEXT NOT NULL,
-        image_file_id TEXT,
-        image_url TEXT,
-        is_breaking INTEGER DEFAULT 1,
-        created_at INTEGER NOT NULL
-      )`
-    )
-    .run();
-  await db
-    .prepare(
-      `CREATE TABLE IF NOT EXISTS bot_drafts (
-        chat_id TEXT PRIMARY KEY,
-        step TEXT NOT NULL,
-        title TEXT,
-        content TEXT,
-        category TEXT,
-        image_file_id TEXT,
-        is_breaking INTEGER DEFAULT 1,
-        updated_at INTEGER NOT NULL
-      )`
-    )
-    .run();
-}
-
 export async function getNewsArticleBySlug(db: any, slug: string) {
   try {
     await ensureNewsTables(db);
     return await db
-      .prepare('SELECT id, slug, title, summary, content, category, image_file_id, image_url, is_breaking, created_at FROM news_articles WHERE slug = ? LIMIT 1')
+      .prepare(
+        "SELECT id, slug, title, summary, content, category, image_file_id, image_url, is_breaking, status, scheduled_at, created_at FROM news_articles WHERE slug = ? AND (status IS NULL OR status = 'published') LIMIT 1"
+      )
       .bind(slug)
       .first();
   } catch {
@@ -195,11 +235,14 @@ export async function getNewsArticleBySlug(db: any, slug: string) {
   }
 }
 
-export async function getNewsList(db: any, limit = 30) {
+export async function getNewsList(db: any, limit = 30, includeScheduled = false) {
   try {
     await ensureNewsTables(db);
+    const where = includeScheduled ? '' : "WHERE (status IS NULL OR status = 'published')";
     const rows = await db
-      .prepare('SELECT id, slug, title, summary, category, image_url, is_breaking, created_at FROM news_articles ORDER BY id DESC LIMIT ?')
+      .prepare(
+        `SELECT id, slug, title, summary, category, image_url, is_breaking, status, scheduled_at, created_at FROM news_articles ${where} ORDER BY id DESC LIMIT ?`
+      )
       .bind(limit)
       .all();
     return rows?.results || [];
@@ -213,7 +256,9 @@ export async function getActiveManualAnnouncements(db: any, limit = 5) {
     await ensureNewsTables(db);
     const cutoff = Date.now() - 48 * 3600_000;
     const rows = await db
-      .prepare('SELECT id, slug, title, category, created_at FROM news_articles WHERE is_breaking = 1 AND created_at >= ? ORDER BY id DESC LIMIT ?')
+      .prepare(
+        "SELECT id, slug, title, category, created_at FROM news_articles WHERE is_breaking = 1 AND (status IS NULL OR status = 'published') AND created_at >= ? ORDER BY id DESC LIMIT ?"
+      )
       .bind(cutoff, limit)
       .all();
     return (rows?.results || []).map((r: any) => ({
@@ -232,6 +277,41 @@ export async function getActiveManualAnnouncements(db: any, limit = 5) {
   }
 }
 
+// ---------- X (Twitter) Publishing Helper ----------
+
+async function postNewsToX(
+  env: TelegramAdminEnv,
+  title: string,
+  summary: string,
+  fullUrl: string,
+  imageUrl?: string
+): Promise<{ ok: boolean; error?: string }> {
+  const maxBody = 210;
+  const snippet = summary.length > maxBody ? summary.slice(0, maxBody - 3) + '...' : summary;
+  const tweetText = `🚨 ${title}\n\n${snippet}\n\n👉 ${fullUrl}\n#Kripto #Bitcoin`;
+
+  const bufferToken = env.BUFFER_API_TOKEN || 'oJGStmn-jrbiB6qRMOAWqqNLP7mAM5mlvhuJK1cZP0i';
+  const bufferChannel = env.BUFFER_CHANNEL_ID || '6afab208ece6dfde5fe0ae84';
+  if (bufferToken && bufferChannel) {
+    const res = await sendBufferPost(bufferToken, bufferChannel, tweetText, imageUrl || 'https://kriptonik.com/og-image.png?v=2');
+    if (res.ok) return { ok: true };
+  }
+  if (env.TWITTER_API_KEY && env.TWITTER_API_SECRET && env.TWITTER_ACCESS_TOKEN && env.TWITTER_ACCESS_SECRET) {
+    return sendTweet(
+      {
+        apiKey: env.TWITTER_API_KEY,
+        apiSecret: env.TWITTER_API_SECRET,
+        accessToken: env.TWITTER_ACCESS_TOKEN,
+        accessSecret: env.TWITTER_ACCESS_SECRET,
+      },
+      tweetText
+    );
+  }
+  return { ok: false, error: 'X/Buffer yapılandırılmamış' };
+}
+
+// ---------- Keyboards ----------
+
 export function mainMenuKeyboard() {
   return {
     inline_keyboard: [
@@ -245,7 +325,11 @@ export function mainMenuKeyboard() {
       ],
       [
         { text: '📊 Canlı Piyasa Özeti', callback_data: 'cb:ozet' },
+        { text: '📌 Sabit Pano', callback_data: 'cb:pano' },
+      ],
+      [
         { text: '🌐 Sistem & API Sağlığı', callback_data: 'cb:sistem' },
+        { text: '🧹 Önbellek Temizle', callback_data: 'cb:purge' },
       ],
       [
         { text: '🚀 Deploy Durumu', callback_data: 'cb:deploy' },
@@ -270,6 +354,250 @@ function broadcastMenuKeyboard() {
   return { inline_keyboard: rows };
 }
 
+// ---------- Feature Panels & Cron Jobs ----------
+
+export async function updatePinnedLiveBoard(env: TelegramAdminEnv, forceCreate = false): Promise<{ ok: boolean; error?: string }> {
+  const token = env.TELEGRAM_BOT_TOKEN;
+  const channelId = env.TELEGRAM_CHAT_ID;
+  if (!token || !channelId) return { ok: false, error: 'Bot veya kanal ID tanımlı değil' };
+
+  try {
+    const [bybitRes, btcturkRes, erRes] = await Promise.all([
+      fetch('https://api.bybit.com/v5/market/tickers?category=linear').then((r) => r.json()).catch(() => null),
+      fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY').then((r) => r.json()).catch(() => null),
+      fetch('https://open.er-api.com/v6/latest/USD').then((r) => r.json()).catch(() => null),
+    ]);
+    const list: any[] = bybitRes?.result?.list || [];
+    const pick = (s: string) => list.find((x) => x.symbol === s);
+    const btc = pick('BTCUSDT');
+    const eth = pick('ETHUSDT');
+    const sol = pick('SOLUSDT');
+
+    const fmtPx = (v: any) => (v ? `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '—');
+    const fmtPct = (v: any) => {
+      if (v === undefined || v === null) return '';
+      const n = Number(v) * 100;
+      return `${n >= 0 ? '🟢 +' : '🔴 '}${n.toFixed(2)}%`;
+    };
+    const btcFr = btc?.fundingRate ? `${(Number(btc.fundingRate) * 100).toFixed(4)}%` : '—';
+    const usdtTry = btcturkRes?.data?.[0]?.last ? `${Number(btcturkRes.data[0].last).toFixed(2)} ₺` : '—';
+    const usdTry = erRes?.rates?.TRY ? `${Number(erRes.rates.TRY).toFixed(2)} ₺` : '—';
+    const stamp = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+
+    const text = [
+      `📌 <b>KRİPTONİK CANLI PİYASA PANOSU</b>`,
+      `<i>Saatlik otomatik güncellenir · Son: ${stamp} TSİ</i>`,
+      ``,
+      `• <b>BTC:</b> ${fmtPx(btc?.lastPrice)} (${fmtPct(btc?.price24hPcnt)})`,
+      `• <b>ETH:</b> ${fmtPx(eth?.lastPrice)} (${fmtPct(eth?.price24hPcnt)})`,
+      `• <b>SOL:</b> ${fmtPx(sol?.lastPrice)} (${fmtPct(sol?.price24hPcnt)})`,
+      ``,
+      `⚡ <b>BTC Fonlama:</b> ${btcFr}`,
+      `🇹🇷 <b>USDT/TRY:</b> ${usdtTry} · <b>USD/TRY:</b> ${usdTry}`,
+      ``,
+      `🔗 <a href="https://kriptonik.com/">Terminal</a> · <a href="https://kriptonik.com/likidasyon/">Likidasyon</a> · <a href="https://kriptonik.com/fonlama-oranlari/">Fonlama</a> · <a href="https://kriptonik.com/haber/">Haberler</a>`,
+    ].join('\n');
+
+    const existingId = await kvGet(env.LIQ_DB, 'pinned_board_msg_id');
+    if (existingId && !forceCreate) {
+      const editRes = await tgCall(token, 'editMessageText', {
+        chat_id: channelId,
+        message_id: Number(existingId),
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      });
+      if (editRes?.ok) return { ok: true };
+    }
+
+    if (forceCreate || !existingId) {
+      const sent = await tgCall(token, 'sendMessage', {
+        chat_id: channelId,
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      });
+      if (sent?.ok && sent.result?.message_id) {
+        const msgId = String(sent.result.message_id);
+        await kvSet(env.LIQ_DB, 'pinned_board_msg_id', msgId);
+        await tgCall(token, 'pinChatMessage', {
+          chat_id: channelId,
+          message_id: Number(msgId),
+          disable_notification: true,
+        });
+        return { ok: true };
+      }
+      return { ok: false, error: sent?.description || 'Pano oluşturulamadı' };
+    }
+    return { ok: true };
+  } catch (e: any) {
+    return { ok: false, error: e?.message || 'Hata' };
+  }
+}
+
+export async function processScheduledNews(env: TelegramAdminEnv) {
+  const token = env.TELEGRAM_BOT_TOKEN;
+  const adminId = String(env.ADMIN_TELEGRAM_CHAT_ID || DEFAULT_ADMIN_ID);
+  await ensureNewsTables(env.LIQ_DB);
+  const now = Date.now();
+  const due = await env.LIQ_DB.prepare(
+    "SELECT * FROM news_articles WHERE status = 'scheduled' AND scheduled_at IS NOT NULL AND scheduled_at <= ? ORDER BY scheduled_at ASC LIMIT 5"
+  )
+    .bind(now)
+    .all();
+
+  for (const row of due?.results || []) {
+    await env.LIQ_DB.prepare("UPDATE news_articles SET status = 'published', created_at = ? WHERE id = ?")
+      .bind(now, row.id)
+      .run();
+
+    const fullUrl = `https://kriptonik.com/haber/${row.slug}/`;
+    const imgFull = row.image_url ? `https://kriptonik.com${row.image_url}` : undefined;
+    if (token && env.TELEGRAM_CHAT_ID) {
+      const caption = `🚨 <b>${escapeHtml(String(row.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>\n\n<b>${escapeHtml(String(row.title))}</b>\n\n${escapeHtml(String(row.content).slice(0, 450))}\n\n🔗 ${fullUrl}`;
+      if (imgFull) {
+        await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, imgFull, caption);
+      } else {
+        await sendTelegramMessage(token, env.TELEGRAM_CHAT_ID, caption);
+      }
+    }
+    await postNewsToX(env, String(row.title), String(row.summary), fullUrl, imgFull).catch(() => {});
+    if (token) {
+      await tgCall(token, 'sendMessage', {
+        chat_id: adminId,
+        parse_mode: 'HTML',
+        text: `⏰ <b>Planlı Haber Yayınlandı!</b>\n\n• <b>${escapeHtml(String(row.title))}</b>\n• ${fullUrl}`,
+        reply_markup: mainMenuKeyboard(),
+      });
+    }
+  }
+}
+
+export async function runAnomalyRadar(env: TelegramAdminEnv) {
+  const token = env.TELEGRAM_BOT_TOKEN;
+  if (!token) return;
+  const adminId = String(env.ADMIN_TELEGRAM_CHAT_ID || DEFAULT_ADMIN_ID);
+
+  try {
+    const res = await fetch('https://api.bybit.com/v5/market/tickers?category=linear', { signal: AbortSignal.timeout(5000) });
+    const json: any = await res.json();
+    const list: any[] = json?.result?.list || [];
+    const anomalies: Array<{ code: string; title: string; detail: string }> = [];
+
+    for (const sym of ['BTCUSDT', 'ETHUSDT', 'SOLUSDT']) {
+      const t = list.find((x) => x.symbol === sym);
+      if (!t) continue;
+      const pct = Number(t.price24hPcnt || 0) * 100;
+      const fr = Number(t.fundingRate || 0) * 100;
+      const px = Number(t.lastPrice || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const coin = sym.replace('USDT', '');
+
+      if (Math.abs(pct) >= 7) {
+        anomalies.push({
+          code: `MOVE_${coin}`,
+          title: `${coin} 24 saatte %${pct.toFixed(2)} hareket etti ($${px})`,
+          detail: `Son 24 saatlik dilimde ${coin} fiyatında sert ${pct >= 0 ? 'yükseliş' : 'düşüş'} (%${pct.toFixed(2)}) gözlendi. Güncel fiyat: $${px}.`,
+        });
+      }
+      if (Math.abs(fr) >= 0.05) {
+        anomalies.push({
+          code: `FR_${coin}`,
+          title: `${coin} fonlama oranı aşırı uçta: %${fr.toFixed(4)}`,
+          detail: `${coin} sürekli vadeli kontratlarında fonlama oranı %${fr.toFixed(4)} seviyesine ulaştı. Piyasada tek yönlü kaldıraç yoğunluğu dikkat çekiyor.`,
+        });
+      }
+    }
+
+    if (!anomalies.length) return;
+    const bucket6h = Math.floor(Date.now() / (6 * 3600_000));
+    for (const a of anomalies.slice(0, 2)) {
+      const dedupeKey = `anomaly:${a.code}:${bucket6h}`;
+      const seen = await kvGet(env.LIQ_DB, dedupeKey);
+      if (seen) continue;
+      await kvSet(env.LIQ_DB, dedupeKey, '1');
+      // Save anomaly payload temporarily so 1-tap button can publish it
+      const payloadId = `${Date.now().toString(36)}`;
+      await kvSet(env.LIQ_DB, `anom_payload:${payloadId}`, JSON.stringify(a));
+
+      await tgCall(token, 'sendMessage', {
+        chat_id: adminId,
+        parse_mode: 'HTML',
+        text: `⚡ <b>Piyasa Anomalisi Tespit Edildi</b>\n\n<b>${escapeHtml(a.title)}</b>\n${escapeHtml(a.detail)}\n\n<i>Onay verirseniz haber &amp; kanal paylaşımına dönüştürülür:</i>`,
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: '📢 Site + Kanal + X\'e Yayınla', callback_data: `cb:anom_pub:${payloadId}` }],
+            [{ text: '❌ Yoksay', callback_data: 'cb:dismiss' }],
+          ],
+        },
+      });
+    }
+  } catch {}
+}
+
+export async function sendNightlyAdminSummary(env: TelegramAdminEnv) {
+  const token = env.TELEGRAM_BOT_TOKEN;
+  if (!token) return;
+  const adminId = String(env.ADMIN_TELEGRAM_CHAT_ID || DEFAULT_ADMIN_ID);
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  const dedupeKey = `${todayUtc}:nightly_summary`;
+
+  try {
+    await env.LIQ_DB.prepare('CREATE TABLE IF NOT EXISTS broadcast_history (day TEXT PRIMARY KEY, sent_at INTEGER)').run();
+    const exists = await env.LIQ_DB.prepare('SELECT day FROM broadcast_history WHERE day = ?').bind(dedupeKey).first();
+    if (exists) return;
+    await env.LIQ_DB.prepare('INSERT OR REPLACE INTO broadcast_history (day, sent_at) VALUES (?, ?)').bind(dedupeKey, Date.now()).run();
+
+    const sentRows = await env.LIQ_DB.prepare('SELECT COUNT(*) as cnt FROM broadcast_history WHERE day = ? OR day LIKE ?')
+      .bind(todayUtc, `${todayUtc}:%`)
+      .first();
+    await ensureNewsTables(env.LIQ_DB);
+    const pubNews = await env.LIQ_DB.prepare("SELECT COUNT(*) as cnt FROM news_articles WHERE status IS NULL OR status = 'published'").first();
+    const schedNews = await env.LIQ_DB.prepare("SELECT COUNT(*) as cnt FROM news_articles WHERE status = 'scheduled'").first();
+    const msgRow = await env.LIQ_DB.prepare('SELECT COUNT(*) as cnt FROM contact_messages').first().catch(() => ({ cnt: 0 }));
+
+    const text = [
+      `🌙 <b>Kriptonik Gün Sonu Özeti (${todayUtc})</b>`,
+      ``,
+      `• 📢 Bugün Gönderilen Otomasyon: <b>${Math.max(0, Number(sentRows?.cnt || 1) - 1)}</b>`,
+      `• 📰 Yayındaki Haberler: <b>${Number(pubNews?.cnt || 0)}</b> (Planlı: <b>${Number(schedNews?.cnt || 0)}</b>)`,
+      `• 📩 Toplam İletişim Mesajı: <b>${Number(msgRow?.cnt || 0)}</b>`,
+      `• 📌 Sabit Canlı Pano: Aktif`,
+      ``,
+      `<i>İyi akşamlar! Yarın 09:00 TSİ bülteniyle devam edeceğiz.</i>`,
+    ].join('\n');
+
+    await tgCall(token, 'sendMessage', {
+      chat_id: adminId,
+      parse_mode: 'HTML',
+      text,
+      reply_markup: mainMenuKeyboard(),
+    });
+  } catch {}
+}
+
+async function purgeCloudflareCache(env: TelegramAdminEnv): Promise<string> {
+  if (!env.CF_API_TOKEN || !env.CF_ZONE_ID) {
+    return '⚠️ Cloudflare Worker üzerinde <code>CF_API_TOKEN</code> ve <code>CF_ZONE_ID</code> secret\'ları henüz tanımlı değil (yalnızca GitHub Actions\'ta mevcut). Cloudflare Dashboard > Workers > Settings > Variables kısmından bu ikisini eklerseniz tek tıkla tam önbellek temizliği çalışır.';
+  }
+  try {
+    const res = await fetch(`https://api.cloudflare.com/client/v4/zones/${env.CF_ZONE_ID}/purge_cache`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.CF_API_TOKEN}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ purge_everything: true }),
+    });
+    const j: any = await res.json();
+    if (j?.success) return '✅ Cloudflare kenar önbelleği (Cache) tamamen temizlendi!';
+    return `❌ Cloudflare yanıtı: ${escapeHtml(JSON.stringify(j?.errors || j).slice(0, 150))}`;
+  } catch (e: any) {
+    return `❌ Önbellek temizleme hatası: ${escapeHtml(e?.message || 'Hata')}`;
+  }
+}
+
+// ---------- UI Panels ----------
+
 async function sendAutomationsPanel(token: string, chatId: string, env: TelegramAdminEnv, messageId?: number) {
   const now = new Date();
   const todayUtc = now.toISOString().slice(0, 10);
@@ -278,9 +606,7 @@ async function sendAutomationsPanel(token: string, chatId: string, env: Telegram
 
   const sentMap: Record<string, number> = {};
   try {
-    const rows = await env.LIQ_DB.prepare(
-      'SELECT day, sent_at FROM broadcast_history WHERE day = ? OR day LIKE ?'
-    )
+    const rows = await env.LIQ_DB.prepare('SELECT day, sent_at FROM broadcast_history WHERE day = ? OR day LIKE ?')
       .bind(todayUtc, `${todayUtc}:%`)
       .all();
     for (const r of rows?.results || []) {
@@ -291,7 +617,6 @@ async function sendAutomationsPanel(token: string, chatId: string, env: Telegram
   } catch {}
 
   const tsiNowStr = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
-
   const lines: string[] = [];
   const kbRows: any[] = [];
 
@@ -311,7 +636,6 @@ async function sendAutomationsPanel(token: string, chatId: string, env: Telegram
     ]);
   }
 
-  // 7. Rastgele Edu Spotlight
   const eduEnabled = states.edu_spotlight;
   const eduSent = sentMap.edu_spotlight;
   let eduBadge = !eduEnabled ? '⏸️ Duraklatıldı' : !edu.active ? '🛌 Bugün dinlenme günü' : `🎲 ${edu.tsiTime} TSİ planlı`;
@@ -467,7 +791,7 @@ async function sendRecentContacts(token: string, chatId: string, env: TelegramAd
 }
 
 async function sendNewsManager(token: string, chatId: string, env: TelegramAdminEnv, messageId?: number) {
-  const items = await getNewsList(env.LIQ_DB, 6);
+  const items = await getNewsList(env.LIQ_DB, 6, true);
   const rows: any[] = [[{ text: '➕ Yeni Haber / İçerik Oluştur', callback_data: 'cb:news_new' }]];
 
   if (!items.length) {
@@ -475,15 +799,16 @@ async function sendNewsManager(token: string, chatId: string, env: TelegramAdmin
       token,
       chatId,
       messageId,
-      '📰 <b>Haber &amp; Son Dakika Yönetimi</b>\n\nHenüz eklenmiş bir haber makalesi yok. "Yeni Haber Oluştur" butonuna basarak başlık, içerik ve görsel ekleyebilirsiniz.',
+      '📰 <b>Haber &amp; Son Dakika Yönetimi</b>\n\nHenüz eklenmiş bir haber makalesi yok.',
       { inline_keyboard: [...rows, [{ text: '⬅️ Ana Menü', callback_data: 'cb:menu' }]] }
     );
     return;
   }
 
   const lines = items.map((item: any, idx: number) => {
-    const brk = item.is_breaking ? '🚨' : '📄';
-    const dt = new Date(Number(item.created_at)).toLocaleDateString('tr-TR', {
+    const isSched = item.status === 'scheduled';
+    const badge = isSched ? '⏳ Planlı' : item.is_breaking ? '🚨' : '📄';
+    const dt = new Date(Number(isSched && item.scheduled_at ? item.scheduled_at : item.created_at)).toLocaleDateString('tr-TR', {
       day: 'numeric',
       month: 'short',
       hour: '2-digit',
@@ -491,11 +816,11 @@ async function sendNewsManager(token: string, chatId: string, env: TelegramAdmin
       timeZone: 'Europe/Istanbul',
     });
     rows.push([
-      { text: `${item.is_breaking ? '🚨 Son Dakika Kapat' : '🚨 Son Dakika Yap'} #${idx + 1}`, callback_data: `cb:news_brk:${item.id}` },
-      { text: `📢 Kanal #${idx + 1}`, callback_data: `cb:news_push:${item.id}` },
+      { text: `${item.is_breaking ? '🚨 Bant Kapat' : '🚨 Bant Aç'} #${idx + 1}`, callback_data: `cb:news_brk:${item.id}` },
+      { text: `📢 Kanal+X #${idx + 1}`, callback_data: `cb:news_push:${item.id}` },
       { text: `🗑️ #${idx + 1}`, callback_data: `cb:news_del:${item.id}` },
     ]);
-    return `${idx + 1}. ${brk} <a href="https://kriptonik.com/haber/${item.slug}/"><b>${escapeHtml(item.title)}</b></a>\n   <i>${escapeHtml(item.category)} · ${dt}</i>`;
+    return `${idx + 1}. ${badge} <a href="https://kriptonik.com/haber/${item.slug}/"><b>${escapeHtml(item.title)}</b></a>\n   <i>${escapeHtml(item.category)} · ${dt}</i>`;
   });
 
   rows.push([
@@ -520,8 +845,10 @@ async function showDraftPreview(token: string, chatId: string, draft: any, messa
       [{ text: `🚨 Son Dakika Bandı: ${draft.is_breaking ? 'AÇIK' : 'KAPALI'}`, callback_data: 'cb:draft_toggle_brk' }],
       [
         { text: '✅ Sitede Yayınla', callback_data: 'cb:draft_pub:site' },
-        { text: '📢 Yayınla + Kanala At', callback_data: 'cb:draft_pub:both' },
+        { text: '📢 Site + Kanal', callback_data: 'cb:draft_pub:channel' },
       ],
+      [{ text: '🚀 Site + Kanal + X (Twitter)', callback_data: 'cb:draft_pub:all' }],
+      [{ text: '🕒 İleri Tarihe Planla', callback_data: 'cb:draft_sched_menu' }],
       [{ text: '❌ Taslağı İptal Et', callback_data: 'cb:draft_cancel' }],
     ],
   };
@@ -534,7 +861,7 @@ async function showDraftPreview(token: string, chatId: string, draft: any, messa
     `<b>Üst Bant:</b> ${brkLabel}`,
     ``,
     `<b>İçerik Özeti:</b>`,
-    escapeHtml(String(draft.content || '').slice(0, 400)) + (String(draft.content || '').length > 400 ? '...' : ''),
+    escapeHtml(String(draft.content || '').slice(0, 380)) + (String(draft.content || '').length > 380 ? '...' : ''),
   ].join('\n');
   await sendOrEdit(token, chatId, messageId, previewText, kb);
 }
@@ -543,8 +870,9 @@ async function publishDraft(
   token: string,
   chatId: string,
   env: TelegramAdminEnv,
-  alsoChannel: boolean,
-  messageId?: number
+  mode: 'site' | 'channel' | 'all',
+  messageId?: number,
+  scheduledAt?: number
 ) {
   await ensureNewsTables(env.LIQ_DB);
   const draft = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
@@ -556,9 +884,10 @@ async function publishDraft(
   const slug = slugifyTr(String(draft.title));
   const summary = String(draft.content).replace(/\s+/g, ' ').slice(0, 160);
   const imageUrl = draft.image_file_id ? `/api/haber-gorsel?id=${encodeURIComponent(String(draft.image_file_id))}` : null;
+  const status = scheduledAt ? 'scheduled' : 'published';
 
   await env.LIQ_DB.prepare(
-    'INSERT INTO news_articles (slug, title, summary, content, category, image_file_id, image_url, is_breaking, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO news_articles (slug, title, summary, content, category, image_file_id, image_url, is_breaking, status, scheduled_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
   )
     .bind(
       slug,
@@ -569,14 +898,31 @@ async function publishDraft(
       draft.image_file_id || null,
       imageUrl,
       draft.is_breaking ? 1 : 0,
+      status,
+      scheduledAt || null,
       Date.now()
     )
     .run();
 
   await env.LIQ_DB.prepare('DELETE FROM bot_drafts WHERE chat_id = ?').bind(chatId).run();
 
+  if (scheduledAt) {
+    const schedStr = new Date(scheduledAt).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' });
+    await sendOrEdit(
+      token,
+      chatId,
+      messageId,
+      `🕒 <b>Haber Zamanlandı!</b>\n\n• Başlık: <b>${escapeHtml(String(draft.title))}</b>\n• Yayın Zamanı: <b>${escapeHtml(schedStr)} TSİ</b>\n• Zamanı geldiğinde otomatik olarak siteye, Telegram kanalına ve X'e gönderilecektir.`,
+      mainMenuKeyboard()
+    );
+    return;
+  }
+
   const fullUrl = `https://kriptonik.com/haber/${slug}/`;
-  if (alsoChannel && env.TELEGRAM_CHAT_ID) {
+  const imgFull = imageUrl ? `https://kriptonik.com${imageUrl}` : undefined;
+  let xStatus = '';
+
+  if ((mode === 'channel' || mode === 'all') && env.TELEGRAM_CHAT_ID) {
     const channelCaption = [
       `🚨 <b>${escapeHtml(String(draft.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>`,
       ``,
@@ -587,18 +933,23 @@ async function publishDraft(
       `🔗 Haberin Tamamı: ${fullUrl}`,
     ].join('\n');
 
-    if (imageUrl) {
-      await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, `https://kriptonik.com${imageUrl}`, channelCaption);
+    if (imgFull) {
+      await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, imgFull, channelCaption);
     } else {
       await sendTelegramMessage(token, env.TELEGRAM_CHAT_ID, channelCaption);
     }
+  }
+
+  if (mode === 'all') {
+    const xRes = await postNewsToX(env, String(draft.title), summary, fullUrl, imgFull);
+    xStatus = xRes.ok ? '\n• 🐦 X (Twitter) gönderisi de paylaşıldı.' : `\n• ⚠️ X gönderilemedi: ${escapeHtml(xRes.error || '')}`;
   }
 
   await sendOrEdit(
     token,
     chatId,
     messageId,
-    `✅ <b>Haber Başarıyla Yayınlandı!</b>\n\n• Başlık: <b>${escapeHtml(String(draft.title))}</b>\n• URL: ${fullUrl}\n${alsoChannel ? '• 📢 Telegram kanalına da gönderildi.' : ''}`,
+    `✅ <b>Haber Başarıyla Yayınlandı!</b>\n\n• Başlık: <b>${escapeHtml(String(draft.title))}</b>\n• URL: ${fullUrl}${mode !== 'site' ? '\n• 📢 Telegram kanalına gönderildi.' : ''}${xStatus}`,
     {
       inline_keyboard: [
         [
@@ -610,6 +961,8 @@ async function publishDraft(
     }
   );
 }
+
+// ---------- Main Webhook Handler ----------
 
 export async function handleTelegramWebhook(request: Request, env: TelegramAdminEnv): Promise<Response> {
   if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405 });
@@ -625,7 +978,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
 
   const adminId = String(env.ADMIN_TELEGRAM_CHAT_ID || DEFAULT_ADMIN_ID);
 
-  // 1) Callback queries (inline button taps -> in-place editMessageText!)
+  // 1) Inline button callbacks
   if (update?.callback_query) {
     const cq = update.callback_query;
     const fromId = String(cq.from?.id || '');
@@ -645,17 +998,58 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
         token,
         chatId,
         msgId,
-        '🎛️ <b>Kriptonik Yönetici Kokpiti</b>\nTüm site verilerini, haberleri ve otomatik yayınları buradan tek dokunuşla yönetebilirsiniz:',
+        '🎛️ <b>Kriptonik Yönetici Kokpiti</b>\nTüm site verilerini, haberleri, sabit panoyu ve otomasyonları buradan yönetebilirsiniz:',
         mainMenuKeyboard()
       );
+    } else if (data === 'cb:dismiss') {
+      await tgCall(token, 'deleteMessage', { chat_id: chatId, message_id: msgId });
     } else if (data === 'cb:deploy') {
       await sendDeploySummary(token, chatId, env, msgId);
     } else if (data === 'cb:ozet') {
       await sendMarketSummary(token, chatId, msgId);
     } else if (data === 'cb:sistem') {
       await sendSystemHealth(token, chatId, msgId);
+    } else if (data === 'cb:mesajlar') {
+      await sendRecentContacts(token, chatId, env, msgId);
+    } else if (data === 'cb:haberler') {
+      await sendNewsManager(token, chatId, env, msgId);
     } else if (data === 'cb:otomasyon') {
       await sendAutomationsPanel(token, chatId, env, msgId);
+    } else if (data === 'cb:purge') {
+      await tgCall(token, 'sendChatAction', { chat_id: chatId, action: 'typing' });
+      const msgText = await purgeCloudflareCache(env);
+      await sendOrEdit(token, chatId, msgId, `🧹 <b>Önbellek Temizleme</b>\n\n${msgText}`, {
+        inline_keyboard: [[{ text: '⬅️ Ana Menü', callback_data: 'cb:menu' }]],
+      });
+    } else if (data === 'cb:pano') {
+      const existing = await kvGet(env.LIQ_DB, 'pinned_board_msg_id');
+      await sendOrEdit(
+        token,
+        chatId,
+        msgId,
+        `📌 <b>Kanal Sabit Canlı Pano</b>\n\n• Durum: ${existing ? `✅ Aktif (Mesaj #${existing})` : '⚪ Henüz oluşturulmadı'}\n• Pano her saat başı kanaldaki sabit mesajı yeni mesaj atmadan otomatik günceller.`,
+        {
+          inline_keyboard: [
+            [
+              { text: '📌 Yeni Pano Oluştur & Sabitle', callback_data: 'cb:pano_create' },
+              ...(existing ? [{ text: '🔄 Şimdi Güncelle', callback_data: 'cb:pano_update' }] : []),
+            ],
+            [{ text: '⬅️ Ana Menü', callback_data: 'cb:menu' }],
+          ],
+        }
+      );
+    } else if (data === 'cb:pano_create' || data === 'cb:pano_update') {
+      await tgCall(token, 'sendChatAction', { chat_id: chatId, action: 'typing' });
+      const res = await updatePinnedLiveBoard(env, data === 'cb:pano_create');
+      await sendOrEdit(
+        token,
+        chatId,
+        msgId,
+        res.ok
+          ? `✅ <b>Sabit Pano ${data === 'cb:pano_create' ? 'oluşturulup kanala sabitlendi' : 'güncellendi'}!</b>`
+          : `❌ Pano hatası: ${escapeHtml(res.error || 'Hata')}`,
+        { inline_keyboard: [[{ text: '⬅️ Ana Menü', callback_data: 'cb:menu' }]] }
+      );
     } else if (data.startsWith('cb:auto_toggle:')) {
       const jobKey = data.slice('cb:auto_toggle:'.length) as BroadcastJobKey;
       await ensureBroadcastSettingsTable(env.LIQ_DB);
@@ -699,10 +1093,6 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
           inline_keyboard: [[{ text: '⬅️ Otomasyonlara Dön', callback_data: 'cb:otomasyon' }]],
         });
       }
-    } else if (data === 'cb:mesajlar') {
-      await sendRecentContacts(token, chatId, env, msgId);
-    } else if (data === 'cb:haberler') {
-      await sendNewsManager(token, chatId, env, msgId);
     } else if (data === 'cb:yayin_menu') {
       await sendOrEdit(
         token,
@@ -743,12 +1133,60 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
         draft.is_breaking = nextBrk;
         await showDraftPreview(token, chatId, draft, msgId);
       }
-    } else if (data === 'cb:draft_pub:site' || data === 'cb:draft_pub:both') {
-      await publishDraft(token, chatId, env, data === 'cb:draft_pub:both', msgId);
+    } else if (data === 'cb:draft_sched_menu') {
+      await sendOrEdit(token, chatId, msgId, '🕒 <b>Haberi Ne Zaman Yayınlayalım?</b>', {
+        inline_keyboard: [
+          [
+            { text: '+1 Saat Sonra', callback_data: 'cb:draft_sched:1h' },
+            { text: '+3 Saat Sonra', callback_data: 'cb:draft_sched:3h' },
+          ],
+          [{ text: '☀️ Yarın 09:00 TSİ', callback_data: 'cb:draft_sched:tom9' }],
+          [{ text: '⬅️ Önizlemeye Dön', callback_data: 'cb:draft_skip_img' }],
+        ],
+      });
+    } else if (data.startsWith('cb:draft_sched:')) {
+      const mode = data.slice('cb:draft_sched:'.length);
+      let targetTs = Date.now() + 3600_000;
+      if (mode === '3h') targetTs = Date.now() + 3 * 3600_000;
+      else if (mode === 'tom9') {
+        const d = new Date();
+        d.setUTCDate(d.getUTCDate() + 1);
+        d.setUTCHours(6, 0, 0, 0); // 09:00 TSİ = 06:00 UTC
+        targetTs = d.getTime();
+      }
+      await publishDraft(token, chatId, env, 'all', msgId, targetTs);
+    } else if (data === 'cb:draft_pub:site' || data === 'cb:draft_pub:channel' || data === 'cb:draft_pub:all') {
+      const mode = data.split(':')[2] as 'site' | 'channel' | 'all';
+      await publishDraft(token, chatId, env, mode, msgId);
     } else if (data === 'cb:draft_cancel') {
       await ensureNewsTables(env.LIQ_DB);
       await env.LIQ_DB.prepare('DELETE FROM bot_drafts WHERE chat_id = ?').bind(chatId).run();
       await sendOrEdit(token, chatId, msgId, '❌ Haber taslağı iptal edildi.', mainMenuKeyboard());
+    } else if (data.startsWith('cb:anom_pub:')) {
+      const pid = data.slice('cb:anom_pub:'.length);
+      const raw = await kvGet(env.LIQ_DB, `anom_payload:${pid}`);
+      if (!raw) {
+        await sendOrEdit(token, chatId, msgId, '⚠️ Anomali verisi zaman aşımına uğradı.', mainMenuKeyboard());
+        return Response.json({ ok: true });
+      }
+      const anom = JSON.parse(raw);
+      const slug = slugifyTr(anom.title);
+      await ensureNewsTables(env.LIQ_DB);
+      await env.LIQ_DB.prepare(
+        "INSERT INTO news_articles (slug, title, summary, content, category, image_file_id, image_url, is_breaking, status, created_at) VALUES (?, ?, ?, ?, ?, NULL, NULL, 1, 'published', ?)"
+      )
+        .bind(slug, anom.title, anom.detail.slice(0, 160), anom.detail, 'Piyasa Radarı', Date.now())
+        .run();
+      const fullUrl = `https://kriptonik.com/haber/${slug}/`;
+      if (env.TELEGRAM_CHAT_ID) {
+        await sendTelegramMessage(
+          token,
+          env.TELEGRAM_CHAT_ID,
+          `⚡ <b>PİYASA RADARI · Kriptonik</b>\n\n<b>${escapeHtml(anom.title)}</b>\n\n${escapeHtml(anom.detail)}\n\n🔗 ${fullUrl}`
+        );
+      }
+      await postNewsToX(env, anom.title, anom.detail, fullUrl).catch(() => {});
+      await sendOrEdit(token, chatId, msgId, `✅ <b>Anomali Siteye, Kanala ve X'e Yayınlandı!</b>\n${fullUrl}`, mainMenuKeyboard());
     } else if (data.startsWith('cb:news_brk:')) {
       const id = Number(data.slice('cb:news_brk:'.length));
       await ensureNewsTables(env.LIQ_DB);
@@ -762,16 +1200,17 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     } else if (data.startsWith('cb:news_push:')) {
       const id = Number(data.slice('cb:news_push:'.length));
       await ensureNewsTables(env.LIQ_DB);
-      const row = await env.LIQ_DB.prepare('SELECT slug, title, content, category, image_url FROM news_articles WHERE id = ?').bind(id).first();
-      if (row && env.TELEGRAM_CHAT_ID) {
+      const row = await env.LIQ_DB.prepare('SELECT slug, title, summary, content, category, image_url FROM news_articles WHERE id = ?').bind(id).first();
+      if (row) {
         const fullUrl = `https://kriptonik.com/haber/${row.slug}/`;
-        const caption = `🚨 <b>${escapeHtml(String(row.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>\n\n<b>${escapeHtml(String(row.title))}</b>\n\n${escapeHtml(String(row.content).slice(0, 450))}\n\n🔗 ${fullUrl}`;
-        if (row.image_url) {
-          await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, `https://kriptonik.com${row.image_url}`, caption);
-        } else {
-          await sendTelegramMessage(token, env.TELEGRAM_CHAT_ID, caption);
+        const imgFull = row.image_url ? `https://kriptonik.com${row.image_url}` : undefined;
+        if (env.TELEGRAM_CHAT_ID) {
+          const caption = `🚨 <b>${escapeHtml(String(row.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>\n\n<b>${escapeHtml(String(row.title))}</b>\n\n${escapeHtml(String(row.content).slice(0, 450))}\n\n🔗 ${fullUrl}`;
+          if (imgFull) await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, imgFull, caption);
+          else await sendTelegramMessage(token, env.TELEGRAM_CHAT_ID, caption);
         }
-        await tgCall(token, 'sendMessage', { chat_id: chatId, text: '✅ Haber kanala gönderildi!' });
+        await postNewsToX(env, String(row.title), String(row.summary), fullUrl, imgFull).catch(() => {});
+        await tgCall(token, 'sendMessage', { chat_id: chatId, text: '✅ Haber Telegram kanalına ve X hesabına gönderildi!' });
       }
     } else if (data.startsWith('cb:run:')) {
       const jobKey = data.slice('cb:run:'.length) as BroadcastJobKey;
@@ -791,7 +1230,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     return Response.json({ ok: true });
   }
 
-  // 2) Messages (Text commands + Photo/Text wizard steps)
+  // 2) Text commands & Draft wizard input
   const msg = update?.message;
   if (!msg) return Response.json({ ok: true });
 
@@ -805,7 +1244,6 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
   const isCommand = rawText.startsWith('/');
   const cmd = isCommand ? rawText.split(/\s+/)[0].toLowerCase().split('@')[0] : '';
 
-  // Check active draft wizard if NOT a slash command
   if (!isCommand) {
     await ensureNewsTables(env.LIQ_DB);
     const draft = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
@@ -817,7 +1255,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
         await tgCall(token, 'sendMessage', {
           chat_id: chatId,
           parse_mode: 'HTML',
-          text: `📝 <b>Yeni Haber Oluşturma (2/3)</b>\n\n✅ Başlık kaydedildi: <b>${escapeHtml(rawText.slice(0, 180))}</b>\n\nŞimdi haberin <b>detay içeriğini</b> yazıp gönderin (birden fazla paragraf yazabilirsiniz):`,
+          text: `📝 <b>Yeni Haber Oluşturma (2/3)</b>\n\n✅ Başlık kaydedildi: <b>${escapeHtml(rawText.slice(0, 180))}</b>\n\nŞimdi haberin <b>detay içeriğini</b> yazıp gönderin:`,
           reply_markup: { inline_keyboard: [[{ text: '❌ İptal Et', callback_data: 'cb:draft_cancel' }]] },
         });
         return Response.json({ ok: true });
@@ -855,7 +1293,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     await tgCall(token, 'sendMessage', {
       chat_id: chatId,
       parse_mode: 'HTML',
-      text: '🎛️ <b>Kriptonik Yönetici Kokpiti</b>\nTüm site verilerini, haberleri ve otomatik yayınları buradan tek dokunuşla yönetebilirsiniz:',
+      text: '🎛️ <b>Kriptonik Yönetici Kokpiti</b>\nTüm site verilerini, haberleri, sabit panoyu ve otomasyonları buradan yönetebilirsiniz:',
       reply_markup: mainMenuKeyboard(),
     });
   } else if (cmd === '/deploy') {
@@ -866,6 +1304,16 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     await sendSystemHealth(token, chatId);
   } else if (cmd === '/otomasyon' || cmd === '/otomasyonlar') {
     await sendAutomationsPanel(token, chatId, env);
+  } else if (cmd === '/pano') {
+    const res = await updatePinnedLiveBoard(env, true);
+    await tgCall(token, 'sendMessage', {
+      chat_id: chatId,
+      text: res.ok ? '✅ Sabit Canlı Pano oluşturuldu ve kanala sabitlendi!' : `❌ Hata: ${res.error}`,
+      reply_markup: mainMenuKeyboard(),
+    });
+  } else if (cmd === '/purge') {
+    const msgText = await purgeCloudflareCache(env);
+    await tgCall(token, 'sendMessage', { chat_id: chatId, parse_mode: 'HTML', text: msgText, reply_markup: mainMenuKeyboard() });
   } else if (cmd === '/mesajlar') {
     await sendRecentContacts(token, chatId, env);
   } else if (cmd === '/haberler') {
@@ -906,7 +1354,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     const slug = slugifyTr(title);
     await ensureNewsTables(env.LIQ_DB);
     const ins = await env.LIQ_DB.prepare(
-      'INSERT INTO news_articles (slug, title, summary, content, category, image_file_id, image_url, is_breaking, created_at) VALUES (?, ?, ?, ?, ?, NULL, NULL, 1, ?)'
+      "INSERT INTO news_articles (slug, title, summary, content, category, image_file_id, image_url, is_breaking, status, created_at) VALUES (?, ?, ?, ?, ?, NULL, NULL, 1, 'published', ?)"
     )
       .bind(slug, title, content.slice(0, 160), content, 'Son Dakika', Date.now())
       .run();
@@ -920,7 +1368,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
         inline_keyboard: [
           [
             { text: '🌐 Haberi Gör', url: fullUrl },
-            ...(id ? [{ text: '📢 Kanala da At', callback_data: `cb:news_push:${id}` }] : []),
+            ...(id ? [{ text: '📢 Kanal + X\'e At', callback_data: `cb:news_push:${id}` }] : []),
           ],
           [{ text: '⬅️ Ana Menü', callback_data: 'cb:menu' }],
         ],
@@ -958,11 +1406,13 @@ export async function setupTelegramAdminBot(env: TelegramAdminEnv): Promise<Resp
     commands: [
       { command: 'menu', description: 'Yönetici kokpitini aç' },
       { command: 'otomasyon', description: 'Günlük otomasyon takvimini yönet' },
-      { command: 'haber', description: 'Görselli yeni haber / içerik ekle' },
+      { command: 'haber', description: 'Görselli / planlı yeni haber ekle' },
       { command: 'haberler', description: 'Eklenen haberleri yönet' },
       { command: 'duyuru', description: 'Hızlı son dakika haberi gir' },
+      { command: 'pano', description: 'Kanal sabit canlı panoyu kur/güncelle' },
       { command: 'ozet', description: 'Canlı piyasa ve likidasyon özeti' },
       { command: 'sistem', description: 'Site ve tüm borsa API sağlık testi' },
+      { command: 'purge', description: 'Cloudflare önbelleğini temizle' },
       { command: 'deploy', description: 'Son deploy durumu' },
       { command: 'rehber', description: 'Rastgele rehber/sözlük paylaş' },
       { command: 'mesajlar', description: 'İletişim formundan gelen son mesajlar' },

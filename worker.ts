@@ -7,6 +7,10 @@ import {
   mainMenuKeyboard,
   isAutomationEnabled,
   getTodayEduSchedule,
+  processScheduledNews,
+  runAnomalyRadar,
+  updatePinnedLiveBoard,
+  sendNightlyAdminSummary,
 } from './src/lib/telegram-admin.ts';
 import {loadWhaleEvm} from './src/lib/whale-evm.ts';
 import {
@@ -52,6 +56,10 @@ export interface Env {
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   ADMIN_TELEGRAM_CHAT_ID?: string;
+  BUFFER_API_TOKEN?: string;
+  BUFFER_CHANNEL_ID?: string;
+  CF_API_TOKEN?: string;
+  CF_ZONE_ID?: string;
   TWITTER_API_KEY?: string;
   TWITTER_API_SECRET?: string;
   TWITTER_ACCESS_TOKEN?: string;
@@ -825,6 +833,24 @@ export default {
           );
         })
       );
+    }
+
+    // 8. Zamanlanmış Haber Sırası (İleri tarihli haberleri saatinde yayınla)
+    ctx.waitUntil(processScheduledNews(env).catch(() => {}));
+
+    // 9. Saatlik Sabitlenmiş Kanal Canlı Panosu Güncellemesi (Pinned Live Board)
+    if (utcMin < 2) {
+      ctx.waitUntil(updatePinnedLiveBoard(env, false).catch(() => {}));
+    }
+
+    // 10. Akıllı Piyasa & Tasfiye Anomali Radarı (15 dk'da bir kontrol, onaylı DM)
+    if (utcMin % 15 < 2) {
+      ctx.waitUntil(runAnomalyRadar(env).catch(() => {}));
+    }
+
+    // 11. Gün Sonu Yönetici Özeti (23:00 TSİ = 20:00 UTC)
+    if (utcHour === 20 && utcMin < 10) {
+      ctx.waitUntil(sendNightlyAdminSummary(env).catch(() => {}));
     }
   },
   async fetch(request, env, ctx) {
