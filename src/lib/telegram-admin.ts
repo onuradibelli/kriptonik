@@ -362,24 +362,62 @@ export async function updatePinnedLiveBoard(env: TelegramAdminEnv, forceCreate =
   if (!token || !channelId) return { ok: false, error: 'Bot veya kanal ID tanımlı değil' };
 
   try {
-    const [bybitRes, btcturkRes, erRes] = await Promise.all([
-      fetch('https://api.bybit.com/v5/market/tickers?category=linear').then((r) => r.json()).catch(() => null),
-      fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY').then((r) => r.json()).catch(() => null),
-      fetch('https://open.er-api.com/v6/latest/USD').then((r) => r.json()).catch(() => null),
+    const reqHeaders = { Accept: 'application/json', 'User-Agent': 'Kriptonik-Worker/1.0' };
+    const [binSpot, bybitSpot, okxBtc, okxFr, derivApi, btcturkRes, erRes] = await Promise.all([
+      fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22%5D', { headers: reqHeaders, signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('https://api.bybit.com/v5/market/tickers?category=linear', { headers: reqHeaders, signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('https://www.okx.com/api/v5/market/tickers?instType=SPOT', { headers: reqHeaders, signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP', { headers: reqHeaders, signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('https://kriptonik.com/api/derivatives', { headers: reqHeaders, signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('https://api.btcturk.com/api/v2/ticker?pairSymbol=USDTTRY', { headers: reqHeaders, signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('https://open.er-api.com/v6/latest/USD', { headers: reqHeaders, signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
-    const list: any[] = bybitRes?.result?.list || [];
-    const pick = (s: string) => list.find((x) => x.symbol === s);
-    const btc = pick('BTCUSDT');
-    const eth = pick('ETHUSDT');
-    const sol = pick('SOLUSDT');
 
-    const fmtPx = (v: any) => (v ? `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '—');
-    const fmtPct = (v: any) => {
-      if (v === undefined || v === null) return '';
-      const n = Number(v) * 100;
-      return `${n >= 0 ? '🟢 +' : '🔴 '}${n.toFixed(2)}%`;
+    const bybitList: any[] = bybitSpot?.result?.list || [];
+    const binList: any[] = Array.isArray(binSpot) ? binSpot : [];
+    const okxList: any[] = okxBtc?.data || [];
+
+    const getCoin = (sym: string, okxId: string): { price: number | null; pct: number | null } => {
+      const b = binList.find((x) => x.symbol === sym);
+      if (b?.lastPrice) {
+        return { price: Number(b.lastPrice), pct: Number(b.priceChangePercent) };
+      }
+      const y = bybitList.find((x) => x.symbol === sym);
+      if (y?.lastPrice) {
+        return { price: Number(y.lastPrice), pct: Number(y.price24hPcnt) * 100 };
+      }
+      const o = okxList.find((x) => x.instId === okxId);
+      if (o?.last && o?.open24h) {
+        const last = Number(o.last);
+        const open = Number(o.open24h);
+        return { price: last, pct: open > 0 ? ((last - open) / open) * 100 : null };
+      }
+      return { price: null, pct: null };
     };
-    const btcFr = btc?.fundingRate ? `${(Number(btc.fundingRate) * 100).toFixed(4)}%` : '—';
+
+    const btc = getCoin('BTCUSDT', 'BTC-USDT');
+    const eth = getCoin('ETHUSDT', 'ETH-USDT');
+    const sol = getCoin('SOLUSDT', 'SOL-USDT');
+
+    if (btc.price === null && eth.price === null && !forceCreate) {
+      return { ok: false, error: 'Fiyat sağlayıcılarından veri alınamadı, mevcut pano korundu' };
+    }
+
+    const fmtPx = (v: number | null) => (v !== null && Number.isFinite(v) ? `$${v.toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '—');
+    const fmtPct = (n: number | null) => {
+      if (n === null || !Number.isFinite(n)) return '';
+      return ` (${n >= 0 ? '🟢 +' : '🔴 '}${n.toFixed(2)}%)`;
+    };
+
+    const rawBtcFr =
+      derivApi?.items?.BTCUSDT?.funding?.bybit ??
+      derivApi?.items?.BTCUSDT?.funding?.okx ??
+      (bybitList.find((x) => x.symbol === 'BTCUSDT')?.fundingRate !== undefined
+        ? Number(bybitList.find((x) => x.symbol === 'BTCUSDT').fundingRate)
+        : undefined) ??
+      (okxFr?.data?.[0]?.fundingRate !== undefined ? Number(okxFr.data[0].fundingRate) : undefined);
+
+    const btcFr = rawBtcFr !== undefined && Number.isFinite(Number(rawBtcFr)) ? `%${(Number(rawBtcFr) * 100).toFixed(4)}` : '—';
     const usdtTry = btcturkRes?.data?.[0]?.last ? `${Number(btcturkRes.data[0].last).toFixed(2)} ₺` : '—';
     const usdTry = erRes?.rates?.TRY ? `${Number(erRes.rates.TRY).toFixed(2)} ₺` : '—';
     const stamp = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
@@ -388,9 +426,9 @@ export async function updatePinnedLiveBoard(env: TelegramAdminEnv, forceCreate =
       `📌 <b>KRİPTONİK CANLI PİYASA PANOSU</b>`,
       `<i>Saatlik otomatik güncellenir · Son: ${stamp} TSİ</i>`,
       ``,
-      `• <b>BTC:</b> ${fmtPx(btc?.lastPrice)} (${fmtPct(btc?.price24hPcnt)})`,
-      `• <b>ETH:</b> ${fmtPx(eth?.lastPrice)} (${fmtPct(eth?.price24hPcnt)})`,
-      `• <b>SOL:</b> ${fmtPx(sol?.lastPrice)} (${fmtPct(sol?.price24hPcnt)})`,
+      `• <b>BTC:</b> ${fmtPx(btc.price)}${fmtPct(btc.pct)}`,
+      `• <b>ETH:</b> ${fmtPx(eth.price)}${fmtPct(eth.pct)}`,
+      `• <b>SOL:</b> ${fmtPx(sol.price)}${fmtPct(sol.pct)}`,
       ``,
       `⚡ <b>BTC Fonlama:</b> ${btcFr}`,
       `🇹🇷 <b>USDT/TRY:</b> ${usdtTry} · <b>USD/TRY:</b> ${usdTry}`,
