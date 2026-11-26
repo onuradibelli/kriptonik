@@ -209,6 +209,46 @@ interface AiNewsResult {
   provider: string;
 }
 
+function parseLenientAiJson(rawJson: string): any {
+  const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
+  const match = cleaned.match(/\{[\s\S]*\}/);
+  const src = match ? match[0] : cleaned;
+  try {
+    return JSON.parse(src);
+  } catch {
+    // LLM'lerin string literal içine koyduğu kaçışsız ham \n, \r, \t karakterlerini temizle
+    let out = '';
+    let inString = false;
+    let escaped = false;
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (escaped) {
+        out += ch;
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\') {
+        out += ch;
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        inString = !inString;
+        out += ch;
+        continue;
+      }
+      if (inString) {
+        if (ch === '\n') { out += '\\n'; continue; }
+        if (ch === '\r') { continue; }
+        if (ch === '\t') { out += '\\t'; continue; }
+        if (ch.charCodeAt(0) < 0x20) { continue; }
+      }
+      out += ch;
+    }
+    return JSON.parse(out);
+  }
+}
+
 async function generateAiNewsDraft(env: TelegramAdminEnv, rawSource: string): Promise<AiNewsResult> {
   const systemPrompt = `Sen Kriptonik Kripto Analitik Terminali'nin Kıdemli Editörüsün.
 Görevin: Kullanıcının verdiği ham haber/kaynak metnini (İngilizce veya Türkçe olabilir) analiz edip, akıcı, profesyonel, %100 Türkçe ve KESİNLİKLE yatırım tavsiyesi veya fiyat tahmini içermeyen bilgilendirici bir haber paketine dönüştürmektir.
@@ -265,9 +305,7 @@ SADECE geçerli bir JSON objesi döndür, başka hiçbir açıklama yazma:
     throw new Error('AI binding veya GEMINI_API_KEY tanımlı değil');
   }
 
-  const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
-  const match = cleaned.match(/\{[\s\S]*\}/);
-  const parsed = JSON.parse(match ? match[0] : cleaned);
+  const parsed = parseLenientAiJson(rawJson);
 
   return {
     title: String(parsed.title || rawSource.slice(0, 80)).slice(0, 160),
