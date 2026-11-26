@@ -283,12 +283,12 @@ export default function Header({ announcements = [] }: HeaderProps) {
             <img
               src="/logo-header-koyu.svg"
               alt="Kriptonik"
-              className="hidden dark:block h-7 sm:h-8 w-auto"
+              className="hidden dark:block h-6 sm:h-8 w-auto"
             />
             <img
               src="/logo-header-acik.svg"
               alt="Kriptonik"
-              className="block dark:hidden h-7 sm:h-8 w-auto"
+              className="block dark:hidden h-6 sm:h-8 w-auto"
             />
           </Link>
           <nav aria-label="Ana menü" className="hidden lg:flex items-center gap-1">
@@ -332,14 +332,14 @@ export default function Header({ announcements = [] }: HeaderProps) {
               </button>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5 xl:gap-2">
             {tv.isLive && (
               <a
                 href={tv.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Kriptonik TV Canlı Yayını"
-                className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 bg-red-500/15 hover:bg-red-500/25 px-2.5 py-1 text-xs font-bold text-red-400 transition-all shadow-sm shadow-red-500/20 active:scale-95 animate-fadeIn"
+                className="inline-flex items-center gap-1.5 rounded-full border border-red-500/40 bg-red-500/15 hover:bg-red-500/25 px-2 sm:px-2.5 py-1 text-xs font-bold text-red-400 transition-all shadow-sm shadow-red-500/20 active:scale-95 animate-fadeIn whitespace-nowrap"
               >
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
@@ -356,11 +356,11 @@ export default function Header({ announcements = [] }: HeaderProps) {
               type="button"
               onClick={handleOpenSearch}
               aria-label="Varlık veya araç ara"
-              className="nav-search"
+              className="nav-search whitespace-nowrap shrink-0"
             >
-              <Search className="h-4 w-4" />
-              <span className="hidden xl:inline">Ara</span>
-              <kbd className="hidden xl:inline text-[10px] opacity-60">⌘K</kbd>
+              <Search className="h-4 w-4 shrink-0" />
+              <span className="hidden 2xl:inline">Ara</span>
+              <kbd className="hidden 2xl:inline text-[10px] opacity-60">⌘K</kbd>
             </button>
             <WatchlistDropdown />
             <ThemeToggle />

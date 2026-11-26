@@ -503,7 +503,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {o
 .news-strip{background:var(--card);border-top:1px solid var(--border);box-shadow:inset 3px 0 #2962ff}
 .dark .news-strip{background:#101726}
 .news-strip a:focus-visible,.nav-item:focus-visible,.nav-search:focus-visible{outline:2px solid #2962ff;outline-offset:3px}
-@media(max-width:420px){.nav-shell .nav-search{min-width:32px;padding:6px}.nav-shell>div:first-child{gap:8px}.nav-shell img{max-width:166px}}
+@media(max-width:420px){.nav-shell .nav-search{min-width:30px;min-height:30px;padding:5px;gap:4px}.nav-shell>div:first-child{gap:6px}.nav-shell img{max-width:112px}}
 .desktop-mega{background:#fff;backdrop-filter:blur(24px)}
 .dark .desktop-mega{background:#0f1626}
 @keyframes ticker-marquee {

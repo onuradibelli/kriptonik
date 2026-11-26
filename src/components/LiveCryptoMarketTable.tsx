@@ -606,7 +606,7 @@ export default function LiveCryptoMarketTable({
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 font-bold text-[var(--foreground)] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#2962FF] transition-all cursor-pointer"
+              className="whitespace-nowrap shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 font-bold text-[var(--foreground)] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#2962FF] transition-all cursor-pointer"
             >
               ← Önceki
             </button>
@@ -637,7 +637,7 @@ export default function LiveCryptoMarketTable({
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 font-bold text-[var(--foreground)] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#2962FF] transition-all cursor-pointer"
+              className="whitespace-nowrap shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 font-bold text-[var(--foreground)] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#2962FF] transition-all cursor-pointer"
             >
               Sonraki →
             </button>

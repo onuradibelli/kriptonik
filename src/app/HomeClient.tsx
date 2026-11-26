@@ -265,7 +265,7 @@ export default function HomeClient({ ads }: HomeClientProps) {
             Piyasa verileri, araçlar ve kripto rehberleri
           </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {[
             { href: '/fonlama-oranlari/', icon: DollarSign, color: '#00E699', title: 'Fonlama & Açık Pozisyon', desc: 'Borsalar arası fonlama tablosu ve OI radarı' },
             { href: '/market-isi-semasi/', icon: Flame, color: '#F2C14E', title: 'Piyasa Isı Şeması', desc: 'Hacim ağırlıklı tam ekran treemap' },

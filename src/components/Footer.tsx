@@ -41,9 +41,14 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
               <img
+                src="/logo-header-koyu.svg"
+                alt="Kriptonik"
+                className="hidden dark:block h-8 w-auto"
+              />
+              <img
                 src="/logo-header-acik.svg"
                 alt="Kriptonik"
-                className="h-8 w-auto"
+                className="block dark:hidden h-8 w-auto"
               />
             </div>
             <p className="text-xs leading-relaxed max-w-sm text-[var(--card-muted)]">
@@ -112,7 +117,7 @@ export default function Footer() {
               <li><Link href="/gizlilik/" className="hover:text-[#2962FF] transition-colors">Gizlilik & KVKK</Link></li>
               <li><Link href="/risk-bildirimi/" className="hover:text-[#2962FF] transition-colors">Risk Bildirimi & Yasal Uyarı</Link></li>
               <li><Link href="/cerez-politikasi/" className="hover:text-[#2962FF] transition-colors">Çerez Politikası</Link></li>
-              <li><Link href="/sitemap.xml" className="text-[var(--card-muted)] hover:text-[#2962FF] font-mono text-[12px]">→ Site Haritası (Sitemap)</Link></li>
+              <li><a href="/sitemap.xml" className="text-[var(--card-muted)] hover:text-[#2962FF] font-mono text-[12px]">→ Site Haritası (Sitemap)</a></li>
             </ul>
           </div>
         </div>

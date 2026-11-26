@@ -155,7 +155,7 @@ export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingN
         {/* Mobil: Kompakt Canlı Rozet (Yeşil Sinyal Noktası + Kategori) */}
         <div className="sm:hidden flex items-center shrink-0">
           <span
-            className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider shadow-2xs ${getTagBadgeStyle(
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider shadow-2xs ${getTagBadgeStyle(
               currentNews.tag
             )}`}
           >
