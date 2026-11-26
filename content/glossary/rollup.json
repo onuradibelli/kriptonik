@@ -1,0 +1,14 @@
+{
+  "slug": "rollup",
+  "term": "Rollup",
+  "en": "Rollup",
+  "category": "Teknoloji",
+  "shortDef": "Rollup, işlemleri ana blok zinciri (Katman-1) dışında yürüterek toplu hale getiren ve özet verileri ya da geçerlilik kanıtlarını ana zincire kaydeden bir Katman-2 ölçekleme çözümüdür.",
+  "body": [
+    "Ana blok zincirleri güvenlik ve merkeziyetsizlikten ödün vermemek için sınırlı işlem kapasitesine sahiptir. Rollup'lar işlem yürütme yükünü zincir dışına taşıyarak işlem hızını artırır ve kullanıcı başına düşen gas ücretlerini önemli ölçüde düşürür.",
+    "Temelde iki rollup türü bulunur: Optimistic Rollup'lar işlemleri varsayılan olarak geçerli kabul eder ve itiraz süresi içinde sahtekârlık kanıtı sunulmasına imkân tanır; ZK-Rollup'lar ise her işlem grubunun doğruluğunu sıfır bilgi kanıtlarıyla matematiksel olarak ispatlar.",
+    "İşlemlerin nihai mutabakatı ve veri kullanılabilirliği ana zincire dayandığı için rollup'lar güvenliğini büyük ölçüde bağlı oldukları Katman-1 ağından miras alır."
+  ],
+  "example": "Ana ağda yüksek işlem ücreti ödemek istemeyen bir kullanıcı, varlıklarını bir rollup ağına taşıyarak yüzlerce diğer işlemle birlikte paketlenen kendi transferini çok daha düşük maliyetle gerçekleştirebilir.",
+  "related": ["layer-2", "gas-ucreti", "blockchain-blok-zinciri"]
+}

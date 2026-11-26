@@ -1,0 +1,14 @@
+{
+  "slug": "satoshi",
+  "term": "Satoshi (SAT)",
+  "en": "Satoshi",
+  "category": "Temeller",
+  "shortDef": "Satoshi (SAT), Bitcoin'in bölünebilen en küçük birimidir ve 1 Bitcoin yüz milyon (100.000.000) satoshiye eşittir.",
+  "body": [
+    "Adını Bitcoin'in gizemli yaratıcısı Satoshi Nakamoto'dan alan bu birim, Bitcoin'in 8 ondalık basamağa kadar bölünebilmesini sağlar. Bu yapı sayesinde kullanıcılar tam bir Bitcoin satın almak zorunda kalmadan çok küçük miktarlarla işlem yapabilir.",
+    "Günlük mikro ödemelerde, Lightning Network transferlerinde ve işlem ücreti hesaplamalarında (sat/vB gibi) değerleri ifade etmek için tam Bitcoin yerine satoshi birimi sıklıkla tercih edilir.",
+    "Maksimum Bitcoin arzının 21 milyon ile sınırlı olması, ağ genelinde toplamda 2,1 katrilyon satoshi üretilebileceği anlamına gelir."
+  ],
+  "example": "Bir kullanıcının cüzdanında 0,0005 BTC bulunuyorsa bu miktar 50.000 satoshiye (SAT) karşılık gelir.",
+  "related": ["bitcoin", "blockchain-blok-zinciri", "gas-ucreti"]
+}

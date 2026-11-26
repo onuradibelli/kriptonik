@@ -1,0 +1,14 @@
+{
+  "slug": "impermanent-loss",
+  "term": "Impermanent Loss (Geçici Kayıp)",
+  "en": "Impermanent Loss",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Impermanent Loss, bir likidite havuzuna yatırılan varlıkların fiyat oranlarındaki değişim nedeniyle, bu varlıkları sadece cüzdanda tutmaya kıyasla ortaya çıkan değer farkıdır.",
+  "body": [
+    "Otomatik piyasa yapıcı (AMM) havuzlarında varlık fiyatları dış piyasalara göre hareket ettikçe arbitrajcılar havuzdaki dengeleri yeniden kurar. Bu süreçte likidite sağlayıcının havuzdaki payı, değeri görece düşen varlıktan daha fazla, değeri artan varlıktan ise daha az içerecek şekilde yeniden dengelenir.",
+    "Fiyatlar likiditenin eklendiği başlangıç oranına geri dönerse bu değer farkı ortadan kalktığı için kayıp 'geçici' olarak adlandırılır. Ancak kullanıcı varlıklarını fiyatlar ayrışmış durumdayken havuzdan çekerse fark kalıcı kayba dönüşür.",
+    "Likidite sağlayıcılar bu riski dengelemek için havuzdaki takas işlemlerinden elde edilen işlem ücretlerini ve varsa protokol teşviklerini gelir olarak kazanır."
+  ],
+  "example": "Havuzdaki iki varlıktan birinin fiyatı diğerine göre iki katına çıktığında, likidite sağlayıcının havuzdaki toplam portföy değeri aynı varlıkları cüzdanda tuttuğu senaryoya göre yaklaşık %5,7 daha düşük kalabilir.",
+  "related": ["likidite", "defi", "dex"]
+}

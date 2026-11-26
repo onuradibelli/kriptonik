@@ -1,0 +1,14 @@
+{
+  "slug": "long-ve-short",
+  "term": "Long ve Short Pozisyon",
+  "en": "Long and Short Positions",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Fiyatın yükseleceği beklentisiyle açılan alım yönlü işleme Long, fiyatın düşeceği beklentisiyle açılan satış yönlü işleme ise Short pozisyon denir.",
+  "body": [
+    "Long (uzun) pozisyon, geleneksel al-tut mantığına benzer şekilde bir varlığın değer kazanacağı öngörüsüyle açılır. Spot piyasada varlığı satın almak doğal bir long pozisyondur; vadeli işlemlerde ise kaldıraç kullanarak yükselişten daha yüksek oranda getiri elde etmek veya zarar riski almak mümkündür.",
+    "Short (kısa) pozisyon, fiyat düşüşlerinden kazanç sağlamayı hedefler. Bu işlemde yatırımcı, elinde bulunmayan bir varlığı borçlanarak (veya türev sözleşme üzerinden) mevcut fiyattan satar; fiyat düştüğünde daha ucuza geri alıp borcu kapatarak aradaki farkı kâr olarak elde eder.",
+    "Hem long hem de short pozisyonlar, fiyat beklentinin aksi yönünde hareket ettiğinde zarar yazar. Özellikle kaldıraçlı işlemlerde ters yönlü sert hareketler teminatın erimesine ve pozisyonun likide olmasına yol açabilir."
+  ],
+  "example": "ETH fiyatının 3.000 dolardan 3.300 dolara çıkacağını düşünen bir trader Long pozisyon açarken, 3.000 dolardan 2.700 dolara gerileyeceğini öngören bir trader Short pozisyon açar.",
+  "related": ["vadeli-islem-futures", "marjin", "likidasyon"]
+}

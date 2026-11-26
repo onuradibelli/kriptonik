@@ -1,0 +1,14 @@
+{
+  "slug": "flash-loan",
+  "term": "Flash Loan (Anlık Kredi)",
+  "en": "Flash Loan",
+  "category": "Teknoloji",
+  "shortDef": "Flash loan, herhangi bir teminat göstermeden alınan ve aynı blok zinciri işlemi içinde faiziyle birlikte geri ödenmesi gereken teminatsız DeFi kredisidir.",
+  "body": [
+    "Geleneksel finans ve standart DeFi borçlanma protokolleri, kredi almak için alınan tutardan daha yüksek değerde teminat kilitlenmesini gerektirir. Flash loan ise akıllı sözleşmelerin atomik işlem yapısından yararlanarak kredi alma, sermayeyi kullanma ve geri ödeme adımlarını tek bir işlemde birleştirir.",
+    "İşlemin sonunda alınan tutar ve protokol ücreti eksiksiz geri ödenmezse blok zinciri tüm işlemi hiç gerçekleşmemiş gibi geri alır (revert). Bu sayede kredi veren havuz açısından teminat eksikliğinden doğacak bir batık riski oluşmaz.",
+    "Anlık krediler sıklıkla borsalar arası arbitraj, teminat takası ve borç pozisyonlarının yeniden yapılandırılması için kullanılsa da fiyat manipülasyonu içeren akıllı sözleşme saldırılarında da araç olarak kullanılabilmektedir."
+  ],
+  "example": "Bir geliştirici flash loan ile aldığı 1 milyon USDC'yi tek bir işlem içinde A borsasında ucuz olan bir tokenı alıp B borsasında satarak arbitraj yapar, ardından krediyi geri ödeyip kârını cüzdanında tutar.",
+  "related": ["defi", "dex", "gas-ucreti"]
+}

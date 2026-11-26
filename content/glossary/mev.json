@@ -1,0 +1,14 @@
+{
+  "slug": "mev",
+  "term": "MEV (Maksimal Çıkarılabilir Değer)",
+  "en": "Maximal Extractable Value",
+  "category": "Teknoloji",
+  "shortDef": "MEV, blok üreticilerinin veya doğrulayıcıların bir blok içindeki işlemleri ekleme, çıkarma ya da sırasını değiştirme yoluyla elde edebileceği maksimum ek değeri ifade eder.",
+  "body": [
+    "Blok zinciri ağlarında kullanıcıların gönderdiği işlemler onaylanmadan önce bekleyen işlemler havuzunda (mempool) görünür hale gelir. Arama botları (searchers) bu halka açık veriyi tarayarak merkeziyetsiz borsalardaki arbitraj fırsatlarını, büyük takas işlemlerini veya tasfiye (likidasyon) eşiklerini tespit eder.",
+    "En yaygın MEV stratejileri arasında arbitraj, tasfiye işlemleri ve kullanıcının işleminin önüne ve arkasına işlem yerleştirilerek fiyat hareketinden kâr elde edilmesini hedefleyen sandviç saldırıları yer alır. Blok üreticileri daha yüksek öncelik ücreti ödeyen bu işlemleri bloğun en kârlı konumlarına yerleştirir.",
+    "MEV, piyasalar arası fiyat eşitlemesine yardımcı olabilse de sıradan kullanıcıların daha kötü fiyatlardan işlem yapmasına ve ağdaki işlem ücretlerinin yükselmesine neden olabilir."
+  ],
+  "example": "Bir kullanıcının merkeziyetsiz borsada yüksek tutarlı bir alım emri gönderdiğini gören bir bot, daha yüksek gas ücreti ödeyerek kendi alımını öne, satışını ise hemen arkasına yerleştirip fiyat farkından kazanç sağlayabilir.",
+  "related": ["gas-ucreti", "dex", "blockchain-blok-zinciri"]
+}

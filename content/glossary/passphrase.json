@@ -1,0 +1,14 @@
+{
+  "slug": "passphrase",
+  "term": "Passphrase (25. Kelime)",
+  "en": "Passphrase",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Standart 12 veya 24 kelimelik kurtarma ifadesine eklenen ve tamamen farklı, gizli bir cüzdan türetilmesini sağlayan isteğe bağlı ek güvenlik parolasıdır.",
+  "body": [
+    "Donanım cüzdanlarda ve gelişmiş yazılım cüzdanlarında sıkça kullanılan Passphrase, halk arasında '25. kelime' olarak da bilinir. Mevcut kurtarma kelimelerinin (seed phrase) sonuna kullanıcının kendi belirlediği bir kelime veya karakter dizisi eklenerek çalışır.",
+    "Aynı 24 kelimelik kurtarma ifadesine farklı bir passphrase girildiğinde matematiksel olarak tamamen yeni ve bağımsız cüzdan adresleri üretilir. Bu sayede bir saldırgan 24 kelimelik ifadeyi ele geçirse bile passphrase'i bilmeden gizli cüzdandaki varlıklara erişemez.",
+    "Passphrase son derece güçlü bir koruma katmanı sunsa da unutulması veya yanlış yazılması durumunda cüzdana erişim kalıcı olarak kaybedilir; çünkü kurtarma kelimelerinin aksine parola sıfırlama imkânı yoktur."
+  ],
+  "example": "Bir kullanıcı, 24 kelimelik kurtarma ifadesiyle açılan ana cüzdanında düşük bir bakiye tutarken, aynı ifadeye eklediği gizli passphrase ile açılan ikinci cüzdanda ana birikimlerini saklayabilir.",
+  "related": ["seed-phrase-kurtarma-ifadesi", "phishing-dolandiricilik", "gas-ucreti"]
+}

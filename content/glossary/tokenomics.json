@@ -1,0 +1,14 @@
+{
+  "slug": "tokenomics",
+  "term": "Tokenomics (Token Ekonomisi)",
+  "en": "Tokenomics",
+  "category": "Temeller",
+  "shortDef": "Bir kripto varlığın arz yapısını, dağıtım modelini, kullanım alanlarını ve teşvik mekanizmalarını inceleyen ekonomik tasarım bütünüdür.",
+  "body": [
+    "Tokenomics kelimesi 'token' ve 'economics' kavramlarının birleşiminden oluşur. Bir projenin çıkardığı dijital varlığın nasıl üretildiğini, kimlere hangi oranlarda dağıtıldığını ve ekosistem içinde nasıl bir işlev gördüğünü açıklar.",
+    "Token ekonomisi analiz edilirken dolaşımdaki arz, toplam arz, maksimum arz, enflasyon oranı, kilit açılış takvimleri ve token yakma mekanizmaları gibi temel parametreler dikkate alınır. Ayrıca token'ın yönetişim oylamalarında, işlem ücreti ödemelerinde veya stake ödüllerinde kullanılıp kullanılmadığı da bu yapının parçasıdır.",
+    "Sağlam kurgulanmış bir tokenomics modeli, ağ katılımcılarının çıkarlarını uzun vadeli olarak uyumlu hale getirmeyi amaçlar. Buna karşın arzı kontrolsüz şekilde artan veya erken dönem yatırımcılarına orantısız pay ayıran modellerde arz baskısı daha yüksek olabilir."
+  ],
+  "example": "Toplam arzı 100 milyon adetle sınırlandırılmış bir protokol token'ının %40'ının topluluk ödüllerine, %20'sinin ekibe ve %40'ının ekosistem hazinesine ayrılması bir tokenomics planıdır.",
+  "related": ["fdv", "market-cap-piyasa-degeri", "coin-ve-token-farki"]
+}

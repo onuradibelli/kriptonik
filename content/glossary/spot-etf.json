@@ -1,0 +1,14 @@
+{
+  "slug": "spot-etf",
+  "term": "Spot ETF",
+  "en": "Spot Exchange-Traded Fund",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Dayanak kripto varlığı doğrudan rezervinde tutarak fiyatını birebir takip eden ve geleneksel borsalarda hisse senedi gibi alınıp satılabilen borsa yatırım fonudur.",
+  "body": [
+    "Spot ETF, yatırımcıların kripto cüzdanı kurmadan, özel anahtar saklamadan veya kripto borsalarında hesap açmadan düzenlenmiş geleneksel finans piyasaları üzerinden kripto varlıklara maruz kalmasını sağlar. Fon ihraççısı, yatırımcıların aldığı paylar karşılığında gerçek kripto varlığı saklama kuruluşlarında (custodian) tutar.",
+    "Vadeli işlem (futures) ETF'lerinden farklı olarak spot ETF'ler doğrudan anlık piyasa fiyatını yansıtan gerçek varlıkları içerir. Bu nedenle vadeli sözleşmelerin vade yenileme maliyetlerinden kaynaklanan fiyat sapmaları spot ETF'lerde minimum düzeydedir.",
+    "Kurumsal yatırımcılar, emeklilik fonları ve aracı kurumlar için uyumlu bir yapı sunması sebebiyle spot ETF'ler, geleneksel finans ile kripto ekosistemi arasında önemli bir köprü olarak görülür."
+  ],
+  "example": "Bir yatırımcı, geleneksel aracı kurum hesabından Bitcoin Spot ETF hissesi satın aldığında, fon yöneticisi bu tutara karşılık gelen miktarda gerçek Bitcoin'i saklama kasasında tutar.",
+  "related": ["market-cap-piyasa-degeri", "vadeli-islem-futures", "seed-phrase-kurtarma-ifadesi"]
+}

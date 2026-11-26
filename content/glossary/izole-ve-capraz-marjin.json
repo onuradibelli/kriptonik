@@ -1,0 +1,14 @@
+{
+  "slug": "izole-ve-capraz-marjin",
+  "term": "İzole ve Çapraz Marjin",
+  "en": "Isolated vs Cross Margin",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Kaldıraçlı işlemlerde teminatın yalnızca tek bir pozisyona mı yoksa hesaptaki tüm bakiyeye mi bağlanacağını belirleyen iki farklı risk yönetimi modudur.",
+  "body": [
+    "İzole marjin (Isolated Margin) modunda, bir pozisyon için yalnızca o işleme tahsis edilen belirli bir teminat miktarı riske edilir. Pozisyon ters yönde gidip likidasyona uğrarsa, cüzdandaki diğer kullanılabilir bakiye bu kayıptan etkilenmez ve korunmuş olur.",
+    "Çapraz marjin (Cross Margin) modunda ise vadeli işlem hesabındaki tüm kullanılabilir bakiye, açık pozisyonların ortak teminatı olarak kullanılır. Bir pozisyon zarar yazdığında, likidasyonu geciktirmek için hesaptaki diğer serbest bakiye otomatik olarak devreye girer.",
+    "İzole marjin her işlem için maksimum kaybı net biçimde sınırlandırmak isteyenler tarafından tercih edilirken, çapraz marjin birden fazla pozisyonu birbirine karşı dengelemek veya ani fiyat dalgalanmalarına karşı daha geniş teminat alanı bırakmak için kullanılır."
+  ],
+  "example": "Hesabında 1.000 USDT bulunan bir kullanıcı 100 USDT ile izole marjin pozisyonu açtığında likidasyon halinde en fazla 100 USDT kaybeder; çapraz marjinde ise tüm 1.000 USDT teminat olarak risk altındadır.",
+  "related": ["marjin", "likidasyon", "vadeli-islem-futures"]
+}

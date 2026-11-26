@@ -1,0 +1,14 @@
+{
+  "slug": "mark-price",
+  "term": "Gösterge Fiyatı (Mark Price)",
+  "en": "Mark Price",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Vadeli işlem borsalarında pozisyonların gerçekleşmemiş kâr-zararını ve likidasyon seviyesini hesaplamak için kullanılan referans adil fiyattır.",
+  "body": [
+    "Kripto türev borsalarında son işlem fiyatı (last price), tek bir büyük emir veya düşük likidite nedeniyle anlık olarak sert sıçramalar yapabilir. Eğer likidasyonlar doğrudan son işlem fiyatına göre tetiklenseydi, kısa süreli fiyat iğneleri yüzünden pek çok pozisyon haksız yere kapanabilirdi.",
+    "Bu riski azaltmak için borsalar Gösterge Fiyatı (Mark Price) mekanizmasını kullanır. Mark Price genellikle birden fazla büyük spot borsadan alınan endeks fiyatının ortalaması ile vadeli piyasadaki fonlama oranı bazının birleştirilmesiyle hesaplanır.",
+    "Kısacası bir vadeli pozisyon açarken veya kapatırken emir defterindeki son işlem fiyatı geçerliyken, pozisyonun likidasyona uğrayıp uğramayacağını belirleyen temel ölçüt Mark Price'tır."
+  ],
+  "example": "Bir borsada son işlem fiyatı anlık bir satışla 58.500 dolara düşse bile, küresel spot endeksine dayanan Mark Price 59.800 dolarda kalırsa likidasyon fiyatı 59.000 dolar olan pozisyon kapanmaz.",
+  "related": ["vadeli-islem-futures", "likidasyon", "marjin"]
+}

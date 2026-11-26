@@ -1,0 +1,14 @@
+{
+  "slug": "wrapped-token",
+  "term": "Wrapped Token (Sarılmış Token)",
+  "en": "Wrapped Token",
+  "category": "Teknoloji",
+  "shortDef": "Bir blokzincire ait yerel kripto varlığın başka bir blokzincir ağında veya farklı bir token standardında kullanılabilmesi için birebir teminatla oluşturulan karşılığıdır.",
+  "body": [
+    "Farklı blokzincir ağları birbirinden bağımsız çalıştığı için örneğin Bitcoin'i doğrudan Ethereum ağındaki merkeziyetsiz uygulamalarda kullanmak mümkün değildir. Wrapped token'lar bu uyumsuzluk sorununu çözmek için geliştirilmiştir.",
+    "Süreçte orijinal varlık bir saklama kasasında veya akıllı sözleşmede kilitlenir ve hedef ağda aynı değere sahip eşdeğer miktarda sarılmış token basılır. Kullanıcı varlığını geri almak istediğinde sarılmış token yakılır ve kilitli orijinal varlık serbest bırakılır.",
+    "En bilinen örneklerden biri Ethereum ağındaki WBTC (Wrapped Bitcoin) ve ERC-20 standardıyla uyumlu hale getirilen WETH (Wrapped Ether) varlıklarıdır."
+  ],
+  "example": "Elindeki 1 BTC'yi Ethereum tabanlı bir DeFi protokolünde kullanmak isteyen bir kullanıcı, köprü veya saklama mekanizması üzerinden 1 WBTC elde ederek işlem yapabilir.",
+  "related": ["bridge-kopru", "coin-ve-token-farki", "gas-ucreti"]
+}

@@ -69,7 +69,7 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ s
   };
 
   return (
-    <div className="space-y-8 max-w-3xl">
+    <div className="space-y-8 max-w-3xl mx-auto">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
@@ -94,15 +94,15 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ s
         </p>
       </div>
 
-      <section className="rounded-2xl border border-[#2962FF]/25 bg-[#2962FF]/5 p-5">
-        <h2 className="text-sm font-black text-[var(--foreground)] mb-1.5">Kısa Tanım</h2>
-        <p className="text-sm leading-relaxed text-[var(--foreground)]">{term.shortDef}</p>
+      <section className="rounded-2xl border border-[#2962FF]/25 bg-[#2962FF]/5 p-5 sm:p-6">
+        <h2 className="text-sm font-black text-[var(--foreground)] mb-2">Kısa Tanım</h2>
+        <p className="text-[16px] leading-[1.72] text-[var(--foreground)] font-medium">{term.shortDef}</p>
       </section>
 
-      <article className="space-y-5">
-        <h2 className="text-lg font-black text-[var(--foreground)] tracking-tight">Detaylı Açıklama</h2>
+      <article className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 shadow-sm space-y-5">
+        <h2 className="text-xl font-black text-[var(--foreground)] tracking-tight pb-2 border-b border-[var(--border)]/70">Detaylı Açıklama</h2>
         {term.body.map((p, i) => (
-          <p key={i} className="text-sm leading-relaxed text-[var(--card-muted)]">{p}</p>
+          <p key={i} className="text-[16px] sm:text-[16.5px] leading-[1.8] text-[var(--foreground)]/90">{p}</p>
         ))}
       </article>
 

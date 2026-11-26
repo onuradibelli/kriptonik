@@ -1,0 +1,14 @@
+{
+  "slug": "restaking",
+  "term": "Restaking",
+  "en": "Restaking",
+  "category": "Teknoloji",
+  "shortDef": "Restaking, bir blok zinciri ağında halihazırda stake edilmiş varlıkların veya likit staking tokenlarının başka protokol ve hizmetlerin güvenliğini sağlamak amacıyla yeniden kullanılmasıdır.",
+  "body": [
+    "Hisse kanıtı (PoS) ağlarında ana zinciri koruyan ekonomik güvenlik, restaking mekanizması sayesinde veri kullanılabilirliği katmanları, köprüler veya oracle ağları gibi yan altyapı modüllerine (AVS) de aktarılabilir. Böylece yeni projeler sıfırdan kendi doğrulayıcı setini ve sermaye havuzunu kurmak zorunda kalmaz.",
+    "Kullanıcılar yerel varlıklarını doğrudan ya da LST'ler aracılığıyla akıllı sözleşmelere bağlayarak birden fazla katmandan ek protokol ödülü elde etme imkânı bulur. Doğrulayıcılar ise ek hizmet kurallarını ihlal etmemek şartıyla yeni ağ görevlerini üstlenir.",
+    "Restaking modeli sermaye verimliliğini artırsa da aynı teminatın birden fazla protokolde kesinti (slashing) riskine maruz kalması nedeniyle zincirleme güvenlik riskleri oluşturabilir."
+  ],
+  "example": "Ana ağda stake edilmiş varlıklarını temsil eden LST'sini bir restaking protokolüne bağlayan bir kullanıcı, hem ana ağdan hem de güvence altına aldığı yan veri katmanından ek ödül kazanabilir.",
+  "related": ["staking", "defi", "blockchain-blok-zinciri"]
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "mempool",
+  "term": "Mempool",
+  "en": "Mempool",
+  "category": "Teknoloji",
+  "shortDef": "Mempool (Memory Pool), kullanıcılar tarafından ağa gönderilen ancak henüz bir bloğa dahil edilmemiş bekleyen işlemlerin tutulduğu düğüm (node) belleğidir.",
+  "body": [
+    "Bir cüzdandan kripto varlık transferi veya akıllı sözleşme çağrısı başlatıldığında işlem önce ağdaki düğümler tarafından temel geçerlilik kontrollerinden geçirilir ve ardından her düğümün kendi mempool alanına alınır. Bu nedenle ağ genelinde tek bir merkezi mempool yerine düğümler arasında senkronize edilen dağınık havuzlar bulunur.",
+    "Madenciler veya doğrulayıcılar yeni bir blok oluştururken genellikle en yüksek işlem ücretini (gas ücreti) teklif eden işlemleri mempool'dan seçerek önceliklendirir. Ağ yoğunluğunun arttığı dönemlerde mempool büyür ve düşük ücretli işlemlerin onay süresi uzar.",
+    "Kullanıcılar bekleyen bir işlemi hızlandırmak için daha yüksek ücretle aynı işlemi yeniden yayınlayabilir veya mempool'da sırasını beklemeyi tercih edebilir."
+  ],
+  "example": "Yoğun bir NFT basımı sırasında ağa binlerce talep geldiğinde işlemler mempool'da birikir ve daha yüksek gas ücreti belirleyen kullanıcıların işlemleri bir sonraki bloğa daha hızlı girer.",
+  "related": ["node-dugum", "gas-ucreti", "blockchain-blok-zinciri"]
+}

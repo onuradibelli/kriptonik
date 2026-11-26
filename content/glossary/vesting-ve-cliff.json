@@ -1,0 +1,14 @@
+{
+  "slug": "vesting-ve-cliff",
+  "term": "Vesting ve Cliff",
+  "en": "Token Vesting & Cliff",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Proje ekibine, danışmanlara veya erken dönem yatırımcılara ayrılan token'ların belirli bir takvime göre kademeli olarak serbest bırakılmasını düzenleyen kilit mekanizmalarıdır.",
+  "body": [
+    "Vesting, tahsis edilen token'ların tamamının tek seferde verilmesi yerine belirli bir süre boyunca aşamalı olarak (örneğin aylık veya günlük periyotlarla) erişilebilir hale getirilmesi sürecidir. Bu yöntem, projeyi geliştiren ekibin uzun vadeli bağlılığını teşvik etmeyi hedefler.",
+    "Cliff ise vesting takvimi başlamadan önce hiç token kilidinin açılmadığı başlangıç bekleme süresidir. Cliff süresi dolduğunda, o döneme kadar biriken ilk dilim serbest kalır ve ardından düzenli vesting açılışları devam eder.",
+    "Piyasa katılımcıları büyük kilit açılış (unlock) tarihlerini yakından takip eder; çünkü dolaşıma yeni giren yüksek miktardaki token arzı, piyasadaki arz-talep dengesini doğrudan etkileyebilir."
+  ],
+  "example": "Bir geliştiriciye 1 yıl cliff ve ardından 3 yıl aylık lineer vesting ile 48.000 token tahsis edilirse, ilk 12 ay boyunca hiç token alamaz; 12. ayın sonunda 12.000 token açılır ve kalan 36 ay boyunca her ay 1.000 token serbest kalır.",
+  "related": ["fdv", "market-cap-piyasa-degeri", "coin-ve-token-farki"]
+}

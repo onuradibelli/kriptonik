@@ -118,36 +118,36 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
 
       <p className="text-xs text-[var(--card-muted)]">{guide.author || 'Kriptonik Editoryal'}{guide.reviewedAt && <> · Kaynak kontrolü: <time dateTime={guide.reviewedAt}>{date(guide.reviewedAt)}</time></>}</p>
 
-      <p className="text-[17px] text-[var(--foreground)] leading-relaxed font-medium">{guide.intro}</p>
+      <p className="text-[17px] sm:text-[18px] text-[var(--foreground)] leading-[1.72] font-medium">{guide.intro}</p>
 
         {guide.hero && (
           <figure><img src={guide.hero} srcSet={guide.thumbnail ? `${guide.thumbnail} 600w, ${guide.hero} 1200w` : undefined} sizes="(max-width: 768px) 100vw, 768px" alt={guide.heroAlt || guide.title} width={1200} height={630} fetchPriority="high" className="rounded-2xl w-full aspect-[40/21] object-cover" /><figcaption className="mt-2 text-[11px] text-[var(--card-muted)]">Temsili editoryal illüstrasyon · Canlı veri veya gerçek işlem ekranı değildir.</figcaption></figure>
         )}
       <nav aria-label="Bu rehberde" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
-        <p className="text-sm font-bold mb-3">Bu rehberde</p>
-        <ol className="space-y-2 text-sm text-[var(--card-muted)]">{guide.sections.map((section, index) => <li key={section.heading}><a className="underline underline-offset-4 hover:text-[var(--foreground)]" href={`#bolum-${index + 1}`}>{section.heading}</a></li>)}</ol>
+        <p className="text-sm font-bold text-[var(--foreground)] mb-3">Bu rehberde</p>
+        <ol className="space-y-2 text-sm text-[var(--foreground)]/80">{guide.sections.map((section, index) => <li key={section.heading}><a className="underline underline-offset-4 hover:text-[#2962FF] transition-colors" href={`#bolum-${index + 1}`}>{section.heading}</a></li>)}</ol>
       </nav>
 
-      <article className="space-y-8">
+      <article className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 shadow-sm space-y-9">
         {guide.sections.map((section, index) => (
-          <section id={`bolum-${index + 1}`} key={section.heading} className="space-y-3 scroll-mt-24">
-            <h2 className="text-lg sm:text-xl font-black text-[var(--foreground)] tracking-tight">
+          <section id={`bolum-${index + 1}`} key={section.heading} className="space-y-4 scroll-mt-24">
+            <h2 className="text-xl sm:text-[22px] font-black text-[var(--foreground)] tracking-tight pb-2 border-b border-[var(--border)]/70">
               {section.heading}
             </h2>
             {section.paragraphs.map((p, i) => (
-              <p key={i} className="text-[15px] leading-relaxed text-[var(--card-muted)]">{p}</p>
+              <p key={i} className="text-[16px] sm:text-[16.5px] leading-[1.8] text-[var(--foreground)]/90">{p}</p>
             ))}
-            {section.bullets && (
-              <ul className="space-y-2">
+            {section.bullets && section.bullets.length > 0 && (
+              <ul className="space-y-2.5 pt-1">
                 {section.bullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[var(--card-muted)]">
-                    <CheckCircle2 className="h-4 w-4 text-[#00E699] shrink-0 mt-0.5" />
+                  <li key={i} className="flex items-start gap-2.5 text-[15.5px] leading-[1.7] text-[var(--foreground)]/90">
+                    <CheckCircle2 className="h-4 w-4 text-[#00E699] shrink-0 mt-1" />
                     <span>{b}</span>
                   </li>
                 ))}
               </ul>
             )}
-            {!!section.sourceIds?.length && <p className="text-xs text-[var(--card-muted)]">İlgili kaynaklar: {section.sourceIds.map((id, i) => <React.Fragment key={id}>{i > 0 && ' · '}<a href={`#kaynak-${id}`} className="underline underline-offset-2">[{(guide.sources?.findIndex((source) => source.id === id) ?? -1) + 1}]</a></React.Fragment>)}</p>}
+            {!!section.sourceIds?.length && <p className="text-xs text-[var(--card-muted)] pt-1">İlgili kaynaklar: {section.sourceIds.map((id, i) => <React.Fragment key={id}>{i > 0 && ' · '}<a href={`#kaynak-${id}`} className="underline underline-offset-2 hover:text-[var(--foreground)]">[{(guide.sources?.findIndex((source) => source.id === id) ?? -1) + 1}]</a></React.Fragment>)}</p>}
           </section>
         ))}
       </article>
@@ -174,9 +174,9 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         </h2>
         <div className="divide-y divide-[var(--border)]">
           {guide.faqs.map((f) => (
-            <div key={f.question} className="py-3">
-              <h3 className="text-sm font-bold text-[var(--foreground)]">{f.question}</h3>
-              <p className="mt-1 text-[15px] text-[var(--card-muted)] leading-relaxed">{f.answer}</p>
+            <div key={f.question} className="py-3.5">
+              <h3 className="text-[15px] font-bold text-[var(--foreground)]">{f.question}</h3>
+              <p className="mt-1.5 text-[15.5px] text-[var(--foreground)]/85 leading-[1.72]">{f.answer}</p>
             </div>
           ))}
         </div>

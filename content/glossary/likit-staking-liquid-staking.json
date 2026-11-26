@@ -1,0 +1,14 @@
+{
+  "slug": "likit-staking-liquid-staking",
+  "term": "Likit Staking (LST)",
+  "en": "Liquid Staking",
+  "category": "Teknoloji",
+  "shortDef": "Likit staking, hisse kanıtı (PoS) ağlarında kilitlenen varlıkların karşılığında kullanıcıya likit bir temsilci token (LST) verilmesini sağlayan mekanizmadır.",
+  "body": [
+    "Geleneksel staking yöntemlerinde kullanıcılar ağ güvenliğine katkıda bulunmak için varlıklarını belirli bir süre boyunca kilitler ve bu süre zarfında ilgili tokenları başka işlemlerde kullanamaz. Likit staking protokolleri, stake edilen varlıkların değerini birebir veya biriken ödüllerle birlikte temsil eden bir Likit Staking Tokenı (LST) üreterek bu sermaye verimsizliğini ortadan kaldırır.",
+    "Kullanıcılar ellerindeki LST'leri merkeziyetsiz finans (DeFi) ekosisteminde teminat olarak gösterebilir, likidite havuzlarına ekleyebilir veya ikincil piyasalarda alıp satabilir. Bu sırada arka planda stake edilmiş olan ana varlıklar ağ ödüllerini kazanmaya devam eder.",
+    "Likit staking yüksek sermaye esnekliği sunsa da akıllı sözleşme riskleri, LST'nin dayanak varlıktan fiyat sapması (depeg) yaşaması ve doğrulayıcı kaynaklı kesinti (slashing) ihtimalleri gibi ek riskler barındırır."
+  ],
+  "example": "Bir kullanıcı 10 ETH'yi likit staking protokolüne yatırdığında karşılığında 10 adet temsilci LST alır ve bu tokenı başka bir DeFi protokolünde teminat olarak değerlendirebilir.",
+  "related": ["staking", "defi", "likidite"]
+}

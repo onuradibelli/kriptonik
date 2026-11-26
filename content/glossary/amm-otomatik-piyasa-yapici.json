@@ -1,0 +1,14 @@
+{
+  "slug": "amm-otomatik-piyasa-yapici",
+  "term": "AMM (Otomatik Piyasa Yapıcı)",
+  "en": "Automated Market Maker",
+  "category": "Teknoloji",
+  "shortDef": "AMM, alıcı ve satıcıları geleneksel emir defteri yerine matematiksel fiyatlandırma formülleri ve likidite havuzları üzerinden eşleştiren merkeziyetsiz borsa mekanizmasıdır.",
+  "body": [
+    "Geleneksel borsalarda fiyat oluşumu alım ve satım emirlerinin listelendiği emir defterleri (order book) aracılığıyla gerçekleşir. AMM modelinde ise kullanıcılar doğrudan akıllı sözleşmelerde kilitli bulunan likidite havuzlarına karşı işlem yapar ve alım satım için karşı tarafta bekleyen bir emre ihtiyaç duyulmaz.",
+    "En bilinen formüllerden biri olan sabit çarpım formülü (x * y = k), havuzdaki iki varlığın miktarlarının çarpımının her işlemde sabit kalmasını esas alır. Bir varlıktan alım yapıldıkça havuzdaki miktarı azalır ve formül gereği fiyatı otomatik olarak yükselir.",
+    "AMM altyapısı, herkesin likidite sağlayıcı olarak havuzlara sermaye ekleyip işlem ücretlerinden pay alabilmesine olanak tanıyarak DeFi ekosisteminin temel yapı taşlarından biri haline gelmiştir."
+  ],
+  "example": "Bir kullanıcı AMM tabanlı bir merkeziyetsiz borsada A tokenı verip B tokenı aldığında, havuzdaki B tokenı azaldığı için bir sonraki alıcı için B'nin fiyatı otomatik olarak artar.",
+  "related": ["dex", "defi", "likidite"]
+}

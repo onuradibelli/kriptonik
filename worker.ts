@@ -41,6 +41,7 @@ export interface Env {
   TURNSTILE_SECRET_KEY?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
+  ADMIN_TELEGRAM_CHAT_ID?: string;
   TWITTER_API_KEY?: string;
   TWITTER_API_SECRET?: string;
   TWITTER_ACCESS_TOKEN?: string;
@@ -520,9 +521,26 @@ async function handleDeployDone(request, env, url) {
   await env.LIQ_DB.prepare(
     'CREATE TABLE IF NOT EXISTS deploy_status (ts INTEGER PRIMARY KEY, status TEXT, message TEXT)'
   ).run();
+  const status = params.get('status') || 'unknown';
+  const message = params.get('message') || '';
   await env.LIQ_DB.prepare(
     'INSERT OR REPLACE INTO deploy_status (ts, status, message) VALUES (?, ?, ?)'
-  ).bind(Date.now(), params.get('status') || 'unknown', params.get('message') || '').run();
+  ).bind(Date.now(), status, message).run();
+
+  if (env.TELEGRAM_BOT_TOKEN && env.ADMIN_TELEGRAM_CHAT_ID) {
+    const icon = status === 'success' ? '✅' : '❌';
+    const text = `${icon} <b>Kriptonik Deploy: ${status.toUpperCase()}</b>\nDurum: ${message || 'bilgi yok'}\nSite: https://kriptonik.com`;
+    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: env.ADMIN_TELEGRAM_CHAT_ID,
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      }),
+    }).catch(() => {});
+  }
   return new Response('ok');
 }
 

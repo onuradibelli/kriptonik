@@ -1,0 +1,14 @@
+{
+  "slug": "gwei",
+  "term": "Gwei",
+  "en": "Gwei",
+  "category": "Temeller",
+  "shortDef": "Ethereum ağında işlem ücretlerini (gas) ifade etmek için kullanılan ve bir Ether'in milyarda birine eşit olan ölçü birimidir.",
+  "body": [
+    "Gwei, 'gigawei' kelimesinin kısaltmasıdır ve Ethereum blokzincirindeki en küçük birim olan Wei'nin bir milyar katına (10⁹ Wei) karşılık gelir. Başka bir deyişle, 1 ETH tam olarak 1.000.000.000 Gwei'ye eşittir.",
+    "Ethereum ağında akıllı sözleşme çalıştırmak veya token transferi yapmak için ödenen gas ücretleri, ETH cinsinden çok küçük ondalıklı sayılara denk geldiği için pratikte Gwei birimiyle gösterilir. Örneğin '0.000000025 ETH' yerine '25 Gwei' demek hem okunabilirliği hem de karşılaştırmayı kolaylaştırır.",
+    "Ağ yoğunluğu arttığında kullanıcıların işlemlerini öne geçirmek için teklif ettiği Gwei miktarı da yükselir. Birçok kripto cüzdanı ve blok gezgini, anlık ağ yoğunluğuna göre düşük, standart ve hızlı işlem seçeneklerini Gwei cinsinden sunar."
+  ],
+  "example": "Ethereum ağında yoğunluğun az olduğu bir saatte basit bir transfer için gas fiyatı 15 Gwei seviyesindeyken, popüler bir NFT basımı sırasında bu değer 120 Gwei'nin üzerine çıkabilir.",
+  "related": ["gas-ucreti", "coin-ve-token-farki", "bridge-kopru"]
+}

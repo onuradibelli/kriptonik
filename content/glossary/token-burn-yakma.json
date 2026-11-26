@@ -1,0 +1,14 @@
+{
+  "slug": "token-burn-yakma",
+  "term": "Token Burn (Token Yakma)",
+  "en": "Token Burn",
+  "category": "Temeller",
+  "shortDef": "Belirli miktarda kripto varlığın özel anahtarı bulunmayan, erişilemez bir cüzdan adresine gönderilerek dolaşımdan kalıcı olarak çıkarılması işlemidir.",
+  "body": [
+    "Token yakma işleminde varlıklar fiziksel olarak yok edilmez; bunun yerine kimsenin kontrol edemediği ve harcama yapamadığı 'sıfır adresi' (burn address) gibi doğrulanabilir bir adrese transfer edilir. İşlem blokzincir üzerinde şeffaf biçimde kaydedildiği için herkes tarafından denetlenebilir.",
+    "Projeler genellikle toplam veya dolaşımdaki arzı azaltmak, enflasyonu dengelemek ya da ağ üzerindeki işlem ücretlerinin bir kısmını sistemden çekmek amacıyla token yakma mekanizmaları uygular. Örneğin Ethereum ağında EIP-1559 güncellemesiyle birlikte temel işlem ücretinin (base fee) bir bölümü otomatik olarak yakılmaktadır.",
+    "Token yakma işlemi arz tarafında daralma yaratsa da bir varlığın piyasa değerini tek başına belirlemez; talep düzeyi ve genel piyasa koşulları da fiyat oluşumunda belirleyici rol oynar."
+  ],
+  "example": "Bir merkeziyetsiz borsa, elde ettiği işlem komisyonlarının %10'u ile piyasadan kendi token'ını geri alıp her çeyrek sonunda yakım adresine gönderebilir.",
+  "related": ["fdv", "market-cap-piyasa-degeri", "gas-ucreti"]
+}

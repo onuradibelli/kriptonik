@@ -1,0 +1,14 @@
+{
+  "slug": "dusting-attack",
+  "term": "Dusting Attack (Toz Saldırısı)",
+  "en": "Dusting Attack",
+  "category": "Cüzdan & Güvenlik",
+  "shortDef": "Kötü niyetli kişilerin kullanıcı cüzdanlarına çok küçük miktarlarda kripto para (toz) göndererek işlem geçmişini takip etmeyi veya oltalama tuzağına çekmeyi amaçladığı saldırı türüdür.",
+  "body": [
+    "Toz (dust), değeri işlem ücretinden bile düşük olabilen ihmal edilebilir miktardaki kripto varlığı ifade eder. Saldırganlar binlerce adrese aynı anda bu küçük miktarları göndererek cüzdanların gizlilik analizini yapabilir ve farklı adreslerin aynı kişiye ait olup olmadığını tespit etmeye çalışabilir.",
+    "Modern versiyonlarında ise cüzdana gönderilen değersiz token'ların açıklamasında veya isminde sahte bir web sitesi bağlantısı yer alır. Kullanıcı bu beklenmedik token'ı bozdurmak için belirtilen siteye gidip cüzdanını bağladığında, kötü niyetli bir akıllı sözleşme izni onaylayarak tüm varlıklarını riske atabilir.",
+    "Bir cüzdana sadece toz miktarında varlık gelmesi tek başına fonların çalınmasına yol açmaz; ancak bu tür tanınmayan varlıklarla veya içerdikleri bağlantılarla etkileşime geçmemek güvenlik açısından en sağlıklı yaklaşımdır."
+  ],
+  "example": "Cüzdanınızda aniden beliren ve adında 'Ödülünü Talep Et' şeklinde bir internet adresi yazan 0.0001 değerindeki bilinmeyen bir token'ı takas etmeye çalışmak, dusting attack tuzağına düşmenize neden olabilir.",
+  "related": ["phishing-dolandiricilik", "seed-phrase-kurtarma-ifadesi", "coin-ve-token-farki"]
+}

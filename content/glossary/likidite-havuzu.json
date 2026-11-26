@@ -1,0 +1,14 @@
+{
+  "slug": "likidite-havuzu",
+  "term": "Likidite Havuzu",
+  "en": "Liquidity Pool",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Likidite havuzu, merkeziyetsiz finans protokollerinde alım satım, borç verme ve diğer işlemlerin kesintisiz yürütülmesi için akıllı sözleşmelerde kilitlenen kripto varlık rezervidir.",
+  "body": [
+    "Merkeziyetsiz borsalarda işlem yapmak isteyen kullanıcılar için gereken karşı taraf sermayesi, likidite sağlayıcıların (LP) havuza yatırdığı token çiftleri tarafından oluşturulur. Havuza varlık ekleyen kullanıcılara katkı paylarını temsil eden LP tokenları verilir.",
+    "Havuzun büyüklüğü ve derinliği arttıkça büyük tutarlı işlemlerde oluşan fiyat kayması (slippage) azalır. Havuzdaki takaslardan kesilen işlem ücretleri, sahip oldukları pay oranında likidite sağlayıcılara dağıtılır.",
+    "Likidite havuzları DeFi işlemlerini 7/24 izinsiz hale getirse de akıllı sözleşme zafiyetleri, geçici kayıp ve düşük hacimli havuzlarda ani fiyat oynaklığı gibi riskler taşır."
+  ],
+  "example": "Bir yatırımcı eşit değerde ETH ve USDC'yi bir likidite havuzuna yatırdığında, diğer kullanıcıların bu çiftte yaptığı takas işlemlerinin ücretlerinden pay almaya başlar.",
+  "related": ["likidite", "defi", "dex"]
+}

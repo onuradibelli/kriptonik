@@ -1,0 +1,14 @@
+{
+  "slug": "zero-knowledge-zk",
+  "term": "Zero-Knowledge (Sıfır Bilgi Kanıtı)",
+  "en": "Zero-Knowledge Proof (ZK)",
+  "category": "Teknoloji",
+  "shortDef": "Zero-Knowledge kanıtı, bir tarafın elindeki bilginin kendisini açıklamadan o bilginin doğruluğunu karşı tarafa matematiksel olarak kanıtlayabilmesini sağlayan kriptografik yöntemdir.",
+  "body": [
+    "Kriptografide sıfır bilgi kanıtları üç temel özelliğe dayanır: tamlık (doğru bir ifade kanıtlanabilir), sağlamlık (yanlış bir ifade sahte kanıtla doğrulanamaz) ve sıfır bilgi (doğrulayıcı ifadenin doğru olması dışında hiçbir gizli veri öğrenemez).",
+    "Blok zinciri ekosisteminde ZK teknolojisi iki ana alanda öne çıkar: gizlilik ve ölçeklenebilirlik. Gizlilik odaklı ağlar işlem tutarlarını veya tarafları gizlerken geçerliliği kanıtlar; Katman-2 ölçekleme çözümleri ise binlerce işlemi zincir dışında işleyip ana ağa yalnızca küçük bir geçerlilik kanıtı sunar.",
+    "zk-SNARK ve zk-STARK gibi farklı kanıt sistemleri, kanıt boyutu, doğrulama hızı ve güvenilir kurulum (trusted setup) gereksinimi açısından birbirinden ayrılır."
+  ],
+  "example": "Bir kullanıcı cüzdan bakiyesinin tam miktarını paylaşmadan, yalnızca belirli bir işlemin gerektirdiği asgari bakiyeye sahip olduğunu matematiksel bir ZK kanıtıyla doğrulayabilir.",
+  "related": ["layer-2", "blockchain-blok-zinciri", "node-dugum"]
+}

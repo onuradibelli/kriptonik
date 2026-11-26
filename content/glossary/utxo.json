@@ -1,0 +1,14 @@
+{
+  "slug": "utxo",
+  "term": "UTXO (Harcanmamış İşlem Çıktısı)",
+  "en": "Unspent Transaction Output",
+  "category": "Teknoloji",
+  "shortDef": "UTXO, Bitcoin gibi blok zincirlerinde bir işlemden geriye kalan ve gelecekteki yeni işlemlerde girdi olarak harcanabilecek dijital varlık parçasını ifade eder.",
+  "body": [
+    "Ethereum gibi hesap tabanlı (account-based) ağların aksine UTXO modelinde kullanıcıların tek bir toplam bakiye kaydı tutulmaz. Bunun yerine bir cüzdanın bakiyesi, o cüzdanın özel anahtarıyla harcanabilen tüm harcanmamış işlem çıktılarının toplamından oluşur.",
+    "Bir UTXO parçasının tamamı harcanmak zorundadır; tıpkı 100 birimlik bir nakit banknotla 60 birimlik ödeme yapıp 40 birim para üstü almak gibidir. İşlem gerçekleştiğinde eski UTXO tüketilir ve alıcıya giden tutar ile göndericiye dönen para üstü iki yeni UTXO olarak oluşturulur.",
+    "UTXO mimarisi paralel işlem doğrulamayı kolaylaştırır ve her işlemde yeni adres kullanılabilmesi sayesinde zincir üstü gizlilik açısından belirli avantajlar sunar."
+  ],
+  "example": "Cüzdanında 0,8 BTC değerinde tek bir UTXO bulunan bir kullanıcı 0,3 BTC gönderdiğinde, işlem 0,3 BTC'lik yeni bir UTXO'yu alıcıya aktarırken kalan tutarı (işlem ücreti düşüldükten sonra) para üstü UTXO'su olarak kendi cüzdanına döndürür.",
+  "related": ["bitcoin", "blockchain-blok-zinciri", "node-dugum"]
+}

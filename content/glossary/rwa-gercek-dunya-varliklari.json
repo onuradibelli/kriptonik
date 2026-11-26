@@ -1,0 +1,14 @@
+{
+  "slug": "rwa-gercek-dunya-varliklari",
+  "term": "RWA (Gerçek Dünya Varlıkları)",
+  "en": "Real World Assets",
+  "category": "Temeller",
+  "shortDef": "Gayrimenkul, devlet tahvili, emtia veya fatura gibi geleneksel fiziksel ve finansal varlıkların blokzincir üzerinde tokenlaştırılmış halleridir.",
+  "body": [
+    "RWA (Real World Assets), zincir dışı (off-chain) dünyada değeri ve hukuki karşılığı bulunan varlıkların blokzincir ağına taşınmasını ifade eder. Bu süreçte varlığın mülkiyet hakkı veya nakit akışı akıllı sözleşmeler aracılığıyla dijital token'lara dönüştürülür.",
+    "Tokenlaştırma sayesinde normalde likiditesi düşük olan veya yüksek sermaye gerektiren varlıklar küçük parçalara bölünebilir, 7/24 küresel olarak transfer edilebilir ve merkeziyetsiz finans (DeFi) protokollerinde teminat olarak kullanılabilir.",
+    "RWA projelerinde dijital token ile gerçek dünyadaki varlık arasındaki bağın korunması için yasal düzenlemeler, bağımsız denetimler ve güvenilir saklama kuruluşları kritik öneme sahiptir."
+  ],
+  "example": "Bir varlık yönetim şirketinin ABD Hazine tahvillerini temel alarak her biri 1 dolara sabitlenmiş ve zincir üzerinde getiri dağıtan bir token ihraç etmesi RWA uygulamasına örnektir.",
+  "related": ["coin-ve-token-farki", "market-cap-piyasa-degeri", "bridge-kopru"]
+}

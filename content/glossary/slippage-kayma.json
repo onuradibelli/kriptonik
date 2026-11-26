@@ -1,0 +1,14 @@
+{
+  "slug": "slippage-kayma",
+  "term": "Slippage (Fiyat Kayması)",
+  "en": "Slippage",
+  "category": "Piyasa & İşlem",
+  "shortDef": "Slippage, bir alım veya satım emrinin gönderildiği anda beklenen fiyat ile işlemin gerçekleştiği nihai fiyat arasındaki farktır.",
+  "body": [
+    "Kripto para piyasalarında, özellikle yüksek oynaklık dönemlerinde veya likiditesi düşük işlem çiftlerinde emir iletimi ile blok onayı arasında fiyatlar hızla değişebilir. İşlem büyüklüğü havuzdaki veya emir defterindeki mevcut derinliğe göre yüksekse fiyat kayması kaçınılmaz hale gelir.",
+    "Merkeziyetsiz borsalarda (DEX) kullanıcılar genellikle yüzde cinsinden bir kayma toleransı (slippage tolerance) belirler. Gerçekleşecek fiyat bu tolerans sınırını aşarsa işlem ağ tarafından otomatik olarak iptal edilir ve kullanıcının beklenmedik bir fiyattan alım satım yapması önlenir.",
+    "Kayma oranı işlem yönüne bağlı olarak olumsuz (beklenenden daha kötü fiyat) gerçekleşebileceği gibi nadiren olumlu yönde de oluşabilir. Toleransı gereğinden yüksek tutmak ise sandviç saldırılarına açık kapı bırakabilir."
+  ],
+  "example": "100 birimlik fiyat beklenen bir takas işleminde %1 kayma toleransı ayarlandığında, işlem gerçekleşirken fiyat 101 birimin üzerine çıkarsa akıllı sözleşme takası iptal eder.",
+  "related": ["likidite", "dex", "spread"]
+}
