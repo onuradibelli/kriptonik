@@ -197,6 +197,23 @@ export async function ensureNewsTables(db: any) {
   await db.prepare('ALTER TABLE bot_drafts ADD COLUMN tg_text TEXT').run().catch(() => {});
   await db.prepare('ALTER TABLE bot_drafts ADD COLUMN x_text TEXT').run().catch(() => {});
   await db.prepare('ALTER TABLE bot_drafts ADD COLUMN raw_source TEXT').run().catch(() => {});
+  await db.prepare('ALTER TABLE bot_drafts ADD COLUMN summary TEXT').run().catch(() => {});
+}
+
+function cleanForeignScripts(text: string): string {
+  return String(text || '')
+    .replace(/[\u4e00-\u9fff\u3400-\u4dbf\u3040-\u30ff\uac00-\ud7af\u0400-\u04ff]+/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function trimAtWordBoundary(text: string, maxLen = 155): string {
+  const clean = cleanForeignScripts(text).replace(/\s+/g, ' ');
+  if (clean.length <= maxLen) return clean;
+  const slice = clean.slice(0, maxLen);
+  const lastSpace = slice.lastIndexOf(' ');
+  return (lastSpace > 40 ? slice.slice(0, lastSpace) : slice).replace(/[.,;:!?-]+$/, '') + '...';
 }
 
 interface AiNewsResult {
@@ -251,13 +268,18 @@ function parseLenientAiJson(rawJson: string): any {
 
 async function generateAiNewsDraft(env: TelegramAdminEnv, rawSource: string): Promise<AiNewsResult> {
   const systemPrompt = `Sen Kriptonik Kripto Analitik Terminali'nin Kıdemli Editörüsün.
-Görevin: Kullanıcının verdiği ham haber/kaynak metnini (İngilizce veya Türkçe olabilir) analiz edip, akıcı, profesyonel, %100 Türkçe ve KESİNLİKLE yatırım tavsiyesi veya fiyat tahmini içermeyen bilgilendirici bir haber paketine dönüştürmektir.
+Görevin: Kullanıcının verdiği ham haber/kaynak metnini analiz edip, akıcı, profesyonel, %100 saf Türkçe ve KESİNLİKLE yatırım tavsiyesi veya fiyat tahmini içermeyen bilgilendirici bir haber paketine dönüştürmektir.
+
+DİL VE TERİM KURALLARI (ÇOK ÖNEMLİ):
+- SADECE Türkçe (Latin alfabesi) kullan. ASLA Çince, Japonca, Rusça veya başka alfabe karakteri ekleme.
+- İngilizce kelimeleri ham bırakma, Türkçeleştir: "in-kind" -> "ayni (kripto varlık karşılığı)", "diversification" -> "çeşitlendirme", "listing" -> "listeleme / işleme açılış", "U.S. dollar" -> "ABD doları", "Swiss-regulated" -> "İsviçre regülasyonuna tabi", "expense ratio" -> "yıllık gider oranı".
+- Kategori seçimi: ETF veya kurumsal fon haberiyse "ETF & Kurumsal", yasal düzenleme/FINMA/SEC/SPK haberiyse "Düzenleme", blokzincir/protokol ise "Teknoloji", on-chain ise "Zincir Üstü", fiyat/piyasa ise "Piyasa", sıcak gelişmeyse "Son Dakika" seç.
 
 SADECE geçerli bir JSON objesi döndür, başka hiçbir açıklama yazma:
 {
   "title": "Kısa, vurucu, SEO dostu Türkçe haber başlığı (en fazla 90 karakter)",
-  "category": "Son Dakika | Piyasa | ETF & Kurumsal | Düzenleme | Teknoloji | Zincir Üstü seçeneklerinden biri",
-  "summary": "130-155 karakter arası net haber özeti",
+  "category": "ETF & Kurumsal | Düzenleme | Teknoloji | Zincir Üstü | Piyasa | Son Dakika",
+  "summary": "125-150 karakter arası, tam cümleyle biten net haber özeti",
   "content": "Sitedeki makale sayfası için 3-4 paragraflık akıcı, doyurucu ve kaynak sadakatli Türkçe haber metni (paragrafları \\n\\n ile ayır)",
   "tgText": "Telegram kanalı için HTML (<b>, <i>) destekli, madde işaretli, akıcı kanal özeti (en fazla 550 karakter, link koyma)",
   "xText": "X (Twitter) için dikkat çekici, kısa ve net Türkçe tweet metni (en fazla 205 karakter, link ve hashtag koyma)"
@@ -307,13 +329,16 @@ SADECE geçerli bir JSON objesi döndür, başka hiçbir açıklama yazma:
 
   const parsed = parseLenientAiJson(rawJson);
 
+  const cleanContent = cleanForeignScripts(String(parsed.content || rawSource));
+  const rawSummary = cleanForeignScripts(String(parsed.summary || ''));
+
   return {
-    title: String(parsed.title || rawSource.slice(0, 80)).slice(0, 160),
-    category: String(parsed.category || 'Son Dakika').slice(0, 40),
-    summary: String(parsed.summary || parsed.content || '').replace(/\s+/g, ' ').slice(0, 160),
-    content: String(parsed.content || rawSource).trim(),
-    tgText: String(parsed.tgText || '').trim(),
-    xText: String(parsed.xText || '').trim(),
+    title: cleanForeignScripts(String(parsed.title || rawSource.slice(0, 80))).slice(0, 160),
+    category: cleanForeignScripts(String(parsed.category || 'Son Dakika')).slice(0, 40),
+    summary: rawSummary.length >= 40 ? trimAtWordBoundary(rawSummary, 160) : trimAtWordBoundary(cleanContent, 155),
+    content: cleanContent,
+    tgText: cleanForeignScripts(String(parsed.tgText || '')),
+    xText: cleanForeignScripts(String(parsed.xText || '')),
     provider,
   };
 }
@@ -1062,7 +1087,7 @@ async function publishDraft(
   }
 
   const slug = slugifyTr(String(draft.title));
-  const summary = String(draft.content).replace(/\s+/g, ' ').slice(0, 160);
+  const summary = draft.summary ? trimAtWordBoundary(String(draft.summary), 160) : trimAtWordBoundary(String(draft.content), 155);
   const imageUrl = draft.image_file_id ? `/api/haber-gorsel?id=${encodeURIComponent(String(draft.image_file_id))}` : null;
   const status = scheduledAt ? 'scheduled' : 'published';
 
@@ -1316,9 +1341,9 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
       try {
         const ai = await generateAiNewsDraft(env, String(draft.raw_source));
         await env.LIQ_DB.prepare(
-          'UPDATE bot_drafts SET title = ?, category = ?, content = ?, tg_text = ?, x_text = ?, updated_at = ? WHERE chat_id = ?'
+          'UPDATE bot_drafts SET title = ?, category = ?, summary = ?, content = ?, tg_text = ?, x_text = ?, updated_at = ? WHERE chat_id = ?'
         )
-          .bind(ai.title, ai.category, ai.content, ai.tgText, ai.xText, Date.now(), chatId)
+          .bind(ai.title, ai.category, ai.summary, ai.content, ai.tgText, ai.xText, Date.now(), chatId)
           .run();
         const updated = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
         if (updated) await showDraftPreview(token, chatId, updated, msgId);
@@ -1502,9 +1527,9 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
         try {
           const ai = await generateAiNewsDraft(env, rawText);
           await env.LIQ_DB.prepare(
-            'UPDATE bot_drafts SET step = ?, title = ?, category = ?, content = ?, tg_text = ?, x_text = ?, raw_source = ?, image_file_id = COALESCE(?, image_file_id), updated_at = ? WHERE chat_id = ?'
+            'UPDATE bot_drafts SET step = ?, title = ?, category = ?, summary = ?, content = ?, tg_text = ?, x_text = ?, raw_source = ?, image_file_id = COALESCE(?, image_file_id), updated_at = ? WHERE chat_id = ?'
           )
-            .bind('ready', ai.title, ai.category, ai.content, ai.tgText, ai.xText, rawText, photoId, Date.now(), chatId)
+            .bind('ready', ai.title, ai.category, ai.summary, ai.content, ai.tgText, ai.xText, rawText, photoId, Date.now(), chatId)
             .run();
           const updated = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
           if (updated) await showDraftPreview(token, chatId, updated, waitMsgId);

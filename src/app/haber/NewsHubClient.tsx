@@ -69,13 +69,18 @@ export default function NewsHubClient() {
               href={`/haber/${item.slug}/`}
               className="group rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--card)] flex flex-col hover:border-[#2962FF] transition-all"
             >
-              {item.image_url && (
+              {item.image_url ? (
                 <img
                   src={item.image_url}
                   alt={item.title}
                   className="w-full aspect-[16/9] object-cover bg-[#080f1b]"
                   loading="lazy"
                 />
+              ) : (
+                <div className="w-full aspect-[16/9] bg-gradient-to-br from-[#070C16] via-[#0B172C] to-[#11254A] p-5 flex flex-col justify-between border-b border-[var(--border)]">
+                  <span className="text-[10px] font-mono font-bold tracking-widest text-[#00D4FF] uppercase">KRİPTONİK · {item.category || 'HABER'}</span>
+                  <p className="text-base font-black text-white leading-snug line-clamp-2">{item.title}</p>
+                </div>
               )}
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <div className="flex items-center justify-between gap-2">

@@ -236,6 +236,13 @@ export default function Header({ announcements = [] }: HeaderProps) {
           icon: BookOpen,
           color: 'text-[#00E699]'
         },
+        {
+          label: 'Son Dakika & Haberler',
+          href: '/haber/',
+          desc: 'Piyasadaki anlık gelişmeler ve editör haber arşivi',
+          icon: Newspaper,
+          color: 'text-[#F59E0B]'
+        },
 
       ]
     }
