@@ -45,12 +45,86 @@ function connect(venue){
 }
 let sending=false,lastHeartbeat=0;
 async function flush(){if(sending)return;sending=true;let more=false;try{const rows=pending.all(),heartbeat=Date.now()-lastHeartbeat>=60000;if(!rows.length&&!heartbeat)return;const messages=rows.map(r=>{const value=JSON.parse(r.payload);return value._relay||{venue:r.venue,message:value}}),sources=heartbeat?{...states,Bybit:{connected:states.BybitLinear.connected&&states.BybitInverse.connected}}:undefined;const response=await fetch(endpoint,{method:'POST',headers:{'Authorization':'Bearer '+secret,'Content-Type':'application/json'},body:JSON.stringify({messages,sources}),signal:AbortSignal.timeout(15000)});if(!response.ok)throw new Error('ingest HTTP '+response.status);const result=await response.json();if(!result.ok)throw new Error('ingest rejected');db.exec('BEGIN');try{for(const row of rows)mark.run(row.id);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}if(heartbeat)lastHeartbeat=Date.now();more=rows.length===20;if(rows.length)console.log('relayed',rows.length,'accepted',result.accepted)}catch(e){console.error('relay error',String(e))}finally{sending=false;if(more)setTimeout(flush,100)}}
-const addCandidate=db.prepare('INSERT OR IGNORE INTO hl_candidates(id,address,ts,hash) VALUES(?,?,?,?)'),nextCandidate=db.prepare('SELECT * FROM hl_candidates WHERE checked=0 AND ts>? ORDER BY ts DESC LIMIT 1'),markCandidate=db.prepare('UPDATE hl_candidates SET checked=1 WHERE id=?');
-let scanning=false,verifying=false,initialScan=true;
+const addCandidate=db.prepare('INSERT OR IGNORE INTO hl_candidates(id,address,ts,hash) VALUES(?,?,?,?)'),nextCandidate=db.prepare('SELECT * FROM hl_candidates WHERE checked=0 AND ts>? ORDER BY ts DESC LIMIT 1'),markCandidate=db.prepare('UPDATE hl_candidates SET checked=1 WHERE id=?'),markAddressWindow=db.prepare('UPDATE hl_candidates SET checked=1 WHERE address=? AND ts BETWEEN ? AND ?');
+let ironflowKey='';
+try{ironflowKey=(process.env.IRONFLOW_API_KEY||readFileSync(process.env.IRONFLOW_KEY_FILE||'/etc/kriptonik-liquidation/ironflow-key','utf8')).trim()}catch{}
+const ironflowHeaders=()=>ironflowKey?{Authorization:'Bearer '+ironflowKey,'X-API-Key':ironflowKey}:{};
+let scanning=false,verifying=false,initialScan=true,lastHlStreamActivity=0,hlNextAllowedAt=0,hlVerifyPauseUntil=0;
+function ingestHlCandidateRow(row){
+ const a=String(row?.address||'').toLowerCase(),h=String(row?.hash||'').toLowerCase(),t=Number(row?.timestamp);
+ if(!/^0x[0-9a-f]{40}$/.test(a)||!/^0x[0-9a-f]{64}$/.test(h)||!Number.isFinite(t))return false;
+ const id=createHash('sha256').update([a,t,h].join(':')).digest('hex');
+ addCandidate.run(id,a,t,h);
+ return true;
+}
 // Ironflow is only a discovery index. Each candidate is independently checked
 // against the official per-user Hyperliquid API before it can enter the queue.
-async function scanHyperliquid(){if(scanning)return;scanning=true;try{let cursor='',from=Date.now()-(initialScan?24*3600000:15*60000);for(let p=0;p<3;p++){const url='https://api.ironflow.sh/v1/liquidations?from='+from+'&limit=1000'+(cursor?'&cursor='+encodeURIComponent(cursor):'');const r=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('index HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.data))throw new Error('index schema');for(const row of j.data){const a=String(row.address||'').toLowerCase(),h=String(row.hash||'').toLowerCase(),t=Number(row.timestamp);if(!/^0x[0-9a-f]{40}$/.test(a)||!/^0x[0-9a-f]{64}$/.test(h)||!Number.isFinite(t))continue;const id=createHash('sha256').update([a,t,h].join(':')).digest('hex');addCandidate.run(id,a,t,h)}if(!j.pagination?.has_more||!j.pagination?.next_cursor)break;cursor=j.pagination.next_cursor}initialScan=false;states.Hyperliquid.connected=true}catch(e){states.Hyperliquid.connected=false;console.error('Hyperliquid index',String(e))}finally{scanning=false}}
-async function verifyHyperliquid(){if(verifying)return;const c=nextCandidate.get(Date.now()-49*3600000);if(!c)return;verifying=true;try{const r=await fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'userFillsByTime',user:c.address,startTime:c.ts-1000,endTime:c.ts+1000}),signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('official HTTP '+r.status);const fills=await r.json();if(!Array.isArray(fills))throw new Error('official schema');for(const f of fills){if(String(f.hash||'').toLowerCase()!==c.hash||String(f.liquidation?.liquidatedUser||'').toLowerCase()!==c.address||!f.tid)continue;const entry={venue:'Hyperliquid',product:'PERPETUAL',message:{user:c.address,fill:f}},body=JSON.stringify(entry),id=createHash('sha256').update(body).digest('hex');insert.run(id,'Hyperliquid',JSON.stringify({_relay:entry}),Date.now())}markCandidate.run(c.id)}catch(e){console.error('Hyperliquid verification',String(e))}finally{verifying=false}}
+async function scanHyperliquid(force=false){
+ if(scanning||Date.now()<hlNextAllowedAt)return;
+ if(!force&&!initialScan&&Date.now()-lastHlStreamActivity<5*60000)return;
+ scanning=true;
+ try{
+  let cursor='',from=Date.now()-(initialScan?24*3600000:45*60000);
+  const maxPages=initialScan?5:2;
+  for(let p=0;p<maxPages;p++){
+   const url='https://api.ironflow.sh/v1/liquidations?from='+from+'&limit=1000'+(cursor?'&cursor='+encodeURIComponent(cursor):'');
+   const r=await fetch(url,{headers:ironflowHeaders(),signal:AbortSignal.timeout(12000)});
+   if(r.status===402||r.status===429){const ra=Number(r.headers.get('retry-after')||3600);hlNextAllowedAt=Date.now()+Math.max(900,ra)*1000;throw new Error('index HTTP '+r.status+' (backoff '+Math.round((hlNextAllowedAt-Date.now())/60000)+'m)')}
+   if(!r.ok)throw new Error('index HTTP '+r.status);
+   const j=await r.json();if(!Array.isArray(j.data))throw new Error('index schema');
+   for(const row of j.data)ingestHlCandidateRow(row);
+   if(!j.pagination?.has_more||!j.pagination?.next_cursor)break;
+   cursor=j.pagination.next_cursor;
+  }
+  initialScan=false;states.Hyperliquid.connected=true;
+ }catch(e){if(Date.now()-lastHlStreamActivity>5*60000)states.Hyperliquid.connected=false;console.error('Hyperliquid index',String(e))}finally{scanning=false}
+}
+async function connectHyperliquidStream(){
+ if(Date.now()<hlNextAllowedAt){setTimeout(connectHyperliquidStream,Math.min(1800000,Math.max(60000,hlNextAllowedAt-Date.now())));return}
+ try{
+  const res=await fetch('https://api.ironflow.sh/v1/liquidations/stream',{headers:{Accept:'text/event-stream',...ironflowHeaders()}});
+  if(res.status===402||res.status===429){const ra=Number(res.headers.get('retry-after')||3600);hlNextAllowedAt=Date.now()+Math.max(900,ra)*1000;throw new Error('stream HTTP '+res.status)}
+  if(!res.ok||!res.body)throw new Error('stream HTTP '+res.status);
+  states.Hyperliquid.connected=true;lastHlStreamActivity=Date.now();console.log('Hyperliquid SSE stream connected');
+  const reader=res.body.getReader(),dec=new TextDecoder();let buf='';
+  while(true){
+   const {done,value}=await reader.read();if(done)break;
+   lastHlStreamActivity=Date.now();states.Hyperliquid.connected=true;
+   buf+=dec.decode(value,{stream:true});
+   let idx;
+   while((idx=buf.indexOf('\n\n'))!==-1){
+    const frame=buf.slice(0,idx);buf=buf.slice(idx+2);
+    for(const line of frame.split('\n')){
+     if(!line.startsWith('data:'))continue;
+     const raw=line.slice(5).trim();if(!raw)continue;
+     try{const payload=JSON.parse(raw);const rows=Array.isArray(payload.data)?payload.data:[payload];for(const row of rows)ingestHlCandidateRow(row)}catch{}
+    }
+   }
+  }
+ }catch(e){
+  states.Hyperliquid.connected=false;console.error('Hyperliquid stream',String(e));
+ }
+ setTimeout(connectHyperliquidStream,60000);
+}
+async function verifyHyperliquid(){
+ if(verifying||Date.now()<hlVerifyPauseUntil)return;
+ const c=nextCandidate.get(Date.now()-49*3600000);if(!c)return;
+ verifying=true;
+ try{
+  const winStart=c.ts-5000,winEnd=c.ts+5000;
+  const r=await fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'userFillsByTime',user:c.address,startTime:winStart,endTime:winEnd}),signal:AbortSignal.timeout(12000)});
+  if(r.status===429){hlVerifyPauseUntil=Date.now()+10000;throw new Error('official HTTP 429')}
+  if(!r.ok)throw new Error('official HTTP '+r.status);
+  const fills=await r.json();if(!Array.isArray(fills))throw new Error('official schema');
+  for(const f of fills){
+   if(String(f.liquidation?.liquidatedUser||'').toLowerCase()!==c.address||!f.tid)continue;
+   const entry={venue:'Hyperliquid',product:'PERPETUAL',message:{user:c.address,fill:f}},body=JSON.stringify(entry),id=createHash('sha256').update(body).digest('hex');
+   insert.run(id,'Hyperliquid',JSON.stringify({_relay:entry}),Date.now());
+  }
+  markAddressWindow.run(c.address,winStart,winEnd);
+  markCandidate.run(c.id);
+ }catch(e){console.error('Hyperliquid verification',String(e))}finally{verifying=false}
+}
 let pollingHistory=false;
 async function pollHistory(){if(pollingHistory)return;pollingHistory=true;const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
  try{const meta=await get('https://api.hbdm.com/linear-swap-api/v1/swap_contract_info'),contracts=(meta.data||[]).filter(r=>r.contract_status===1).map(r=>r.contract_code);if(!contracts.length)throw new Error('empty instruments');const offset=(Math.floor(Date.now()/120000)*8)%contracts.length;for(let i=0;i<Math.min(8,contracts.length);i++){const name=contracts[(offset+i)%contracts.length],j=await get('https://api.hbdm.com/linear-swap-api/v3/swap_liquidation_orders?contract='+encodeURIComponent(name)+'&trade_type=0&limit=100');if(j.code!==200||!Array.isArray(j.data))throw new Error('invalid response');for(const order of j.data)enqueue({venue:'HTX',message:{order}})}states.HTX.connected=true}catch(e){states.HTX.connected=false;console.error('HTX history',String(e))}
@@ -59,5 +133,5 @@ async function pollHistory(){if(pollingHistory)return;pollingHistory=true;const 
 const whaleCollector=startWhaleCollector(db);
 startLocalServer(db,states,secret,8791,whaleCollector);
 await prepare();for(const venue of Object.keys(streams))connect(venue);
-setInterval(scanHyperliquid,60000);setInterval(verifyHyperliquid,2000);setInterval(pollHistory,120000);setInterval(()=>{db.prepare('DELETE FROM queue WHERE sent=1 AND created<?').run(Date.now()-49*3600000);db.prepare('DELETE FROM hl_candidates WHERE ts<?').run(Date.now()-49*3600000)},3600000);scanHyperliquid();pollHistory();
+setInterval(()=>scanHyperliquid(false),1800000);setInterval(verifyHyperliquid,500);setInterval(pollHistory,120000);setInterval(()=>{db.prepare('DELETE FROM queue WHERE sent=1 AND created<?').run(Date.now()-49*3600000);db.prepare('DELETE FROM hl_candidates WHERE ts<?').run(Date.now()-49*3600000)},3600000);scanHyperliquid(true);connectHyperliquidStream();pollHistory();
 process.on('SIGTERM',()=>{db.close();process.exit(0)});
