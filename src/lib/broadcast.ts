@@ -7,6 +7,7 @@
 
 import { formatUsd, formatLargeUsd } from './format.ts';
 import { ALL_EDU_ITEMS, type EduItem } from './edu-catalog.ts';
+import { CRYPTO_TIPS_POOL, type CryptoTipItem } from './crypto-tips.ts';
 
 export type BroadcastJobKey =
   | 'morning_cockpit'
@@ -15,7 +16,8 @@ export type BroadcastJobKey =
   | 'liquidation_pulse'
   | 'top_movers'
   | 'whale_roundup'
-  | 'edu_spotlight';
+  | 'edu_spotlight'
+  | 'daily_tip';
 
 export interface DailyBriefContent {
   dateStr: string;
@@ -1268,6 +1270,85 @@ export async function buildEduSpotlightPayload(
 }
 
 // --------------------------------------------------------------------------
+// 8. Kriptonik'ten Bir Bilgi (Günlük Rastgele Saatte Doğrulanmış İpucu)
+// --------------------------------------------------------------------------
+export async function buildDailyTipPayload(
+  originUrl: string = 'https://kriptonik.com',
+  recentTipIds?: string[]
+): Promise<BroadcastContent> {
+  const { dateStr } = getIstanbulDateInfo();
+  const candidates =
+    recentTipIds && recentTipIds.length > 0
+      ? CRYPTO_TIPS_POOL.filter((x) => !recentTipIds.includes(x.id))
+      : CRYPTO_TIPS_POOL;
+  const pool = candidates.length > 0 ? candidates : CRYPTO_TIPS_POOL;
+
+  const now = new Date();
+  const seed = now.getUTCFullYear() * 372 + (now.getUTCMonth() + 1) * 31 + now.getUTCDate() * 17;
+  const item: CryptoTipItem = pool[seed % pool.length] || pool[0];
+
+  const imageUrl = `${originUrl.replace(/\/$/, '')}/images/kriptonik-bir-bilgi.png`;
+  const telegramHtml = [
+    `💡 <b>KRİPTONİK&apos;TEN BİR BİLGİ · ${item.category.toLocaleUpperCase('tr-TR')}</b>`,
+    ``,
+    `📌 <b>${item.title}</b>`,
+    ``,
+    item.tgDetail,
+    ``,
+    `🔗 <a href="https://kriptonik.com">kriptonik.com</a> · <i>Bilgilendirme amaçlıdır</i>`,
+  ].join('\n');
+
+  const buildTweet = (body: string, tags: string) =>
+    [`💡 Kriptonik'ten Bir Bilgi`, ``, body.trim(), ``, tags].filter((x, i) => x !== '' || i === 1 || i === 3).join('\n');
+
+  let tagsLine = item.hashtags.slice(0, 3).join(' ');
+  let body = item.xText.trim();
+  let twitterText = buildTweet(body, tagsLine);
+
+  if (twitterText.length > 280) {
+    tagsLine = item.hashtags.slice(0, 2).join(' ');
+    twitterText = buildTweet(body, tagsLine);
+  }
+  if (twitterText.length > 280) {
+    // Cümle veya paragraf sınırında kısalt; asla kelime ortasında "..." ile kesme
+    const headerFootLen = `💡 Kriptonik'ten Bir Bilgi\n\n\n\n${tagsLine}`.length;
+    const budget = 280 - headerFootLen;
+    const sentences = body.split(/(?<=[.!?])\s+|\n\n+/).map((s) => s.trim()).filter(Boolean);
+    let fitted = '';
+    for (const s of sentences) {
+      const candidate = fitted ? `${fitted}\n\n${s}` : s;
+      if (candidate.length <= budget) {
+        fitted = candidate;
+      } else {
+        break;
+      }
+    }
+    if (!fitted) {
+      const slice = body.slice(0, budget - 1);
+      const sp = slice.lastIndexOf(' ');
+      fitted = (sp > 60 ? slice.slice(0, sp) : slice).replace(/[.,;:!?-]+$/, '') + '.';
+    }
+    twitterText = buildTweet(fitted, tagsLine);
+  }
+
+  const plainText = [
+    `KRİPTONİK'TEN BİR BİLGİ (${item.category})`,
+    item.title,
+    '',
+    item.tgDetail.replace(/<[^>]+>/g, ''),
+  ].join('\n');
+
+  return {
+    jobKey: 'daily_tip',
+    dateStr,
+    telegramHtml,
+    twitterText,
+    plainText,
+    data: { item, imageUrl },
+  };
+}
+
+// --------------------------------------------------------------------------
 // Payload Seçici (Router)
 // --------------------------------------------------------------------------
 export async function getBroadcastPayload(
@@ -1289,6 +1370,8 @@ export async function getBroadcastPayload(
       return buildWhaleBriefPayload(originUrl);
     case 'edu_spotlight':
       return buildEduSpotlightPayload(originUrl);
+    case 'daily_tip':
+      return buildDailyTipPayload(originUrl);
     default:
       return buildDailyBriefPayload(originUrl);
   }
@@ -1326,7 +1409,7 @@ export async function dispatchScheduledBroadcast(
     }
   }
 
-  // edu_spotlight için son paylaşılan içerikleri filtrele
+  // edu_spotlight ve daily_tip için son paylaşılan içerikleri filtrele
   let recentSlugs: string[] = [];
   if (jobKey === 'edu_spotlight' && env.LIQ_DB) {
     try {
@@ -1339,10 +1422,24 @@ export async function dispatchScheduledBroadcast(
     } catch {}
   }
 
+  let recentTipIds: string[] = [];
+  if (jobKey === 'daily_tip' && env.LIQ_DB) {
+    try {
+      const rows = await env.LIQ_DB.prepare(
+        "SELECT day FROM broadcast_history WHERE day LIKE 'tip_id:%' ORDER BY sent_at DESC LIMIT 160"
+      ).all();
+      if (rows?.results) {
+        recentTipIds = rows.results.map((r: any) => String(r.day).replace('tip_id:', ''));
+      }
+    } catch {}
+  }
+
   // 2. İlgili İşin Verisini Çek ve Mesajları Üret
   const payload =
     jobKey === 'edu_spotlight'
       ? await buildEduSpotlightPayload(originUrl, undefined, recentSlugs)
+      : jobKey === 'daily_tip'
+      ? await buildDailyTipPayload(originUrl, recentTipIds)
       : await getBroadcastPayload(jobKey, originUrl);
 
   // 3. Kritik Güvenlik Bariyerleri (Eksik veya bozuk veriyle tweet atmama)
@@ -1391,7 +1488,7 @@ export async function dispatchScheduledBroadcast(
   // 4. Telegram Gönderimi (Görseli varsa sendPhoto, yoksa sendMessage)
   const imageUrl = payload.data?.imageUrl;
   if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-    if (imageUrl && jobKey === 'edu_spotlight') {
+    if (imageUrl && (jobKey === 'edu_spotlight' || jobKey === 'daily_tip')) {
       const photoRes = await sendTelegramPhoto(
         env.TELEGRAM_BOT_TOKEN,
         env.TELEGRAM_CHAT_ID,
@@ -1475,6 +1572,13 @@ export async function dispatchScheduledBroadcast(
           'INSERT OR REPLACE INTO broadcast_history (day, sent_at) VALUES (?, ?)'
         )
           .bind(`edu_slug:${payload.data.item.slug}`, Date.now())
+          .run();
+      }
+      if (jobKey === 'daily_tip' && payload.data?.item?.id) {
+        await env.LIQ_DB.prepare(
+          'INSERT OR REPLACE INTO broadcast_history (day, sent_at) VALUES (?, ?)'
+        )
+          .bind(`tip_id:${payload.data.item.id}`, Date.now())
           .run();
       }
     } catch (e: any) {

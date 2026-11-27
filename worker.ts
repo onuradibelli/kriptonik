@@ -7,6 +7,7 @@ import {
   mainMenuKeyboard,
   isAutomationEnabled,
   getTodayEduSchedule,
+  getTodayTipSchedule,
   processScheduledNews,
   runAnomalyRadar,
   updatePinnedLiveBoard,
@@ -832,6 +833,19 @@ export default {
           if (!enabled) return;
           return dispatchScheduledBroadcast(env, 'edu_spotlight', 'https://kriptonik.com').catch((err) =>
             console.error('[scheduled broadcast edu_spotlight] error:', err)
+          );
+        })
+      );
+    }
+
+    // 7b. Her Gün Rastgele Saatte "Kriptonik'ten Bir Bilgi" Paylaşımı
+    const tipSched = getTodayTipSchedule(today);
+    if (utcHour === tipSched.utcHour && Math.abs(utcMin - tipSched.utcMin) <= 2) {
+      ctx.waitUntil(
+        isAutomationEnabled(env.LIQ_DB, 'daily_tip').then((enabled) => {
+          if (!enabled) return;
+          return dispatchScheduledBroadcast(env, 'daily_tip', 'https://kriptonik.com').catch((err) =>
+            console.error('[scheduled broadcast daily_tip] error:', err)
           );
         })
       );

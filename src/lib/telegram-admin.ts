@@ -36,6 +36,7 @@ const JOB_LABELS: Record<BroadcastJobKey, string> = {
   top_movers: '🔥 Piyasa Isı Haritası',
   whale_roundup: '🐋 Balina Özeti',
   edu_spotlight: '📚 Rehber / Sözlük Spotu',
+  daily_tip: "💡 Kriptonik'ten Bir Bilgi",
 };
 
 const FIXED_SCHEDULES: Array<{ key: BroadcastJobKey; tsiHour: number; tsiMin: number }> = [
@@ -65,6 +66,20 @@ export function getTodayEduSchedule(todayUtc: string): { active: boolean; utcHou
   const tsiHour = (utcHour + 3) % 24;
   const tsiTime = `${String(tsiHour).padStart(2, '0')}:${String(utcMin).padStart(2, '0')}`;
   return { active, utcHour, utcMin, tsiTime };
+}
+
+export function getTodayTipSchedule(todayUtc: string): { utcHour: number; utcMin: number; tsiTime: string } {
+  const daySeed = hashStringDeterministic(`${todayUtc}:kriptonik_daily_tip`);
+  const edu = getTodayEduSchedule(todayUtc);
+  const availableHoursUtc = [7, 9, 10, 12, 13, 15, 16, 18];
+  let utcHour = availableHoursUtc[daySeed % availableHoursUtc.length];
+  if (edu.active && utcHour === edu.utcHour) {
+    utcHour = availableHoursUtc[(daySeed + 1) % availableHoursUtc.length];
+  }
+  const utcMin = (Math.abs(daySeed >> 4) % 45) + 7;
+  const tsiHour = (utcHour + 3) % 24;
+  const tsiTime = `${String(tsiHour).padStart(2, '0')}:${String(utcMin).padStart(2, '0')}`;
+  return { utcHour, utcMin, tsiTime };
 }
 
 function escapeHtml(s: string): string {
@@ -639,6 +654,7 @@ export async function getAutomationStates(db: any): Promise<Record<BroadcastJobK
     top_movers: true,
     whale_roundup: true,
     edu_spotlight: true,
+    daily_tip: true,
   };
   try {
     await ensureBroadcastSettingsTable(db);
@@ -1159,6 +1175,20 @@ async function sendAutomationsPanel(token: string, chatId: string, env: Telegram
     { text: '👁️ Önizle', callback_data: 'cb:auto_prev:edu_spotlight' },
   ]);
 
+  const tip = getTodayTipSchedule(todayUtc);
+  const tipEnabled = states.daily_tip;
+  const tipSent = sentMap.daily_tip;
+  let tipBadge = !tipEnabled ? '⏸️ Duraklatıldı' : `🎲 ${tip.tsiTime} TSİ planlı`;
+  if (tipSent) {
+    const sentTsi = new Date(tipSent).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+    tipBadge = `✅ Gönderildi (${sentTsi})`;
+  }
+  lines.push(`${tipEnabled ? '🟢' : '⏸️'} <b>Rastgele</b> · ${JOB_LABELS.daily_tip} — <i>${tipBadge}</i>`);
+  kbRows.push([
+    { text: `${tipEnabled ? '⏸️ Duraklat' : '▶️ Aç'}: Bir Bilgi`, callback_data: 'cb:auto_toggle:daily_tip' },
+    { text: '👁️ Önizle', callback_data: 'cb:auto_prev:daily_tip' },
+  ]);
+
   kbRows.push([
     { text: '▶️ Tümünü Aç', callback_data: 'cb:auto_all:1' },
     { text: '⏸️ Tümünü Duraklat', callback_data: 'cb:auto_all:0' },
@@ -1597,7 +1627,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     } else if (data.startsWith('cb:auto_all:')) {
       const val = data.endsWith(':1') ? 1 : 0;
       await ensureBroadcastSettingsTable(env.LIQ_DB);
-      const allKeys = [...FIXED_SCHEDULES.map((s) => s.key), 'edu_spotlight'] as BroadcastJobKey[];
+      const allKeys = [...FIXED_SCHEDULES.map((s) => s.key), 'edu_spotlight', 'daily_tip'] as BroadcastJobKey[];
       await env.LIQ_DB.batch(
         allKeys.map((k) =>
           env.LIQ_DB.prepare('INSERT OR REPLACE INTO broadcast_settings (job_key, enabled, updated_at) VALUES (?, ?, ?)').bind(k, val, Date.now())
