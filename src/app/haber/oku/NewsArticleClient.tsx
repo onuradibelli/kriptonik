@@ -16,6 +16,96 @@ interface NewsArticle {
   created_at: number;
 }
 
+function getDefaultHaberCover(category?: string): string {
+  const c = (category || '').toLowerCase();
+  if (c.includes('etf') || c.includes('kurumsal')) return '/images/haber/etf-kurumsal.png';
+  if (c.includes('düzenleme') || c.includes('regülasyon')) return '/images/haber/duzenleme.png';
+  if (c.includes('teknoloji') || c.includes('protokol')) return '/images/haber/teknoloji.png';
+  if (c.includes('zincir') || c.includes('on-chain')) return '/images/haber/zincir-ustu.png';
+  if (c.includes('piyasa')) return '/images/haber/piyasa.png';
+  return '/images/haber/son-dakika.png';
+}
+
+function renderInlineBold(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+      <strong key={i} className="font-bold text-[var(--foreground)]">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    )
+  );
+}
+
+function isStandaloneSubheading(line: string, nextLine?: string): boolean {
+  if (/^#{1,3}\s+/.test(line)) return true;
+  if (/^\*\*[^*]+\*\*$/.test(line) && line.length <= 100) return true;
+  if (/^[•\-*]\s+/.test(line)) return false;
+  if (line.length < 4 || line.length > 88) return false;
+  if (/^Bu içerik yalnızca bilgilendirme/i.test(line)) return false;
+  // Kısa, nokta/virgül/noktalı virgül ile bitmeyen veya soru/iki nokta ile biten müstakil başlık satırları
+  const endsWithSentencePunct = /[.,;!]$/.test(line);
+  if (!endsWithSentencePunct && (line.endsWith('?') || line.endsWith(':') || (nextLine && nextLine.length > line.length + 25))) {
+    return true;
+  }
+  return false;
+}
+
+function renderArticleBlock(line: string, idx: number, nextLine?: string): React.ReactNode {
+  if (/^###\s+/.test(line)) {
+    return (
+      <h3 key={idx} className="text-lg font-extrabold text-[var(--foreground)] tracking-tight pt-2">
+        {renderInlineBold(line.replace(/^###\s+/, ''))}
+      </h3>
+    );
+  }
+  if (/^#{1,2}\s+/.test(line)) {
+    return (
+      <h2 key={idx} className="text-xl font-black text-[var(--foreground)] tracking-tight pt-3 border-t border-[var(--border)]/60 first:border-t-0 first:pt-0">
+        {renderInlineBold(line.replace(/^#{1,2}\s+/, ''))}
+      </h2>
+    );
+  }
+  if (isStandaloneSubheading(line, nextLine)) {
+    const clean = line.replace(/^\*\*/, '').replace(/\*\*$/, '');
+    return (
+      <h2 key={idx} className="text-xl font-black text-[var(--foreground)] tracking-tight pt-3 border-t border-[var(--border)]/60 first:border-t-0 first:pt-0">
+        {clean}
+      </h2>
+    );
+  }
+  if (/^[•\-*]\s+/.test(line)) {
+    const body = line.replace(/^[•\-*]\s+/, '');
+    const colonIdx = body.indexOf(':');
+    const hasLeadLabel = colonIdx > 2 && colonIdx < 48 && !body.slice(0, colonIdx).includes('http');
+    return (
+      <div key={idx} className="flex items-start gap-2.5 pl-1 text-[16px] sm:text-[16.5px] leading-[1.75] text-[var(--foreground)]/90">
+        <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-[#2962FF] shrink-0" />
+        <p className="flex-1">
+          {hasLeadLabel ? (
+            <>
+              <strong className="font-bold text-[var(--foreground)]">
+                {body.slice(0, colonIdx + 1).replace(/\*\*/g, '')}
+              </strong>
+              {renderInlineBold(body.slice(colonIdx + 1))}
+            </>
+          ) : (
+            renderInlineBold(body)
+          )}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <p key={idx} className="text-[16px] sm:text-[16.5px] leading-[1.8] text-[var(--foreground)]/90">
+      {renderInlineBold(line)}
+    </p>
+  );
+}
+
 export default function NewsArticleClient() {
   const [article, setArticle] = useState<NewsArticle | null>(null);
   const [loading, setLoading] = useState(true);
@@ -106,22 +196,16 @@ export default function NewsArticleClient() {
         </div>
       </div>
 
-      {article.image_url && (
-        <figure>
-          <img
-            src={article.image_url}
-            alt={article.title}
-            className="rounded-2xl w-full max-h-[460px] object-cover border border-[var(--border)] bg-[#080f1b]"
-          />
-        </figure>
-      )}
+      <figure>
+        <img
+          src={article.image_url || getDefaultHaberCover(article.category)}
+          alt={article.title}
+          className="rounded-2xl w-full max-h-[460px] object-cover border border-[var(--border)] bg-[#080f1b]"
+        />
+      </figure>
 
-      <article className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 shadow-sm space-y-5">
-        {paragraphs.map((p, idx) => (
-          <p key={idx} className="text-[16px] sm:text-[16.5px] leading-[1.8] text-[var(--foreground)]/90">
-            {p}
-          </p>
-        ))}
+      <article className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 shadow-sm space-y-4">
+        {paragraphs.map((p, idx) => renderArticleBlock(p, idx, paragraphs[idx + 1]))}
       </article>
 
       <div className="flex items-center justify-between pt-2">

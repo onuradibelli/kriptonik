@@ -216,6 +216,121 @@ function trimAtWordBoundary(text: string, maxLen = 155): string {
   return (lastSpace > 40 ? slice.slice(0, lastSpace) : slice).replace(/[.,;:!?-]+$/, '') + '...';
 }
 
+function getDefaultHaberCoverPath(category?: string): string {
+  const c = String(category || '').toLowerCase();
+  if (c.includes('etf') || c.includes('kurumsal')) return '/images/haber/etf-kurumsal.png';
+  if (c.includes('düzenleme') || c.includes('regülasyon')) return '/images/haber/duzenleme.png';
+  if (c.includes('teknoloji') || c.includes('protokol')) return '/images/haber/teknoloji.png';
+  if (c.includes('zincir') || c.includes('on-chain')) return '/images/haber/zincir-ustu.png';
+  if (c.includes('piyasa')) return '/images/haber/piyasa.png';
+  return '/images/haber/son-dakika.png';
+}
+
+function buildSmartXHashtags(title: string, category?: string, content?: string, aiTags?: string[]): string {
+  const tags: string[] = [];
+  const pushTag = (t: string) => {
+    const clean = t.replace(/[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ_]/g, '');
+    if (!clean) return;
+    const formatted = `#${clean}`;
+    if (!tags.some((x) => x.toLowerCase() === formatted.toLowerCase())) {
+      tags.push(formatted);
+    }
+  };
+
+  if (Array.isArray(aiTags)) {
+    for (const t of aiTags.slice(0, 3)) pushTag(String(t));
+  }
+
+  const hay = `${title} ${category || ''} ${(content || '').slice(0, 800)}`.toLowerCase();
+  const rules: Array<[RegExp, string[]]> = [
+    [/\b(bitcoin|btc)\b/i, ['Bitcoin', 'BTC']],
+    [/\b(ethereum|eth|glamsterdam|hoodi|sepolia|eip-)\b/i, ['Ethereum', 'ETH']],
+    [/\b(solana|sol)\b/i, ['Solana', 'SOL']],
+    [/\b(ripple|xrp)\b/i, ['XRP']],
+    [/\b(etf|blackrock|fidelity|kurumsal)\b/i, ['ETF']],
+    [/\b(sec|spk|finma|mica|düzenleme|regülasyon)\b/i, ['Regülasyon']],
+    [/\b(defi|staking|l2|katman-2|layer-2|rollup)\b/i, ['DeFi']],
+    [/\b(fed|faiz|enflasyon|makro|tcmb)\b/i, ['Makro']],
+    [/\b(balina|on-chain|zincir üstü|likidasyon)\b/i, ['OnChain']],
+  ];
+  for (const [re, matched] of rules) {
+    if (re.test(hay)) {
+      for (const m of matched) {
+        if (tags.length < 3) pushTag(m);
+      }
+    }
+  }
+  if (tags.length < 3) pushTag('Kripto');
+  return tags.slice(0, 3).join(' ');
+}
+
+function formatTelegramArticleBody(title: string, content: string, maxChars = 480): string {
+  const lines = String(content || '')
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const formattedLines: string[] = [];
+  let len = 0;
+  for (const line of lines) {
+    if (len >= maxChars) break;
+    let out = '';
+    if (/^#{1,3}\s+/.test(line)) {
+      out = `<b>${escapeHtml(line.replace(/^#{1,3}\s+/, ''))}</b>`;
+    } else if (/^\*\*[^*]+\*\*$/.test(line)) {
+      out = `<b>${escapeHtml(line.slice(2, -2))}</b>`;
+    } else {
+      const cleanLine = line.replace(/\*\*([^*]+)\*\*/g, '$1');
+      const isShortHeading = cleanLine.length <= 75 && !/[.,;!]$/.test(cleanLine) && !/^[•\-*]\s+/.test(cleanLine);
+      out = isShortHeading ? `<b>${escapeHtml(cleanLine)}</b>` : escapeHtml(cleanLine);
+    }
+    if (len + out.length > maxChars && formattedLines.length > 0) break;
+    formattedLines.push(out);
+    len += out.length + 1;
+  }
+  const bodyText = formattedLines.join('\n\n');
+  return `<b>${escapeHtml(title)}</b>\n\n${bodyText}${String(content || '').length > maxChars ? '...' : ''}`;
+}
+
+async function publishToTelegramChannel(
+  token: string,
+  chatId: string,
+  params: {
+    title: string;
+    category: string;
+    content: string;
+    fullUrl: string;
+    tgText?: string | null;
+    imageFileId?: string | null;
+    imageUrl?: string | null;
+  }
+): Promise<{ ok: boolean; error?: string; fallbackUsed?: boolean }> {
+  const tgBody = params.tgText
+    ? String(params.tgText).trim()
+    : formatTelegramArticleBody(params.title, params.content, 460);
+
+  const header = `🚨 <b>${escapeHtml(String(params.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>`;
+  const footer = `🔗 Haberin Tamamı: ${params.fullUrl}`;
+  const maxBodyLen = Math.max(150, 960 - header.length - footer.length - 6);
+  const safeBody = tgBody.length > maxBodyLen ? tgBody.slice(0, maxBodyLen - 3).replace(/<[^>]*$/, '') + '...' : tgBody;
+  const caption = `${header}\n\n${safeBody}\n\n${footer}`;
+
+  const photoTarget = params.imageFileId
+    ? String(params.imageFileId)
+    : params.imageUrl
+    ? params.imageUrl.startsWith('http')
+      ? params.imageUrl
+      : `https://kriptonik.com${params.imageUrl}`
+    : `https://kriptonik.com${getDefaultHaberCoverPath(params.category)}`;
+
+  const photoRes = await sendTelegramPhoto(token, chatId, photoTarget, caption, 'HTML');
+  if (photoRes.ok) return { ok: true };
+
+  // Fotoğraf başarısız olursa (ör. URL erişim/boyut limiti), metin mesajı olarak düşmeden yayınla
+  const msgRes = await sendTelegramMessage(token, chatId, caption, 'HTML');
+  if (msgRes.ok) return { ok: true, fallbackUsed: true, error: photoRes.error };
+  return { ok: false, error: msgRes.error || photoRes.error || 'Telegram kanal gönderimi başarısız' };
+}
+
 interface AiNewsResult {
   title: string;
   category: string;
@@ -223,6 +338,7 @@ interface AiNewsResult {
   content: string;
   tgText: string;
   xText: string;
+  hashtags?: string[];
   provider: string;
 }
 
@@ -266,23 +382,193 @@ function parseLenientAiJson(rawJson: string): any {
   }
 }
 
-async function generateAiNewsDraft(env: TelegramAdminEnv, rawSource: string): Promise<AiNewsResult> {
-  const systemPrompt = `Sen Kriptonik Kripto Analitik Terminali'nin Kıdemli Editörüsün.
-Görevin: Kullanıcının verdiği ham haber/kaynak metnini analiz edip, akıcı, profesyonel, %100 saf Türkçe ve KESİNLİKLE yatırım tavsiyesi veya fiyat tahmini içermeyen bilgilendirici bir haber paketine dönüştürmektir.
+function stripHtmlToReadableText(html: string): { title: string; text: string } {
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const metaDescMatch =
+    html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i) ||
+    html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i);
+  const title = titleMatch ? titleMatch[1].replace(/\s+/g, ' ').trim() : '';
+  const metaDesc = metaDescMatch ? metaDescMatch[1].replace(/\s+/g, ' ').trim() : '';
 
-DİL VE TERİM KURALLARI (ÇOK ÖNEMLİ):
-- SADECE Türkçe (Latin alfabesi) kullan. ASLA Çince, Japonca, Rusça veya başka alfabe karakteri ekleme.
-- İngilizce kelimeleri ham bırakma, Türkçeleştir: "in-kind" -> "ayni (kripto varlık karşılığı)", "diversification" -> "çeşitlendirme", "listing" -> "listeleme / işleme açılış", "U.S. dollar" -> "ABD doları", "Swiss-regulated" -> "İsviçre regülasyonuna tabi", "expense ratio" -> "yıllık gider oranı".
-- Kategori seçimi: ETF veya kurumsal fon haberiyse "ETF & Kurumsal", yasal düzenleme/FINMA/SEC/SPK haberiyse "Düzenleme", blokzincir/protokol ise "Teknoloji", on-chain ise "Zincir Üstü", fiyat/piyasa ise "Piyasa", sıcak gelişmeyse "Son Dakika" seç.
+  const articleMatch = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i) || html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const bodyHtml = articleMatch ? articleMatch[1] : html;
+
+  const cleaned = bodyHtml
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
+    .replace(/<aside[\s\S]*?<\/aside>/gi, ' ')
+    .replace(/<\/(p|div|h1|h2|h3|h4|li|br|tr)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  const combined = [title ? `Başlık: ${title}` : '', metaDesc ? `Özet: ${metaDesc}` : '', cleaned].filter(Boolean).join('\n\n');
+  return { title, text: combined.slice(0, 12000) };
+}
+
+async function fetchSingleUrlContent(rawUrl: string): Promise<string> {
+  // 1) Doğrudan HTML çekimi
+  try {
+    const res = await fetch(rawUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7',
+      },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(9000),
+    });
+    if (res.ok) {
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const raw = await res.text();
+      if (ct.includes('text/plain') || ct.includes('markdown')) {
+        if (raw.trim().length > 200) return raw.trim().slice(0, 12000);
+      } else {
+        const parsed = stripHtmlToReadableText(raw);
+        if (parsed.text.length >= 450) return parsed.text;
+      }
+    }
+  } catch {
+    // Jina Reader fallback'e geç
+  }
+
+  // 2) JS-rendered / Cloudflare korumalı sayfalar için Jina Reader fallback
+  try {
+    const jinaRes = await fetch(`https://r.jina.ai/${rawUrl}`, {
+      headers: { Accept: 'text/plain' },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (jinaRes.ok) {
+      const md = (await jinaRes.text()).trim();
+      if (md.length >= 200) return md.slice(0, 12000);
+    }
+  } catch {
+    // sessiz geç
+  }
+  return '';
+}
+
+async function enrichSourceFromUrls(rawText: string): Promise<{ text: string; fetchedUrls: number }> {
+  const urlMatches = rawText.match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/gi) || [];
+  const uniqueUrls = Array.from(new Set(urlMatches)).slice(0, 2);
+  if (uniqueUrls.length === 0) return { text: rawText, fetchedUrls: 0 };
+
+  const extractedParts: string[] = [];
+  let fetchedUrls = 0;
+  for (const u of uniqueUrls) {
+    const content = await fetchSingleUrlContent(u);
+    if (content) {
+      fetchedUrls++;
+      extractedParts.push(`--- KAYNAK LİNK İÇERİĞİ (${u}) ---\n${content}`);
+    }
+  }
+
+  if (extractedParts.length === 0) return { text: rawText, fetchedUrls: 0 };
+  return {
+    text: `${rawText}\n\n${extractedParts.join('\n\n')}`,
+    fetchedUrls,
+  };
+}
+
+async function extractTextFromTelegramDocument(
+  token: string,
+  doc: any
+): Promise<{ ok: boolean; text?: string; error?: string }> {
+  const fileId = String(doc?.file_id || '');
+  const fileName = String(doc?.file_name || 'dosya').toLowerCase();
+  const mime = String(doc?.mime_type || '').toLowerCase();
+  const fileSize = Number(doc?.file_size || 0);
+
+  if (!fileId) return { ok: false, error: 'Dosya kimliği okunamadı.' };
+  if (fileSize > 2 * 1024 * 1024) {
+    return { ok: false, error: 'Dosya 2 MB sınırını aşıyor. Lütfen metni kopyalayıp yapıştırın veya daha küçük bir dosya gönderin.' };
+  }
+
+  const meta = await tgCall(token, 'getFile', { file_id: fileId });
+  const filePath = meta?.result?.file_path;
+  if (!filePath) return { ok: false, error: 'Telegram dosya yolu alınamadı.' };
+
+  const fileRes = await fetch(`https://api.telegram.org/file/bot${token}/${filePath}`, {
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!fileRes.ok) return { ok: false, error: `Dosya indirilemedi (HTTP ${fileRes.status}).` };
+
+  const isTextLike =
+    mime.startsWith('text/') ||
+    mime.includes('json') ||
+    mime.includes('xml') ||
+    /\.(txt|md|markdown|csv|json|html|htm|xml|log|yaml|yml)$/i.test(fileName);
+
+  if (isTextLike) {
+    const raw = await fileRes.text();
+    const clean = /\.(html|htm)$/i.test(fileName) ? stripHtmlToReadableText(raw).text : raw.trim();
+    if (!clean) return { ok: false, error: 'Gönderilen metin dosyası boş görünüyor.' };
+    return { ok: true, text: clean.slice(0, 14000) };
+  }
+
+  // PDF veya ikili belgeler için okunabilir metin parçalarını çıkarmayı dene
+  const buf = await fileRes.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  const latin = new TextDecoder('latin1').decode(bytes);
+  const utf8 = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+
+  if (fileName.endsWith('.pdf') || mime === 'application/pdf') {
+    const textRuns = (latin.match(/\(([^()\\]{4,200})\)/g) || [])
+      .map((s) => s.slice(1, -1).replace(/[^\x20-\x7EçğıöşüÇĞİÖŞÜ\s]/g, ' '))
+      .join(' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    if (textRuns.length >= 120) return { ok: true, text: textRuns.slice(0, 14000) };
+    return {
+      ok: false,
+      error: 'Sıkıştırılmış/taranmış PDF dosyalarından metin doğrudan çıkarılamıyor. Lütfen PDF içindeki metni kopyalayıp yapıştırın veya .txt/.md olarak gönderin.',
+    };
+  }
+
+  const printable = utf8.replace(/[^\x20-\x7E\n\r\tçğıöşüÇĞİÖŞÜ]/g, ' ').replace(/\s{3,}/g, ' ').trim();
+  if (printable.length >= 120) return { ok: true, text: printable.slice(0, 14000) };
+  return {
+    ok: false,
+    error: `Desteklenmeyen dosya formatı (${fileName}). Lütfen .txt, .md, .html dosyası gönderin veya metni doğrudan yapıştırın.`,
+  };
+}
+
+async function generateAiNewsDraft(env: TelegramAdminEnv, rawSource: string): Promise<AiNewsResult> {
+  const systemPrompt = `Sen Kriptonik Kripto Analitik Terminali'nin Kıdemli Haber Editörüsün.
+Görevin: Kullanıcının verdiği ham metni, tweet'i, belgeyi veya web sayfası içeriğini analiz edip; yalın, akıcı, merak uyandıran, organik SEO uyumlu, %100 saf Türkçe ve KESİNLİKLE yatırım tavsiyesi içermeyen kaliteli bir haber paketine dönüştürmektir.
+
+DİL, ÜSLUP VE YAPI KURALLARI:
+- SADECE Türkçe (Latin alfabesi) kullan. ASLA Çince, Japonca, Rusça vb. yabancı alfabe karakteri ekleme.
+- Okuyucuyu yormayan, sade ama bilgi dolu, gazetecilik kalitesinde yalın bir Türkçe kullan.
+- Başlık: Haberin en kritik gelişmesini, tarihini veya somut etkisini öne çıkaran, tıklanabilir ve SEO uyumlu bir başlık yaz (en fazla 90 karakter).
+- İçerik (content):
+  1) İlk paragrafta "Ne oldu, ne zaman, neden önemli?" sorusuna net yanıt ver.
+  2) Devamında konuyu anlaşılır alt başlıklarla böl. Alt başlıkları MUTLAKA "## Alt Başlık" formatında yaz (örn: "## Arka Plan ve Gecikmenin Nedeni", "## Bu Güncelleme Ne İşe Yarayacak?").
+  3) Önemli kavramları **kalın** yazarak vurgula; teknik detayları gerekiyorsa "• Madde:" şeklinde listele.
+  4) Kaynaktaki tüm önemli tarih, rakam, kurum ve teknik hedeflere sadık kal; uydurma bilgi ekleme.
+- İngilizce terimleri akıcı şekilde Türkçeleştir (örn: "in-kind" -> "ayni", "expense ratio" -> "yıllık gider oranı").
+- Kategori seçimi: "ETF & Kurumsal", "Düzenleme", "Teknoloji", "Zincir Üstü", "Piyasa" veya "Son Dakika".
 
 SADECE geçerli bir JSON objesi döndür, başka hiçbir açıklama yazma:
 {
-  "title": "Kısa, vurucu, SEO dostu Türkçe haber başlığı (en fazla 90 karakter)",
+  "title": "Dikkat çekici, SEO uyumlu Türkçe haber başlığı (en fazla 90 karakter)",
   "category": "ETF & Kurumsal | Düzenleme | Teknoloji | Zincir Üstü | Piyasa | Son Dakika",
-  "summary": "125-150 karakter arası, tam cümleyle biten net haber özeti",
-  "content": "Sitedeki makale sayfası için 3-4 paragraflık akıcı, doyurucu ve kaynak sadakatli Türkçe haber metni (paragrafları \\n\\n ile ayır)",
-  "tgText": "Telegram kanalı için HTML (<b>, <i>) destekli, madde işaretli, akıcı kanal özeti (en fazla 550 karakter, link koyma)",
-  "xText": "X (Twitter) için dikkat çekici, kısa ve net Türkçe tweet metni (en fazla 205 karakter, link ve hashtag koyma)"
+  "summary": "125-155 karakter arası, tam cümleyle biten merak uyandırıcı özet",
+  "content": "Sitedeki makale sayfası için ## Alt Başlıklar, **kalın vurgular** ve gerekirse • maddeler içeren 4-5 paragraflık doyurucu, yalın ve organik Türkçe makale (paragrafları \\n\\n ile ayır)",
+  "tgText": "Telegram kanalı için HTML (<b>, <i>) destekli, okunaklı ve madde işaretli özet (en fazla 520 karakter, link koyma)",
+  "xText": "X (Twitter) için dikkat çekici, kısa ve vurucu Türkçe tweet metni (en fazla 195 karakter, link ve hashtag koyma)",
+  "hashtags": ["İçeriğe uygun 2 veya 3 adet # işaretsiz etiket, örn: Ethereum, ETH, Kripto"]
 }`;
 
   let rawJson = '';
@@ -297,10 +583,10 @@ SADECE geçerli bir JSON objesi döndür, başka hiçbir açıklama yazma:
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: 'user', parts: [{ text: rawSource.slice(0, 8000) }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.4 },
+          contents: [{ role: 'user', parts: [{ text: rawSource.slice(0, 14000) }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.45 },
         }),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(25000),
       }
     );
     const j: any = await res.json();
@@ -311,10 +597,10 @@ SADECE geçerli bir JSON objesi döndür, başka hiçbir açıklama yazma:
       env.AI.run(model, {
         messages: [
           { role: 'system', content: systemPrompt },
-          { role: 'user', content: rawSource.slice(0, 6000) },
+          { role: 'user', content: rawSource.slice(0, 9000) },
         ],
-        max_tokens: 1400,
-        temperature: 0.4,
+        max_tokens: 2200,
+        temperature: 0.45,
       });
     let aiRes: any = null;
     try {
@@ -339,6 +625,7 @@ SADECE geçerli bir JSON objesi döndür, başka hiçbir açıklama yazma:
     content: cleanContent,
     tgText: cleanForeignScripts(String(parsed.tgText || '')),
     xText: cleanForeignScripts(String(parsed.xText || '')),
+    hashtags: Array.isArray(parsed.hashtags) ? parsed.hashtags.map((h: any) => String(h)) : [],
     provider,
   };
 }
@@ -439,16 +726,30 @@ async function postNewsToX(
   summary: string,
   fullUrl: string,
   imageUrl?: string,
-  customXText?: string
+  customXText?: string,
+  category?: string,
+  content?: string
 ): Promise<{ ok: boolean; error?: string }> {
-  const maxBody = 210;
-  const body = customXText && customXText.trim() ? customXText.trim().slice(0, maxBody) : `🚨 ${title}\n\n${summary.length > 140 ? summary.slice(0, 137) + '...' : summary}`;
-  const tweetText = `${body}\n\n👉 ${fullUrl}\n#Kripto #Bitcoin`;
+  const hashtags = buildSmartXHashtags(title, category, content || summary);
+  // X (Twitter) 280 karakter limiti: URL 23 karakter sayılır + \n\n👉  + \n + hashtags
+  const fixedOverhead = 4 + 23 + 1 + hashtags.length;
+  const maxBody = Math.max(120, 275 - fixedOverhead);
+  const rawBody =
+    customXText && customXText.trim()
+      ? customXText.trim()
+      : `🚨 ${title}\n\n${summary.length > 130 ? summary.slice(0, 127) + '...' : summary}`;
+  const body = rawBody.length > maxBody ? rawBody.slice(0, maxBody - 3).trimEnd() + '...' : rawBody;
+  const tweetText = `${body}\n\n👉 ${fullUrl}\n${hashtags}`;
+  const finalImg = imageUrl
+    ? imageUrl.startsWith('http')
+      ? imageUrl
+      : `https://kriptonik.com${imageUrl}`
+    : `https://kriptonik.com${getDefaultHaberCoverPath(category)}`;
 
   const bufferToken = env.BUFFER_API_TOKEN || 'oJGStmn-jrbiB6qRMOAWqqNLP7mAM5mlvhuJK1cZP0i';
   const bufferChannel = env.BUFFER_CHANNEL_ID || '6afab208ece6dfde5fe0ae84';
   if (bufferToken && bufferChannel) {
-    const res = await sendBufferPost(bufferToken, bufferChannel, tweetText, imageUrl || 'https://kriptonik.com/og-image.png?v=2');
+    const res = await sendBufferPost(bufferToken, bufferChannel, tweetText, finalImg);
     if (res.ok) return { ok: true };
   }
   if (env.TWITTER_API_KEY && env.TWITTER_API_SECRET && env.TWITTER_ACCESS_TOKEN && env.TWITTER_ACCESS_SECRET) {
@@ -648,17 +949,29 @@ export async function processScheduledNews(env: TelegramAdminEnv) {
       .run();
 
     const fullUrl = `https://kriptonik.com/haber/${row.slug}/`;
-    const imgFull = row.image_url ? `https://kriptonik.com${row.image_url}` : undefined;
+    const resolvedImgPath = row.image_url ? String(row.image_url) : getDefaultHaberCoverPath(String(row.category || 'Son Dakika'));
+    const imgFull = `https://kriptonik.com${resolvedImgPath}`;
     if (token && env.TELEGRAM_CHAT_ID) {
-      const tgBody = row.tg_text ? String(row.tg_text) : `<b>${escapeHtml(String(row.title))}</b>\n\n${escapeHtml(String(row.content).slice(0, 450))}`;
-      const caption = `🚨 <b>${escapeHtml(String(row.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>\n\n${tgBody}\n\n🔗 ${fullUrl}`;
-      if (imgFull) {
-        await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, imgFull, caption);
-      } else {
-        await sendTelegramMessage(token, env.TELEGRAM_CHAT_ID, caption);
-      }
+      await publishToTelegramChannel(token, env.TELEGRAM_CHAT_ID, {
+        title: String(row.title),
+        category: String(row.category || 'Son Dakika'),
+        content: String(row.content || ''),
+        fullUrl,
+        tgText: row.tg_text ? String(row.tg_text) : null,
+        imageFileId: row.image_file_id ? String(row.image_file_id) : null,
+        imageUrl: imgFull,
+      });
     }
-    await postNewsToX(env, String(row.title), String(row.summary), fullUrl, imgFull, row.x_text ? String(row.x_text) : undefined).catch(() => {});
+    await postNewsToX(
+      env,
+      String(row.title),
+      String(row.summary),
+      fullUrl,
+      imgFull,
+      row.x_text ? String(row.x_text) : undefined,
+      String(row.category || 'Son Dakika'),
+      String(row.content || '')
+    ).catch(() => {});
     if (token) {
       await tgCall(token, 'sendMessage', {
         chat_id: adminId,
@@ -1036,7 +1349,7 @@ async function sendNewsManager(token: string, chatId: string, env: TelegramAdmin
 
 async function showDraftPreview(token: string, chatId: string, draft: any, messageId?: number) {
   const brkLabel = draft.is_breaking ? '🟢 AÇIK (Üst Bantta Göster)' : '⚪ KAPALI (Sadece Haber Sayfası)';
-  const imgLabel = draft.image_file_id ? '🖼️ Görsel eklendi' : '📝 Görselsiz';
+  const imgLabel = draft.image_file_id ? '🖼️ Özel görsel eklendi' : '🎨 Varsayılan Kriptonik-Haber tasarımı';
   const kb = {
     inline_keyboard: [
       [{ text: `🚨 Son Dakika Bandı: ${draft.is_breaking ? 'AÇIK' : 'KAPALI'}`, callback_data: 'cb:draft_toggle_brk' }],
@@ -1087,8 +1400,11 @@ async function publishDraft(
   }
 
   const slug = slugifyTr(String(draft.title));
+  const category = String(draft.category || 'Son Dakika');
   const summary = draft.summary ? trimAtWordBoundary(String(draft.summary), 160) : trimAtWordBoundary(String(draft.content), 155);
-  const imageUrl = draft.image_file_id ? `/api/haber-gorsel?id=${encodeURIComponent(String(draft.image_file_id))}` : null;
+  const imageUrl = draft.image_file_id
+    ? `/api/haber-gorsel?id=${encodeURIComponent(String(draft.image_file_id))}`
+    : getDefaultHaberCoverPath(category);
   const status = scheduledAt ? 'scheduled' : 'published';
 
   await env.LIQ_DB.prepare(
@@ -1126,25 +1442,28 @@ async function publishDraft(
   }
 
   const fullUrl = `https://kriptonik.com/haber/${slug}/`;
-  const imgFull = imageUrl ? `https://kriptonik.com${imageUrl}` : undefined;
+  const imgFull = `https://kriptonik.com${imageUrl}`;
+  let tgStatus = '';
   let xStatus = '';
 
-  if ((mode === 'channel' || mode === 'all') && env.TELEGRAM_CHAT_ID) {
-    const tgBody = draft.tg_text
-      ? String(draft.tg_text)
-      : `<b>${escapeHtml(String(draft.title))}</b>\n\n${escapeHtml(String(draft.content).slice(0, 500))}${String(draft.content).length > 500 ? '...' : ''}`;
-    const channelCaption = [
-      `🚨 <b>${escapeHtml(String(draft.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>`,
-      ``,
-      tgBody,
-      ``,
-      `🔗 Haberin Tamamı: ${fullUrl}`,
-    ].join('\n');
-
-    if (imgFull) {
-      await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, imgFull, channelCaption);
+  if (mode === 'channel' || mode === 'all') {
+    if (!env.TELEGRAM_CHAT_ID) {
+      tgStatus = '\n• ⚠️ Telegram kanalı gönderilemedi: TELEGRAM_CHAT_ID tanımlı değil.';
     } else {
-      await sendTelegramMessage(token, env.TELEGRAM_CHAT_ID, channelCaption);
+      const tgRes = await publishToTelegramChannel(token, env.TELEGRAM_CHAT_ID, {
+        title: String(draft.title),
+        category,
+        content: String(draft.content),
+        fullUrl,
+        tgText: draft.tg_text ? String(draft.tg_text) : null,
+        imageFileId: draft.image_file_id ? String(draft.image_file_id) : null,
+        imageUrl: imgFull,
+      });
+      tgStatus = tgRes.ok
+        ? tgRes.fallbackUsed
+          ? '\n• 📢 Telegram kanalına metin olarak gönderildi (görsel eklenemedi).'
+          : '\n• 📢 Telegram kanalına gönderildi.'
+        : `\n• ⚠️ Telegram kanalı hatası: ${escapeHtml(tgRes.error || 'Bilinmeyen hata')}`;
     }
   }
 
@@ -1155,7 +1474,9 @@ async function publishDraft(
       summary,
       fullUrl,
       imgFull,
-      draft.x_text ? String(draft.x_text) : undefined
+      draft.x_text ? String(draft.x_text) : undefined,
+      category,
+      String(draft.content)
     );
     xStatus = xRes.ok ? '\n• 🐦 X (Twitter) gönderisi de paylaşıldı.' : `\n• ⚠️ X gönderilemedi: ${escapeHtml(xRes.error || '')}`;
   }
@@ -1164,7 +1485,7 @@ async function publishDraft(
     token,
     chatId,
     messageId,
-    `✅ <b>Haber Başarıyla Yayınlandı!</b>\n\n• Başlık: <b>${escapeHtml(String(draft.title))}</b>\n• URL: ${fullUrl}${mode !== 'site' ? '\n• 📢 Telegram kanalına gönderildi.' : ''}${xStatus}`,
+    `✅ <b>Haber Başarıyla Yayınlandı!</b>\n\n• Başlık: <b>${escapeHtml(String(draft.title))}</b>\n• URL: ${fullUrl}${tgStatus}${xStatus}`,
     {
       inline_keyboard: [
         [
@@ -1327,7 +1648,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
         token,
         chatId,
         msgId,
-        '🤖 <b>AI Haber Editörü</b>\n\nElinizdeki ham haberi, tweet\'i veya kaynak metni (İngilizce/Türkçe fark etmez) <b>olduğu gibi</b> buraya yapıştırın.\n<i>(İsterseniz fotoğrafın altına metin ekleyip doğrudan fotoğraf olarak da atabilirsiniz!)</i>',
+        '🤖 <b>AI Haber Editörü</b>\n\nElinizdeki haberi, <b>haber linkini</b>, tweet\'i veya <b>metin/belge dosyasını (.txt, .md, .html)</b> doğrudan buraya gönderin.\n<i>(İsterseniz fotoğrafın altına metin/link ekleyip doğrudan fotoğraf olarak da atabilirsiniz!)</i>',
         { inline_keyboard: [[{ text: '❌ İptal Et', callback_data: 'cb:draft_cancel' }]] }
       );
     } else if (data === 'cb:ai_regen') {
@@ -1466,17 +1787,38 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     } else if (data.startsWith('cb:news_push:')) {
       const id = Number(data.slice('cb:news_push:'.length));
       await ensureNewsTables(env.LIQ_DB);
-      const row = await env.LIQ_DB.prepare('SELECT slug, title, summary, content, category, image_url FROM news_articles WHERE id = ?').bind(id).first();
+      const row = await env.LIQ_DB.prepare('SELECT slug, title, summary, content, category, image_file_id, image_url, tg_text, x_text FROM news_articles WHERE id = ?').bind(id).first();
       if (row) {
         const fullUrl = `https://kriptonik.com/haber/${row.slug}/`;
-        const imgFull = row.image_url ? `https://kriptonik.com${row.image_url}` : undefined;
+        const resolvedImg = row.image_url ? String(row.image_url) : getDefaultHaberCoverPath(String(row.category || 'Son Dakika'));
+        const imgFull = `https://kriptonik.com${resolvedImg}`;
+        let tgRes: { ok: boolean; error?: string } = { ok: false, error: 'TELEGRAM_CHAT_ID tanımlı değil' };
         if (env.TELEGRAM_CHAT_ID) {
-          const caption = `🚨 <b>${escapeHtml(String(row.category || 'SON DAKİKA').toLocaleUpperCase('tr-TR'))} · Kriptonik</b>\n\n<b>${escapeHtml(String(row.title))}</b>\n\n${escapeHtml(String(row.content).slice(0, 450))}\n\n🔗 ${fullUrl}`;
-          if (imgFull) await sendTelegramPhoto(token, env.TELEGRAM_CHAT_ID, imgFull, caption);
-          else await sendTelegramMessage(token, env.TELEGRAM_CHAT_ID, caption);
+          tgRes = await publishToTelegramChannel(token, env.TELEGRAM_CHAT_ID, {
+            title: String(row.title),
+            category: String(row.category || 'Son Dakika'),
+            content: String(row.content || ''),
+            fullUrl,
+            tgText: row.tg_text ? String(row.tg_text) : null,
+            imageFileId: row.image_file_id ? String(row.image_file_id) : null,
+            imageUrl: imgFull,
+          });
         }
-        await postNewsToX(env, String(row.title), String(row.summary), fullUrl, imgFull).catch(() => {});
-        await tgCall(token, 'sendMessage', { chat_id: chatId, text: '✅ Haber Telegram kanalına ve X hesabına gönderildi!' });
+        const xRes = await postNewsToX(
+          env,
+          String(row.title),
+          String(row.summary),
+          fullUrl,
+          imgFull,
+          row.x_text ? String(row.x_text) : undefined,
+          String(row.category || 'Son Dakika'),
+          String(row.content || '')
+        ).catch((e: any) => ({ ok: false, error: e?.message || 'Hata' }));
+        await tgCall(token, 'sendMessage', {
+          chat_id: chatId,
+          parse_mode: 'HTML',
+          text: `${tgRes.ok ? '✅ Telegram kanalına gönderildi.' : `⚠️ Telegram hatası: ${escapeHtml(tgRes.error || '')}`}\n${xRes.ok ? '✅ X hesabında paylaşıldı.' : `⚠️ X hatası: ${escapeHtml(xRes.error || '')}`}`,
+        });
       }
     } else if (data.startsWith('cb:run:')) {
       const jobKey = data.slice('cb:run:'.length) as BroadcastJobKey;
@@ -1514,22 +1856,32 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
     await ensureNewsTables(env.LIQ_DB);
     const draft = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
     if (draft) {
-      if (draft.step === 'awaiting_ai_raw' && rawText) {
+      if (draft.step === 'awaiting_ai_raw' && (rawText || msg.document)) {
         const photoId =
           Array.isArray(msg.photo) && msg.photo.length > 0 ? String(msg.photo[msg.photo.length - 1].file_id) : null;
         await tgCall(token, 'sendChatAction', { chat_id: chatId, action: 'typing' });
         const waitMsg = await tgCall(token, 'sendMessage', {
           chat_id: chatId,
           parse_mode: 'HTML',
-          text: '🤖 <i>Yapay zeka haberi analiz ediyor; Site, Telegram ve X formatları hazırlanıyor...</i>',
+          text: '🤖 <i>Kaynak içerik okunuyor ve yapay zeka Site, Telegram ve X formatlarını hazırlıyor...</i>',
         });
         const waitMsgId = waitMsg?.result?.message_id as number | undefined;
         try {
-          const ai = await generateAiNewsDraft(env, rawText);
+          let sourceText = rawText;
+          if (msg.document) {
+            const docRes = await extractTextFromTelegramDocument(token, msg.document);
+            if (!docRes.ok || !docRes.text) {
+              await sendOrEdit(token, chatId, waitMsgId, `⚠️ ${escapeHtml(docRes.error || 'Doküman okunamadı.')}`, mainMenuKeyboard());
+              return Response.json({ ok: true });
+            }
+            sourceText = [rawText, docRes.text].filter(Boolean).join('\n\n');
+          }
+          const enriched = await enrichSourceFromUrls(sourceText);
+          const ai = await generateAiNewsDraft(env, enriched.text);
           await env.LIQ_DB.prepare(
             'UPDATE bot_drafts SET step = ?, title = ?, category = ?, summary = ?, content = ?, tg_text = ?, x_text = ?, raw_source = ?, image_file_id = COALESCE(?, image_file_id), updated_at = ? WHERE chat_id = ?'
           )
-            .bind('ready', ai.title, ai.category, ai.summary, ai.content, ai.tgText, ai.xText, rawText, photoId, Date.now(), chatId)
+            .bind('ready', ai.title, ai.category, ai.summary, ai.content, ai.tgText, ai.xText, enriched.text.slice(0, 15000), photoId, Date.now(), chatId)
             .run();
           const updated = await env.LIQ_DB.prepare('SELECT * FROM bot_drafts WHERE chat_id = ?').bind(chatId).first();
           if (updated) await showDraftPreview(token, chatId, updated, waitMsgId);

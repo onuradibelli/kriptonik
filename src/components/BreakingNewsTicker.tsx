@@ -19,6 +19,9 @@ interface BreakingNewsTickerProps {
 
 const getTagBadgeStyle = (tag: string) => {
   const t = (tag || '').toUpperCase();
+  if (t.includes('SON DAKİKA') || t.includes('BREAKING') || t.includes('ACİL')) {
+    return 'bg-[#FF3B56] text-white border-[#FF3B56] shadow-sm shadow-[#FF3B56]/25';
+  }
   if (t.includes('ETF')) return 'bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 border-cyan-500/30';
   if (t.includes('LİKİD') || t.includes('TÜREV')) return 'bg-rose-500/15 text-rose-500 dark:text-rose-400 border-rose-500/30';
   if (t.includes('BALİNA')) return 'bg-emerald-500/15 text-[#00A86B] dark:text-[#00E699] border-[#00E699]/30';
@@ -27,7 +30,7 @@ const getTagBadgeStyle = (tag: string) => {
   if (t.includes('KİLİT')) return 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30';
   if (t.includes('ISI')) return 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30';
   if (t.includes('HESAP')) return 'bg-blue-500/15 text-[#2962FF] border-[#2962FF]/30';
-  return 'bg-[var(--card)] text-[var(--card-muted)] border-[var(--border)]';
+  return 'bg-[#2962FF]/12 text-[#2962FF] border-[#2962FF]/30';
 };
 
 export default function BreakingNewsTicker({ items: staticNews = [] }: BreakingNewsTickerProps) {

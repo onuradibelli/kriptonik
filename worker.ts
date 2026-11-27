@@ -1193,8 +1193,19 @@ async function handleCspReport(request, env) {
         if (!filePath) return new Response('Not found', { status: 404 });
         const imgRes = await fetch(`https://api.telegram.org/file/bot${env.TELEGRAM_BOT_TOKEN}/${filePath}`);
         if (!imgRes.ok) return new Response('Upstream error', { status: 502 });
+        const rawCt = (imgRes.headers.get('Content-Type') || '').toLowerCase();
+        const ext = String(filePath).split('.').pop()?.toLowerCase() || '';
+        const mimeByExt =
+          ext === 'png'
+            ? 'image/png'
+            : ext === 'webp'
+            ? 'image/webp'
+            : ext === 'gif'
+            ? 'image/gif'
+            : 'image/jpeg';
+        const contentType = rawCt.startsWith('image/') ? rawCt : mimeByExt;
         const headers = new Headers();
-        headers.set('Content-Type', imgRes.headers.get('Content-Type') || 'image/jpeg');
+        headers.set('Content-Type', contentType);
         headers.set('Cache-Control', 'public, max-age=86400');
         return new Response(imgRes.body, { status: 200, headers });
       } catch {

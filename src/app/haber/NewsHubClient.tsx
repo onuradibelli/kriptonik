@@ -15,6 +15,16 @@ interface NewsItem {
   created_at: number;
 }
 
+function getDefaultHaberCover(category?: string): string {
+  const c = (category || '').toLowerCase();
+  if (c.includes('etf') || c.includes('kurumsal')) return '/images/haber/etf-kurumsal.png';
+  if (c.includes('düzenleme') || c.includes('regülasyon')) return '/images/haber/duzenleme.png';
+  if (c.includes('teknoloji') || c.includes('protokol')) return '/images/haber/teknoloji.png';
+  if (c.includes('zincir') || c.includes('on-chain')) return '/images/haber/zincir-ustu.png';
+  if (c.includes('piyasa')) return '/images/haber/piyasa.png';
+  return '/images/haber/son-dakika.png';
+}
+
 export default function NewsHubClient() {
   const [items, setItems] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,19 +79,12 @@ export default function NewsHubClient() {
               href={`/haber/${item.slug}/`}
               className="group rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--card)] flex flex-col hover:border-[#2962FF] transition-all"
             >
-              {item.image_url ? (
-                <img
-                  src={item.image_url}
-                  alt={item.title}
-                  className="w-full aspect-[16/9] object-cover bg-[#080f1b]"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="w-full aspect-[16/9] bg-gradient-to-br from-[#070C16] via-[#0B172C] to-[#11254A] p-5 flex flex-col justify-between border-b border-[var(--border)]">
-                  <span className="text-[10px] font-mono font-bold tracking-widest text-[#00D4FF] uppercase">KRİPTONİK · {item.category || 'HABER'}</span>
-                  <p className="text-base font-black text-white leading-snug line-clamp-2">{item.title}</p>
-                </div>
-              )}
+              <img
+                src={item.image_url || getDefaultHaberCover(item.category)}
+                alt={item.title}
+                className="w-full aspect-[16/9] object-cover bg-[#080f1b]"
+                loading="lazy"
+              />
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#2962FF]/10 text-[#2962FF] px-2.5 py-0.5 text-[11px] font-bold">
