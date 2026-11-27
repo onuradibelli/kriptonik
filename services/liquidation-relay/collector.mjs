@@ -63,8 +63,9 @@ async function scanHyperliquid(){
  if(scanning||Date.now()<hlNextAllowedAt)return;
  scanning=true;
  try{
-  let cursor='',from=initialScan?Date.now()-24*3600000:Math.max(Date.now()-45*60000,lastHlTs-60000);
-  const maxPages=initialScan?6:3;
+  // Fetch the latest 25m first (or 3h on startup) so live/recent feeds stay current without burning monthly credits.
+  let cursor='',from=Date.now()-(initialScan?3*3600000:25*60000);
+  const maxPages=initialScan?5:2;
   let maxTs=lastHlTs;
   for(let p=0;p<maxPages;p++){
    const url='https://api.ironflow.sh/v1/liquidations?from='+from+'&limit=1000'+(cursor?'&cursor='+encodeURIComponent(cursor):'');
