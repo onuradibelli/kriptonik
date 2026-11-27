@@ -825,6 +825,26 @@ export async function buildTopMoversBriefPayload(originUrl: string = 'https://kr
   const topGainers: Array<{ sym: string; pct: number }> = [];
   const topLosers: Array<{ sym: string; pct: number }> = [];
 
+  const isExcludedMoverSymbol = (base: string) =>
+    !base ||
+    base.includes('3L') ||
+    base.includes('3S') ||
+    base.includes('2L') ||
+    base.includes('2S') ||
+    ['USDC', 'FDUSD', 'EUR', 'USDE', 'TUSD', 'BUSD', 'DAI', 'USDT', 'PYUSD', 'USD1'].includes(base);
+
+  const applyPairs = (pairs: Array<{ sym: string; pct: number }>) => {
+    if (pairs.length < 6) return;
+    pairs.sort((a, b) => b.pct - a.pct);
+    for (const b of pairs.slice(0, 3)) {
+      topGainers.push({ sym: b.sym, pct: parseFloat(b.pct.toFixed(1)) });
+    }
+    for (const w of pairs.slice(-3).reverse()) {
+      topLosers.push({ sym: w.sym, pct: parseFloat(w.pct.toFixed(1)) });
+    }
+  };
+
+  // 1) Bybit Spot
   try {
     const res = await fetch('https://api.bybit.com/v5/market/tickers?category=spot', {
       headers: { Accept: 'application/json' },
@@ -833,40 +853,73 @@ export async function buildTopMoversBriefPayload(originUrl: string = 'https://kr
     if (res.ok) {
       const j = await res.json();
       const list: any[] = j.result?.list || [];
-      const valid = list.filter((x: any) => {
-        const sym = x.symbol || '';
-        const turnover = parseFloat(x.turnover24h || '0');
-        return (
-          sym.endsWith('USDT') &&
-          !sym.includes('3L') &&
-          !sym.includes('3S') &&
-          !sym.includes('2L') &&
-          !sym.includes('2S') &&
-          !sym.startsWith('USDC') &&
-          !sym.startsWith('FDUSD') &&
-          !sym.startsWith('EUR') &&
-          turnover >= 400000
-        );
-      });
-
-      valid.sort((a, b) => parseFloat(b.price24hPcnt) - parseFloat(a.price24hPcnt));
-
-      if (valid.length >= 6) {
-        for (const b of valid.slice(0, 3)) {
-          topGainers.push({
-            sym: b.symbol.replace('USDT', ''),
-            pct: parseFloat((parseFloat(b.price24hPcnt) * 100).toFixed(1))
-          });
-        }
-        for (const w of valid.slice(-3).reverse()) {
-          topLosers.push({
-            sym: w.symbol.replace('USDT', ''),
-            pct: parseFloat((parseFloat(w.price24hPcnt) * 100).toFixed(1))
-          });
-        }
-      }
+      const pairs = list
+        .filter((x: any) => {
+          const sym = String(x.symbol || '');
+          const base = sym.endsWith('USDT') ? sym.slice(0, -4) : '';
+          return sym.endsWith('USDT') && !isExcludedMoverSymbol(base) && parseFloat(x.turnover24h || '0') >= 400000;
+        })
+        .map((x: any) => ({ sym: String(x.symbol).slice(0, -4), pct: parseFloat(x.price24hPcnt) * 100 }))
+        .filter((x) => Number.isFinite(x.pct) && Math.abs(x.pct) < 500);
+      applyPairs(pairs);
     }
   } catch {}
+
+  // 2) Binance Spot Fallback (Cloudflare-dostu data-api.binance.vision)
+  if (topGainers.length < 2 || topLosers.length < 2) {
+    topGainers.length = 0;
+    topLosers.length = 0;
+    try {
+      const res = await fetch('https://data-api.binance.vision/api/v3/ticker/24hr', {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(6000)
+      });
+      if (res.ok) {
+        const list: any[] = await res.json();
+        const pairs = (Array.isArray(list) ? list : [])
+          .filter((x: any) => {
+            const sym = String(x.symbol || '');
+            const base = sym.endsWith('USDT') ? sym.slice(0, -4) : '';
+            return sym.endsWith('USDT') && !isExcludedMoverSymbol(base) && parseFloat(x.quoteVolume || '0') >= 1000000;
+          })
+          .map((x: any) => ({ sym: String(x.symbol).slice(0, -4), pct: parseFloat(x.priceChangePercent) }))
+          .filter((x) => Number.isFinite(x.pct) && Math.abs(x.pct) < 500);
+        applyPairs(pairs);
+      }
+    } catch {}
+  }
+
+  // 3) OKX Spot Fallback
+  if (topGainers.length < 2 || topLosers.length < 2) {
+    topGainers.length = 0;
+    topLosers.length = 0;
+    try {
+      const res = await fetch('https://www.okx.com/api/v5/market/tickers?instType=SPOT', {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(5000)
+      });
+      if (res.ok) {
+        const j = await res.json();
+        const list: any[] = j.data || [];
+        const pairs = list
+          .filter((x: any) => {
+            const id = String(x.instId || '');
+            const base = id.endsWith('-USDT') ? id.slice(0, -5) : '';
+            const last = parseFloat(x.last || '0');
+            const open = parseFloat(x.open24h || '0');
+            const volUsd = parseFloat(x.volCcy24h || '0');
+            return id.endsWith('-USDT') && !isExcludedMoverSymbol(base) && last > 0 && open > 0 && volUsd >= 500000;
+          })
+          .map((x: any) => {
+            const last = parseFloat(x.last);
+            const open = parseFloat(x.open24h);
+            return { sym: String(x.instId).slice(0, -5), pct: ((last - open) / open) * 100 };
+          })
+          .filter((x) => Number.isFinite(x.pct) && Math.abs(x.pct) < 500);
+        applyPairs(pairs);
+      }
+    } catch {}
+  }
 
   let totalMcap: number | null = null;
   let btcD: number | null = null;
@@ -1233,6 +1286,12 @@ export async function dispatchScheduledBroadcast(
     const d = payload.data as any;
     if (!d?.topPos?.length || !d?.topNeg?.length) {
       return { ok: false, error: 'Fonlama radarı: Oranlar temin edilemedi, boş gönderim engellendi' };
+    }
+  }
+  if (jobKey === 'top_movers') {
+    const d = payload.data as any;
+    if (!d?.topGainers?.length || !d?.topLosers?.length) {
+      return { ok: false, error: 'Piyasa hareketlilik: Yükselen/düşen verisi temin edilemedi, boş gönderim engellendi' };
     }
   }
 
