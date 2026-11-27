@@ -429,12 +429,11 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     `${dirEmoji(ethChange)} ETH: ${fmtP(ethPrice)} (${fmtPctShort(ethChange)})`,
     `${dirEmoji(solChange)} SOL: ${fmtSol(solPrice)} (${fmtPctShort(solChange)})`,
     `🇹🇷 USD: ${usdTry ? '₺' + usdTry.toFixed(2) : '—'} · USDT: ${usdtTry ? '₺' + usdtTry.toFixed(2) : '—'}`,
-    `🏛 ETF (${etfDateMeta.short}): BTC ${fmtEtfFlow(btcEtfInflow)} · ETH ${fmtEtfFlow(ethEtfInflow)}${solEtfInflow != null ? ` · SOL ${fmtEtfFlow(solEtfInflow)}` : ''}`,
+    `🏛 ETF (${etfDateMeta.short}): BTC ${fmtEtfFlow(btcEtfInflow)} · ETH ${fmtEtfFlow(ethEtfInflow)}`,
     `💥 Tasfiye: ${liq24hTotal ? formatLargeUsd(liq24hTotal) : '—'} · F&G: ${fngValue ?? '—'}/100`,
     ``,
-    `Canlı kokpit:`,
     `👉 https://kriptonik.com/?v=2`,
-    `#Bitcoin #ETH #Kripto`
+    `#Bitcoin #Kripto`
   ].join('\n');
 
   // Düz Metin
@@ -868,7 +867,7 @@ export async function buildLiquidationBriefPayload(originUrl: string = 'https://
     ``,
     `Canlı ısı haritası:`,
     `👉 https://kriptonik.com/likidasyon/?v=2`,
-    `#Likidasyon #Bitcoin #Kripto`
+    `#Likidasyon #BTC`
   ].join('\n');
 
   const plainText = [
@@ -1305,14 +1304,14 @@ export async function buildDailyTipPayload(
   let body = item.xText.trim();
   let twitterText = buildTweet(body, tagsLine);
 
-  if (twitterText.length > 280) {
+  if (twitterText.length > 260) {
     tagsLine = item.hashtags.slice(0, 2).join(' ');
     twitterText = buildTweet(body, tagsLine);
   }
-  if (twitterText.length > 280) {
+  if (twitterText.length > 260) {
     // Cümle veya paragraf sınırında kısalt; asla kelime ortasında "..." ile kesme
     const headerFootLen = `💡 Kriptonik'ten Bir Bilgi\n\n\n\n${tagsLine}`.length;
-    const budget = 280 - headerFootLen;
+    const budget = 260 - headerFootLen;
     const sentences = body.split(/(?<=[.!?])\s+|\n\n+/).map((s) => s.trim()).filter(Boolean);
     let fitted = '';
     for (const s of sentences) {
