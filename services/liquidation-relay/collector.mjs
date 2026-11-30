@@ -115,5 +115,5 @@ async function pollHistory(){if(pollingHistory)return;pollingHistory=true;const 
 const whaleCollector=startWhaleCollector(db);
 startLocalServer(db,states,secret,8791,whaleCollector);
 await prepare();for(const venue of Object.keys(streams))connect(venue);
-setInterval(scanHyperliquid,1080000);setInterval(verifyHyperliquid,500);setInterval(pollHistory,120000);setInterval(prepare,6*3600000);setInterval(()=>{db.prepare('DELETE FROM queue WHERE sent=1 AND created<?').run(Date.now()-49*3600000);db.prepare('DELETE FROM hl_candidates WHERE ts<?').run(Date.now()-49*3600000)},3600000);scanHyperliquid();pollHistory();
+setInterval(scanHyperliquid,1080000);setInterval(verifyHyperliquid,500);setInterval(pollHistory,120000);setInterval(prepare,6*3600000);setInterval(()=>{try{const lp=db.prepare('SELECT last_row FROM local_progress WHERE id=1').get()?.last_row||0;db.prepare('DELETE FROM queue WHERE sent=1 AND rowid<=? AND created<?').run(lp,Date.now()-3600000);db.prepare('DELETE FROM hl_candidates WHERE ts<?').run(Date.now()-49*3600000);db.exec('PRAGMA wal_checkpoint(TRUNCATE);')}catch(e){console.error('retention',String(e))}},3600000);scanHyperliquid();pollHistory();
 process.on('SIGTERM',()=>{db.close();process.exit(0)});
