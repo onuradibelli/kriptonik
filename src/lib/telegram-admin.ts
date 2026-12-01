@@ -1638,7 +1638,7 @@ export async function handleTelegramWebhook(request: Request, env: TelegramAdmin
       const jobKey = data.slice('cb:auto_prev:'.length) as BroadcastJobKey;
       await tgCall(token, 'sendChatAction', { chat_id: chatId, action: 'typing' });
       try {
-        const payload = await getBroadcastPayload(jobKey, 'https://kriptonik.com');
+        const payload = await getBroadcastPayload(jobKey, 'https://kriptonik.com', env);
         await sendOrEdit(
           token,
           chatId,

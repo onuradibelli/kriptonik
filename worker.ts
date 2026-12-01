@@ -787,8 +787,23 @@ function hashString(str: string): number {
   return Math.abs(hash);
 }
 
+function withBroadcastResolvers(env) {
+  return {
+    ...env,
+    getEtfOverview: async () => {
+      try {
+        const res = await handleEtfOverview(env);
+        return res.ok ? res.json() : null;
+      } catch {
+        return null;
+      }
+    },
+  };
+}
+
 export default {
-  async scheduled(event, env, ctx) {
+  async scheduled(event, rawEnv, ctx) {
+    const env = withBroadcastResolvers(rawEnv);
     if(env.LIQ_COLLECTOR)ctx.waitUntil(env.LIQ_COLLECTOR.get(env.LIQ_COLLECTOR.idFromName('global-v1'),{locationHint:'apac'}).fetch('https://collector/shutdown'));
     ctx.waitUntil(storeMarketHistory(env).catch(e=>console.error('market history',String(e))));
 
@@ -872,7 +887,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/telegram-webhook') {
-      return handleTelegramWebhook(request, env);
+      return handleTelegramWebhook(request, withBroadcastResolvers(env));
     }
     if (url.pathname === '/api/telegram/setup') {
       const secret = url.searchParams.get('secret') || request.headers.get('x-broadcast-secret');
@@ -905,7 +920,7 @@ export default {
       }
       const job = (url.searchParams.get('job') as BroadcastJobKey) || 'morning_cockpit';
       const force = url.searchParams.get('force') === 'true';
-      const res = await dispatchScheduledBroadcast(env, job, 'https://kriptonik.com', force);
+      const res = await dispatchScheduledBroadcast(withBroadcastResolvers(env), job, 'https://kriptonik.com', force);
       if (!res.ok) {
         return Response.json({ ok: false, error: res.error || 'Gönderim başarısız' }, {
           status: 503,

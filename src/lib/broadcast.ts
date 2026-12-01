@@ -114,7 +114,7 @@ function fmtBillionUsdShort(val: number | null | undefined): string {
 // --------------------------------------------------------------------------
 // 1. Sabah Piyasa Bülteni (09:00 TSİ / 06:00 UTC)
 // --------------------------------------------------------------------------
-export async function buildDailyBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<DailyBriefContent> {
+export async function buildDailyBriefPayload(originUrl: string = 'https://kriptonik.com', env?: any): Promise<DailyBriefContent> {
   const { dateObj, shortDate, dateStr } = getIstanbulDateInfo();
 
   // 1. Bybit Spot Fiyatları & En Çok Hareket Edenler
@@ -380,15 +380,21 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
       } catch {}
     })(),
 
-    // 6. Spot ETF Net Akış Verileri
+    // 6. Spot ETF Net Akış Verileri (Worker içinde doğrudan bellekten, dışarıda HTTP)
     (async () => {
       try {
-        const etfRes = await fetch(`${originUrl}/api/etf-overview`, {
-          headers: { Accept: 'application/json' },
-          signal: AbortSignal.timeout(9000)
-        });
-        if (etfRes.ok) {
-          const etfJson = await etfRes.json();
+        let etfJson: any = null;
+        if (typeof env?.getEtfOverview === 'function') {
+          etfJson = await env.getEtfOverview();
+        }
+        if (!etfJson) {
+          const etfRes = await fetch(`${originUrl}/api/etf-overview`, {
+            headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(9000)
+          });
+          if (etfRes.ok) etfJson = await etfRes.json();
+        }
+        if (etfJson) {
           const items: any[] = etfJson.items || [];
           etfReportDate = etfJson.summary?.date || items[0]?.date || null;
           const btcItem = items.find((x) => x.symbol === 'BTC');
@@ -525,11 +531,21 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
 // --------------------------------------------------------------------------
 // 2. Kurumsal Spot ETF Akış Raporu (11:00 TSİ / 08:00 UTC)
 // --------------------------------------------------------------------------
-export async function buildEtfBriefPayload(originUrl: string = 'https://kriptonik.com'): Promise<BroadcastContent> {
+export async function buildEtfBriefPayload(originUrl: string = 'https://kriptonik.com', env?: any): Promise<BroadcastContent> {
   const { shortDate, dateStr } = getIstanbulDateInfo();
 
   let items: any[] = [];
   let reportDate: string | null = null;
+
+  if (typeof env?.getEtfOverview === 'function') {
+    try {
+      const j = await env.getEtfOverview();
+      if (j?.items?.length) {
+        items = j.items;
+        reportDate = j.summary?.date || null;
+      }
+    } catch {}
+  }
 
   const fetchEtf = async (url: string) => {
     const res = await fetch(url, {
@@ -540,13 +556,15 @@ export async function buildEtfBriefPayload(originUrl: string = 'https://kriptoni
     return res.json();
   };
 
-  try {
-    const j = await fetchEtf(`${originUrl}/api/etf-overview`);
-    if (j?.items?.length) {
-      items = j.items;
-      reportDate = j.summary?.date || null;
-    }
-  } catch {}
+  if (!items.length) {
+    try {
+      const j = await fetchEtf(`${originUrl}/api/etf-overview`);
+      if (j?.items?.length) {
+        items = j.items;
+        reportDate = j.summary?.date || null;
+      }
+    } catch {}
+  }
 
   if (!items.length) {
     try {
@@ -1389,13 +1407,14 @@ export async function buildDailyTipPayload(
 // --------------------------------------------------------------------------
 export async function getBroadcastPayload(
   jobKey: BroadcastJobKey,
-  originUrl: string = 'https://kriptonik.com'
+  originUrl: string = 'https://kriptonik.com',
+  env?: any
 ): Promise<DailyBriefContent | BroadcastContent> {
   switch (jobKey) {
     case 'morning_cockpit':
-      return buildDailyBriefPayload(originUrl);
+      return buildDailyBriefPayload(originUrl, env);
     case 'etf_flow':
-      return buildEtfBriefPayload(originUrl);
+      return buildEtfBriefPayload(originUrl, env);
     case 'funding_radar':
       return buildFundingBriefPayload(originUrl);
     case 'liquidation_pulse':
@@ -1476,7 +1495,7 @@ export async function dispatchScheduledBroadcast(
       ? await buildEduSpotlightPayload(originUrl, undefined, recentSlugs)
       : jobKey === 'daily_tip'
       ? await buildDailyTipPayload(originUrl, recentTipIds)
-      : await getBroadcastPayload(jobKey, originUrl);
+      : await getBroadcastPayload(jobKey, originUrl, env);
 
   // 3. Kritik Güvenlik Bariyerleri (Eksik veya bozuk veriyle tweet atmama)
   if (jobKey === 'morning_cockpit') {
