@@ -132,23 +132,47 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
   const topGainers: Array<{ sym: string; pct: number }> = [];
   const topLosers: Array<{ sym: string; pct: number }> = [];
 
+  // 1. Anlık Spot Fiyatları (Binance CDN -> Bybit -> OKX -> CoinLore son çare)
+  try {
+    const bSymbols = JSON.stringify(['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT']);
+    const bRes = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${encodeURIComponent(bSymbols)}`, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (bRes.ok) {
+      const bList: any[] = await bRes.json();
+      for (const item of Array.isArray(bList) ? bList : []) {
+        const p = parseFloat(item.lastPrice);
+        const c = parseFloat(item.priceChangePercent);
+        if (item.symbol === 'BTCUSDT' && Number.isFinite(p)) { btcPrice = p; btcChange = c; }
+        if (item.symbol === 'ETHUSDT' && Number.isFinite(p)) { ethPrice = p; ethChange = c; }
+        if (item.symbol === 'SOLUSDT' && Number.isFinite(p)) { solPrice = p; solChange = c; }
+        if (item.symbol === 'BNBUSDT' && Number.isFinite(p)) { bnbPrice = p; bnbChange = c; }
+        if (item.symbol === 'XRPUSDT' && Number.isFinite(p)) { xrpPrice = p; xrpChange = c; }
+      }
+    }
+  } catch {}
+
+  // Bybit Spot (2. kaynak + günün en çok hareket edenleri için tam liste)
   try {
     const res = await fetch('https://api.bybit.com/v5/market/tickers?category=spot', {
       headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(6000)
+      signal: AbortSignal.timeout(5000)
     });
     if (res.ok) {
       const j = await res.json();
       const list: any[] = j.result?.list || [];
 
-      for (const item of list) {
-        const p = parseFloat(item.lastPrice);
-        const c = parseFloat(item.price24hPcnt) * 100;
-        if (item.symbol === 'BTCUSDT') { btcPrice = p; btcChange = c; }
-        if (item.symbol === 'ETHUSDT') { ethPrice = p; ethChange = c; }
-        if (item.symbol === 'SOLUSDT') { solPrice = p; solChange = c; }
-        if (item.symbol === 'BNBUSDT') { bnbPrice = p; bnbChange = c; }
-        if (item.symbol === 'XRPUSDT') { xrpPrice = p; xrpChange = c; }
+      if (!btcPrice || !ethPrice || !solPrice) {
+        for (const item of list) {
+          const p = parseFloat(item.lastPrice);
+          const c = parseFloat(item.price24hPcnt) * 100;
+          if (item.symbol === 'BTCUSDT' && !btcPrice) { btcPrice = p; btcChange = c; }
+          if (item.symbol === 'ETHUSDT' && !ethPrice) { ethPrice = p; ethChange = c; }
+          if (item.symbol === 'SOLUSDT' && !solPrice) { solPrice = p; solChange = c; }
+          if (item.symbol === 'BNBUSDT' && !bnbPrice) { bnbPrice = p; bnbChange = c; }
+          if (item.symbol === 'XRPUSDT' && !xrpPrice) { xrpPrice = p; xrpChange = c; }
+        }
       }
 
       const valid = list.filter((x: any) => {
@@ -188,30 +212,31 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     }
   } catch {}
 
-  // Binance 2. Yedek Fiyat Kaynağı
-  if (!btcPrice) {
+  // OKX Spot (3. Gerçek Zamanlı Borsa Yedeği)
+  if (!btcPrice || !ethPrice || !solPrice) {
     try {
-      const bSymbols = JSON.stringify(['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT']);
-      const bRes = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${encodeURIComponent(bSymbols)}`, {
+      const okxRes = await fetch('https://www.okx.com/api/v5/market/tickers?instType=SPOT', {
         headers: { Accept: 'application/json' },
-        signal: AbortSignal.timeout(4000)
+        signal: AbortSignal.timeout(5000)
       });
-      if (bRes.ok) {
-        const bList: any[] = await bRes.json();
-        for (const item of bList) {
-          const p = parseFloat(item.lastPrice);
-          const c = parseFloat(item.priceChangePercent);
-          if (item.symbol === 'BTCUSDT' && !isNaN(p)) { btcPrice = p; btcChange = c; }
-          if (item.symbol === 'ETHUSDT' && !isNaN(p)) { ethPrice = p; ethChange = c; }
-          if (item.symbol === 'SOLUSDT' && !isNaN(p)) { solPrice = p; solChange = c; }
-          if (item.symbol === 'BNBUSDT' && !isNaN(p)) { bnbPrice = p; bnbChange = c; }
-          if (item.symbol === 'XRPUSDT' && !isNaN(p)) { xrpPrice = p; xrpChange = c; }
+      if (okxRes.ok) {
+        const okxJson = await okxRes.json();
+        const okxList: any[] = okxJson.data || [];
+        for (const item of okxList) {
+          const last = parseFloat(item.last);
+          const open = parseFloat(item.open24h);
+          const c = open > 0 ? ((last - open) / open) * 100 : 0;
+          if (item.instId === 'BTC-USDT' && !btcPrice && Number.isFinite(last)) { btcPrice = last; btcChange = c; }
+          if (item.instId === 'ETH-USDT' && !ethPrice && Number.isFinite(last)) { ethPrice = last; ethChange = c; }
+          if (item.instId === 'SOL-USDT' && !solPrice && Number.isFinite(last)) { solPrice = last; solChange = c; }
+          if (item.instId === 'BNB-USDT' && !bnbPrice && Number.isFinite(last)) { bnbPrice = last; bnbChange = c; }
+          if (item.instId === 'XRP-USDT' && !xrpPrice && Number.isFinite(last)) { xrpPrice = last; xrpChange = c; }
         }
       }
     } catch {}
   }
 
-  // CoinLore 3. Yedek Fiyat Kaynağı
+  // CoinLore 4. Son Çare Yedeği (yalnızca tüm borsalar erişilemezse)
   if (!btcPrice) {
     try {
       const cRes = await fetch('https://api.coinlore.net/api/tickers/?limit=25', {
@@ -420,7 +445,7 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
 
   // Twitter / X (260 Karakter Güvenli Sınırına Tam Uyumlu)
   const fmtP = (p: number | null) => (p ? '$' + Math.round(p).toLocaleString('tr-TR') : '—');
-  const fmtSol = (p: number | null) => (p ? '$' + Math.round(p).toLocaleString('tr-TR') : '—');
+  const fmtSol = (p: number | null) => (p ? '$' + p.toFixed(2) : '—');
 
   const twitterText = [
     `⚡️ KRİPTONİK BÜLTEN · ${shortDate}`,
