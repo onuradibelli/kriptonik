@@ -259,136 +259,148 @@ export async function buildDailyBriefPayload(originUrl: string = 'https://kripto
     } catch {}
   }
 
-  // 2. Kurlar: Resmî Dolar (USD/TRY) & Kripto Dolar (USDT/TRY)
+  // 2-6. Kurlar, Global Veriler, F&G, Tasfiyeler ve Spot ETF (Paralel çekim — hızlı ve dayanıklı)
   let usdtTry: number | null = null;
   let usdTry: number | null = null;
-
-  try {
-    const kurRes = await fetch('https://kriptonik.com/api/kur-tr', {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(4000)
-    });
-    if (kurRes.ok) {
-      const kurJson = await kurRes.json();
-      if (kurJson.usdTry) usdTry = parseFloat(kurJson.usdTry);
-      if (kurJson.usdtTry) usdtTry = parseFloat(kurJson.usdtTry);
-    }
-  } catch {}
-
-  if (!usdtTry) {
-    try {
-      const res = await fetch('https://api.bybit.tr/v5/market/tickers?category=spot&symbol=USDTTRY', {
-        headers: { Accept: 'application/json' },
-        signal: AbortSignal.timeout(4000)
-      });
-      if (res.ok) {
-        const j = await res.json();
-        const row = j.result?.list?.[0];
-        if (row?.lastPrice) usdtTry = parseFloat(row.lastPrice);
-      }
-    } catch {}
-  }
-
-  // 3. Global Veriler (Piyasa Değeri & BTC Dominansı)
   let totalMcap: number | null = null;
   let btcD: number | null = null;
-  try {
-    const gRes = await fetch('https://api.coinlore.net/api/global/', {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(4000)
-    });
-    if (gRes.ok) {
-      const gJson = await gRes.json();
-      if (Array.isArray(gJson) && gJson[0]) {
-        if (gJson[0].total_mcap) totalMcap = parseFloat(gJson[0].total_mcap);
-        if (gJson[0].btc_d) btcD = parseFloat(gJson[0].btc_d);
-      }
-    }
-  } catch {}
-
-  // 4. Duyarlılık (Fear & Greed)
   let fngValue: number | null = null;
   let fngLabel: string = 'Nötr';
   let fngEmoji = '⚪';
-  try {
-    const res = await fetch('https://api.alternative.me/fng/?limit=1', {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(4000)
-    });
-    if (res.ok) {
-      const j = await res.json();
-      const val = parseInt(j.data?.[0]?.value, 10);
-      if (!isNaN(val)) {
-        fngValue = val;
-        if (val <= 25) {
-          fngLabel = 'Aşırı Korku';
-          fngEmoji = '🔴';
-        } else if (val <= 45) {
-          fngLabel = 'Korku';
-          fngEmoji = '🟠';
-        } else if (val <= 55) {
-          fngLabel = 'Nötr';
-          fngEmoji = '🟡';
-        } else if (val <= 75) {
-          fngLabel = 'Açgözlülük';
-          fngEmoji = '🟢';
-        } else {
-          fngLabel = 'Aşırı Açgözlülük';
-          fngEmoji = '🔥';
-        }
-      }
-    }
-  } catch {}
-
-  // 5. 24s Tasfiyeler & Long/Short Dağılımı
   let liq24hTotal: number | null = null;
   let liq24hLong: number | null = null;
   let liq24hShort: number | null = null;
   let longPct: number = 50;
   let shortPct: number = 50;
-
-  try {
-    const res = await fetch('https://141-147-19-24.sslip.io/snapshot?hours=24', {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(6000)
-    });
-    if (res.ok) {
-      const j = await res.json();
-      const payload = j.payload || j;
-      if (payload.total?.longUsd != null && payload.total?.shortUsd != null) {
-        liq24hLong = payload.total.longUsd;
-        liq24hShort = payload.total.shortUsd;
-        liq24hTotal = payload.total.longUsd + payload.total.shortUsd;
-        if (liq24hTotal > 0) {
-          longPct = Math.round((liq24hLong / liq24hTotal) * 100);
-          shortPct = 100 - longPct;
-        }
-      }
-    }
-  } catch {}
-
-  // 6. Spot ETF Net Akış Verileri
   let btcEtfInflow: number | null = null;
   let ethEtfInflow: number | null = null;
   let solEtfInflow: number | null = null;
   let etfReportDate: string | null = null;
-  try {
-    const etfRes = await fetch('https://kriptonik.com/api/etf-overview', {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(5000)
-    });
-    if (etfRes.ok) {
-      const etfJson = await etfRes.json();
-      const items: any[] = etfJson.items || [];
-      etfReportDate = etfJson.summary?.date || items[0]?.date || null;
-      const btcItem = items.find((x) => x.symbol === 'BTC');
-      const ethItem = items.find((x) => x.symbol === 'ETH');
-      const solItem = items.find((x) => x.symbol === 'SOL');
-      if (btcItem?.netInflow1d != null && Number.isFinite(btcItem.netInflow1d)) btcEtfInflow = btcItem.netInflow1d;
-      if (ethItem?.netInflow1d != null && Number.isFinite(ethItem.netInflow1d)) ethEtfInflow = ethItem.netInflow1d;
-      if (solItem?.netInflow1d != null && Number.isFinite(solItem.netInflow1d)) solEtfInflow = solItem.netInflow1d;
-    }
-  } catch {}
+
+  await Promise.all([
+    // 2. Kurlar
+    (async () => {
+      try {
+        const kurRes = await fetch('https://kriptonik.com/api/kur-tr', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(7000)
+        });
+        if (kurRes.ok) {
+          const kurJson = await kurRes.json();
+          if (kurJson.usdTry) usdTry = parseFloat(kurJson.usdTry);
+          if (kurJson.usdtTry) usdtTry = parseFloat(kurJson.usdtTry);
+        }
+      } catch {}
+      if (!usdTry) {
+        try {
+          const erRes = await fetch('https://open.er-api.com/v6/latest/USD', {
+            headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(4500)
+          });
+          if (erRes.ok) {
+            const erJson = await erRes.json();
+            if (erJson?.rates?.TRY) usdTry = parseFloat(erJson.rates.TRY);
+          }
+        } catch {}
+      }
+      if (!usdtTry) {
+        try {
+          const res = await fetch('https://api.bybit.tr/v5/market/tickers?category=spot&symbol=USDTTRY', {
+            headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(4000)
+          });
+          if (res.ok) {
+            const j = await res.json();
+            const row = j.result?.list?.[0];
+            if (row?.lastPrice) usdtTry = parseFloat(row.lastPrice);
+          }
+        } catch {}
+      }
+    })(),
+
+    // 3. Global Veriler
+    (async () => {
+      try {
+        const gRes = await fetch('https://api.coinlore.net/api/global/', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(4500)
+        });
+        if (gRes.ok) {
+          const gJson = await gRes.json();
+          if (Array.isArray(gJson) && gJson[0]) {
+            if (gJson[0].total_mcap) totalMcap = parseFloat(gJson[0].total_mcap);
+            if (gJson[0].btc_d) btcD = parseFloat(gJson[0].btc_d);
+          }
+        }
+      } catch {}
+    })(),
+
+    // 4. Duyarlılık (Fear & Greed)
+    (async () => {
+      try {
+        const res = await fetch('https://api.alternative.me/fng/?limit=1', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(4500)
+        });
+        if (res.ok) {
+          const j = await res.json();
+          const val = parseInt(j.data?.[0]?.value, 10);
+          if (!isNaN(val)) {
+            fngValue = val;
+            if (val <= 25) { fngLabel = 'Aşırı Korku'; fngEmoji = '🔴'; }
+            else if (val <= 45) { fngLabel = 'Korku'; fngEmoji = '🟠'; }
+            else if (val <= 55) { fngLabel = 'Nötr'; fngEmoji = '🟡'; }
+            else if (val <= 75) { fngLabel = 'Açgözlülük'; fngEmoji = '🟢'; }
+            else { fngLabel = 'Aşırı Açgözlülük'; fngEmoji = '🔥'; }
+          }
+        }
+      } catch {}
+    })(),
+
+    // 5. 24s Tasfiyeler & Long/Short Dağılımı
+    (async () => {
+      try {
+        const res = await fetch('https://141-147-19-24.sslip.io/snapshot?hours=24', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(6000)
+        });
+        if (res.ok) {
+          const j = await res.json();
+          const payload = j.payload || j;
+          if (payload.total?.longUsd != null && payload.total?.shortUsd != null) {
+            liq24hLong = payload.total.longUsd;
+            liq24hShort = payload.total.shortUsd;
+            liq24hTotal = payload.total.longUsd + payload.total.shortUsd;
+            if (liq24hTotal > 0) {
+              longPct = Math.round((liq24hLong / liq24hTotal) * 100);
+              shortPct = 100 - longPct;
+            }
+          }
+        }
+      } catch {}
+    })(),
+
+    // 6. Spot ETF Net Akış Verileri
+    (async () => {
+      try {
+        const etfRes = await fetch(`${originUrl}/api/etf-overview`, {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(9000)
+        });
+        if (etfRes.ok) {
+          const etfJson = await etfRes.json();
+          const items: any[] = etfJson.items || [];
+          etfReportDate = etfJson.summary?.date || items[0]?.date || null;
+          const btcItem = items.find((x) => x.symbol === 'BTC');
+          const ethItem = items.find((x) => x.symbol === 'ETH');
+          const solItem = items.find((x) => x.symbol === 'SOL');
+          if (btcItem?.netInflow1d != null && Number.isFinite(btcItem.netInflow1d)) btcEtfInflow = btcItem.netInflow1d;
+          if (ethItem?.netInflow1d != null && Number.isFinite(ethItem.netInflow1d)) ethEtfInflow = ethItem.netInflow1d;
+          if (solItem?.netInflow1d != null && Number.isFinite(solItem.netInflow1d)) solEtfInflow = solItem.netInflow1d;
+        }
+      } catch {}
+    })(),
+  ]);
   const etfDateMeta = formatIsoDateTr(etfReportDate);
 
   // Telegram Zengin HTML Mesajı (Editoryal yorumsuz, salt ve doğrulanmış veri)
@@ -522,7 +534,7 @@ export async function buildEtfBriefPayload(originUrl: string = 'https://kriptoni
   const fetchEtf = async (url: string) => {
     const res = await fetch(url, {
       headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(5000)
+      signal: AbortSignal.timeout(9000)
     });
     if (!res.ok) return null;
     return res.json();
